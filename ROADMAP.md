@@ -7,18 +7,27 @@ Requirements from the owner, with what is and isn't possible. Most important fir
 **Wanted:** tapping Play in Stream Hub opens the streaming service and the video starts playing right away,
 with nothing else to tap in that service.
 
-**Status:** not yet. Today the buttons open the service's *search* for the title (free TMDB data has no
-direct title links).
+**Status:** partly done, at no cost. Play buttons now link straight to the title when a free exact ID is known,
+and otherwise say "Find in …" and open the service's search.
 
-**Plan:**
-- Get each title's exact ID on each service. Options: a paid availability API (Watchmode or the
-  Streaming Availability API), or building our own ID mapping.
+**Free ways to get exact links (brainstorm, Nov 2026):**
+
+| Idea | Cost | Legal / safe | Status |
+|---|---|---|---|
+| **Wikidata** (open CC0 database) stores Netflix, Disney+, Apple TV, HBO Max and Prime Video IDs, looked up by TMDB ID | Free | Yes | **Built** (`api/links.ts`) |
+| **Teach once:** when "Find" is used, share the service's page back to Stream Hub (Android share sheet or paste); it remembers the link | Free | Yes | Next |
+| **Give back:** add missing IDs to Wikidata ourselves, which improves coverage for everyone | Free | Yes | Optional |
+| **Google TV app:** send the title straight to the service app's own search (Android intent), so even "Find" is one step | Free | Yes | With the TV app |
+| Scrape TMDB's watch page or JustWatch's unofficial API (both have exact links) | Free | Against their terms, can break any day | Not planned |
+| Scrape the services' own websites and sitemaps | Free | Grey area, fragile | Not planned |
+
+Wikidata coverage measured on the 40 most popular titles per service in Germany (Nov 2026):
+Apple TV ~90%, Netflix ~80%, Disney+ ~75%, HBO Max ~40%, Prime Video ~20%.
+
+**Next:**
+- Verify on a real phone and laptop that each service's link starts playback (Netflix `/watch/` links should).
 - Use each service's "play" deep link where one exists. On the Google TV app, send an Android intent
   straight to the service's app.
-- Expected result per service (to be verified on real devices):
-  - Netflix: watch links start playback.
-  - Disney+, HBO Max, Prime Video, Apple TV: some support play links, others only open the title page,
-    which would then need one more tap.
 - Limits outside our control: a service may show its own "Who's watching?" profile screen first,
   and a service app may change or block its deep links.
 

@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { serviceById } from '../lib/services';
 import { itemKey, markFinished, markOpened, useRecent, useSettings, useWatchlist } from '../lib/store';
-import { details, img, myServicesFor, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
+import { details, exactLinks, img, myServicesFor, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
@@ -95,6 +95,7 @@ export function TitlePage() {
   const recent = useRecent();
   const [trailerOpen, setTrailerOpen] = useState(false);
   const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language]);
+  const links = useAsync(() => exactLinks(type, id), [type, id]).data ?? {};
 
   if (error) return <p className="error page">{error.message}</p>;
   if (loading && !d) return <div className="title-hero skeleton" />;
@@ -136,21 +137,27 @@ export function TitlePage() {
               <>
                 <h2>{lastOpened ? 'Continue watching' : 'Watch on your services'}</h2>
                 <div className="watch-buttons">
-                  {mine.map((s) => (
-                    <a
-                      key={s.id}
-                      className="watch-btn"
-                      style={{ background: s.color }}
-                      href={s.searchUrl(d.title)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => markOpened(card, s.id)}
-                    >
-                      ▶ {lastOpened?.service === s.id ? 'Resume' : 'Play'} in {s.name}
-                    </a>
-                  ))}
+                  {mine.map((s) => {
+                    const exact = links[s.id];
+                    const resume = lastOpened?.service === s.id;
+                    return (
+                      <a
+                        key={s.id}
+                        className={`watch-btn${exact ? '' : ' search'}`}
+                        style={{ background: s.color }}
+                        href={exact ?? s.searchUrl(d.title)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => markOpened(card, s.id)}
+                      >
+                        {exact ? `▶ ${resume ? 'Resume' : 'Play'} in ${s.name}` : `⌕ Find in ${s.name}`}
+                      </a>
+                    );
+                  })}
                 </div>
-                <p className="hint">For now this opens {mine.length > 1 ? 'the service’s' : `${mine[0].name}’s`} search for this title.</p>
+                {mine.some((s) => !links[s.id]) && (
+                  <p className="hint">“Find” opens the service’s search for this title. “Play” goes straight to it.</p>
+                )}
               </>
             ) : (
               <>

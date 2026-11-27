@@ -16,9 +16,12 @@ Stream Hub doesn't play video itself. It shows where a title is streaming and se
 
 ## How the links work
 
-The free movie data (TMDB, with streaming data from JustWatch) says *which* service has a title,
-not its exact page inside that service. The **Open in …** buttons open that service's search for the title.
-The **Direct links (TMDB)** button opens TMDB's watch page, which links straight to the title on each service.
+TMDB (with streaming data from JustWatch) says *which* service has a title.
+The exact link into each service comes free from Wikidata (`api/links.ts`):
+
+- **▶ Play in …** goes straight to the title in that service.
+- **⌕ Find in …** is used when no exact link is known, and opens the service's search for the title.
+- **Direct links (TMDB)** opens TMDB's watch page, which also links to the title on each service.
 
 ## Run locally
 
@@ -39,6 +42,7 @@ It stays on the server: the browser only talks to `/api/tmdb`.
 ## Structure
 
 - `api/tmdb.ts`: server proxy to TMDB (a Vercel function in production, Vite middleware in dev)
+- `api/links.ts`: exact per-service links from Wikidata
 - `src/lib/services.ts`: the services, their TMDB provider IDs and link builders
 - `src/lib/tmdb.ts`: data fetching
 - `src/lib/store.ts`: settings and watchlist (localStorage)
