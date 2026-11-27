@@ -10,26 +10,35 @@ function useNearestGlow(svg: React.RefObject<SVGSVGElement>) {
     const el = svg.current;
     if (!el) return;
     const lit = new Set<Element>();
+    // Ray positions in the tree's own coordinates, measured once.
+    let rays: { el: Element; x: number; y: number }[] | null = null;
+    let lastCard: Element | null = null;
     const clear = () => {
       lit.forEach((v) => v.classList.remove('lit'));
       lit.clear();
     };
     const light = (e: Event) => {
-      const card = (e.target as Element | null)?.closest?.('.card');
+      const card = (e.target as Element | null)?.closest?.('.card') ?? null;
+      if (card === lastCard) return;
+      lastCard = card;
       clear();
       if (!card) return;
+      rays ??= [...el.querySelectorAll('.tree-veils rect')].map((v) => {
+        const b = (v as SVGRectElement).getBBox();
+        return { el: v, x: b.x + b.width / 2, y: b.y + b.height };
+      });
       const box = card.getBoundingClientRect();
       const ctm = el.getScreenCTM();
       if (!ctm) return;
       const pt = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(ctm.inverse());
-      const veils = [...el.querySelectorAll('.tree-veils rect')].map((v) => {
-        const b = (v as SVGRectElement).getBBox();
-        return { v, d: Math.hypot(b.x + b.width / 2 - pt.x, b.y + b.height - pt.y) };
-      });
-      veils.sort((a, b) => a.d - b.d).slice(0, 40).forEach((x) => {
-        x.v.classList.add('lit');
-        lit.add(x.v);
-      });
+      rays
+        .map((r) => ({ el: r.el, d: Math.hypot(r.x - pt.x, r.y - pt.y) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 40)
+        .forEach((x) => {
+          x.el.classList.add('lit');
+          lit.add(x.el);
+        });
     };
     document.addEventListener('pointerover', light);
     document.addEventListener('focusin', light);

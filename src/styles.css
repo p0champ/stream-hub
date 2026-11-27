@@ -112,16 +112,19 @@ body::before {
     radial-gradient(1.8px 1.8px at 62.8% 16.7%, rgba(234, 240, 247, 0.37), transparent 70%),
     radial-gradient(2.2px 2.2px at 80.1% 13.9%, rgba(234, 240, 247, 0.36), transparent 70%);
   background-size: 560px 480px;
+  will-change: transform;
 }
 body::after {
+  /* The aurora wash is wider than the screen and slides sideways with a GPU transform (no repaints). */
+  left: -30%; right: -30%; bottom: auto; height: 60vh;
   background:
-    radial-gradient(60% 38% at 20% -6%, rgba(45, 212, 191, 0.11), transparent 70%),
-    radial-gradient(50% 34% at 55% -8%, rgba(96, 165, 250, 0.08), transparent 70%),
-    radial-gradient(45% 30% at 85% -6%, rgba(167, 139, 250, 0.08), transparent 70%);
-  background-size: 160% 100%;
+    radial-gradient(40% 60% at 25% -10%, rgba(45, 212, 191, 0.11), transparent 70%),
+    radial-gradient(34% 55% at 50% -12%, rgba(96, 165, 250, 0.08), transparent 70%),
+    radial-gradient(30% 50% at 75% -10%, rgba(167, 139, 250, 0.08), transparent 70%);
+  will-change: transform;
   animation: sky-drift 60s ease-in-out infinite alternate;
 }
-@keyframes sky-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@keyframes sky-drift { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(8%, 0, 0); } }
 #root { position: relative; z-index: 1; }
 
 a { color: inherit; }
