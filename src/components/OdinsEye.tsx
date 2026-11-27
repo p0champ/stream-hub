@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { bifrostTargets } from '../lib/bifrost';
 import { visions, type Vision } from '../lib/odin';
@@ -91,6 +92,7 @@ export function OdinsEye({ placement = 'top' }: { placement?: 'top' | 'nav' }) {
           <span>Odin’s Eye</span>
         </button>
       )}
+      {createPortal(
       <dialog
         ref={dialog}
         className="odin-dialog"
@@ -124,7 +126,9 @@ export function OdinsEye({ placement = 'top' }: { placement?: 'top' | 'nav' }) {
             />
           )}
         </div>
-      </dialog>
+      </dialog>,
+        document.body,
+      )}
     </>
   );
 }
