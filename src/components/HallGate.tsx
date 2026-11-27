@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { HALL_COLORS, useHalls } from '../lib/store';
+import { HallAvatar } from './HallAvatar';
 import { PlusIcon } from './Icons';
 import { WorldTree } from './WorldTree';
 
@@ -85,7 +86,7 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
           <div className="halls">
             {halls.map((h) => (
               <button key={h.id} className={`hall${chosen === h.id ? ' chosen' : ''}`} style={{ ['--hall' as string]: h.color }} onClick={() => enter(h.id)}>
-                <span className="hall-ring">{h.name.slice(0, 1).toUpperCase()}</span>
+                <HallAvatar hall={h} className="hall-ring" />
                 <span className="hall-name">{h.name}</span>
               </button>
             ))}

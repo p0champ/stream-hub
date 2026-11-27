@@ -1,6 +1,9 @@
+import { useState } from 'react';
+import { AvatarPicker } from '../components/AvatarPicker';
+import { HallAvatar } from '../components/HallAvatar';
 import { ServicePicker } from '../components/ServicePicker';
 import { useInstall } from '../lib/install';
-import { DEFAULT_HALLS, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
+import { DEFAULT_HALLS, type Hall, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
 import { useSyncStatus } from '../lib/sync';
 
 export function Settings() {
@@ -9,6 +12,7 @@ export function Settings() {
   const watch = useWatchlist();
   const { canInstall, installed, install } = useInstall();
   const sync = useSyncStatus();
+  const [picking, setPicking] = useState<Hall | null>(null);
   return (
     <div className="page narrow">
       <h1 className="page-title">Settings</h1>
@@ -21,13 +25,16 @@ export function Settings() {
 
       <section className="settings-section">
         <h2>Halls</h2>
-        <p className="muted small">Each Hall has its own Heimdall’s Watch, ratings and Odin’s Eye. Add new Halls from Switch Hall.</p>
+        <p className="muted small">Each Hall has its own Heimdall’s Watch, ratings and Odin’s Eye, on every device.</p>
         <ul className="hall-list">
           {halls.map((h) => (
             <li key={h.id}>
-              <span className="hall-dot" style={{ background: h.color }} />
+              <HallAvatar hall={h} className="hall-mini" />
               {h.name}
               {h.id === current?.id ? <span className="muted small"> (current)</span> : null}
+              <button className="text-btn push" onClick={() => setPicking(h)}>
+                Change picture
+              </button>
               {h.id !== current?.id && !DEFAULT_HALLS.some((d) => d.id === h.id) && (
                 <button className="text-btn danger" onClick={() => confirm(`Remove ${h.name}’s Hall and everything in it?`) && remove(h.id)}>
                   Remove
@@ -36,6 +43,7 @@ export function Settings() {
             </li>
           ))}
         </ul>
+        {picking && <AvatarPicker hall={picking} onClose={() => setPicking(null)} />}
       </section>
 
       <section className="settings-section">

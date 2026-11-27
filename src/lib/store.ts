@@ -110,13 +110,21 @@ export interface Hall {
   id: string;
   name: string;
   color: string;
+  /** A TMDB image path ("/abc.jpg") or a small uploaded photo (data URL). */
+  avatar?: string | null;
 }
 
 /** The household's Halls: the same two on every device. */
 export const DEFAULT_HALLS: Hall[] = [
-  { id: 'bastian', name: 'Bastian', color: '#2DD4BF' },
-  { id: 'brenda', name: 'Brenda', color: '#A78BFA' },
+  // Trailer Park Boys: Julian, Bubbles and Ricky.
+  { id: 'bastian', name: 'Bastian', color: '#2DD4BF', avatar: '/iOeRFeqllYNDLJejNHcIzCwnBtH.jpg' },
+  // Buffy the Vampire Slayer.
+  { id: 'brenda', name: 'Brenda', color: '#A78BFA', avatar: '/wlLlGzZUuEMLEe8FbomhvZBXcZF.jpg' },
 ];
+
+/** The picture to show for a Hall: its own, else the household default. */
+export const hallAvatar = (h: Hall): string | null =>
+  h.avatar === null ? null : (h.avatar ?? DEFAULT_HALLS.find((d) => d.id === h.id)?.avatar ?? null);
 
 const DATA_PREFIXES = ['watch', 'ratings', 'recent'] as const;
 
@@ -179,6 +187,10 @@ export function useHalls() {
       hallsListStore.set((list) => [...list, hall]);
       onDirty('halls');
       return hall;
+    },
+    setAvatar: (id: string, avatar: string | null) => {
+      hallsListStore.set((list) => list.map((h) => (h.id === id ? { ...h, avatar } : h)));
+      onDirty('halls');
     },
     remove: (id: string) => {
       if (DEFAULT_HALLS.some((h) => h.id === id)) return;
@@ -333,8 +345,11 @@ export const syncDocs = {
     }
     if (id === 'halls') {
       const list = Array.isArray(value) ? (value as Hall[]) : [];
-      // The household Halls always exist, whatever arrives.
-      const merged = [...DEFAULT_HALLS, ...list.filter((h) => !DEFAULT_HALLS.some((d) => d.id === h.id))];
+      // The household Halls always exist, whatever arrives; their saved details (like a picture) are kept.
+      const merged = [
+        ...DEFAULT_HALLS.map((d) => ({ ...d, ...(list.find((h) => h.id === d.id) ?? {}) })),
+        ...list.filter((h) => !DEFAULT_HALLS.some((d) => d.id === h.id)),
+      ];
       hallsListStore.apply(merged);
       return;
     }

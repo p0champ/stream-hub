@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useInstall } from '../lib/install';
 import { useHalls } from '../lib/store';
 import { TREE_VARIANT } from '../lib/treeChoice';
+import { HallAvatar } from './HallAvatar';
 import { BackIcon, HomeIcon, RealmsIcon, SearchIcon, WatchIcon } from './Icons';
 import { OdinsEye } from './OdinsEye';
 import { TreeIcon, WorldTree } from './WorldTree';
@@ -32,14 +33,8 @@ function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
   if (!current) return null;
   return (
     <div className="hall-menu" ref={box}>
-      <button
-        className="hall-avatar"
-        style={{ ['--hall' as string]: current.color }}
-        aria-label={`Hall: ${current.name}. Open Hall menu`}
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {current.name.slice(0, 1).toUpperCase()}
+      <button className="hall-avatar-btn" aria-label={`Hall: ${current.name}. Open Hall menu`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <HallAvatar hall={current} className="hall-avatar" />
       </button>
       {open && (
         <div className="hall-popover" role="menu">
