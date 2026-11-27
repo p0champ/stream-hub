@@ -97,11 +97,32 @@ export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; to
   return { items: data.results.map((r) => toTitle(r, o.type)), totalPages: Math.min(data.total_pages, 500) };
 }
 
+/**
+ * Searches movies and series. Asks for two pages in both English and German so titles known by
+ * their German name (or ranked lower) are not missed, then merges the results.
+ */
 export async function search(query: string): Promise<Title[]> {
-  const data = await get<Page<RawTitle>>('/search/multi', { query, include_adult: 'false' });
-  return data.results
-    .filter((r) => r.media_type === 'movie' || r.media_type === 'tv')
-    .map((r) => toTitle(r, r.media_type as MediaType));
+  const lang = settingsStore.get().language;
+  const other = lang === 'de-DE' ? 'en-US' : 'de-DE';
+  const pages = await Promise.all(
+    [
+      [lang, 1],
+      [lang, 2],
+      [other, 1],
+    ].map(([language, page]) =>
+      get<Page<RawTitle>>('/search/multi', { query, include_adult: 'false', page, language }).catch(() => null),
+    ),
+  );
+  const seen = new Set<string>();
+  const out: Title[] = [];
+  for (const r of pages.flatMap((p) => p?.results ?? [])) {
+    if (r.media_type !== 'movie' && r.media_type !== 'tv') continue;
+    const key = `${r.media_type}:${r.id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(toTitle(r, r.media_type));
+  }
+  return out;
 }
 
 export interface Provider {

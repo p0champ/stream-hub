@@ -14,7 +14,7 @@ interface Result {
 }
 
 async function searchEverywhere(query: string, mine: Settings['services']): Promise<Result[]> {
-  const titles = (await search(query)).slice(0, 20);
+  const titles = (await search(query)).slice(0, 40);
   return Promise.all(
     titles.map(async (title) => {
       const a = await availability(title.type, title.id).catch(() => null);
@@ -100,8 +100,9 @@ export function Search() {
           )}
         </>
       )}
+      {!loading && onMine.length === 0 && (
       <section className="check-apps">
-        <h2 className="section-title">Double-check inside your apps</h2>
+        <h2 className="section-title">Search inside your apps</h2>
         <p className="muted small">Just added titles can take up to a day to show up here. One tap searches the real app.</p>
         <div className="watch-buttons">
           {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => (
@@ -118,6 +119,7 @@ export function Search() {
           ))}
         </div>
       </section>
+      )}
     </div>
   );
 }
