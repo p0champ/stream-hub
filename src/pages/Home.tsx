@@ -62,7 +62,7 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
         </h1>
         <p className="hero-overview">{t.overview}</p>
         <div className="hero-actions">
-          {target && <BifrostButton target={target} title={ref} />}
+          {target && <BifrostButton target={target} title={ref} showService />}
           <WatchButton title={ref} />
         </div>
       </div>

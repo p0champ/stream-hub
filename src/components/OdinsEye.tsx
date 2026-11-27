@@ -39,7 +39,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
         </p>
         {t.overview && <p className="vision-overview">{t.overview}</p>}
         <div className="vision-actions">
-          {target && <BifrostButton target={target} title={ref} />}
+          {target && <BifrostButton target={target} title={ref} showService />}
           <WatchButton title={ref} />
         </div>
         <div className="vision-foot">

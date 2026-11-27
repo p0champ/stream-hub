@@ -118,7 +118,7 @@ export function TitlePage() {
       : runtimeLabel(d.runtime),
     d.ageRating,
   ].filter(Boolean);
-  const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.join(', ')].filter(Boolean);
+  const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).join(', ')].filter(Boolean);
 
   return (
     <article className="title-page">

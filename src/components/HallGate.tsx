@@ -10,8 +10,6 @@ function Door({ side, doorRef }: { side: 'left' | 'right'; doorRef: React.RefObj
   return (
     <div ref={doorRef} className={`door door-${side}`} aria-hidden>
       <div className="door-face">
-        <div className="door-panel top" />
-        <div className="door-panel bottom" />
         <div className="door-emblem">
           <TreeEngraving size={640} />
         </div>

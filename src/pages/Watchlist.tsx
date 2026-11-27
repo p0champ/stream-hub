@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { WatchIcon } from '../components/Icons';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
+import { Row } from '../components/Row';
+import { visions } from '../lib/odin';
 import type { Service } from '../lib/services';
 import { useHalls, useSettings, useWatchlist } from '../lib/store';
 import { availability, myServicesFor } from '../lib/tmdb';
@@ -74,7 +76,7 @@ export function Watchlist() {
           Available now
         </button>
       </div>
-      <div className="grid">
+      <div className="grid watch-grid">
         {shown.map((i) => {
           const services = where.data?.get(i.key);
           return (
@@ -87,6 +89,13 @@ export function Watchlist() {
         {where.loading && !where.data && shown.length === 0 && <SkeletonCard />}
       </div>
       {onlyAvailable && shown.length === 0 && <p className="muted center">None of these are streaming in your realms right now.</p>}
+      <div className="watch-suggest">
+        <Row
+          title="Odin’s Eye suggests"
+          load={async () => (await visions(settings.services)).slice(0, 12).map((v) => ({ ...v.title, services: v.services }))}
+          deps={[items.length, settings.services.join(',')]}
+        />
+      </div>
     </div>
   );
 }
