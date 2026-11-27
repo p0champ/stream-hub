@@ -21,7 +21,7 @@ export function App() {
   return (
     <BrowserRouter>
       {gate !== 'closed' && (
-        <Layout onChangeHall={() => setGate('closed')}>
+        <Layout onChangeHall={() => setGate('closed')} entering={gate === 'opening'}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/realms" element={<Browse />} />

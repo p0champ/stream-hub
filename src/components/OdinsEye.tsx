@@ -15,8 +15,10 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
   const ref = { key: itemKey(t.type, t.id), id: t.id, type: t.type, title: t.title, poster: t.poster, year: t.year };
   useEffect(() => {
     let live = true;
-    Promise.all([availability(t.type, t.id), exactLinks(t.type, t.id)]).then(([a, links]) => {
-      if (live) setTarget(bifrostTargets(t.title, a, settings.services, links)[0]);
+    availability(t.type, t.id).then((a) => {
+      if (!live) return;
+      setTarget(bifrostTargets(t.title, a, settings.services, {})[0]);
+      exactLinks(t.type, t.id).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));
     });
     return () => {
       live = false;

@@ -60,14 +60,14 @@ function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
   );
 }
 
-export function Layout({ children, onChangeHall }: { children: ReactNode; onChangeHall: () => void }) {
+export function Layout({ children, onChangeHall, entering }: { children: ReactNode; onChangeHall: () => void; entering?: boolean }) {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <div className="app">
+    <div className={`app${entering ? ' entering' : ''}`}>
       <WorldTree variant={TREE_VARIANT} />
       <header className="topbar">
         <Link to="/" className="logo" aria-label="Yggdrasil home">

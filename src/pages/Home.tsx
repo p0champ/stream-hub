@@ -39,8 +39,11 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
   useEffect(() => {
     if (!t) return;
     let live = true;
-    Promise.all([availability(t.type, t.id), exactLinks(t.type, t.id)]).then(([a, links]) => {
-      if (live) setTarget(bifrostTargets(t.title, a, settings.services, links)[0]);
+    // Show Bifrost as soon as availability is known; upgrade to an exact link when one arrives.
+    availability(t.type, t.id).then((a) => {
+      if (!live) return;
+      setTarget(bifrostTargets(t.title, a, settings.services, {})[0]);
+      exactLinks(t.type, t.id).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));
     });
     return () => {
       live = false;

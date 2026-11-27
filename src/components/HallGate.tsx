@@ -5,7 +5,7 @@ import { PlusIcon } from './Icons';
 import { TreeIcon } from './WorldTree';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const DOOR_MS = 1500;
+export const DOOR_MS = 1450;
 
 function Door({ side }: { side: 'left' | 'right' }) {
   return (
@@ -16,8 +16,10 @@ function Door({ side }: { side: 'left' | 'right' }) {
         <div className="door-emblem">
           <TreeIcon variant={TREE_VARIANT} size={640} mono />
         </div>
+        <div className="door-spill" />
         <div className="door-shade" />
       </div>
+      <div className="door-edge" />
     </div>
   );
 }
@@ -26,11 +28,14 @@ function Door({ side }: { side: 'left' | 'right' }) {
 export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEntered: () => void }) {
   const { halls, choose, add } = useHalls();
   const [phase, setPhase] = useState<'choose' | 'opening'>('choose');
+  const [chosen, setChosen] = useState<string>();
   const [adding, setAdding] = useState(halls.length === 0);
   const [name, setName] = useState('');
   const [color, setColor] = useState<string>(HALL_COLORS[halls.length % HALL_COLORS.length]);
 
   const enter = (id: string) => {
+    if (phase === 'opening') return;
+    setChosen(id);
     choose(id);
     setPhase('opening');
     onChosen();
@@ -57,7 +62,7 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
         {!adding && (
           <div className="halls">
             {halls.map((h) => (
-              <button key={h.id} className="hall" style={{ ['--hall' as string]: h.color }} onClick={() => enter(h.id)}>
+              <button key={h.id} className={`hall${chosen === h.id ? ' chosen' : ''}`} style={{ ['--hall' as string]: h.color }} onClick={() => enter(h.id)}>
                 <span className="hall-ring">{h.name.slice(0, 1).toUpperCase()}</span>
                 <span className="hall-name">{h.name}</span>
               </button>

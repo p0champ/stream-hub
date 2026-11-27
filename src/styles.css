@@ -470,53 +470,68 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 }
 
 /* ============ Hall gate: the doors ============ */
-.gate { position: fixed; inset: 0; z-index: 100; perspective: 2200px; overflow: hidden; }
+.gate { position: fixed; inset: 0; z-index: 100; perspective: 1300px; overflow: hidden; }
 .door { position: absolute; top: 0; bottom: 0; width: 50.05%; transform-style: preserve-3d; will-change: transform; }
 .door-left { left: 0; transform-origin: left center; }
 .door-right { right: 0; transform-origin: right center; }
+/* Material: a deep slate slab a shade lighter than the sky, lit faintly from above. */
 .door-face {
-  position: absolute; inset: 0; overflow: hidden;
+  position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden;
   background:
-    radial-gradient(120% 80% at 100% 50%, rgba(45, 212, 191, 0.05), transparent 60%),
-    linear-gradient(180deg, #0b1322 0%, #080e1a 55%, #070b14 100%);
+    linear-gradient(180deg, rgba(234, 240, 247, 0.045), transparent 22%),
+    linear-gradient(180deg, #111b2d 0%, #0c1424 50%, #090f1b 100%);
+  box-shadow: inset 0 1px 0 rgba(234, 240, 247, 0.12);
 }
-.door-right .door-face { background:
-    radial-gradient(120% 80% at 0% 50%, rgba(167, 139, 250, 0.05), transparent 60%),
-    linear-gradient(180deg, #0b1322 0%, #080e1a 55%, #070b14 100%); }
-.door-left .door-face { box-shadow: inset -1px 0 0 rgba(163, 177, 198, 0.16); }
-.door-right .door-face { box-shadow: inset 1px 0 0 rgba(163, 177, 198, 0.16); }
-.door-panel { position: absolute; left: 12%; right: 12%; border: 1px solid rgba(163, 177, 198, 0.09); border-radius: 2px; box-shadow: inset 0 0 0 6px rgba(7, 11, 20, 0.5), inset 0 0 0 7px rgba(163, 177, 198, 0.05); }
-.door-panel.top { top: 7%; height: 38%; }
-.door-panel.bottom { bottom: 7%; height: 38%; }
-.door-left .door-panel { left: 16%; right: 8%; }
-.door-right .door-panel { left: 8%; right: 16%; }
+.door-left .door-face { box-shadow: inset 0 1px 0 rgba(234, 240, 247, 0.12), inset 24px 0 40px -20px rgba(0, 0, 0, 0.6); }
+.door-right .door-face { box-shadow: inset 0 1px 0 rgba(234, 240, 247, 0.12), inset -24px 0 40px -20px rgba(0, 0, 0, 0.6); }
+/* Inset frame with a bevel: a highlight on the top-left edges, a shadow on the bottom-right. */
+.door-panel {
+  position: absolute; border-radius: 3px;
+  border: 1px solid rgba(234, 240, 247, 0.07);
+  box-shadow: inset 1px 1px 0 rgba(234, 240, 247, 0.05), inset -1px -1px 0 rgba(0, 0, 0, 0.5), 0 1px 0 rgba(234, 240, 247, 0.03);
+  background: linear-gradient(180deg, rgba(234, 240, 247, 0.015), rgba(0, 0, 0, 0.12));
+}
+.door-panel.top { top: 6%; height: 39%; }
+.door-panel.bottom { bottom: 6%; height: 39%; }
+.door-left .door-panel { left: 14%; right: 9%; }
+.door-right .door-panel { left: 9%; right: 14%; }
 /* The emblem is split down the middle: each door carries half of the tree. */
-.door-emblem { position: absolute; top: 50%; width: 640px; height: 640px; margin-top: -330px; color: #4a6a8f; opacity: 0.09; }
+.door-emblem { position: absolute; top: 50%; width: 640px; height: 640px; margin-top: -330px; color: #5f7fa6; opacity: 0.1; }
 .door-emblem .tree-icon { width: 100%; height: 100%; }
 .door-left .door-emblem { right: -320px; }
 .door-right .door-emblem { left: -320px; }
+/* Edge thickness, visible while the door turns. */
+.door-edge { position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #1a2740, #0e1626); }
+.door-left .door-edge { right: 0; transform-origin: right center; transform: rotateY(90deg); }
+.door-right .door-edge { left: 0; transform-origin: left center; transform: rotateY(-90deg); }
+/* Aurora light spilling onto the inner faces as the gap opens. */
+.door-spill { position: absolute; top: 0; bottom: 0; width: 45%; opacity: 0; pointer-events: none; }
+.door-left .door-spill { right: 0; background: linear-gradient(270deg, rgba(94, 234, 212, 0.22), rgba(147, 197, 253, 0.08) 40%, transparent); }
+.door-right .door-spill { left: 0; background: linear-gradient(90deg, rgba(94, 234, 212, 0.22), rgba(196, 181, 253, 0.08) 40%, transparent); }
 .door-shade { position: absolute; inset: 0; background: #000; opacity: 0; }
 .gate-seam {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
-  background: linear-gradient(180deg, transparent, rgba(94, 234, 212, 0.9) 30%, rgba(196, 181, 253, 0.9) 70%, transparent);
-  filter: blur(1px); opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 5%, #5eead4 35%, #93c5fd 60%, #c4b5fd 80%, transparent 95%);
+  filter: blur(0.6px); opacity: 0; pointer-events: none;
 }
 .gate-light {
-  position: absolute; top: -10%; bottom: -10%; left: 50%; width: 70vw; margin-left: -35vw;
+  position: absolute; top: -10%; bottom: -10%; left: 50%; width: 64vw; margin-left: -32vw;
   background:
-    radial-gradient(40% 50% at 50% 50%, rgba(94, 234, 212, 0.55), transparent 70%),
-    radial-gradient(28% 38% at 46% 40%, rgba(147, 197, 253, 0.4), transparent 70%),
-    radial-gradient(28% 38% at 54% 62%, rgba(196, 181, 253, 0.4), transparent 70%);
-  filter: blur(30px); opacity: 0; transform: scaleX(0.03); pointer-events: none;
+    radial-gradient(18% 46% at 50% 50%, rgba(204, 251, 241, 0.85), transparent 72%),
+    radial-gradient(34% 50% at 50% 42%, rgba(45, 212, 191, 0.55), transparent 72%),
+    radial-gradient(40% 46% at 38% 58%, rgba(74, 222, 128, 0.28), transparent 72%),
+    radial-gradient(40% 46% at 62% 46%, rgba(96, 165, 250, 0.32), transparent 72%),
+    radial-gradient(30% 40% at 56% 70%, rgba(167, 139, 250, 0.22), transparent 72%);
+  filter: blur(26px); opacity: 0; transform: scaleX(0.02); pointer-events: none;
 }
 .gate-content {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; padding: 24px 16px; text-align: center; transition: opacity 0.25s ease, transform 0.35s var(--ease);
+  gap: 10px; padding: 24px; text-align: center; z-index: 2;
 }
 .gate-brand { margin: 0; font: 600 13px var(--serif); letter-spacing: 0.5em; text-transform: uppercase; color: var(--muted); padding-left: 0.5em; }
-.gate-title { font: 600 clamp(28px, 5vw, 44px)/1.15 var(--serif); letter-spacing: 0.04em; margin-bottom: 28px; }
+.gate-title { font: 600 clamp(28px, 5vw, 44px)/1.15 var(--serif); letter-spacing: 0.04em; margin-bottom: 28px; text-shadow: 0 2px 20px rgba(7, 11, 20, 0.9); }
 .halls { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 36px); }
-.hall { display: grid; justify-items: center; gap: 12px; padding: 8px; border: 0; background: none; border-radius: 16px; }
+.hall { display: grid; justify-items: center; gap: 12px; padding: 8px; border: 0; background: none; border-radius: 16px; transition: opacity 0.18s ease, transform 0.18s var(--ease); }
 .hall-ring {
   width: clamp(84px, 14vw, 112px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
   font: 600 clamp(30px, 5vw, 40px)/1 var(--serif); color: var(--text);
@@ -524,7 +539,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hall, #a3b1c6) 80%, transparent), 0 0 30px color-mix(in srgb, var(--hall, #a3b1c6) 22%, transparent);
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.hall.add .hall-ring { --hall: #a3b1c6; background: transparent; box-shadow: inset 0 0 0 1px rgba(163, 177, 198, 0.35); color: var(--muted); }
+.hall.add .hall-ring { --hall: #a3b1c6; background: rgba(7, 11, 20, 0.6); box-shadow: inset 0 0 0 1px rgba(163, 177, 198, 0.35); color: var(--muted); }
 .hall.add .hall-ring svg { width: 28px; height: 28px; }
 .hall:hover .hall-ring, .hall:focus-visible .hall-ring { transform: scale(1.06); box-shadow: inset 0 0 0 2px var(--hall, #a3b1c6), 0 0 44px color-mix(in srgb, var(--hall, #a3b1c6) 40%, transparent); }
 .hall:focus-visible { outline: none; }
@@ -540,25 +555,91 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .swatch.on { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(234, 240, 247, 0.8); }
 .hall-form-actions { display: flex; gap: 10px; }
 
-/* Opening: content fades, a seam of aurora light appears, the doors swing in, the light floods out. */
-.gate.opening .gate-content { opacity: 0; transform: scale(0.97); pointer-events: none; }
-.gate.opening .gate-seam { animation: seam 0.9s ease forwards; }
-.gate.opening .gate-light { animation: flood 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards; }
-.gate.opening .door-left { animation: door-left 1.15s cubic-bezier(0.6, 0, 0.2, 1) 0.15s forwards; }
-.gate.opening .door-right { animation: door-right 1.15s cubic-bezier(0.6, 0, 0.2, 1) 0.15s forwards; }
-.gate.opening .door-shade { animation: shade 1.15s ease-in 0.15s forwards; }
+/*
+  Opening, about 1.45 s:
+    0–180 ms    the chosen Hall is acknowledged (grows, ring brightens); the others dim
+    150–400     the picker fades; a seam of aurora light appears between the doors
+    250–1100    the doors swing: heavy start (first 15° take ~40% of the time), long soft landing
+    300–900     aurora light fills the gap and spills onto the inner faces; home fades in beneath
+    1150–1450   the gate fades away
+*/
+.gate.opening .hall:not(.chosen) { opacity: 0.3; }
+.gate.opening .hall.chosen .hall-ring { transform: scale(1.06); box-shadow: inset 0 0 0 2px var(--hall), 0 0 56px color-mix(in srgb, var(--hall) 55%, transparent); }
+.gate.opening .gate-content { animation: picker-out 0.25s ease 0.15s forwards; pointer-events: none; }
+.gate.opening .gate-seam { animation: seam 0.55s ease 0.12s forwards; }
+.gate.opening .gate-light { animation: flood 0.95s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards; }
+.gate.opening .door-left { animation: door-left 0.9s linear 0.25s forwards; }
+.gate.opening .door-right { animation: door-right 0.9s linear 0.25s forwards; }
+.gate.opening .door-shade { animation: shade 0.85s ease-in 0.25s forwards; }
+.gate.opening .door-spill { animation: spill 0.7s ease 0.2s forwards; }
 .gate.opening { animation: gate-out 0.3s ease 1.15s forwards; }
-@keyframes seam { 0% { opacity: 0; } 20% { opacity: 1; } 55% { opacity: 0.6; } 100% { opacity: 0; } }
+.app.entering main { animation: home-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+@keyframes picker-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes seam { 0% { opacity: 0; } 30% { opacity: 1; } 75% { opacity: 0.7; } 100% { opacity: 0; } }
 @keyframes flood {
-  0% { opacity: 0; transform: scaleX(0.03); }
-  25% { opacity: 0.85; transform: scaleX(0.12); }
-  55% { opacity: 0.5; transform: scaleX(0.8); }
-  100% { opacity: 0; transform: scaleX(1.3); }
+  0% { opacity: 0; transform: scaleX(0.02); }
+  22% { opacity: 1; transform: scaleX(0.16); }
+  50% { opacity: 0.7; transform: scaleX(0.75); }
+  80% { opacity: 0.15; transform: scaleX(1.1); }
+  100% { opacity: 0; transform: scaleX(1.2); }
 }
-@keyframes door-left { from { transform: rotateY(0deg); } to { transform: rotateY(-96deg); } }
-@keyframes door-right { from { transform: rotateY(0deg); } to { transform: rotateY(96deg); } }
-@keyframes shade { to { opacity: 0.65; } }
+@keyframes door-left {
+  0% { transform: rotateY(0deg); opacity: 1; animation-timing-function: ease-in; }
+  15% { transform: rotateY(6deg); opacity: 1; animation-timing-function: linear; }
+  30% { transform: rotateY(20deg); opacity: 1; animation-timing-function: linear; }
+  40% { transform: rotateY(40deg); opacity: 1; animation-timing-function: linear; }
+  50% { transform: rotateY(60deg); opacity: 1; animation-timing-function: linear; }
+  65% { transform: rotateY(76deg); opacity: 1; animation-timing-function: linear; }
+  80% { transform: rotateY(88deg); opacity: 1; animation-timing-function: ease-out; }
+  88% { transform: rotateY(95deg); opacity: 1; animation-timing-function: ease-out; }
+  100% { transform: rotateY(100deg); opacity: 0; animation-timing-function: ease-out; }
+}
+@keyframes door-right {
+  0% { transform: rotateY(0deg); opacity: 1; animation-timing-function: ease-in; }
+  15% { transform: rotateY(-6deg); opacity: 1; animation-timing-function: linear; }
+  30% { transform: rotateY(-20deg); opacity: 1; animation-timing-function: linear; }
+  40% { transform: rotateY(-40deg); opacity: 1; animation-timing-function: linear; }
+  50% { transform: rotateY(-60deg); opacity: 1; animation-timing-function: linear; }
+  65% { transform: rotateY(-76deg); opacity: 1; animation-timing-function: linear; }
+  80% { transform: rotateY(-88deg); opacity: 1; animation-timing-function: ease-out; }
+  88% { transform: rotateY(-95deg); opacity: 1; animation-timing-function: ease-out; }
+  100% { transform: rotateY(-100deg); opacity: 0; animation-timing-function: ease-out; }
+}
+@keyframes shade { 0% { opacity: 0; } 100% { opacity: 0.35; } }
+@keyframes spill { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0.2; } }
 @keyframes gate-out { to { opacity: 0; } }
+@keyframes home-in { 0% { opacity: 0.3; transform: scale(1.015); } 70% { opacity: 0.92; } 100% { opacity: 1; transform: none; } }
+
+/* Phone: narrow doors need a deeper perspective, a smaller angle and a slight outward slide. */
+@media (max-width: 640px) {
+  .gate { perspective: 500px; }
+  .door-emblem { width: 420px; height: 420px; margin-top: -220px; }
+  .door-left .door-emblem { right: -210px; }
+  .door-right .door-emblem { left: -210px; }
+  @keyframes door-left {
+    0% { transform: translateX(0.0%) rotateY(0deg); opacity: 1; animation-timing-function: ease-in; }
+    15% { transform: translateX(-1.8%) rotateY(5deg); opacity: 1; animation-timing-function: linear; }
+    30% { transform: translateX(-3.6%) rotateY(17deg); opacity: 1; animation-timing-function: linear; }
+    40% { transform: translateX(-4.8%) rotateY(34deg); opacity: 1; animation-timing-function: linear; }
+    50% { transform: translateX(-6.0%) rotateY(51deg); opacity: 1; animation-timing-function: linear; }
+    65% { transform: translateX(-7.8%) rotateY(65deg); opacity: 1; animation-timing-function: linear; }
+    80% { transform: translateX(-9.6%) rotateY(75deg); opacity: 1; animation-timing-function: ease-out; }
+    88% { transform: translateX(-10.6%) rotateY(81deg); opacity: 1; animation-timing-function: ease-out; }
+    100% { transform: translateX(-12.0%) rotateY(85deg); opacity: 0; animation-timing-function: ease-out; }
+  }
+  @keyframes door-right {
+    0% { transform: translateX(0.0%) rotateY(0deg); opacity: 1; animation-timing-function: ease-in; }
+    15% { transform: translateX(1.8%) rotateY(5deg); opacity: 1; animation-timing-function: linear; }
+    30% { transform: translateX(3.6%) rotateY(17deg); opacity: 1; animation-timing-function: linear; }
+    40% { transform: translateX(4.8%) rotateY(34deg); opacity: 1; animation-timing-function: linear; }
+    50% { transform: translateX(6.0%) rotateY(51deg); opacity: 1; animation-timing-function: linear; }
+    65% { transform: translateX(7.8%) rotateY(65deg); opacity: 1; animation-timing-function: linear; }
+    80% { transform: translateX(9.6%) rotateY(75deg); opacity: 1; animation-timing-function: ease-out; }
+    88% { transform: translateX(10.6%) rotateY(81deg); opacity: 1; animation-timing-function: ease-out; }
+    100% { transform: translateX(12.0%) rotateY(85deg); opacity: 0; animation-timing-function: ease-out; }
+  }
+
+
 
 /* ============ Reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
@@ -567,7 +648,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   .card:hover .aurora-glow, .card:focus-visible .aurora-glow { animation: none; opacity: 0.6; }
   .bifrost { animation: none; background-position: 30% 50%; }
   .bifrost:hover { transform: none; }
-  .gate.opening .door-left, .gate.opening .door-right, .gate.opening .gate-light, .gate.opening .gate-seam { animation: none; }
+  .gate.opening .door-left, .gate.opening .door-right, .gate.opening .gate-light, .gate.opening .gate-seam, .gate.opening .door-spill, .app.entering main { animation: none; }
   .gate.opening { animation: gate-fade 0.35s ease forwards !important; animation-duration: 0.35s !important; }
   @keyframes gate-fade { to { opacity: 0; } }
 }
