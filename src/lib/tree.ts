@@ -38,10 +38,6 @@ function fitBox(shape: TreeShape, pad = 40): string {
     xs.push(v.x, v.x + v.w);
     ys.push(v.y, v.y + v.h);
   }
-  for (const m of shape.mist) {
-    xs.push(m.cx - m.rx, m.cx + m.rx);
-    ys.push(m.cy - m.ry, m.cy + m.ry);
-  }
   const x0 = Math.min(...xs) - pad;
   const y0 = Math.min(...ys) - pad;
   const w = Math.max(...xs) - x0 + pad;
@@ -165,6 +161,13 @@ function variantA(): TreeShape {
 const SKY = '#070B14';
 const TRUNK = '#7F95B3';
 const solid = (c: string, strength: number) => mix(SKY, c, strength, 1);
+/** Blend two rgba() colours. */
+function blend(a: string, b: string, t: number) {
+  const pa = a.match(/[\d.]+/g)!.map(Number);
+  const pb = b.match(/[\d.]+/g)!.map(Number);
+  const c = (i: number) => Math.round(pa[i] + (pb[i] - pa[i]) * t);
+  return `rgba(${c(0)},${c(1)},${c(2)},1)`;
+}
 
 function variantB(): TreeShape {
   const r = rng(23);
@@ -179,54 +182,67 @@ function variantB(): TreeShape {
   /** Trunk strongest (~15% toward light slate), limbs fading to ~4% before the aurora takes over. */
   const strength = (depth: number) => 0.16 - (depth / MAX) * 0.12;
 
-  function grow(x: number, y: number, ang: number, len: number, w: number, depth: number) {
+  // Outer branches carry a faint wash of aurora colour over their last stretch, so grey turns to light.
+  const isOuter = (x: number, y: number) => Math.hypot((x - 500) / 1.3, y - 560) > 260;
+  const washed = (depth: number, x: number, y: number, color: string) => {
+    const base = solid(TRUNK, strength(depth));
+    if (depth < MAX - 1 || !isOuter(x, y)) return base;
+    return blend(base, solid(color, 0.22), depth === MAX ? 0.6 : 0.3);
+  };
+
+  function grow(x: number, y: number, ang: number, len: number, w: number, depth: number, color: string) {
     const x1 = x + Math.cos(ang) * len;
     const y1 = y + Math.sin(ang) * len;
     const bend = (r() - 0.5) * (depth === 0 ? 0.12 : 0.35);
     const cx = (x + x1) / 2 - Math.sin(ang) * len * bend * 0.4;
     const cy = (y + y1) / 2 + Math.cos(ang) * len * bend * 0.4;
-    const fill = solid(TRUNK, strength(depth));
-    parts.push({ d: taper(x, y, cx, cy, x1, y1, w, w * (depth === 0 ? 0.62 : 0.68), 14), fill, depth });
-    joints.push({ x: x1, y: y1, r: (w * (depth === 0 ? 0.62 : 0.68)) / 2, fill });
+    const endW = w * (depth === 0 ? 0.62 : 0.68);
+    const fill = washed(depth, x1, y1, color);
+    parts.push({ d: taper(x, y, cx, cy, x1, y1, w, endW, 14), fill, depth });
+    // Joint discs sit underneath (drawn first) in the colour of the branch that continues from them.
+    joints.push({ x: x1, y: y1, r: endW / 2, fill: washed(Math.min(depth + 1, MAX), x1, y1, color) });
     if (depth === MAX) {
-      // Light rising from the outer tips: soft, edgeless vertical streaks.
-      const outer = Math.hypot((x1 - 500) / 1.3, y1 - 560) > 300;
-      if (outer && r() < 0.5) {
-        // Tall, thin curtains that begin just above the tip, like aurora rising from the branch.
-        const color = pick();
-        const h = 120 + r() * 90;
-        veils.push({ x: x1 - 3, y: y1 - h - 6, w: 6, h, color, opacity: 0.2 + r() * 0.12 });
-      }
-      if (r() < 0.25) {
-        const a = ang - 0.1;
-        const l = 30 + r() * 30;
-        strands.push({
-          d: `M${f(x1)} ${f(y1)}L${f(x1 + Math.cos(a) * l)} ${f(y1 + Math.sin(a) * l)}`,
-          stroke: mix(pick(), '#000000', 0, 0.06),
-          width: 0.8,
-        });
-      }
+      tipsAt.push({ x: x1, y: y1, color });
       return;
     }
-    // Broad, ancient crown: wide first forks, gentle pull upright, one leader and one side branch.
     const spread = depth === 0 ? 0.78 : depth === 1 ? 0.62 : 0.48 + r() * 0.12;
     const upright = (-Math.PI / 2 - ang) * (depth < 2 ? 0.05 : 0.14);
     const leaderFirst = r() < 0.5 ? 1 : -1;
-    const kids = depth === 0 ? 3 : 2;
-    if (kids === 3) {
-      for (const k of [-1, 0, 1]) grow(x1, y1, ang + k * spread + (r() - 0.5) * 0.08, len * (k === 0 ? 0.62 : 0.74), w * (k === 0 ? 0.58 : 0.66), depth + 1);
+    if (depth === 0) {
+      for (const k of [-1, 0, 1]) grow(x1, y1, ang + k * spread + (r() - 0.5) * 0.08, len * (k === 0 ? 0.62 : 0.74), w * (k === 0 ? 0.58 : 0.66), depth + 1, palette[(k + 1) * 2 % palette.length]);
       return;
     }
-    grow(x1, y1, ang + leaderFirst * spread * 0.4 + upright, len * (0.8 + r() * 0.06), w * 0.7, depth + 1);
-    grow(x1, y1, ang - leaderFirst * spread + upright, len * (0.7 + r() * 0.08), w * 0.6, depth + 1);
+    // Each limb keeps a colour family, drifting slightly, so neighbouring tips blend rather than stripe.
+    const drift = () => (r() < 0.3 ? pick() : color);
+    grow(x1, y1, ang + leaderFirst * spread * 0.4 + upright, len * (0.8 + r() * 0.06), w * 0.7, depth + 1, drift());
+    grow(x1, y1, ang - leaderFirst * spread + upright, len * (0.7 + r() * 0.08), w * 0.6, depth + 1, drift());
   }
 
-  // Flared base: a short, wide piece under the trunk so it widens into the ground.
-  parts.push({ d: taper(520, 920, 520, 905, 519, 880, 150, 66, 8), fill: solid(TRUNK, strength(0)), depth: 0 });
-  // Trunk and crown as one continuous growth, leaning about 5 degrees.
-  grow(520, 922, -Math.PI / 2 + 0.087, 215, 92, 0);
+  const tipsAt: { x: number; y: number; color: string }[] = [];
 
-  const shape: TreeShape = { parts, tips: [], mist: [], strands, veils, joints };
+  // Trunk and crown as one continuous growth, leaning about 5 degrees; a soft flare at the foot.
+  parts.push({ d: 'M440 930Q506 912 500 862L540 862Q534 912 604 930Z', fill: solid(TRUNK, strength(0)), depth: 0 });
+  grow(520, 932, -Math.PI / 2 + 0.087, 215, 92, 0, '#2DD4BF');
+
+  // Aurora grows from the outer tips: 14 streaks of varied width, starting on the tip itself.
+  const outerTips = tipsAt.filter((t) => isOuter(t.x, t.y));
+  const chosenTips: typeof tipsAt = [];
+  const step = outerTips.length / 14;
+  for (let i = 0; i < 14 && outerTips.length; i++) chosenTips.push(outerTips[Math.min(outerTips.length - 1, Math.floor(i * step + r() * step))]);
+  for (const t of chosenTips) {
+    const w = 8 + r() * 12;
+    const h = 100 + r() * 120;
+    veils.push({ x: t.x - w / 2, y: t.y - h + 10, w, h, color: t.color, opacity: 0.24 + r() * 0.14 });
+  }
+
+  // A faint living haze around the outer crown.
+  const mist = [
+    { cx: 430, cy: 470, rx: 210, ry: 120, fill: 'rgba(45,212,191,0.045)' },
+    { cx: 610, cy: 430, rx: 200, ry: 120, fill: 'rgba(167,139,250,0.04)' },
+    { cx: 520, cy: 380, rx: 240, ry: 90, fill: 'rgba(96,165,250,0.04)' },
+  ];
+
+  const shape: TreeShape = { parts, tips: [], mist, strands, veils, joints };
   shape.viewBox = fitBox(shape);
   return shape;
 }

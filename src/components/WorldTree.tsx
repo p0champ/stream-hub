@@ -48,20 +48,28 @@ export function WorldTree({ variant }: { variant: TreeVariant }) {
   return (
     <svg ref={ref} className={`world-tree tree-${variant}`} viewBox={t.viewBox ?? '0 0 1000 1000'} aria-hidden focusable="false">
       <defs>
-        <filter id="tree-mist" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="40" />
+        <filter id="tree-mist" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000">
+          <feGaussianBlur stdDeviation="70" />
         </filter>
+        {/* The foot of the trunk fades into the ground instead of ending on a hard edge. */}
+        <linearGradient id="tree-foot" gradientUnits="userSpaceOnUse" x1="0" y1="880" x2="0" y2="932">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="tree-foot-mask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000">
+          <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#tree-foot)" />
+        </mask>
         <filter id="tree-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="7" />
         </filter>
-        <filter id="tree-veil" x="-100%" y="-20%" width="300%" height="140%">
-          <feGaussianBlur stdDeviation="5" />
+        <filter id="tree-veil" x="-200%" y="-30%" width="500%" height="160%">
+          <feGaussianBlur stdDeviation="8" />
         </filter>
         {['#2DD4BF', '#4ADE80', '#60A5FA', '#A78BFA'].map((c) => (
           <linearGradient key={c} id={`veil-${c.slice(1)}`} x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor={c} stopOpacity="0" />
-            <stop offset="0.18" stopColor={c} stopOpacity="1" />
-            <stop offset="0.5" stopColor={c} stopOpacity="0.45" />
+            <stop offset="0" stopColor={c} stopOpacity="0.7" />
+            <stop offset="0.12" stopColor={c} stopOpacity="1" />
+            <stop offset="0.5" stopColor={c} stopOpacity="0.4" />
             <stop offset="1" stopColor={c} stopOpacity="0" />
           </linearGradient>
         ))}
@@ -85,12 +93,12 @@ export function WorldTree({ variant }: { variant: TreeVariant }) {
           ))}
         </g>
       )}
-      <g className="tree-body">
-        {t.parts.map((p, i) => (
-          <path key={i} d={p.d} fill={p.fill} />
-        ))}
+      <g className="tree-body" mask="url(#tree-foot-mask)">
         {t.joints?.map((j, i) => (
           <circle key={`j${i}`} cx={j.x} cy={j.y} r={j.r} fill={j.fill} />
+        ))}
+        {t.parts.map((p, i) => (
+          <path key={i} d={p.d} fill={p.fill} />
         ))}
       </g>
       <g className="tree-tips" filter="url(#tree-glow)">
@@ -106,19 +114,21 @@ export function WorldTree({ variant }: { variant: TreeVariant }) {
 export function TreeIcon({ size = 26, mono = false }: { variant?: TreeVariant; size?: number; mono?: boolean }) {
   const t = treeShape('b');
   const limbs = t.parts.filter((p) => (p.depth ?? 0) <= 4);
-  // Streaks from the highest tips, so they read at small sizes.
-  const streaks = mono ? [] : [...(t.veils ?? [])].sort((a, b) => a.y - b.y).slice(0, 3);
+  const [vx, , vw] = (t.viewBox ?? '0 0 1000 1000').split(' ').map(Number);
+  const crownTop = Math.min(...t.parts.map((p) => Number(p.d.match(/-?\d+(\.\d+)?/g)!.filter((_, i) => i % 2).sort((a, b) => +a - +b)[0])));
+  const cx = vx + vw / 2;
+  const streaks = mono ? [] : [-120, 0, 130].map((dx, i) => ({ x: cx + dx - 30, y: crownTop - 150 + (i % 2) * 40, w: 60, h: 300 }));
   return (
     <svg className="tree-icon" width={size} height={size} viewBox={t.viewBox} aria-hidden focusable="false">
       <defs>
         <linearGradient id="icon-streak" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#5EEAD4" stopOpacity="0" />
-          <stop offset="0.25" stopColor="#5EEAD4" stopOpacity="0.9" />
+          <stop offset="0" stopColor="#5EEAD4" stopOpacity="0.9" />
+          <stop offset="0.4" stopColor="#93C5FD" stopOpacity="0.6" />
           <stop offset="1" stopColor="#C4B5FD" stopOpacity="0" />
         </linearGradient>
       </defs>
       {streaks.map((v, i) => (
-        <rect key={i} x={v.x - 14} y={v.y - 60} width={34} height={v.h + 80} fill="url(#icon-streak)" opacity={0.6} />
+        <rect key={i} x={v.x} y={v.y} width={v.w} height={v.h} rx={v.w / 2} fill="url(#icon-streak)" opacity={0.45} />
       ))}
       <g fill="currentColor" stroke="currentColor" strokeLinejoin="round">
         {limbs.map((p, i) => (

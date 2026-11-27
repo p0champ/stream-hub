@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { HALL_COLORS, useHalls } from '../lib/store';
 import { TREE_VARIANT } from '../lib/treeChoice';
 import { PlusIcon } from './Icons';
@@ -7,9 +7,9 @@ import { TreeIcon } from './WorldTree';
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const DOOR_MS = 1450;
 
-function Door({ side }: { side: 'left' | 'right' }) {
+function Door({ side, doorRef }: { side: 'left' | 'right'; doorRef: React.RefObject<HTMLDivElement> }) {
   return (
-    <div className={`door door-${side}`} aria-hidden>
+    <div ref={doorRef} className={`door door-${side}`} aria-hidden>
       <div className="door-face">
         <div className="door-panel top" />
         <div className="door-panel bottom" />
@@ -29,6 +29,26 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
   const { halls, choose, add } = useHalls();
   const [phase, setPhase] = useState<'choose' | 'opening'>('choose');
   const [chosen, setChosen] = useState<string>();
+  const leftDoor = useRef<HTMLDivElement>(null);
+  const rightDoor = useRef<HTMLDivElement>(null);
+  const leftCover = useRef<HTMLDivElement>(null);
+  const rightCover = useRef<HTMLDivElement>(null);
+
+  // While the doors swing, flat dark covers follow each door's inner edge on screen, so the home screen
+  // shows only through the opening gap and never around the receding doors.
+  useEffect(() => {
+    if (phase !== 'opening') return;
+    let frame = 0;
+    const track = () => {
+      const l = leftDoor.current?.getBoundingClientRect();
+      const r = rightDoor.current?.getBoundingClientRect();
+      if (l && leftCover.current) leftCover.current.style.width = `${Math.max(0, l.right)}px`;
+      if (r && rightCover.current) rightCover.current.style.width = `${Math.max(0, window.innerWidth - r.left)}px`;
+      frame = requestAnimationFrame(track);
+    };
+    track();
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
   const [adding, setAdding] = useState(halls.length === 0);
   const [name, setName] = useState('');
   const [color, setColor] = useState<string>(HALL_COLORS[halls.length % HALL_COLORS.length]);
@@ -50,8 +70,10 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
 
   return (
     <div className={`gate ${phase}`} role="dialog" aria-modal="true" aria-label="Choose your Hall">
-      <Door side="left" />
-      <Door side="right" />
+      <div ref={leftCover} className="gate-cover gate-cover-left" aria-hidden />
+      <div ref={rightCover} className="gate-cover gate-cover-right" aria-hidden />
+      <Door side="left" doorRef={leftDoor} />
+      <Door side="right" doorRef={rightDoor} />
       <div className="gate-seam" aria-hidden />
       <div className="gate-light" aria-hidden />
 
