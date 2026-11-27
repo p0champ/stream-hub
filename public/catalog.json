@@ -211,7 +211,7 @@
      "expires": null
     }
    },
-   "title": "La misión argentina",
+   "title": "La misi\u00f3n argentina",
    "year": "2015",
    "poster": "/ySuaUFdfWTx7bjPedsKcUlWVTvi.jpg",
    "rating": 8,
@@ -734,7 +734,7 @@
      "expires": null
     }
    },
-   "title": "Joana Mallwitz – Momentum",
+   "title": "Joana Mallwitz \u2013 Momentum",
    "year": "2024",
    "poster": "/l5HIC2LNGHzn2vW6VcDB8ltdbAF.jpg",
    "rating": 9,
@@ -1089,7 +1089,7 @@
    "services": {
     "disney": {
      "link": "https://www.disneyplus.com/browse/entity-3312bfdb-75bc-41a8-b5af-49ab5f49a804",
-     "play": "https://www.disneyplus.com/play/3312bfdb-75bc-41a8-b5af-49ab5f49a804",
+     "play": null,
      "added": 1795680358,
      "expires": null
     }
@@ -1230,7 +1230,7 @@
    "services": {
     "disney": {
      "link": "https://www.disneyplus.com/browse/entity-f43cd3b1-6dff-42e3-b02b-ee9b720bf29c",
-     "play": "https://www.disneyplus.com/play/f43cd3b1-6dff-42e3-b02b-ee9b720bf29c",
+     "play": null,
      "added": 1795766757,
      "expires": null
     }
@@ -1405,7 +1405,7 @@
    "services": {
     "disney": {
      "link": "https://www.disneyplus.com/browse/entity-60fd7130-dca6-4d2f-99a2-bdfa0accbf81",
-     "play": "https://www.disneyplus.com/play/60fd7130-dca6-4d2f-99a2-bdfa0accbf81",
+     "play": null,
      "added": 1795766758,
      "expires": null
     }
@@ -1757,7 +1757,7 @@
      "expires": null
     }
    },
-   "title": "Affäre Nachtfrost",
+   "title": "Aff\u00e4re Nachtfrost",
    "year": "1989",
    "poster": "/7dTqC0ALp92ChEci9yJx6W8b2Sy.jpg",
    "rating": 7,
@@ -2134,7 +2134,7 @@
      "expires": null
     }
    },
-   "title": "Café Society",
+   "title": "Caf\u00e9 Society",
    "year": "2016",
    "poster": "/q9fohCRpQ7m8OTyi82fxa3B86te.jpg",
    "rating": 6.4,
@@ -3166,7 +3166,7 @@
    "services": {
     "disney": {
      "link": "https://www.disneyplus.com/browse/entity-01b4c750-54c3-4a86-a5bc-74e8cf7c1e6e",
-     "play": "https://www.disneyplus.com/play/01b4c750-54c3-4a86-a5bc-74e8cf7c1e6e",
+     "play": null,
      "added": 1795766757,
      "expires": null
     }
@@ -3292,7 +3292,7 @@
      "expires": null
     }
    },
-   "title": "America's arctic – A Refuge Imperiled",
+   "title": "America's arctic \u2013 A Refuge Imperiled",
    "year": "2020",
    "poster": "/txsajx5YZt1QjWr35tsy8SZdisw.jpg",
    "rating": 7,
@@ -3578,7 +3578,7 @@
      "expires": 1796079599
     }
    },
-   "title": "Die Silicon Valley-Revolution: Wie ein paar Freaks die Welt veränderten",
+   "title": "Die Silicon Valley-Revolution: Wie ein paar Freaks die Welt ver\u00e4nderten",
    "year": "2016",
    "poster": "/iXFEbksgSkXBzaTcPB5K3aYrfz8.jpg",
    "rating": 3,

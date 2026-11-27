@@ -84,7 +84,8 @@ function serviceInfo(show, change, previous) {
   const option = optionFor(show, change.service.id);
   return {
     link: option?.link ?? change.link ?? previous?.link ?? null,
-    play: option?.videoLink ?? previous?.play ?? null,
+    // Disney+ play links reuse the page ID and can start a different film; keep only the title page there.
+    play: change.service.id === 'disney' ? null : (option?.videoLink ?? previous?.play ?? null),
     added: previous?.added ?? null,
     expires: option?.expiresOn ?? previous?.expires ?? null,
   };

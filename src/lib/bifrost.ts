@@ -34,7 +34,10 @@ export function bifrostTargets(
   return SERVICES.filter((s) => mine.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)))
     .map((service) => {
       const c = a.services[service.id];
-      const exact = normalise(c?.play ?? c?.link ?? wikidata[service.id]);
+      // Disney+ "play" links reuse the title's page ID and can start a different film, so Disney+ always
+      // opens the title page. Other services' play links carry their own, matching IDs.
+      const play = service.id === 'disney' ? undefined : c?.play;
+      const exact = normalise(play ?? c?.link ?? wikidata[service.id]);
       return { service, url: exact ?? service.searchUrl(title), exact: !!exact };
     })
     .sort(
