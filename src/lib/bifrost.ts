@@ -11,6 +11,18 @@ export interface BifrostTarget {
   exact: boolean;
 }
 
+/** app.primevideo.com isn't confirmed as an iOS app link; www.primevideo.com/detail/<id> is. */
+function normalise(url: string | undefined): string | undefined {
+  if (!url) return url;
+  try {
+    const u = new URL(url);
+    const gti = u.hostname === 'app.primevideo.com' ? u.searchParams.get('gti') : null;
+    return gti ? `https://www.primevideo.com/detail/${gti}${u.searchParams.get('action') === 'play' ? '?autoplay=1' : ''}` : url;
+  } catch {
+    return url;
+  }
+}
+
 /** Where Bifrost can take the user, best first: last service used, then exact links. */
 export function bifrostTargets(
   title: string,
@@ -22,7 +34,7 @@ export function bifrostTargets(
   return SERVICES.filter((s) => mine.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)))
     .map((service) => {
       const c = a.services[service.id];
-      const exact = c?.play ?? c?.link ?? wikidata[service.id];
+      const exact = normalise(c?.play ?? c?.link ?? wikidata[service.id]);
       return { service, url: exact ?? service.searchUrl(title), exact: !!exact };
     })
     .sort(
@@ -31,7 +43,64 @@ export function bifrostTargets(
     );
 }
 
-export function crossBifrost(target: BifrostTarget, title: TitleRef) {
+/* ---------- Opening the service's own app ----------
+   Laptop: the website in a new tab.
+   Android (phone, later TV): an intent:// link that opens the app, with the website as Chrome's fallback.
+   iPhone in Safari: a plain same-tab tap on the service's https link, which iOS hands to the app.
+   iPhone home-screen app: links can open in an in-app browser instead, so use the app's own link where one
+   is known (iOS asks "Open in …?"), falling back to the website if the app didn't open. */
+
+type Platform = 'desktop' | 'android' | 'ios' | 'ios-standalone';
+
+export function platform(): Platform {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) {
+    const standalone = (navigator as Navigator & { standalone?: boolean }).standalone || matchMedia('(display-mode: standalone)').matches;
+    return standalone ? 'ios-standalone' : 'ios';
+  }
+  return /Android/.test(ua) ? 'android' : 'desktop';
+}
+
+function androidIntent(webUrl: string, pkg: string): string {
+  const u = new URL(webUrl);
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+}
+
+/** What the Bifrost link points at on this device, and whether it opens in a new tab. */
+export function bifrostHref(target: BifrostTarget): { href: string; newTab: boolean } {
+  switch (platform()) {
+    case 'android':
+      return target.service.androidPackage
+        ? { href: androidIntent(target.url, target.service.androidPackage), newTab: false }
+        : { href: target.url, newTab: false };
+    case 'ios':
+    case 'ios-standalone':
+      return { href: target.url, newTab: false };
+    default:
+      return { href: target.url, newTab: true };
+  }
+}
+
+/** Called from the user's tap. Returns true when it handled navigation itself. */
+export function crossBifrost(target: BifrostTarget, title: TitleRef, fromLink = false): boolean {
   markOpened(title, target.service.id);
-  window.open(target.url, '_blank', 'noopener,noreferrer');
+  const where = platform();
+  if (where === 'ios-standalone') {
+    const app = target.service.iosAppUrl?.(new URL(target.url));
+    if (app) {
+      // If the app opens, the page goes to the background; if not, show the website after a moment.
+      const fallback = window.setTimeout(() => {
+        if (document.visibilityState === 'visible') location.href = target.url;
+      }, 1600);
+      document.addEventListener('visibilitychange', () => window.clearTimeout(fallback), { once: true });
+      location.href = app;
+      return true;
+    }
+  }
+  if (fromLink) return false; // let the link's own navigation happen (keeps the user's tap intact)
+  const { href, newTab } = bifrostHref(target);
+  if (newTab) window.open(href, '_blank', 'noopener,noreferrer');
+  else location.href = href;
+  return true;
 }

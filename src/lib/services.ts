@@ -12,6 +12,10 @@ export interface Service {
   providerIds: number[];
   color: string;
   searchUrl: (title: string) => string;
+  /** Android app package, used to open the native app from the browser. */
+  androidPackage?: string;
+  /** iOS app link for a web URL (custom scheme), where one is known to work. */
+  iosAppUrl?: (webUrl: URL) => string | null;
 }
 
 const q = encodeURIComponent;
@@ -24,6 +28,8 @@ export const SERVICES: Service[] = [
     providerIds: [8, 1796, 175],
     color: '#e50914',
     searchUrl: (t) => `https://www.netflix.com/search?q=${q(t)}`,
+    androidPackage: 'com.netflix.mediaclient',
+    iosAppUrl: (u) => `nflx://www.netflix.com${u.pathname}${u.search}`,
   },
   {
     id: 'prime',
@@ -32,6 +38,13 @@ export const SERVICES: Service[] = [
     providerIds: [9, 2100],
     color: '#1f8fff',
     searchUrl: (t) => `https://www.primevideo.com/search/ref=atv_nb_sug?ie=UTF8&phrase=${q(t)}`,
+    androidPackage: 'com.amazon.avod.thirdpartyclient',
+    iosAppUrl: (u) => {
+      const gti = u.searchParams.get('gti');
+      const id = gti ?? u.pathname.match(/\/detail\/([^/?]+)/)?.[1];
+      if (!id) return null;
+      return id.startsWith('amzn1.dv.gti') ? `aiv://aiv/detail?gti=${id}` : `aiv://aiv/detail?asin=${id}`;
+    },
   },
   {
     id: 'disney',
@@ -40,6 +53,7 @@ export const SERVICES: Service[] = [
     providerIds: [337],
     color: '#1d4fd8',
     searchUrl: (t) => `https://www.disneyplus.com/search?q=${q(t)}`,
+    androidPackage: 'com.disney.disneyplus',
   },
   {
     id: 'hbomax',
@@ -48,6 +62,7 @@ export const SERVICES: Service[] = [
     providerIds: [1899],
     color: '#6a2ce0',
     searchUrl: (t) => `https://play.hbomax.com/search?q=${q(t)}`,
+    androidPackage: 'com.wbd.stream',
   },
   {
     id: 'appletv',

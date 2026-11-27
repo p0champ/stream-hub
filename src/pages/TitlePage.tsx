@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
-import { BifrostButton, Thumbs, WatchButton } from '../components/Actions';
-import { bifrostTargets, crossBifrost } from '../lib/bifrost';
+import { BifrostButton, RealmLink, Thumbs, WatchButton } from '../components/Actions';
+import { bifrostTargets } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
 import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
 import { details, exactLinks, img, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
@@ -151,9 +151,7 @@ export function TitlePage() {
                   <div className="also-in">
                     <span className="muted small">Also in</span>
                     {targets.slice(1).map((t) => (
-                      <button key={t.service.id} className="realm-btn" style={{ ['--svc' as string]: t.service.color }} onClick={() => crossBifrost(t, card)}>
-                        {t.service.name}
-                      </button>
+                      <RealmLink key={t.service.id} target={t} title={card} />
                     ))}
                   </div>
                 )}

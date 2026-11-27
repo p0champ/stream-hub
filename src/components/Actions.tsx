@@ -1,18 +1,19 @@
-import { crossBifrost, type BifrostTarget } from '../lib/bifrost';
+import { bifrostHref, crossBifrost, type BifrostTarget } from '../lib/bifrost';
 import { useRatings, useWatchlist, type TitleRef } from '../lib/store';
 import { CheckIcon, PlayIcon, PlusIcon, ThumbDownIcon, ThumbUpIcon } from './Icons';
 
 /** The Bifrost button: opens the title in its streaming service's own app. */
 export function BifrostButton({ target, title, label }: { target: BifrostTarget; title: TitleRef; label?: string }) {
+  const { href, newTab } = bifrostHref(target);
   return (
     <a
       className="bifrost"
-      href={target.url}
-      target="_blank"
+      href={href}
+      target={newTab ? '_blank' : undefined}
       rel="noopener noreferrer"
       onClick={(e) => {
-        e.preventDefault();
-        crossBifrost(target, title);
+        // A real link tap is what lets the phone hand the link to the app; only take over when needed.
+        if (crossBifrost(target, title, true)) e.preventDefault();
       }}
       aria-label={`Bifrost: open ${title.title} in ${target.service.name}`}
     >
@@ -55,5 +56,24 @@ export function Thumbs({ title }: { title: TitleRef }) {
         <ThumbDownIcon filled={v === -1} />
       </button>
     </div>
+  );
+}
+
+/** A smaller link to the same title in another of the user's services. */
+export function RealmLink({ target, title }: { target: BifrostTarget; title: TitleRef }) {
+  const { href, newTab } = bifrostHref(target);
+  return (
+    <a
+      className="realm-btn"
+      style={{ ['--svc' as string]: target.service.color }}
+      href={href}
+      target={newTab ? '_blank' : undefined}
+      rel="noopener noreferrer"
+      onClick={(e) => {
+        if (crossBifrost(target, title, true)) e.preventDefault();
+      }}
+    >
+      {target.service.name}
+    </a>
   );
 }

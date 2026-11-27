@@ -380,7 +380,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .also-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .realm-btn {
   padding: 6px 14px 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(13, 20, 34, 0.6);
-  font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
 }
 .realm-btn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--svc); }
 .realm-btn:hover { border-color: rgba(163, 177, 198, 0.4); }
