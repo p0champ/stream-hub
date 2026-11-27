@@ -96,7 +96,7 @@ function serviceInfo(show, change, previous) {
  */
 async function addTmdbPosters(catalog) {
   if (!TMDB_TOKEN) return;
-  const todo = Object.entries(catalog.titles).filter(([, t]) => !t.poster?.startsWith('/') || t.popularity === undefined);
+  const todo = Object.entries(catalog.titles).filter(([, t]) => !t.poster?.startsWith('/') || t.genres === undefined);
   for (let i = 0; i < todo.length; i += 8) {
     await Promise.all(
       todo.slice(i, i + 8).map(async ([key, t]) => {
@@ -111,6 +111,7 @@ async function addTmdbPosters(catalog) {
           t.rating = Math.round((d.vote_average ?? 0) * 10) / 10;
           t.votes = d.vote_count ?? 0;
           t.popularity = Math.round((d.popularity ?? 0) * 10) / 10;
+          t.genres = (d.genres ?? []).map((g) => g.id);
         } catch {
           /* keep the fallback poster */
         }

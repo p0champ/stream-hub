@@ -510,8 +510,8 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   .title-info { display: contents; }
   .title-info > h1, .title-info > .title-meta, .title-info > .title-genres { grid-column: 2; }
   .title-info > h1 { align-self: end; padding-top: 56px; font-size: 30px; }
-  .title-info > .title-meta { margin: 8px 0 0; font-size: 14px; }
-  .title-info > .title-genres { margin: 4px 0 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title-info > .title-meta { margin: 8px 0 0; }
+  .title-info > .title-genres { margin: 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .title-info > .watch, .title-info > .tagline, .title-info > .overview, .title-info > .facts { grid-column: 1 / -1; }
   .title-poster { grid-row: 1 / span 3; }
   .watch-primary .bifrost { flex: 1 1 100%; }
@@ -898,3 +898,23 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   .hall-ring { width: 92px; font-size: 34px; }
   .gate-title { margin-bottom: 22px; }
 }
+
+/* Halls heading sits on a soft dark halo so the aurora never runs through the letters. */
+.gate-heading { position: relative; display: grid; justify-items: center; gap: 10px; }
+.gate-heading::before {
+  content: ''; position: absolute; left: -12%; right: -12%; top: -40%; bottom: -30%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(7, 11, 20, 0.62), rgba(7, 11, 20, 0.35) 60%, transparent);
+}
+.gate-content { padding-bottom: 16vh; }
+
+/* Solid tab bar on phones; content clears it. */
+@media (max-width: 820px) {
+  .bottom-nav { background: #070b14; }
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* Large watch cards: a quieter hover. */
+@media (hover: hover) { .watch-grid .card:hover .aurora-glow { opacity: 0.5; } }
+
+/* Title meta lines: one size and weight everywhere. */
+.title-meta, .title-genres { font: 500 15px/1.4 var(--sans); color: rgba(234, 240, 247, 0.72); }

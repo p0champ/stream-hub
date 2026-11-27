@@ -76,8 +76,10 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
 
       <div className="gate-sky" aria-hidden />
       <div className="gate-content">
-        <p className="gate-brand">Yggdrasil</p>
-        <h1 className="gate-title">{adding && !halls.length ? 'Raise your Hall' : 'Choose your Hall'}</h1>
+        <div className="gate-heading">
+          <p className="gate-brand">Yggdrasil</p>
+          <h1 className="gate-title">{adding && !halls.length ? 'Raise your Hall' : 'Choose your Hall'}</h1>
+        </div>
 
         {!adding && (
           <div className="halls">

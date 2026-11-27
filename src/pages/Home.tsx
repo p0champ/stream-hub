@@ -97,7 +97,7 @@ export function Home() {
           deps={[recent, filter]}
         />
       )}
-      {watch.items.length >= 4 && (
+      {watch.items.length >= 6 && (
         <Row title="Heimdall’s Watch" load={async () => only(watch.items)} deps={[watch.items, filter]} seeAll="/watch" />
       )}
       <Row
@@ -105,7 +105,7 @@ export function Home() {
         load={() => newOnMyServices(settings.services, filter === 'all' ? undefined : filter)}
         deps={[...deps, settings.services.join(',')]}
       />
-      {watch.items.length > 0 && watch.items.length < 4 && (
+      {watch.items.length > 0 && watch.items.length < 6 && (
         <Row title="Heimdall’s Watch" load={async () => only(watch.items)} deps={[watch.items, filter]} seeAll="/watch" />
       )}
       <Row

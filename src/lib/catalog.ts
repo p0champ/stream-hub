@@ -19,6 +19,7 @@ export interface CatalogTitle {
   rating?: number;
   votes?: number;
   popularity?: number;
+  genres?: number[];
   services: Partial<Record<ServiceId, CatalogService>>;
 }
 

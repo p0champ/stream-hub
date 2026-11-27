@@ -388,9 +388,18 @@ export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Prom
   // Recognisable, well-liked titles first: skip obscure low-rated ones, then order by popularity.
   const meta = (r: CatalogRowItem) => catalog.titles[`${r.type}:${r.id}`];
   const fortnight = Date.now() / 1000 - 14 * 86400;
-  const good = rows.filter((r) => r.ts >= fortnight && (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6.5);
-  const chosen = good.length >= 8 ? good : rows;
-  return chosen.sort((a, b) => (meta(b)?.popularity ?? 0) - (meta(a)?.popularity ?? 0)).slice(0, 40);
+  const recent = rows.filter((r) => r.ts >= fortnight);
+  const wellKnown = recent.filter((r) => (meta(r)?.votes ?? 0) >= 200 && (meta(r)?.rating ?? 0) >= 6.5);
+  const decent = recent.filter((r) => !wellKnown.includes(r) && (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6.5);
+  // Children's animation sinks unless there's little else.
+  const KIDS = [16, 10751, 10762];
+  const score = (r: CatalogRowItem) => {
+    const m = meta(r);
+    const kids = (m?.genres ?? []).some((g) => KIDS.includes(g)) ? 0.25 : 1;
+    return (m?.popularity ?? 0) * kids;
+  };
+  const ordered = [...wellKnown.sort((a, b) => score(b) - score(a)), ...decent.sort((a, b) => score(b) - score(a))];
+  return (ordered.length >= 8 ? ordered : rows).slice(0, 40);
 }
 
 /** Titles leaving the user's services soon, soonest first. */
