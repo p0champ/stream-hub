@@ -1,5 +1,5 @@
 // Minimal offline shell: cache app files, always fetch movie data fresh.
-const CACHE = 'yggdrasil-v4';
+const CACHE = 'yggdrasil-v5';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {

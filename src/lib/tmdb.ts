@@ -376,6 +376,7 @@ export async function exactLinks(type: MediaType, id: number): Promise<Partial<R
 export interface CatalogRowItem extends Title {
   services: Service[];
   note: string;
+  ts: number;
 }
 
 const shortDate = (ts: number) => new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -386,7 +387,8 @@ export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Prom
   const catalog = await loadCatalog();
   // Recognisable, well-liked titles first: skip obscure low-rated ones, then order by popularity.
   const meta = (r: CatalogRowItem) => catalog.titles[`${r.type}:${r.id}`];
-  const good = rows.filter((r) => (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6);
+  const fortnight = Date.now() / 1000 - 14 * 86400;
+  const good = rows.filter((r) => r.ts >= fortnight && (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6.5);
   const chosen = good.length >= 8 ? good : rows;
   return chosen.sort((a, b) => (meta(b)?.popularity ?? 0) - (meta(a)?.popularity ?? 0)).slice(0, 40);
 }
@@ -412,7 +414,7 @@ async function catalogRow(
   limit = 40,
 ): Promise<CatalogRowItem[]> {
   const catalog = await loadCatalog();
-  const rows: (CatalogRowItem & { ts: number })[] = [];
+  const rows: CatalogRowItem[] = [];
   for (const [key, t] of Object.entries(catalog.titles)) {
     const [kind, id] = key.split(':') as [MediaType, string];
     if (type && kind !== type) continue;

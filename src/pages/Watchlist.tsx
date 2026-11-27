@@ -56,8 +56,8 @@ export function Watchlist() {
     <div className="page">
       <h1 className="page-title">Heimdall’s Watch</h1>
       <p className="lede">
-        {items.length} {items.length === 1 ? 'title' : 'titles'} kept for {current?.name ?? 'you'}
-        {availableCount !== null && ` · ${availableCount} streaming in your realms now`}
+        {items.length} kept for {current?.name ?? 'you'}
+        {availableCount !== null && ` · ${availableCount === items.length ? 'all' : availableCount} streaming now`}
       </p>
       <div className="filter-bar" role="toolbar" aria-label="Sort and filter">
         <div className="segmented">

@@ -28,6 +28,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
 
   return (
     <div className="vision">
+      <div className="vision-top">
       <Link to={`/title/${t.type}/${t.id}`} className="vision-poster" onClick={onClose}>
         {t.poster && <img src={img(t.poster, 'w342')!} alt="" />}
       </Link>
@@ -38,6 +39,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
           {[t.year, t.rating ? `★ ${t.rating.toFixed(1)}` : null, v.services.map((s) => s.name).join(', ')].filter(Boolean).join(' · ')}
         </p>
         {t.overview && <p className="vision-overview">{t.overview}</p>}
+      </div>
       </div>
       <div className="vision-footer">
         <div className="vision-actions">
