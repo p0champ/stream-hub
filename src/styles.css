@@ -638,8 +638,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
     88% { transform: translateX(10.6%) rotateY(81deg); opacity: 1; animation-timing-function: ease-out; }
     100% { transform: translateX(12.0%) rotateY(85deg); opacity: 0; animation-timing-function: ease-out; }
   }
-
-
+}
 
 /* ============ Reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
