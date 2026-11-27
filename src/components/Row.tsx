@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Service } from '../lib/services';
 import { useAsync } from '../lib/useAsync';
@@ -12,9 +12,11 @@ interface RowProps {
   load: () => Promise<RowItem[]>;
   deps: unknown[];
   seeAll?: string;
+  /** Something to end the row with (e.g. an invitation when the row is short). */
+  tail?: ReactNode;
 }
 
-export function Row({ title, accent, load, deps, seeAll }: RowProps) {
+export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
   const { data, error, loading } = useAsync(load, deps);
   const scroller = useRef<HTMLDivElement>(null);
   if (!loading && !error && data && data.length === 0) return null;
@@ -52,6 +54,7 @@ export function Row({ title, accent, load, deps, seeAll }: RowProps) {
           {loading && !data
             ? Array.from({ length: 8 }, (_, i) => <SkeletonCard key={i} />)
             : data!.map((t) => <PosterCard key={`${t.type}:${t.id}`} t={t} services={t.services} />)}
+          {!loading && tail}
         </div>
       )}
     </section>

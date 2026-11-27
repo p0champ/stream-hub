@@ -80,6 +80,16 @@ export function OdinsEye({ placement = 'top' }: { placement?: 'top' | 'nav' }) {
     if (!open && d.open) d.close();
   }, [open]);
 
+  // Other parts of the app can ask Odin's Eye to open (only the instance visible at this width answers).
+  useEffect(() => {
+    const onAsk = () => {
+      const phone = window.matchMedia('(max-width: 820px)').matches;
+      if (phone === (placement === 'nav')) show();
+    };
+    window.addEventListener('ygg:odin', onAsk);
+    return () => window.removeEventListener('ygg:odin', onAsk);
+  });
+
   const v = list?.[index];
   return (
     <>

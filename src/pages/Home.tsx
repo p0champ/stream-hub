@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BifrostButton, WatchButton } from '../components/Actions';
+import { EyeIcon } from '../components/Icons';
 import { Row } from '../components/Row';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { providerIdsFor, serviceById } from '../lib/services';
@@ -106,7 +107,21 @@ export function Home() {
         deps={[...deps, settings.services.join(',')]}
       />
       {watch.items.length > 0 && watch.items.length < 6 && (
-        <Row title="Heimdall’s Watch" load={async () => only(watch.items)} deps={[watch.items, filter]} seeAll="/watch" />
+        <Row
+          title="Heimdall’s Watch"
+          load={async () => only(watch.items)}
+          deps={[watch.items, filter]}
+          seeAll="/watch"
+          tail={
+            <button className="ghost-tile" onClick={() => window.dispatchEvent(new Event('ygg:odin'))}>
+              <span className="ghost-tile-orb">
+                <EyeIcon />
+              </span>
+              <span className="ghost-tile-title">Ask Odin’s Eye</span>
+              <span className="ghost-tile-sub">for something new to keep watch over</span>
+            </button>
+          }
+        />
       )}
       <Row
         title="Popular across your realms"
