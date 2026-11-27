@@ -57,7 +57,35 @@ No service lets other apps read your playback position, so Stream Hub can't stor
 - Trailer playing inside the page
 - Ratings from other sites (IMDb and similar), if a source allows it
 
-## 4. Google TV app (Chromecast with Google TV)
+## 4. Every title, always up to date (important)
+
+**Wanted:** 100% of the movies and series I have access to are in Stream Hub, always current. Never find something
+in the Prime app that Stream Hub didn't show.
+
+**Honest limit:** no service publishes its full catalog, and logging into the services from Stream Hub to read them
+is against their terms. So nobody can *guarantee* 100%, not even JustWatch, Google TV or Apple's TV app. The plan
+is to get as close as possible, and make a miss cost one tap instead of a hunt through five apps.
+
+**Where the data comes from:** JustWatch's catalog tracking (via TMDB), which most "where to watch" apps use.
+Stream Hub doesn't keep its own copy: every screen asks live (cached for at most an hour), so it's as fresh as
+JustWatch, which updates daily. Known gaps: brand-new additions can lag up to about a day, and the data
+occasionally has mistakes.
+
+Size of each service's catalog in Germany as tracked (Nov 2026, movies / series):
+Netflix 5,767 / 3,349 · Prime Video 8,429 / 1,851 · Disney+ 2,965 / 1,201 · HBO Max 789 / 708 · Apple TV 124 / 226.
+
+**Ideas:**
+
+| Idea | Status |
+|---|---|
+| Live data on every screen, nothing stored that can go stale | **Built** |
+| "Double-check inside your apps" under every search: one tap searches each real app for the same words | **Built** |
+| "It's on Prime but Stream Hub missed it" button: you mark it once, Stream Hub remembers, and the gap gets logged | Next |
+| Spot-check job: every night, sample new releases and compare sources (TMDB/JustWatch vs. Wikidata vs. Apple's free iTunes Search API) to measure how often titles are missed | Later |
+| Google TV app: the "double-check" button sends the search straight into each service's app | With the TV app |
+| Log into the services to read the real catalog | Not possible (against their terms) |
+
+## 5. Google TV app (Chromecast with Google TV)
 
 Same features as the web app, designed for the remote. It uses the same `/api/tmdb` backend.
 Install it on your own Chromecast without the Play Store.

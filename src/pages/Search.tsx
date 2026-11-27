@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
-import type { Service } from '../lib/services';
+import { SERVICES, type Service } from '../lib/services';
 import { useSettings, type Settings } from '../lib/store';
 import { availability, myServicesFor, otherStreaming, search, type Provider, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
@@ -100,6 +100,24 @@ export function Search() {
           )}
         </>
       )}
+      <section className="check-apps">
+        <h2 className="section-title">Double-check inside your apps</h2>
+        <p className="muted small">Just added titles can take up to a day to show up here. One tap searches the real app.</p>
+        <div className="watch-buttons">
+          {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => (
+            <a
+              key={s.id}
+              className="watch-btn search small"
+              style={{ background: s.color }}
+              href={s.searchUrl(query)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ⌕ {s.name}
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

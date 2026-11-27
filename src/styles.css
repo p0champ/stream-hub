@@ -292,3 +292,7 @@ select {
 @media (max-width: 640px) {
   .title-info > .facts { grid-column: 1 / -1; }
 }
+.check-apps { margin-top: 36px; padding-top: 8px; border-top: 1px solid var(--line); }
+.check-apps .section-title { margin-bottom: 4px; }
+.check-apps .watch-buttons { margin-top: 12px; }
+.watch-btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
