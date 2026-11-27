@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { PosterCard, SkeletonCard } from '../components/PosterCard';
+import type { Service } from '../lib/services';
+import { useSettings, type Settings } from '../lib/store';
+import { availability, myServicesFor, otherStreaming, search, type Provider, type Title } from '../lib/tmdb';
+import { useAsync } from '../lib/useAsync';
+
+interface Result {
+  title: Title;
+  mine: Service[];
+  others: Provider[];
+  rentable: boolean;
+}
+
+async function searchEverywhere(query: string, mine: Settings['services']): Promise<Result[]> {
+  const titles = (await search(query)).slice(0, 20);
+  return Promise.all(
+    titles.map(async (title) => {
+      const a = await availability(title.type, title.id).catch(() => null);
+      return {
+        title,
+        mine: a ? myServicesFor(a, mine) : [],
+        others: a ? otherStreaming(a, mine) : [],
+        rentable: !!a && a.rentOrBuy.length > 0,
+      };
+    }),
+  );
+}
+
+function useDebounced<T>(value: T, ms: number): T {
+  const [v, setV] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setV(value), ms);
+    return () => clearTimeout(id);
+  }, [value, ms]);
+  return v;
+}
+
+export function Search() {
+  const [settings] = useSettings();
+  const [params] = useSearchParams();
+  const query = useDebounced((params.get('q') ?? '').trim(), 300);
+  const { data, loading, error } = useAsync(
+    () => (query.length < 2 ? Promise.resolve([]) : searchEverywhere(query, settings.services)),
+    [query, settings.services.join(','), settings.language],
+  );
+
+  if (query.length < 2)
+    return (
+      <div className="page">
+        <h1 className="page-title">Search</h1>
+        <p className="muted">Type a movie or series name above. Stream Hub checks all your services at once.</p>
+      </div>
+    );
+
+  const onMine = data?.filter((r) => r.mine.length) ?? [];
+  const elsewhere = data?.filter((r) => !r.mine.length) ?? [];
+
+  return (
+    <div className="page">
+      <h1 className="page-title">Results for “{query}”</h1>
+      {error && <p className="error">{error.message}</p>}
+      {loading && !data ? (
+        <div className="grid">
+          {Array.from({ length: 12 }, (_, i) => (
+            <SkeletonCard key={i} />
+          ))}
+        </div>
+      ) : (
+        <>
+          <h2 className="section-title">On your services</h2>
+          {onMine.length ? (
+            <div className="grid">
+              {onMine.map((r) => (
+                <PosterCard key={`${r.title.type}:${r.title.id}`} t={r.title} services={r.mine} />
+              ))}
+            </div>
+          ) : (
+            <p className="muted">None of the matches are streaming on your services in Germany right now.</p>
+          )}
+          {elsewhere.length > 0 && (
+            <>
+              <h2 className="section-title">Not on your services</h2>
+              <ul className="elsewhere">
+                {elsewhere.map((r) => (
+                  <li key={`${r.title.type}:${r.title.id}`}>
+                    <PosterCard t={r.title} />
+                    <span className="elsewhere-note">
+                      {r.others.length
+                        ? `On ${r.others.slice(0, 2).map((p) => p.name).join(', ')}`
+                        : r.rentable
+                          ? 'Rent or buy only'
+                          : 'Not streaming in Germany'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
