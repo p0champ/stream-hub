@@ -6,7 +6,7 @@ export type TreeVariant = 'a' | 'b' | 'c';
 
 export interface TreeShape {
   /** Tapered branch shapes, drawn back to front. */
-  parts: { d: string; fill: string; depth?: number }[];
+  parts: { d: string; fill: string; depth?: number; grad?: { x1: number; y1: number; x2: number; y2: number; from: string; to: string } }[];
   /** Soft glowing points at the branch tips (drawn blurred). */
   tips: { x: number; y: number; r: number; fill: string }[];
   /** Large blurred aurora mist shapes behind the canopy (variant b). */
@@ -14,7 +14,7 @@ export interface TreeShape {
   /** Thin hair-fine strands (variant b) and arcs (variant c). */
   strands: { d: string; stroke: string; width: number }[];
   /** Soft vertical curtains of aurora light rising from the outer tips. */
-  veils?: { x: number; y: number; w: number; h: number; color: string; opacity: number }[];
+  veils?: { x: number; y: number; w: number; h: number; color: string; opacity: number; tilt?: number; cluster?: number }[];
   /** Small discs that round off joints so limbs read as continuous. */
   joints?: { x: number; y: number; r: number; fill: string }[];
   /** SVG viewBox that fits the whole drawing. */
@@ -35,8 +35,8 @@ function fitBox(shape: TreeShape, pad = 40): string {
   shape.parts.forEach((p) => scan(p.d));
   shape.strands.forEach((p) => scan(p.d));
   for (const v of shape.veils ?? []) {
-    xs.push(v.x, v.x + v.w);
-    ys.push(v.y, v.y + v.h);
+    xs.push(v.x - v.w, v.x + v.w);
+    ys.push(v.y - v.h, v.y);
   }
   const x0 = Math.min(...xs) - pad;
   const y0 = Math.min(...ys) - pad;
@@ -182,65 +182,126 @@ function variantB(): TreeShape {
   /** Trunk strongest (~15% toward light slate), limbs fading to ~4% before the aurora takes over. */
   const strength = (depth: number) => 0.16 - (depth / MAX) * 0.12;
 
-  // Outer branches carry a faint wash of aurora colour over their last stretch, so grey turns to light.
-  const isOuter = (x: number, y: number) => Math.hypot((x - 500) / 1.3, y - 560) > 260;
-  const washed = (depth: number, x: number, y: number, color: string) => {
-    const base = solid(TRUNK, strength(depth));
-    if (depth < MAX - 1 || !isOuter(x, y)) return base;
-    return blend(base, solid(color, 0.22), depth === MAX ? 0.6 : 0.3);
+  const isOuter = (x: number, y: number) => Math.hypot((x - 500) / 1.3, y - 560) > 240;
+  /** Colour at a point along the outer limbs: slate, easing into a softened aurora tint at the tips. */
+  const tint = (depthPos: number, color: string) => {
+    const base = solid(TRUNK, strength(Math.min(depthPos, MAX)));
+    const u = Math.max(0, Math.min(1, (depthPos - (MAX - 1.6)) / 1.6));
+    // Desaturate the tip colour by mixing a third of slate back in.
+    const soft = blend(solid(color, 0.22), solid(TRUNK, 0.1), 0.3);
+    return blend(base, soft, u * u * 0.85);
   };
 
-  function grow(x: number, y: number, ang: number, len: number, w: number, depth: number, color: string) {
+  function grow(x: number, y: number, ang: number, len: number, w: number, depth: number, color: string, terminal = false) {
+    if (depth >= 1 && depth <= 4 && Math.cos(ang) > 0.7) len *= Math.cos(ang) > 0.85 ? 0.72 : 0.85;
     const x1 = x + Math.cos(ang) * len;
     const y1 = y + Math.sin(ang) * len;
     const bend = (r() - 0.5) * (depth === 0 ? 0.12 : 0.35);
-    const cx = (x + x1) / 2 - Math.sin(ang) * len * bend * 0.4;
-    const cy = (y + y1) / 2 + Math.cos(ang) * len * bend * 0.4;
+    let cx = (x + x1) / 2 - Math.sin(ang) * len * bend * 0.4;
+    let cy = (y + y1) / 2 + Math.cos(ang) * len * bend * 0.4;
+    if (terminal) cy -= len * 0.18; // twigs curve gently upward
     const endW = w * (depth === 0 ? 0.62 : 0.68);
-    const fill = washed(depth, x1, y1, color);
-    parts.push({ d: taper(x, y, cx, cy, x1, y1, w, endW, 14), fill, depth });
-    // Joint discs sit underneath (drawn first) in the colour of the branch that continues from them.
-    joints.push({ x: x1, y: y1, r: endW / 2, fill: washed(Math.min(depth + 1, MAX), x1, y1, color) });
-    if (depth === MAX) {
-      tipsAt.push({ x: x1, y: y1, color });
+    const outer = isOuter(x1, y1);
+    const from = outer ? tint(depth, color) : solid(TRUNK, strength(depth));
+    const to = outer ? tint(depth + 1, color) : solid(TRUNK, strength(Math.min(depth + 1, MAX)));
+    parts.push({
+      d: taper(x, y, cx, cy, x1, y1, w, endW, 14),
+      fill: from,
+      depth,
+      grad: from !== to ? { x1: x, y1: y, x2: x1, y2: y1, from, to } : undefined,
+    });
+    // Joint discs sit underneath, in the colour where this branch ends and the next begins.
+    joints.push({ x: x1, y: y1, r: endW / 2, fill: to });
+    if (terminal || depth >= MAX) {
+      tipsAt.push({ x: x1, y: y1, color, ang });
       return;
     }
     const spread = depth === 0 ? 0.78 : depth === 1 ? 0.62 : 0.48 + r() * 0.12;
     const upright = (-Math.PI / 2 - ang) * (depth < 2 ? 0.05 : 0.14);
     const leaderFirst = r() < 0.5 ? 1 : -1;
     if (depth === 0) {
-      for (const k of [-1, 0, 1]) grow(x1, y1, ang + k * spread + (r() - 0.5) * 0.08, len * (k === 0 ? 0.62 : 0.74), w * (k === 0 ? 0.58 : 0.66), depth + 1, palette[(k + 1) * 2 % palette.length]);
+      for (const k of [-1, 0, 1]) grow(x1, y1, ang + k * spread + (r() - 0.5) * 0.08, len * (k === 0 ? 0.62 : k === 1 ? 0.56 : 0.74), w * (k === 0 ? 0.58 : 0.66), depth + 1, palette[((k + 1) * 2) % palette.length]);
       return;
     }
-    // Each limb keeps a colour family, drifting slightly, so neighbouring tips blend rather than stripe.
     const drift = () => (r() < 0.3 ? pick() : color);
+    if (depth === MAX - 1) {
+      // Terminal twigs: two to four per fork, varied in angle and length, some asymmetric.
+      const n = 2 + Math.floor(r() * 3);
+      for (let k = 0; k < n; k++) {
+        const a = ang + (r() - 0.5) * 1.2 + (-Math.PI / 2 - ang) * 0.2;
+        grow(x1, y1, a, len * (0.45 + r() * 0.45), w * (0.45 + r() * 0.2), depth + 1, drift(), true);
+      }
+      return;
+    }
     grow(x1, y1, ang + leaderFirst * spread * 0.4 + upright, len * (0.8 + r() * 0.06), w * 0.7, depth + 1, drift());
     grow(x1, y1, ang - leaderFirst * spread + upright, len * (0.7 + r() * 0.08), w * 0.6, depth + 1, drift());
   }
 
-  const tipsAt: { x: number; y: number; color: string }[] = [];
+  const tipsAt: { x: number; y: number; color: string; ang: number }[] = [];
 
   // Trunk and crown as one continuous growth, leaning about 5 degrees; a soft flare at the foot.
   parts.push({ d: 'M440 930Q506 912 500 862L540 862Q534 912 604 930Z', fill: solid(TRUNK, strength(0)), depth: 0 });
   grow(520, 932, -Math.PI / 2 + 0.087, 215, 92, 0, '#2DD4BF');
 
-  // Aurora grows from the outer tips: 14 streaks of varied width, starting on the tip itself.
-  const outerTips = tipsAt.filter((t) => isOuter(t.x, t.y));
-  const chosenTips: typeof tipsAt = [];
-  const step = outerTips.length / 14;
-  for (let i = 0; i < 14 && outerTips.length; i++) chosenTips.push(outerTips[Math.min(outerTips.length - 1, Math.floor(i * step + r() * step))]);
-  for (const t of chosenTips) {
-    const w = 8 + r() * 12;
-    const h = 100 + r() * 120;
-    veils.push({ x: t.x - w / 2, y: t.y - h + 10, w, h, color: t.color, opacity: 0.24 + r() * 0.14 });
-  }
-
-  // A faint living haze around the outer crown.
-  const mist = [
-    { cx: 430, cy: 470, rx: 210, ry: 120, fill: 'rgba(45,212,191,0.045)' },
-    { cx: 610, cy: 430, rx: 200, ry: 120, fill: 'rgba(167,139,250,0.04)' },
-    { cx: 520, cy: 380, rx: 240, ry: 90, fill: 'rgba(96,165,250,0.04)' },
+  // Aurora as three soft curtains of fine rays along the top of the crown. Each ray starts clear at the
+  // crown's edge, peaks a little above it and fades upward; heights vary smoothly and each curtain fades
+  // out at its ends, so it reads as one veil of light rather than separate flames.
+  const xs = tipsAt.map((t) => t.x);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const span = maxX - minX;
+  /** Top edge of the crown near x (the highest twig end within reach). */
+  const envelope = (x: number) => {
+    const near = tipsAt.filter((t) => Math.abs(t.x - x) < 34);
+    return near.length ? Math.min(...near.map((t) => t.y)) : null;
+  };
+  // [start, end, lean, colour from, colour to, height]: an uneven trio so the outline isn't symmetric.
+  const curtains: [number, number, number, string, string, number][] = [
+    [0.03, 0.33, -4, '#A78BFA', '#60A5FA', 1],
+    [0.37, 0.57, 1, '#60A5FA', '#2DD4BF', 0.78],
+    [0.6, 1.0, 4, '#2DD4BF', '#4ADE80', 0.86],
   ];
+  /** The crown's top edge, smoothed so a curtain's base is one soft, gently waving line. */
+  const smoothEnvelope = (x: number) => {
+    let sum = 0;
+    let n = 0;
+    for (let dx = -60; dx <= 60; dx += 10) {
+      const e = envelope(x + dx);
+      if (e !== null) {
+        const wgt = 1 - Math.abs(dx) / 70;
+        sum += e * wgt;
+        n += wgt;
+      }
+    }
+    return n ? sum / n : null;
+  };
+  curtains.forEach(([from, to, lean, c1, c2, tall], cluster) => {
+    const x0 = minX + span * from;
+    const x1 = minX + span * to;
+    const phase = r() * 6;
+    // Fine rays (2–5 units wide) at uneven spacing; heights fold smoothly with a ragged top.
+    for (let x = x0; x <= x1; x += 3 + r() * 4) {
+      const base = smoothEnvelope(x);
+      if (base === null) continue;
+      const u = (x - x0) / (x1 - x0);
+      const window = Math.sin(Math.PI * u);
+      const fold = 0.55 + 0.45 * Math.sin(x * 0.04 + phase) * Math.sin(x * 0.013 + phase * 0.7);
+      const ragged = 0.75 + r() * 0.5;
+      veils.push({
+        x,
+        // An irregular base that dips between the twigs, so the light seems to come from inside the crown.
+        y: base + 14 + Math.sin(x * 0.05 + phase) * 5 + r() * 16,
+        w: 2 + r() * 3,
+        h: (90 + 100 * fold) * ragged * (0.55 + 0.45 * window) * tall,
+        color: u < 0.5 ? c1 : c2,
+        opacity: (0.16 + 0.18 * fold) * Math.pow(window, 0.9),
+        tilt: lean,
+        cluster,
+      });
+    }
+  });
+
+  const mist: TreeShape['mist'] = [];
 
   const shape: TreeShape = { parts, tips: [], mist, strands, veils, joints };
   shape.viewBox = fitBox(shape);
@@ -314,6 +375,11 @@ function variantC(): TreeShape {
     parts.push({ d: taper(500, 880, 500 + Math.cos(a) * 120, 905, ex, ey, 22, 1), fill: mix(BARK, LIMB, 0.5, 0.5) });
   }
   return { parts, tips, mist: [], strands };
+}
+
+/** A box around the branches only (no aurora), for the small logo. */
+export function limbsBox(shape: TreeShape, maxDepth: number): string {
+  return fitBox({ parts: shape.parts.filter((p) => (p.depth ?? 0) <= maxDepth), tips: [], mist: [], strands: [] }, 20);
 }
 
 const cache = new Map<TreeVariant, TreeShape>();

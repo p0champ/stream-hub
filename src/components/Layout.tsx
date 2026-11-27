@@ -71,7 +71,7 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
       <WorldTree variant={TREE_VARIANT} />
       <header className="topbar">
         <Link to="/" className="logo" aria-label="Yggdrasil home">
-          <TreeIcon variant={TREE_VARIANT} />
+          <TreeIcon variant={TREE_VARIANT} size={22} />
           <span className="wordmark">Yggdrasil</span>
         </Link>
         <nav className="top-nav" aria-label="Main">
