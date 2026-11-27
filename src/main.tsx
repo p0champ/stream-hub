@@ -9,6 +9,9 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
+// Ask the browser to keep this app's storage (Halls, Heimdall's Watch, ratings) instead of clearing it under pressure.
+navigator.storage?.persist?.().catch(() => {});
+
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
