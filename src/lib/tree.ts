@@ -6,7 +6,7 @@ export type TreeVariant = 'a' | 'b' | 'c';
 
 export interface TreeShape {
   /** Tapered branch shapes, drawn back to front. */
-  parts: { d: string; fill: string; depth?: number; grad?: { x1: number; y1: number; x2: number; y2: number; from: string; to: string } }[];
+  parts: { d: string; fill: string; depth?: number; end?: { x: number; y: number }; grad?: { x1: number; y1: number; x2: number; y2: number; from: string; to: string } }[];
   /** Soft glowing points at the branch tips (drawn blurred). */
   tips: { x: number; y: number; r: number; fill: string }[];
   /** Large blurred aurora mist shapes behind the canopy (variant b). */
@@ -208,6 +208,7 @@ function variantB(): TreeShape {
       d: taper(x, y, cx, cy, x1, y1, w, endW, 14),
       fill: from,
       depth,
+      end: { x: x1, y: y1 },
       grad: from !== to ? { x1: x, y1: y, x2: x1, y2: y1, from, to } : undefined,
     });
     // Joint discs sit underneath, in the colour where this branch ends and the next begins.

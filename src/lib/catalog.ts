@@ -15,6 +15,10 @@ export interface CatalogTitle {
   title: string;
   year: string;
   poster: string | null;
+  /** From TMDB, filled in by the nightly sync. */
+  rating?: number;
+  votes?: number;
+  popularity?: number;
   services: Partial<Record<ServiceId, CatalogService>>;
 }
 

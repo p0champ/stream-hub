@@ -382,7 +382,13 @@ const shortDate = (ts: number) => new Date(ts * 1000).toLocaleDateString('en-GB'
 
 /** Titles newly added to the user's services, newest first. */
 export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
-  return catalogRow(mine, type, (info) => info.added, (a, b) => b - a, (ts) => `Added ${shortDate(ts)}`);
+  const rows = await catalogRow(mine, type, (info) => info.added, (a, b) => b - a, (ts) => `Added ${shortDate(ts)}`, 200);
+  const catalog = await loadCatalog();
+  // Recognisable, well-liked titles first: skip obscure low-rated ones, then order by popularity.
+  const meta = (r: CatalogRowItem) => catalog.titles[`${r.type}:${r.id}`];
+  const good = rows.filter((r) => (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6);
+  const chosen = good.length >= 8 ? good : rows;
+  return chosen.sort((a, b) => (meta(b)?.popularity ?? 0) - (meta(a)?.popularity ?? 0)).slice(0, 40);
 }
 
 /** Titles leaving the user's services soon, soonest first. */
@@ -403,6 +409,7 @@ async function catalogRow(
   pick: (info: CatalogService) => number | null,
   order: (a: number, b: number) => number,
   note: (ts: number) => string,
+  limit = 40,
 ): Promise<CatalogRowItem[]> {
   const catalog = await loadCatalog();
   const rows: (CatalogRowItem & { ts: number })[] = [];
@@ -430,7 +437,7 @@ async function catalogRow(
       ts,
     });
   }
-  return rows.sort((a, b) => order(a.ts, b.ts)).slice(0, 40);
+  return rows.sort((a, b) => order(a.ts, b.ts)).slice(0, limit);
 }
 
 export async function recommendationsFor(type: MediaType, id: number): Promise<Title[]> {

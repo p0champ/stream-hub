@@ -13,8 +13,17 @@ function runtimeLabel(min: number | null) {
   if (!min) return null;
   if (min < 100) return `${min} min`;
   const m = min % 60;
-  return m ? `${Math.floor(min / 60)} h ${m} min` : `${min / 60} h`;
+  return m ? `${Math.floor(min / 60)}h ${m}m` : `${min / 60}h`;
 }
+
+const SHORT_GENRE: Record<string, string> = {
+  'Science Fiction': 'Sci-Fi',
+  'Sci-Fi & Fantasy': 'Sci-Fi',
+  'Action & Adventure': 'Action',
+  'War & Politics': 'War',
+  Documentary: 'Docs',
+  'TV Movie': 'TV film',
+};
 
 function TrailerModal({ videoKey, onClose }: { videoKey: string; onClose: () => void }) {
   useEffect(() => {
@@ -118,7 +127,7 @@ export function TitlePage() {
       : runtimeLabel(d.runtime),
     d.ageRating,
   ].filter(Boolean);
-  const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).join(', ')].filter(Boolean);
+  const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).map((g) => SHORT_GENRE[g] ?? g).join(', ')].filter(Boolean);
 
   return (
     <article className="title-page">

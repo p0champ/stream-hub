@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { HALL_COLORS, useHalls } from '../lib/store';
 import { PlusIcon } from './Icons';
-import { TreeEngraving } from './WorldTree';
+import { TreeGlyph } from './WorldTree';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const DOOR_MS = 1450;
@@ -11,7 +11,7 @@ function Door({ side, doorRef }: { side: 'left' | 'right'; doorRef: React.RefObj
     <div ref={doorRef} className={`door door-${side}`} aria-hidden>
       <div className="door-face">
         <div className="door-emblem">
-          <TreeEngraving size={640} />
+          <TreeGlyph />
         </div>
         <div className="door-spill" />
         <div className="door-shade" />

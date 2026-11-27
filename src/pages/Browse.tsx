@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Dropdown } from '../components/Dropdown';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
 import { ServiceLogo } from '../components/ServiceLogo';
+import { CheckIcon } from '../components/Icons';
 import { SERVICES, providerIdsFor, type ServiceId } from '../lib/services';
 import { useSettings } from '../lib/store';
 import { discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
@@ -68,12 +69,10 @@ export function Browse() {
     setParams(next, { replace: true });
   };
 
-  // All of the user's realms are active until they narrow it down; a realm can't be switched off if it's the last.
-  const active = fromUrl.length ? fromUrl : settings.services;
+  // "All realms" by default; picking realms narrows to just those, and clearing them returns to all.
   const toggleService = (id: ServiceId) => {
-    const next = active.includes(id) ? active.filter((s) => s !== id) : [...active, id];
-    if (!next.length) return;
-    update({ service: next.length < settings.services.length ? next.join(',') : undefined });
+    const next = fromUrl.includes(id) ? fromUrl.filter((s) => s !== id) : [...fromUrl, id];
+    update({ service: next.length && next.length < settings.services.length ? next.join(',') : undefined });
   };
 
   return (
@@ -104,8 +103,12 @@ export function Browse() {
           options={[{ value: 0, label: 'All genres' }, ...(genreList.data ?? []).map((g) => ({ value: g.id, label: g.name }))]}
         />
         <span className="filter-divider" aria-hidden />
+        <button aria-pressed={!fromUrl.length} className={`realm-chip all${!fromUrl.length ? ' on' : ''}`} onClick={() => update({ service: undefined })}>
+          {!fromUrl.length && <CheckIcon />}
+          All realms
+        </button>
         {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => {
-          const on = active.includes(s.id);
+          const on = fromUrl.includes(s.id);
           return (
             <button
               key={s.id}
@@ -116,6 +119,7 @@ export function Browse() {
             >
               <ServiceLogo service={s} />
               {s.name}
+              {on && <CheckIcon />}
             </button>
           );
         })}

@@ -181,3 +181,50 @@ export function TreeEngraving({ size = 640 }: { size?: number }) {
     </svg>
   );
 }
+
+/** The app-icon tree: main limbs, points of aurora light at their tips and a soft canopy glow. */
+export function TreeGlyph({ className = '' }: { className?: string }) {
+  const t = treeShape('b');
+  const main = t.parts.filter((p) => (p.depth ?? 0) <= 4);
+  const tips = main.filter((p) => p.depth === 4 && p.end).map((p) => p.end!);
+  const xs = tips.map((p) => p.x);
+  const lo = Math.min(...xs);
+  const hi = Math.max(...xs);
+  const sweep = (x: number) => {
+    const u = (x - lo) / (hi - lo || 1);
+    return u < 0.4 ? '#C9BFFF' : u < 0.62 ? '#B5D3FF' : '#A7F3E6';
+  };
+  const cx = xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
+  const cy = tips.reduce((a, p) => a + p.y, 0) / (tips.length || 1);
+  const widths = [20, 16, 12, 9, 7];
+  return (
+    <svg className={`tree-glyph ${className}`} viewBox={limbsBox(t, 4)} aria-hidden focusable="false">
+      <defs>
+        <radialGradient id="glyph-canopy" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#5EEAD4" stopOpacity="0.5" />
+          <stop offset="0.55" stopColor="#93C5FD" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#C4B5FD" stopOpacity="0" />
+        </radialGradient>
+        <filter id="glyph-soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+      </defs>
+      <ellipse cx={cx} cy={cy + 20} rx={380} ry={250} fill="url(#glyph-canopy)" />
+      <g>
+        {main.map((p, i) => (
+          <path key={i} d={p.d} fill="#C9D6E8" stroke="#C9D6E8" strokeWidth={widths[p.depth ?? 0]} strokeLinejoin="round" />
+        ))}
+      </g>
+      <g filter="url(#glyph-soft)">
+        {tips.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={22} fill={sweep(p.x)} />
+        ))}
+      </g>
+      <g>
+        {tips.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={10} fill={sweep(p.x)} />
+        ))}
+      </g>
+    </svg>
+  );
+}

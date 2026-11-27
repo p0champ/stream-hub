@@ -43,63 +43,85 @@ body::after {
 }
 body::before {
   background-image:
-    radial-gradient(1px 1px at 24.3% 54.3%, rgba(234, 240, 247, 0.33), transparent 70%),
-    radial-gradient(1.2px 1.2px at 47.5% 57.9%, rgba(234, 240, 247, 0.22), transparent 70%),
-    radial-gradient(1px 1px at 83.1% 26.4%, rgba(234, 240, 247, 0.24), transparent 70%),
-    radial-gradient(1.2px 1.2px at 71.3% 54.0%, rgba(234, 240, 247, 0.28), transparent 70%),
-    radial-gradient(1.2px 1.2px at 63.6% 15.8%, rgba(234, 240, 247, 0.24), transparent 70%),
-    radial-gradient(1px 1px at 91.7% 39.2%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(1.2px 1.2px at 7.3% 75.3%, rgba(234, 240, 247, 0.23), transparent 70%),
-    radial-gradient(1px 1px at 77.4% 81.7%, rgba(234, 240, 247, 0.28), transparent 70%),
-    radial-gradient(1.2px 1.2px at 71.4% 87.1%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(1.2px 1.2px at 42.8% 72.4%, rgba(234, 240, 247, 0.27), transparent 70%),
-    radial-gradient(1px 1px at 92.7% 87.1%, rgba(234, 240, 247, 0.22), transparent 70%),
-    radial-gradient(1.2px 1.2px at 49.5% 26.3%, rgba(234, 240, 247, 0.27), transparent 70%),
-    radial-gradient(1.2px 1.2px at 62.4% 30.5%, rgba(234, 240, 247, 0.32), transparent 70%),
-    radial-gradient(1px 1px at 57.3% 53.3%, rgba(234, 240, 247, 0.29), transparent 70%),
-    radial-gradient(1px 1px at 89.6% 67.8%, rgba(234, 240, 247, 0.32), transparent 70%),
-    radial-gradient(1px 1px at 98.1% 66.8%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(1.2px 1.2px at 33.0% 54.1%, rgba(234, 240, 247, 0.29), transparent 70%),
-    radial-gradient(1.2px 1.2px at 71.0% 21.7%, rgba(234, 240, 247, 0.25), transparent 70%),
-    radial-gradient(1.2px 1.2px at 13.2% 48.2%, rgba(234, 240, 247, 0.34), transparent 70%),
-    radial-gradient(1px 1px at 9.7% 79.5%, rgba(234, 240, 247, 0.33), transparent 70%),
-    radial-gradient(1px 1px at 3.0% 42.9%, rgba(234, 240, 247, 0.32), transparent 70%),
-    radial-gradient(1px 1px at 5.3% 61.2%, rgba(234, 240, 247, 0.27), transparent 70%),
-    radial-gradient(1px 1px at 58.5% 55.0%, rgba(234, 240, 247, 0.28), transparent 70%),
-    radial-gradient(1px 1px at 98.9% 31.3%, rgba(234, 240, 247, 0.23), transparent 70%),
-    radial-gradient(1.4px 1.4px at 62.0% 73.7%, rgba(234, 240, 247, 0.38), transparent 70%),
-    radial-gradient(1.4px 1.4px at 77.0% 25.4%, rgba(234, 240, 247, 0.39), transparent 70%),
-    radial-gradient(1.4px 1.4px at 12.1% 47.0%, rgba(234, 240, 247, 0.33), transparent 70%),
-    radial-gradient(1.4px 1.4px at 11.0% 25.4%, rgba(234, 240, 247, 0.33), transparent 70%),
-    radial-gradient(1.6px 1.6px at 18.8% 86.0%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(1.6px 1.6px at 79.1% 14.6%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(1.4px 1.4px at 1.2% 86.4%, rgba(234, 240, 247, 0.37), transparent 70%),
-    radial-gradient(1.4px 1.4px at 95.1% 17.3%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(1.4px 1.4px at 95.2% 53.8%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(1.6px 1.6px at 95.9% 20.3%, rgba(234, 240, 247, 0.32), transparent 70%),
-    radial-gradient(1.4px 1.4px at 36.4% 17.3%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(1.4px 1.4px at 33.5% 81.1%, rgba(234, 240, 247, 0.35), transparent 70%),
-    radial-gradient(1.6px 1.6px at 70.4% 7.5%, rgba(234, 240, 247, 0.38), transparent 70%),
-    radial-gradient(1.6px 1.6px at 48.1% 31.9%, rgba(234, 240, 247, 0.34), transparent 70%),
-    radial-gradient(1.4px 1.4px at 18.3% 26.1%, rgba(234, 240, 247, 0.39), transparent 70%),
-    radial-gradient(1.6px 1.6px at 36.0% 40.6%, rgba(234, 240, 247, 0.32), transparent 70%),
-    radial-gradient(1.8px 1.8px at 23.2% 95.3%, rgba(234, 240, 247, 0.28), transparent 70%),
-    radial-gradient(1.8px 1.8px at 5.3% 14.4%, rgba(234, 240, 247, 0.30), transparent 70%),
-    radial-gradient(2px 2px at 4.0% 48.8%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(1.8px 1.8px at 19.8% 82.4%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(2px 2px at 75.4% 69.7%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(2px 2px at 90.3% 72.1%, rgba(234, 240, 247, 0.26), transparent 70%),
-    radial-gradient(2px 2px at 80.8% 38.9%, rgba(234, 240, 247, 0.26), transparent 70%),
-    radial-gradient(1.8px 1.8px at 6.7% 24.0%, rgba(234, 240, 247, 0.31), transparent 70%),
-    radial-gradient(1.8px 1.8px at 64.7% 89.3%, rgba(234, 240, 247, 0.33), transparent 70%),
-    radial-gradient(1.8px 1.8px at 53.9% 4.7%, rgba(234, 240, 247, 0.27), transparent 70%);
-  background-size: 640px 560px;
+    radial-gradient(1.2px 1.2px at 26.4% 68.2%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1.2px 1.2px at 88.2% 64.9%, rgba(234, 240, 247, 0.27), transparent 70%),
+    radial-gradient(1px 1px at 23.1% 72.9%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1px 1px at 83.9% 74.0%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1px 1px at 83.1% 60.6%, rgba(234, 240, 247, 0.40), transparent 70%),
+    radial-gradient(1px 1px at 82.8% 9.3%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1px 1px at 74.0% 94.0%, rgba(234, 240, 247, 0.30), transparent 70%),
+    radial-gradient(1.2px 1.2px at 23.9% 89.0%, rgba(234, 240, 247, 0.33), transparent 70%),
+    radial-gradient(1px 1px at 43.1% 36.7%, rgba(234, 240, 247, 0.35), transparent 70%),
+    radial-gradient(1.2px 1.2px at 65.2% 34.9%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1.2px 1.2px at 97.6% 68.7%, rgba(234, 240, 247, 0.34), transparent 70%),
+    radial-gradient(1.2px 1.2px at 97.7% 44.2%, rgba(234, 240, 247, 0.32), transparent 70%),
+    radial-gradient(1.2px 1.2px at 18.3% 20.9%, rgba(234, 240, 247, 0.30), transparent 70%),
+    radial-gradient(1px 1px at 37.4% 26.7%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1px 1px at 13.8% 49.1%, rgba(234, 240, 247, 0.33), transparent 70%),
+    radial-gradient(1px 1px at 87.9% 69.8%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1px 1px at 64.8% 94.5%, rgba(234, 240, 247, 0.25), transparent 70%),
+    radial-gradient(1px 1px at 42.6% 86.0%, rgba(234, 240, 247, 0.27), transparent 70%),
+    radial-gradient(1.2px 1.2px at 80.0% 83.1%, rgba(234, 240, 247, 0.29), transparent 70%),
+    radial-gradient(1px 1px at 72.8% 73.2%, rgba(234, 240, 247, 0.38), transparent 70%),
+    radial-gradient(1.2px 1.2px at 79.7% 20.9%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1.2px 1.2px at 71.2% 14.4%, rgba(234, 240, 247, 0.34), transparent 70%),
+    radial-gradient(1.2px 1.2px at 71.8% 21.7%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1.2px 1.2px at 69.8% 4.8%, rgba(234, 240, 247, 0.36), transparent 70%),
+    radial-gradient(1px 1px at 34.5% 29.9%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1px 1px at 55.4% 89.3%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1.2px 1.2px at 64.1% 55.5%, rgba(234, 240, 247, 0.35), transparent 70%),
+    radial-gradient(1.2px 1.2px at 96.2% 81.9%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1px 1px at 1.3% 98.8%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1.2px 1.2px at 89.9% 56.4%, rgba(234, 240, 247, 0.26), transparent 70%),
+    radial-gradient(1px 1px at 47.0% 36.9%, rgba(234, 240, 247, 0.25), transparent 70%),
+    radial-gradient(1.2px 1.2px at 33.8% 49.7%, rgba(234, 240, 247, 0.33), transparent 70%),
+    radial-gradient(1px 1px at 47.5% 66.6%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1px 1px at 37.9% 71.0%, rgba(234, 240, 247, 0.36), transparent 70%),
+    radial-gradient(1.4px 1.4px at 95.6% 2.1%, rgba(234, 240, 247, 0.32), transparent 70%),
+    radial-gradient(1.4px 1.4px at 97.7% 2.7%, rgba(234, 240, 247, 0.43), transparent 70%),
+    radial-gradient(1.6px 1.6px at 99.0% 24.5%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1.6px 1.6px at 35.9% 39.4%, rgba(234, 240, 247, 0.33), transparent 70%),
+    radial-gradient(1.6px 1.6px at 85.1% 86.7%, rgba(234, 240, 247, 0.33), transparent 70%),
+    radial-gradient(1.4px 1.4px at 91.6% 51.1%, rgba(234, 240, 247, 0.39), transparent 70%),
+    radial-gradient(1.6px 1.6px at 83.4% 49.0%, rgba(234, 240, 247, 0.38), transparent 70%),
+    radial-gradient(1.6px 1.6px at 36.3% 56.8%, rgba(234, 240, 247, 0.36), transparent 70%),
+    radial-gradient(1.6px 1.6px at 85.6% 98.5%, rgba(234, 240, 247, 0.44), transparent 70%),
+    radial-gradient(1.4px 1.4px at 83.2% 20.2%, rgba(234, 240, 247, 0.39), transparent 70%),
+    radial-gradient(1.4px 1.4px at 77.9% 83.7%, rgba(234, 240, 247, 0.34), transparent 70%),
+    radial-gradient(1.4px 1.4px at 49.5% 87.9%, rgba(234, 240, 247, 0.43), transparent 70%),
+    radial-gradient(1.6px 1.6px at 39.7% 8.2%, rgba(234, 240, 247, 0.36), transparent 70%),
+    radial-gradient(1.6px 1.6px at 50.2% 18.6%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1.6px 1.6px at 31.4% 17.1%, rgba(234, 240, 247, 0.36), transparent 70%),
+    radial-gradient(1.4px 1.4px at 47.7% 86.3%, rgba(234, 240, 247, 0.41), transparent 70%),
+    radial-gradient(1.4px 1.4px at 83.1% 27.7%, rgba(234, 240, 247, 0.32), transparent 70%),
+    radial-gradient(1.6px 1.6px at 49.3% 37.9%, rgba(234, 240, 247, 0.44), transparent 70%),
+    radial-gradient(1.4px 1.4px at 73.6% 29.1%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1.6px 1.6px at 6.8% 26.0%, rgba(234, 240, 247, 0.38), transparent 70%),
+    radial-gradient(1.4px 1.4px at 86.5% 49.8%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(1.4px 1.4px at 9.0% 95.1%, rgba(234, 240, 247, 0.42), transparent 70%),
+    radial-gradient(2.2px 2.2px at 18.8% 65.8%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(1.8px 1.8px at 94.3% 62.6%, rgba(234, 240, 247, 0.35), transparent 70%),
+    radial-gradient(2.2px 2.2px at 45.9% 26.9%, rgba(234, 240, 247, 0.41), transparent 70%),
+    radial-gradient(1.8px 1.8px at 12.6% 52.2%, rgba(234, 240, 247, 0.40), transparent 70%),
+    radial-gradient(1.8px 1.8px at 93.5% 24.0%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(2.2px 2.2px at 36.8% 50.8%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(2.2px 2.2px at 30.3% 1.7%, rgba(234, 240, 247, 0.31), transparent 70%),
+    radial-gradient(2.2px 2.2px at 72.3% 53.7%, rgba(234, 240, 247, 0.40), transparent 70%),
+    radial-gradient(1.8px 1.8px at 59.8% 30.7%, rgba(234, 240, 247, 0.32), transparent 70%),
+    radial-gradient(2.2px 2.2px at 56.7% 50.1%, rgba(234, 240, 247, 0.38), transparent 70%),
+    radial-gradient(1.8px 1.8px at 62.8% 16.7%, rgba(234, 240, 247, 0.37), transparent 70%),
+    radial-gradient(2.2px 2.2px at 80.1% 13.9%, rgba(234, 240, 247, 0.36), transparent 70%);
+  background-size: 560px 480px;
 }
 body::after {
   background:
-    radial-gradient(120% 55% at 50% -18%, rgba(45, 212, 191, 0.1), transparent 62%),
-    radial-gradient(60% 40% at 85% -10%, rgba(167, 139, 250, 0.05), transparent 70%);
+    radial-gradient(60% 38% at 20% -6%, rgba(45, 212, 191, 0.11), transparent 70%),
+    radial-gradient(50% 34% at 55% -8%, rgba(96, 165, 250, 0.08), transparent 70%),
+    radial-gradient(45% 30% at 85% -6%, rgba(167, 139, 250, 0.08), transparent 70%);
+  background-size: 160% 100%;
+  animation: sky-drift 60s ease-in-out infinite alternate;
 }
+@keyframes sky-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 #root { position: relative; z-index: 1; }
 
 a { color: inherit; }
@@ -130,7 +152,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; }
   pointer-events: none;
   z-index: 0;
   overflow: visible;
-  opacity: 0.75;
+  opacity: 0.62;
   -webkit-mask-image: radial-gradient(62% 70% at 50% 52%, #000 50%, transparent 100%);
           mask-image: radial-gradient(62% 70% at 50% 52%, #000 50%, transparent 100%);
 }
@@ -236,14 +258,14 @@ main { padding-bottom: 56px; position: relative; }
 }
 
 /* ============ Buttons ============ */
-@keyframes bifrost-drift { from { background-position: 0 0; } to { background-position: 640px 0; } }
+@keyframes bifrost-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 @keyframes aurora-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
 .bifrost {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  min-height: 46px; padding: 0 24px 0 20px; border-radius: 999px; border: 0;
-  background: linear-gradient(90deg, #5eead4, #86efac, #93c5fd, #c4b5fd, #5eead4) 0 0 / 640px 100% repeat-x;
-  animation: bifrost-drift 12s linear infinite;
+  min-height: 48px; padding: 0 24px 0 20px; border-radius: 999px; border: 0;
+  background: linear-gradient(90deg, #5eead4, #86efac 30%, #93c5fd 62%, #c4b5fd) 0 0 / 160% 100%;
+  animation: bifrost-drift 10s ease-in-out infinite alternate;
   color: #06121a; font-weight: 600; font-size: 15px; letter-spacing: 0.01em; text-decoration: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
@@ -450,10 +472,10 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .fact dd { margin: 0; }
 .row-head.flush { padding: 0; }
 .seasons { margin-top: 34px; }
-.seasons > * { max-width: 980px; }
+
 .seasons .row-head h2 { font: 600 19px var(--serif); }
 .seasons select { max-width: 60vw; }
-.episodes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; max-width: 980px; }
+.episodes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); }
 .episode { display: grid; grid-template-columns: clamp(120px, 22vw, 200px) 1fr; gap: 16px; padding: 10px; border-radius: 12px; background: rgba(13, 20, 34, 0.7); border: 1px solid rgba(163, 177, 198, 0.08); min-height: 90px; }
 .episode-still { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; color: var(--muted); font-weight: 700; }
 .episode-still img { width: 100%; height: 100%; object-fit: cover; }
@@ -478,7 +500,9 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   .title-body { grid-template-columns: 110px 1fr; margin-top: -70px; }
   .title-info { display: contents; }
   .title-info > h1, .title-info > .title-meta, .title-info > .title-genres { grid-column: 2; }
-  .title-info > h1 { align-self: end; padding-top: 64px; }
+  .title-info > h1 { align-self: end; padding-top: 56px; font-size: 30px; }
+  .title-info > .title-meta { margin: 8px 0 0; font-size: 14px; }
+  .title-info > .title-genres { margin: 4px 0 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .title-info > .watch, .title-info > .tagline, .title-info > .overview, .title-info > .facts { grid-column: 1 / -1; }
   .title-poster { grid-row: 1 / span 3; }
   .watch-primary .bifrost { flex: 1 1 100%; }
@@ -518,32 +542,40 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
     linear-gradient(180deg, rgba(19, 28, 46, 0.98), rgba(10, 16, 28, 0.98));
   border: 1px solid rgba(163, 177, 198, 0.14);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(45, 212, 191, 0.08);
-  overflow: hidden;
+  overflow: clip;
 }
 .odin-head { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; color: #c9f5ee; }
 .odin-head .icon-btn { width: 38px; height: 38px; }
 .odin-seeing { display: grid; place-items: center; gap: 16px; padding: 40px 0 30px; }
 .odin-orb { width: 64px; height: 64px; border-radius: 50%; background: var(--aurora); background-size: 300% 300%; filter: blur(6px); animation: aurora-shift 3s ease-in-out infinite, pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(0.85); opacity: 0.7; } }
-.vision { position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+.vision { position: relative; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: auto auto; column-gap: 24px; }
+.vision-poster { grid-row: 1 / span 2; }
+.vision-footer { grid-column: 2; display: grid; gap: 14px; justify-items: start; }
+.vision-watch { margin-bottom: 14px; }
 .vision-poster { border-radius: 12px; overflow: hidden; aspect-ratio: 2 / 3; background: var(--surface-solid); box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 16px 40px rgba(0,0,0,0.5); }
 .vision-reason { margin: 4px 0 10px; color: #99f6e4; font-size: 13px; font-weight: 500; }
 .vision-title { font: 600 clamp(24px, 4vw, 32px)/1.1 var(--serif); }
 .vision-overview { color: #c9d4e2; font-size: 14px; margin: 12px 0 18px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.vision-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.vision-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(163, 177, 198, 0.12); }
+.vision-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding-top: 14px; border-top: 1px solid rgba(163, 177, 198, 0.12); }
 @media (max-width: 600px) {
   .odin-dialog { margin: auto 0 0; max-width: 100vw; width: 100vw; max-height: 92dvh; }
-  .odin-panel { padding: 16px 18px calc(16px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; }
+  .odin-panel { padding: 16px 18px 0; border-radius: 22px 22px 0 0; }
   .odin-head { margin-bottom: 12px; }
-  .vision { grid-template-columns: 1fr; gap: 12px; text-align: center; }
-  .vision-poster { width: 35%; max-width: 140px; justify-self: center; }
+  .vision { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+  .vision-poster { width: 120px; align-self: center; flex: none; }
   .vision-reason { margin: 0 0 6px; }
-  .vision-title { font-size: 22px; }
-  .vision-overview { -webkit-line-clamp: 2; text-align: left; margin: 10px 0 14px; }
-  .vision-actions { display: grid; gap: 10px; }
-  .vision-actions .bifrost, .vision-actions .ghost-btn { width: 100%; min-height: 50px; }
-  .vision-foot { margin-top: 12px; padding-top: 12px; }
+  .vision-title { font-size: 21px; }
+  .vision-overview { -webkit-line-clamp: 2; text-align: left; margin: 8px 0 10px; }
+  .vision-watch { margin-bottom: 4px; }
+  .vision-watch .ghost-btn { width: 100%; min-height: 46px; }
+  .vision-footer {
+    grid-column: auto; position: sticky; bottom: 0; z-index: 2; justify-items: stretch; gap: 10px;
+    margin: 0 -18px; padding: 12px 18px max(34px, calc(16px + env(safe-area-inset-bottom)));
+    background: linear-gradient(rgba(11, 17, 29, 0.9), #0a101c 30%);
+  }
+  .vision-footer .bifrost { width: 100%; }
+  .vision-foot { padding-top: 10px; }
   .vision-foot .text-btn { white-space: nowrap; }
 }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -583,13 +615,10 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .door-left .door-panel { left: 14%; right: 9%; }
 .door-right .door-panel { left: 9%; right: 14%; }
 /* The emblem is split down the middle: each door carries half of the tree. */
-.door-emblem {
-  position: absolute; top: 50%; width: 640px; height: 640px; margin-top: -300px; color: #8fa6c4; opacity: 0.055;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent);
-}
-.door-emblem .tree-engraving { width: 100%; height: 100%; }
-.door-left .door-emblem { right: -320px; }
-.door-right .door-emblem { left: -320px; }
+.door-emblem { position: absolute; top: 45%; width: 620px; height: 620px; margin-top: -310px; opacity: 0.09; }
+.door-emblem .tree-glyph { width: 100%; height: 100%; }
+.door-left .door-emblem { right: -310px; }
+.door-right .door-emblem { left: -310px; }
 /* Edge thickness, visible while the door turns. */
 .door-edge { position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #1a2740, #0e1626); }
 .door-left .door-edge { right: 0; transform-origin: right center; transform: rotateY(90deg); }
@@ -633,7 +662,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .gate.opening .gate-sky { animation: picker-out 0.3s ease 0.1s forwards; }
 .gate-content {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; padding: 24px; text-align: center; z-index: 2;
+  gap: 10px; padding: 24px 24px 10vh; text-align: center; z-index: 2;
 }
 .gate-brand { margin: 0; font: 600 13px var(--serif); letter-spacing: 0.5em; text-transform: uppercase; color: var(--muted); padding-left: 0.5em; }
 .gate-title { font: 600 clamp(28px, 5vw, 44px)/1.15 var(--serif); letter-spacing: 0.04em; margin-bottom: 28px; text-shadow: 0 2px 20px rgba(7, 11, 20, 0.9); }
@@ -795,8 +824,11 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .realm-chip .svc-logo, .realm-chip .svc-dot { opacity: 0.5; filter: grayscale(1); }
 .realm-chip.on {
   color: #fff; border-color: color-mix(in srgb, var(--svc) 85%, transparent);
-  background: color-mix(in srgb, var(--svc) 38%, #0d1422);
+  background: color-mix(in srgb, var(--svc) 42%, #0d1422);
 }
+.realm-chip svg { width: 15px; height: 15px; }
+.realm-chip.all { padding-left: 14px; --svc: #2dd4bf; }
+.realm-chip.all.on { color: #06121a; background: #99f6e4; border-color: #99f6e4; }
 .realm-chip.on .svc-logo, .realm-chip.on .svc-dot { filter: none; }
 .realm-chip.on .svc-logo, .realm-chip.on .svc-dot { opacity: 1; }
 .svc-logo { border-radius: 5px; flex: none; }
@@ -839,3 +871,6 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .watch-grid { grid-template-columns: repeat(auto-fill, minmax(min(200px, 40vw), 220px)); }
 @media (max-width: 420px) { .watch-grid { grid-template-columns: repeat(3, 1fr); } }
 .watch-suggest { margin: 16px calc(-1 * var(--gutter)) 0; }
+
+@media (hover: hover) { .watch-grid .card:hover .lift { transform: translateY(-4px) scale(1.03); } }
+.watch-grid .card:focus-visible .lift { transform: translateY(-4px) scale(1.03); }

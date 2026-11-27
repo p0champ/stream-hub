@@ -12,7 +12,10 @@
    },
    "title": "Selena Gomez: My Mind & Me",
    "year": "2022",
-   "poster": "/oMpsswJv8x4vnOnIKqs4xJs2Kn3.jpg"
+   "poster": "/oMpsswJv8x4vnOnIKqs4xJs2Kn3.jpg",
+   "rating": 8.4,
+   "votes": 624,
+   "popularity": 6.5
   },
   "movie:1032823": {
    "services": {
@@ -25,7 +28,10 @@
    },
    "title": "Trap",
    "year": "2024",
-   "poster": "/jwoaKYVqPgYemFpaANL941EF94R.jpg"
+   "poster": "/jwoaKYVqPgYemFpaANL941EF94R.jpg",
+   "rating": 6.2,
+   "votes": 3155,
+   "popularity": 10.3
   },
   "movie:10385": {
    "services": {
@@ -38,7 +44,10 @@
    },
    "title": "Hanging Up",
    "year": "2000",
-   "poster": "/537cW4Fp1UlVJokPiR2nUgFtXwd.jpg"
+   "poster": "/537cW4Fp1UlVJokPiR2nUgFtXwd.jpg",
+   "rating": 5.3,
+   "votes": 209,
+   "popularity": 2.8
   },
   "movie:1056746": {
    "services": {
@@ -51,7 +60,10 @@
    },
    "title": "The Trouble with Jessica",
    "year": "2024",
-   "poster": "/9wCT73zvdbX8gkvocS5nU68T1IG.jpg"
+   "poster": "/9wCT73zvdbX8gkvocS5nU68T1IG.jpg",
+   "rating": 6,
+   "votes": 79,
+   "popularity": 1.3
   },
   "movie:10585": {
    "services": {
@@ -64,7 +76,10 @@
    },
    "title": "Child's Play",
    "year": "1988",
-   "poster": "/wvpgvcWNkF2HLuTEMIM7K83MvZ.jpg"
+   "poster": "/wvpgvcWNkF2HLuTEMIM7K83MvZ.jpg",
+   "rating": 6.8,
+   "votes": 3584,
+   "popularity": 8.9
   },
   "movie:1058903": {
    "services": {
@@ -77,7 +92,10 @@
    },
    "title": "Black Dog",
    "year": "2023",
-   "poster": "/s4HHVv53aPpxxpMOBwRMdnOPBAi.jpg"
+   "poster": "/s4HHVv53aPpxxpMOBwRMdnOPBAi.jpg",
+   "rating": 8,
+   "votes": 3,
+   "popularity": 0.9
   },
   "movie:1073462": {
    "services": {
@@ -90,7 +108,10 @@
    },
    "title": "Seven Winters in Tehran",
    "year": "2023",
-   "poster": "/zqD4OdxAB68GNf5G9UUMHziC44B.jpg"
+   "poster": "/zqD4OdxAB68GNf5G9UUMHziC44B.jpg",
+   "rating": 7.8,
+   "votes": 22,
+   "popularity": 0.8
   },
   "movie:10750": {
    "services": {
@@ -103,7 +124,10 @@
    },
    "title": "Toy Soldiers",
    "year": "1991",
-   "poster": "/nL3ccvqU1Wq1j31feHWAydzpbr2.jpg"
+   "poster": "/nL3ccvqU1Wq1j31feHWAydzpbr2.jpg",
+   "rating": 6.5,
+   "votes": 411,
+   "popularity": 2.6
   },
   "movie:1077781": {
    "services": {
@@ -116,7 +140,10 @@
    },
    "title": "Alien Contact",
    "year": "2024",
-   "poster": "/1C4VgQeKlzezkIptFFoyMlCEef8.jpg"
+   "poster": "/1C4VgQeKlzezkIptFFoyMlCEef8.jpg",
+   "rating": 5,
+   "votes": 1,
+   "popularity": 0.5
   },
   "movie:1084446": {
    "services": {
@@ -129,7 +156,10 @@
    },
    "title": "The Male Gaze: Shadows on Skin",
    "year": "2023",
-   "poster": "/y3gpq57kpDne9DuSsd9rBHdZhPJ.jpg"
+   "poster": "/y3gpq57kpDne9DuSsd9rBHdZhPJ.jpg",
+   "rating": 4,
+   "votes": 5,
+   "popularity": 0.7
   },
   "movie:1091545": {
    "services": {
@@ -142,7 +172,10 @@
    },
    "title": "La misión argentina",
    "year": "2015",
-   "poster": "/ySuaUFdfWTx7bjPedsKcUlWVTvi.jpg"
+   "poster": "/ySuaUFdfWTx7bjPedsKcUlWVTvi.jpg",
+   "rating": 8,
+   "votes": 1,
+   "popularity": 0
   },
   "movie:1093036": {
    "services": {
@@ -155,7 +188,10 @@
    },
    "title": "3 Idiot Heroes",
    "year": "2023",
-   "poster": "/1OUTnGF1jS4LpWNIqGFfWVeKZfK.jpg"
+   "poster": "/1OUTnGF1jS4LpWNIqGFfWVeKZfK.jpg",
+   "rating": 6.5,
+   "votes": 2,
+   "popularity": 0.5
   },
   "movie:11104": {
    "services": {
@@ -168,7 +204,10 @@
    },
    "title": "Chungking Express",
    "year": "1994",
-   "poster": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg"
+   "poster": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+   "rating": 8,
+   "votes": 2359,
+   "popularity": 12.3
   },
   "movie:1116772": {
    "services": {
@@ -181,7 +220,10 @@
    },
    "title": "The Kujus Again",
    "year": "2023",
-   "poster": "/tLllJiglEeagLgG8jffd28f67Br.jpg"
+   "poster": "/tLllJiglEeagLgG8jffd28f67Br.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.2
   },
   "movie:1117622": {
    "services": {
@@ -194,7 +236,10 @@
    },
    "title": "Unconditional",
    "year": "2023",
-   "poster": "/zC0GZojdVjl1Z9IOSYd2Fp32W5i.jpg"
+   "poster": "/zC0GZojdVjl1Z9IOSYd2Fp32W5i.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.3
   },
   "movie:1123935": {
    "services": {
@@ -207,7 +252,10 @@
    },
    "title": "Helen Mirren - Queen of Actresses",
    "year": "2023",
-   "poster": "/8dXlrrxl3e6vlxqZgEXzUdRtUWj.jpg"
+   "poster": "/8dXlrrxl3e6vlxqZgEXzUdRtUWj.jpg",
+   "rating": 7.1,
+   "votes": 8,
+   "popularity": 0.5
   },
   "movie:113379": {
    "services": {
@@ -220,7 +268,10 @@
    },
    "title": "Nature Unleashed: Tornado",
    "year": "2005",
-   "poster": "/u64pWZpow1mbMhJcqKR9xUXv4l9.jpg"
+   "poster": "/u64pWZpow1mbMhJcqKR9xUXv4l9.jpg",
+   "rating": 3.4,
+   "votes": 14,
+   "popularity": 0.5
   },
   "movie:11358": {
    "services": {
@@ -233,7 +284,10 @@
    },
    "title": "Walking Tall",
    "year": "2004",
-   "poster": "/2sdmKtRz2SlGSLxxZDePKm5zxus.jpg"
+   "poster": "/2sdmKtRz2SlGSLxxZDePKm5zxus.jpg",
+   "rating": 6.4,
+   "votes": 1779,
+   "popularity": 4.3
   },
   "movie:1143179": {
    "services": {
@@ -246,7 +300,10 @@
    },
    "title": "Die BILD-Geschichte - Die geheimen Archive von Ex-Chef Kai Diekmann",
    "year": "2023",
-   "poster": "/q3fnuCTXeCw1Hn0kq6ctel0A3fM.jpg"
+   "poster": "/q3fnuCTXeCw1Hn0kq6ctel0A3fM.jpg",
+   "rating": 8,
+   "votes": 1,
+   "popularity": 0.4
   },
   "movie:1162860": {
    "services": {
@@ -259,7 +316,10 @@
    },
    "title": "Chasing the Ghost",
    "year": "2022",
-   "poster": "/uc3ei9ypdloahGzxCQyAVJzDEqr.jpg"
+   "poster": "/uc3ei9ypdloahGzxCQyAVJzDEqr.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:118": {
    "services": {
@@ -272,7 +332,10 @@
    },
    "title": "Charlie and the Chocolate Factory",
    "year": "2005",
-   "poster": "/iKP6wg3c6COUe8gYutoGG7qcPnO.jpg"
+   "poster": "/iKP6wg3c6COUe8gYutoGG7qcPnO.jpg",
+   "rating": 7,
+   "votes": 16613,
+   "popularity": 16.8
   },
   "movie:1185539": {
    "services": {
@@ -285,7 +348,10 @@
    },
    "title": "Call Me Queen",
    "year": "2026",
-   "poster": "/eL7Ck4P2x62uVqQElO8jtK6gGH3.jpg"
+   "poster": "/eL7Ck4P2x62uVqQElO8jtK6gGH3.jpg",
+   "rating": 8.5,
+   "votes": 2,
+   "popularity": 1.1
   },
   "movie:12094": {
    "services": {
@@ -298,7 +364,10 @@
    },
    "title": "Jackass Number Two",
    "year": "2006",
-   "poster": "/u73V8dMqUwjtPL6gWesCE7ji9GU.jpg"
+   "poster": "/u73V8dMqUwjtPL6gWesCE7ji9GU.jpg",
+   "rating": 6.6,
+   "votes": 1363,
+   "popularity": 3.1
   },
   "movie:1218839": {
    "services": {
@@ -311,7 +380,10 @@
    },
    "title": "Please",
    "year": "2023",
-   "poster": "/A2TZCRo4vgnbwuhIOJLzdDHVb24.jpg"
+   "poster": "/A2TZCRo4vgnbwuhIOJLzdDHVb24.jpg",
+   "rating": 10,
+   "votes": 1,
+   "popularity": 0.5
   },
   "movie:1230085": {
    "services": {
@@ -324,7 +396,10 @@
    },
    "title": "Ashes",
    "year": "2024",
-   "poster": "/9v7e4WvlEY4JnO62OEuw3zllmAP.jpg"
+   "poster": "/9v7e4WvlEY4JnO62OEuw3zllmAP.jpg",
+   "rating": 5.8,
+   "votes": 68,
+   "popularity": 1.8
   },
   "movie:1231828": {
    "services": {
@@ -337,7 +412,10 @@
    },
    "title": "The Witch. Revenge",
    "year": "2024",
-   "poster": "/4Y9BXbNJ5vgIXhKpGpJXxTygngD.jpg"
+   "poster": "/4Y9BXbNJ5vgIXhKpGpJXxTygngD.jpg",
+   "rating": 6.5,
+   "votes": 43,
+   "popularity": 2
   },
   "movie:1233776": {
    "services": {
@@ -350,7 +428,10 @@
    },
    "title": "Cellphone",
    "year": "2024",
-   "poster": "/fe15BYAlUaFi1cHHgGjfe3vRMYE.jpg"
+   "poster": "/fe15BYAlUaFi1cHHgGjfe3vRMYE.jpg",
+   "rating": 4.1,
+   "votes": 33,
+   "popularity": 0.6
   },
   "movie:1238034": {
    "services": {
@@ -363,7 +444,10 @@
    },
    "title": "Dead Star",
    "year": "2025",
-   "poster": "/3CHdqBKH6JFDZD2awyVWIT84sHs.jpg"
+   "poster": "/3CHdqBKH6JFDZD2awyVWIT84sHs.jpg",
+   "rating": 8.5,
+   "votes": 3,
+   "popularity": 0.2
   },
   "movie:1239970": {
    "services": {
@@ -376,7 +460,10 @@
    },
    "title": "Venezuela: Country of Lost Children",
    "year": "2024",
-   "poster": "/tR67QIWrXiPg8IAygUOLZcHZLIa.jpg"
+   "poster": "/tR67QIWrXiPg8IAygUOLZcHZLIa.jpg",
+   "rating": 10,
+   "votes": 1,
+   "popularity": 0.3
   },
   "movie:1241436": {
    "services": {
@@ -389,7 +476,10 @@
    },
    "title": "Warfare",
    "year": "2025",
-   "poster": "/l39TlELomwysfsr37vrvCV6rmaQ.jpg"
+   "poster": "/l39TlELomwysfsr37vrvCV6rmaQ.jpg",
+   "rating": 7,
+   "votes": 1728,
+   "popularity": 8.9
   },
   "movie:1241843": {
    "services": {
@@ -402,7 +492,10 @@
    },
    "title": "The Vortex",
    "year": "2025",
-   "poster": "/mXjiqfHBR4aNlYvN34jWY1uyfbt.jpg"
+   "poster": "/mXjiqfHBR4aNlYvN34jWY1uyfbt.jpg",
+   "rating": 6.7,
+   "votes": 13,
+   "popularity": 4.3
   },
   "movie:1242013": {
    "services": {
@@ -415,7 +508,10 @@
    },
    "title": "Fearless",
    "year": "2025",
-   "poster": "/A5RCqsyTuKkVi3ZZr9l22qACisY.jpg"
+   "poster": "/A5RCqsyTuKkVi3ZZr9l22qACisY.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:1254246": {
    "services": {
@@ -428,7 +524,10 @@
    },
    "title": "I Am the River, the River Is Me",
    "year": "2024",
-   "poster": "/3vnWdurSYqPYTQRQvG2YZXPhzB8.jpg"
+   "poster": "/3vnWdurSYqPYTQRQvG2YZXPhzB8.jpg",
+   "rating": 7,
+   "votes": 5,
+   "popularity": 0.5
   },
   "movie:1269325": {
    "services": {
@@ -441,7 +540,10 @@
    },
    "title": "Drishyam: The Conclusion",
    "year": "2026",
-   "poster": "/67FsF2kpgEZ1T5Qos4adgqm9dLf.jpg"
+   "poster": "/67FsF2kpgEZ1T5Qos4adgqm9dLf.jpg",
+   "rating": 7.7,
+   "votes": 16,
+   "popularity": 11.7
   },
   "movie:12700": {
    "services": {
@@ -454,7 +556,10 @@
    },
    "title": "Dominion: Prequel to The Exorcist",
    "year": "2005",
-   "poster": "/3jIQOCB8ghrxvfWzSjzNv41LR9P.jpg"
+   "poster": "/3jIQOCB8ghrxvfWzSjzNv41LR9P.jpg",
+   "rating": 5.3,
+   "votes": 446,
+   "popularity": 3.5
   },
   "movie:12716": {
    "services": {
@@ -467,7 +572,10 @@
    },
    "title": "My Father's Glory",
    "year": "1990",
-   "poster": "/4zwgcaKqIJ5GB6kCPpyMLZuNyoi.jpg"
+   "poster": "/4zwgcaKqIJ5GB6kCPpyMLZuNyoi.jpg",
+   "rating": 7.3,
+   "votes": 350,
+   "popularity": 1.7
   },
   "movie:1271721": {
    "services": {
@@ -480,7 +588,10 @@
    },
    "title": "Joana Mallwitz – Momentum",
    "year": "2024",
-   "poster": "/l5HIC2LNGHzn2vW6VcDB8ltdbAF.jpg"
+   "poster": "/l5HIC2LNGHzn2vW6VcDB8ltdbAF.jpg",
+   "rating": 9,
+   "votes": 1,
+   "popularity": 0.2
   },
   "movie:127373": {
    "services": {
@@ -493,7 +604,10 @@
    },
    "title": "What Maisie Knew",
    "year": "2013",
-   "poster": "/1unkWKdT68ba6NdiSsPqzJeylxc.jpg"
+   "poster": "/1unkWKdT68ba6NdiSsPqzJeylxc.jpg",
+   "rating": 7.1,
+   "votes": 470,
+   "popularity": 2.6
   },
   "movie:1316427": {
    "services": {
@@ -506,7 +620,10 @@
    },
    "title": "7 Dogs",
    "year": "2026",
-   "poster": "/qK0l8mzBwiMV6N2lHTFccRVddLN.jpg"
+   "poster": "/qK0l8mzBwiMV6N2lHTFccRVddLN.jpg",
+   "rating": 5.9,
+   "votes": 13,
+   "popularity": 5.8
   },
   "movie:1323806": {
    "services": {
@@ -519,7 +636,10 @@
    },
    "title": "Bikini Shark",
    "year": "2025",
-   "poster": "/vEAtuxFUJA09wCVYtBCRhJZXWdU.jpg"
+   "poster": "/vEAtuxFUJA09wCVYtBCRhJZXWdU.jpg",
+   "rating": 1.3,
+   "votes": 6,
+   "popularity": 0.5
   },
   "movie:1352858": {
    "services": {
@@ -532,7 +652,10 @@
    },
    "title": "House by the Lake",
    "year": "2024",
-   "poster": "/xdPIO59xodIZC6CH2gv0P9Ry2h6.jpg"
+   "poster": "/xdPIO59xodIZC6CH2gv0P9Ry2h6.jpg",
+   "rating": 4.3,
+   "votes": 3,
+   "popularity": 0.3
   },
   "movie:1353117": {
    "services": {
@@ -545,7 +668,10 @@
    },
    "title": "Home Sweet Home: Rebirth",
    "year": "2025",
-   "poster": "/9rCBCm9cyI4JfLEhx3EncyncMR3.jpg"
+   "poster": "/9rCBCm9cyI4JfLEhx3EncyncMR3.jpg",
+   "rating": 5.9,
+   "votes": 182,
+   "popularity": 3.2
   },
   "movie:1354039": {
    "services": {
@@ -558,7 +684,10 @@
    },
    "title": "The Trophy Bride",
    "year": "2024",
-   "poster": "/jyre4BzgNeI3Ne3ZoDMFmQir194.jpg"
+   "poster": "/jyre4BzgNeI3Ne3ZoDMFmQir194.jpg",
+   "rating": 6,
+   "votes": 3,
+   "popularity": 0.7
   },
   "movie:1357544": {
    "services": {
@@ -571,7 +700,10 @@
    },
    "title": "Bizarrofilia",
    "year": "2024",
-   "poster": "/vT7nXdh8ak0A8uhZOf9a9dUzXyR.jpg"
+   "poster": "/vT7nXdh8ak0A8uhZOf9a9dUzXyR.jpg",
+   "rating": 10,
+   "votes": 1,
+   "popularity": 0.5
   },
   "movie:1381634": {
    "services": {
@@ -584,7 +716,10 @@
    },
    "title": "Hot Girl Summer",
    "year": "2025",
-   "poster": "/a6FUmaevI4cRhXTBzjnVp1QsxAa.jpg"
+   "poster": "/a6FUmaevI4cRhXTBzjnVp1QsxAa.jpg",
+   "rating": 5.9,
+   "votes": 24,
+   "popularity": 0.8
   },
   "movie:13920": {
    "services": {
@@ -597,7 +732,10 @@
    },
    "title": "Radio",
    "year": "2003",
-   "poster": "/uQ6ci4iFHhB6TWB2f4wftR7AEly.jpg"
+   "poster": "/uQ6ci4iFHhB6TWB2f4wftR7AEly.jpg",
+   "rating": 7.4,
+   "votes": 970,
+   "popularity": 4.4
   },
   "movie:1395671": {
    "services": {
@@ -610,7 +748,10 @@
    },
    "title": "Brighter Days",
    "year": "2024",
-   "poster": "/dK2KrR6VoykPkcVqRRk8f0R2sbO.jpg"
+   "poster": "/dK2KrR6VoykPkcVqRRk8f0R2sbO.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:1429907": {
    "services": {
@@ -623,7 +764,10 @@
    },
    "title": "The Art of Destruction",
    "year": "2025",
-   "poster": "/8L4rcEJ2101YvfNhtPf0ZKT9z8T.jpg"
+   "poster": "/8L4rcEJ2101YvfNhtPf0ZKT9z8T.jpg",
+   "rating": 5.7,
+   "votes": 3,
+   "popularity": 0.4
   },
   "movie:1443302": {
    "services": {
@@ -636,7 +780,10 @@
    },
    "title": "The Snare",
    "year": "2026",
-   "poster": "/vfRfUcRbqqUBntpuJD9q4B4iZtY.jpg"
+   "poster": "/vfRfUcRbqqUBntpuJD9q4B4iZtY.jpg",
+   "rating": 4.5,
+   "votes": 2,
+   "popularity": 2.2
   },
   "movie:1448146": {
    "services": {
@@ -649,7 +796,10 @@
    },
    "title": "Detor: The Rise of a Warrior Hunter",
    "year": "2024",
-   "poster": "/3ZRJq065TbmWrFGgP33Hy8E1zSa.jpg"
+   "poster": "/3ZRJq065TbmWrFGgP33Hy8E1zSa.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0
   },
   "movie:1449447": {
    "services": {
@@ -662,7 +812,10 @@
    },
    "title": "Finding Me",
    "year": "2025",
-   "poster": "/jO7a8s21tJKYuzyaYjfMepcA8Rz.jpg"
+   "poster": "/jO7a8s21tJKYuzyaYjfMepcA8Rz.jpg",
+   "rating": 2.5,
+   "votes": 2,
+   "popularity": 0.2
   },
   "movie:14689": {
    "services": {
@@ -675,7 +828,10 @@
    },
    "title": "Hawaii",
    "year": "1966",
-   "poster": "/cRqw7ajYhz7Kn4p0y559K6jR9Zi.jpg"
+   "poster": "/cRqw7ajYhz7Kn4p0y559K6jR9Zi.jpg",
+   "rating": 6.3,
+   "votes": 57,
+   "popularity": 1.9
   },
   "movie:1480665": {
    "services": {
@@ -688,7 +844,10 @@
    },
    "title": "The Hunchback, Soul of Paris",
    "year": "2026",
-   "poster": "/3dHSDFEyUsjwRldplaRGygC5zkJ.jpg"
+   "poster": "/3dHSDFEyUsjwRldplaRGygC5zkJ.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 3.6
   },
   "movie:149634": {
    "services": {
@@ -701,7 +860,10 @@
    },
    "title": "Nature Unleashed:  Avalanche",
    "year": "2004",
-   "poster": "/jILdqkaAZyyANMmyiKwlDWHxeSV.jpg"
+   "poster": "/jILdqkaAZyyANMmyiKwlDWHxeSV.jpg",
+   "rating": 4,
+   "votes": 18,
+   "popularity": 0.8
   },
   "movie:1514026": {
    "services": {
@@ -714,7 +876,10 @@
    },
    "title": "Buddy",
    "year": "2026",
-   "poster": "/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg"
+   "poster": "/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
+   "rating": 6.7,
+   "votes": 312,
+   "popularity": 73.2
   },
   "movie:15395": {
    "services": {
@@ -727,7 +892,10 @@
    },
    "title": "Love Liza",
    "year": "2002",
-   "poster": "/5TLlT0Ptv7lsjmwzi2dsgmvYlZs.jpg"
+   "poster": "/5TLlT0Ptv7lsjmwzi2dsgmvYlZs.jpg",
+   "rating": 6.4,
+   "votes": 125,
+   "popularity": 1.5
   },
   "movie:1544841": {
    "services": {
@@ -740,7 +908,10 @@
    },
    "title": "Sin",
    "year": "2025",
-   "poster": "/uotd3AsRypDGESEdt0gu2Hl70gz.jpg"
+   "poster": "/uotd3AsRypDGESEdt0gu2Hl70gz.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.9
   },
   "movie:15785": {
    "services": {
@@ -753,7 +924,10 @@
    },
    "title": "Cherry 2000",
    "year": "1987",
-   "poster": "/t3uds00MHLsibhKLCL0BbCEGxXb.jpg"
+   "poster": "/t3uds00MHLsibhKLCL0BbCEGxXb.jpg",
+   "rating": 5.9,
+   "votes": 295,
+   "popularity": 2.2
   },
   "movie:1609709": {
    "services": {
@@ -766,7 +940,10 @@
    },
    "title": "Amy Winehouse: The Tragic Downfall",
    "year": "2026",
-   "poster": "/9O4DHf2XwxC1motZDt8GhHNMYKo.jpg"
+   "poster": "/9O4DHf2XwxC1motZDt8GhHNMYKo.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.6
   },
   "movie:1644713": {
    "services": {
@@ -779,7 +956,10 @@
    },
    "title": "Exodus 1945: Our Blood",
    "year": "2026",
-   "poster": "/j2B4ewVBu6qdQlMkF4tiyEVMSZQ.jpg"
+   "poster": "/j2B4ewVBu6qdQlMkF4tiyEVMSZQ.jpg",
+   "rating": 9,
+   "votes": 1,
+   "popularity": 0.7
   },
   "movie:1666464": {
    "services": {
@@ -792,7 +972,10 @@
    },
    "title": "The Hallowed",
    "year": "2026",
-   "poster": "/2tDfEVWyA3JuC9gjGjIgyBi0Ohn.jpg"
+   "poster": "/2tDfEVWyA3JuC9gjGjIgyBi0Ohn.jpg",
+   "rating": 4,
+   "votes": 1,
+   "popularity": 1.3
   },
   "movie:1715686": {
    "services": {
@@ -805,7 +988,10 @@
    },
    "title": "Mickey's Home Alone",
    "year": "2026",
-   "poster": "/tqep7mO0VRatflWDmYLTh8iYawy.jpg"
+   "poster": "/tqep7mO0VRatflWDmYLTh8iYawy.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 3
   },
   "movie:17464": {
    "services": {
@@ -818,7 +1004,10 @@
    },
    "title": "Breakin' 2: Electric Boogaloo",
    "year": "1984",
-   "poster": "/3RV0NNZ8p3XcdVnrr8bLILuH1x9.jpg"
+   "poster": "/3RV0NNZ8p3XcdVnrr8bLILuH1x9.jpg",
+   "rating": 5.4,
+   "votes": 101,
+   "popularity": 2.2
   },
   "movie:174919": {
    "services": {
@@ -831,7 +1020,10 @@
    },
    "title": "M'Liss",
    "year": "1918",
-   "poster": "/nRSRud2qFFEVoMHIMwEyDa5UBy3.jpg"
+   "poster": "/nRSRud2qFFEVoMHIMwEyDa5UBy3.jpg",
+   "rating": 5.7,
+   "votes": 7,
+   "popularity": 0.6
   },
   "movie:1755492": {
    "services": {
@@ -844,7 +1036,10 @@
    },
    "title": "Kobe Bryant: The Greatest of All",
    "year": "2021",
-   "poster": "/rsApbIynEj8mW8U4lHpxUGG4NeH.jpg"
+   "poster": "/rsApbIynEj8mW8U4lHpxUGG4NeH.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.5
   },
   "movie:1769840": {
    "services": {
@@ -857,7 +1052,10 @@
    },
    "title": "Sahara Prison",
    "year": "2022",
-   "poster": "https://cdn.movieofthenight.com/show/27776046/poster/vertical/en/240.jpg?Expires=1827374385&Signature=R7j62xUsGr-P~E~pbDg~sbpzpQYV-cdPyeqf-Fm2EYTB1qWCLk3~tG1fEa-Eh4IiiQ7kpOqNQP44Ms00E01TRPbiUl~GriHepSxC7i92WFAi7jXGdK7KQ9HAfKj9rbF9eoMFM5C6b-MwR6d3oSFPkj7kzeU2rWksDOq3Vsc82p~IDK09ipwzoYU~wJUGiGKQgPhZsn0QIjxXMvqHgWSgMIyqS9E5nH66bJ86TOI9lOnj~zH5mDNN056GFs05741K~Ywh585eYO4oR2firEcDcaRCI00vxKNXuELBt-Q~9WCYoqocNyCit8KSFvPfqW6h90TEbBpRZ5zaSYKGifoyzg__&Key-Pair-Id=KK4HN3OO4AT5R"
+   "poster": "https://cdn.movieofthenight.com/show/27776046/poster/vertical/en/240.jpg?Expires=1827374385&Signature=R7j62xUsGr-P~E~pbDg~sbpzpQYV-cdPyeqf-Fm2EYTB1qWCLk3~tG1fEa-Eh4IiiQ7kpOqNQP44Ms00E01TRPbiUl~GriHepSxC7i92WFAi7jXGdK7KQ9HAfKj9rbF9eoMFM5C6b-MwR6d3oSFPkj7kzeU2rWksDOq3Vsc82p~IDK09ipwzoYU~wJUGiGKQgPhZsn0QIjxXMvqHgWSgMIyqS9E5nH66bJ86TOI9lOnj~zH5mDNN056GFs05741K~Ywh585eYO4oR2firEcDcaRCI00vxKNXuELBt-Q~9WCYoqocNyCit8KSFvPfqW6h90TEbBpRZ5zaSYKGifoyzg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:1801245": {
    "services": {
@@ -870,7 +1068,10 @@
    },
    "title": "The Impossible Journey",
    "year": "2026",
-   "poster": "/x0r0laznq9fnWHx4srTD0i6Jy6A.jpg"
+   "poster": "/x0r0laznq9fnWHx4srTD0i6Jy6A.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:180305": {
    "services": {
@@ -883,7 +1084,10 @@
    },
    "title": "Mercy",
    "year": "2014",
-   "poster": "/wiYki9Cz1SCsKzERLd9dABC8Q5r.jpg"
+   "poster": "/wiYki9Cz1SCsKzERLd9dABC8Q5r.jpg",
+   "rating": 5.1,
+   "votes": 271,
+   "popularity": 1.8
   },
   "movie:1811599": {
    "services": {
@@ -896,7 +1100,10 @@
    },
    "title": "Tyson Fury",
    "year": "2026",
-   "poster": "/wAffyCmjFZOI3uvmVvpg7Lz8Yn5.jpg"
+   "poster": "/wAffyCmjFZOI3uvmVvpg7Lz8Yn5.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.8
   },
   "movie:1823265": {
    "services": {
@@ -909,7 +1116,10 @@
    },
    "title": "Dinosaur Drive-In",
    "year": "2026",
-   "poster": "/o1HDtezAKVeSxpOOOCYyroiUSvJ.jpg"
+   "poster": "/o1HDtezAKVeSxpOOOCYyroiUSvJ.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.7
   },
   "movie:1824693": {
    "services": {
@@ -922,7 +1132,10 @@
    },
    "title": "Finally",
    "year": "2026",
-   "poster": "/ahQKkfWgg4mJv9hIZIdC4cXObSA.jpg"
+   "poster": "/ahQKkfWgg4mJv9hIZIdC4cXObSA.jpg",
+   "rating": 2,
+   "votes": 2,
+   "popularity": 0.3
   },
   "movie:1841438": {
    "services": {
@@ -935,7 +1148,10 @@
    },
    "title": "Die Hart: Die Harter",
    "year": "2024",
-   "poster": "/k59ZeAzpwnfXaeTOFSJSRtNjgaR.jpg"
+   "poster": "/k59ZeAzpwnfXaeTOFSJSRtNjgaR.jpg",
+   "rating": 6,
+   "votes": 1,
+   "popularity": 0.3
   },
   "movie:1880": {
    "services": {
@@ -948,7 +1164,10 @@
    },
    "title": "Red Dawn",
    "year": "1984",
-   "poster": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg"
+   "poster": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg",
+   "rating": 6.3,
+   "votes": 944,
+   "popularity": 4
   },
   "movie:1903": {
    "services": {
@@ -961,7 +1180,10 @@
    },
    "title": "Vanilla Sky",
    "year": "2001",
-   "poster": "/cAh2pCiNPftsY3aSqJuIOde7uWr.jpg"
+   "poster": "/cAh2pCiNPftsY3aSqJuIOde7uWr.jpg",
+   "rating": 6.8,
+   "votes": 4978,
+   "popularity": 6.6
   },
   "movie:19366": {
    "services": {
@@ -974,7 +1196,10 @@
    },
    "title": "Josie and the Pussycats",
    "year": "2001",
-   "poster": "/mHOix87RdBO3YQuyvFFZAZxpt5P.jpg"
+   "poster": "/mHOix87RdBO3YQuyvFFZAZxpt5P.jpg",
+   "rating": 6.8,
+   "votes": 613,
+   "popularity": 3.5
   },
   "movie:195589": {
    "services": {
@@ -987,7 +1212,10 @@
    },
    "title": "Neighbors",
    "year": "2014",
-   "poster": "/sN1RU08CMi8xkRIibremh3AOdgw.jpg"
+   "poster": "/sN1RU08CMi8xkRIibremh3AOdgw.jpg",
+   "rating": 6.2,
+   "votes": 7521,
+   "popularity": 6.5
   },
   "movie:20756": {
    "services": {
@@ -1000,7 +1228,10 @@
    },
    "title": "The Secret of NIMH 2: Timmy to the Rescue",
    "year": "1999",
-   "poster": "/m8CLj0g6hB2849rCLoWrkUkJpvK.jpg"
+   "poster": "/m8CLj0g6hB2849rCLoWrkUkJpvK.jpg",
+   "rating": 4.7,
+   "votes": 94,
+   "popularity": 2.3
   },
   "movie:21242": {
    "services": {
@@ -1013,7 +1244,10 @@
    },
    "title": "Valdez Is Coming",
    "year": "1971",
-   "poster": "/3OdjC3Q98UFDBrvlaUiqmu7vsoK.jpg"
+   "poster": "/3OdjC3Q98UFDBrvlaUiqmu7vsoK.jpg",
+   "rating": 6.3,
+   "votes": 98,
+   "popularity": 1.6
   },
   "movie:217412": {
    "services": {
@@ -1026,7 +1260,10 @@
    },
    "title": "Quality Time",
    "year": "2013",
-   "poster": "/xpzJezYGChp6Wchj5eh1VQ9Dvua.jpg"
+   "poster": "/xpzJezYGChp6Wchj5eh1VQ9Dvua.jpg",
+   "rating": 6.3,
+   "votes": 57,
+   "popularity": 0.8
   },
   "movie:217665": {
    "services": {
@@ -1039,7 +1276,10 @@
    },
    "title": "Savages Crossing",
    "year": "2011",
-   "poster": "/iSMZ4ccraaGwQ2cjUJymGI3zwAV.jpg"
+   "poster": "/iSMZ4ccraaGwQ2cjUJymGI3zwAV.jpg",
+   "rating": 3.3,
+   "votes": 12,
+   "popularity": 0.5
   },
   "movie:218": {
    "services": {
@@ -1052,7 +1292,10 @@
    },
    "title": "The Terminator",
    "year": "1984",
-   "poster": "/qvktm0BHcnmDpul4Hz01GIazWPr.jpg"
+   "poster": "/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+   "rating": 7.7,
+   "votes": 15487,
+   "popularity": 21.9
   },
   "movie:23590": {
    "services": {
@@ -1065,7 +1308,10 @@
    },
    "title": "Sagebrush Trail",
    "year": "1933",
-   "poster": "/pCJlvS7o6wJ6Xn8qZ5GkVJWpRMc.jpg"
+   "poster": "/pCJlvS7o6wJ6Xn8qZ5GkVJWpRMc.jpg",
+   "rating": 5.3,
+   "votes": 45,
+   "popularity": 0.9
   },
   "movie:236324": {
    "services": {
@@ -1078,7 +1324,10 @@
    },
    "title": "Social Nightmare",
    "year": "2013",
-   "poster": "/yn7vsny6qtXvbnPmW98ghluyLro.jpg"
+   "poster": "/yn7vsny6qtXvbnPmW98ghluyLro.jpg",
+   "rating": 5.1,
+   "votes": 61,
+   "popularity": 0.9
   },
   "movie:250124": {
    "services": {
@@ -1091,7 +1340,10 @@
    },
    "title": "The Diary of a Teenage Girl",
    "year": "2015",
-   "poster": "/5YlUrdYKuscD7pwf3yy9duVLbui.jpg"
+   "poster": "/5YlUrdYKuscD7pwf3yy9duVLbui.jpg",
+   "rating": 6.6,
+   "votes": 818,
+   "popularity": 3.3
   },
   "movie:255837": {
    "services": {
@@ -1104,7 +1356,10 @@
    },
    "title": "Nothing Personal",
    "year": "1980",
-   "poster": "/goUabGmcoDUHqltTXXNafznPycB.jpg"
+   "poster": "/goUabGmcoDUHqltTXXNafznPycB.jpg",
+   "rating": 5.5,
+   "votes": 15,
+   "popularity": 1.2
   },
   "movie:257087": {
    "services": {
@@ -1117,7 +1372,10 @@
    },
    "title": "The Veil",
    "year": "2016",
-   "poster": "/e9hB3QrBIUDSHCmwbceVxVgLRqv.jpg"
+   "poster": "/e9hB3QrBIUDSHCmwbceVxVgLRqv.jpg",
+   "rating": 4.9,
+   "votes": 303,
+   "popularity": 2.1
   },
   "movie:25927": {
    "services": {
@@ -1130,7 +1388,10 @@
    },
    "title": "Staten Island",
    "year": "2009",
-   "poster": "/dQ7Fr2amTUigFLH55eTRlzVJL9y.jpg"
+   "poster": "/dQ7Fr2amTUigFLH55eTRlzVJL9y.jpg",
+   "rating": 6,
+   "votes": 128,
+   "popularity": 1.7
   },
   "movie:262604": {
    "services": {
@@ -1143,7 +1404,10 @@
    },
    "title": "Affäre Nachtfrost",
    "year": "1989",
-   "poster": "/7dTqC0ALp92ChEci9yJx6W8b2Sy.jpg"
+   "poster": "/7dTqC0ALp92ChEci9yJx6W8b2Sy.jpg",
+   "rating": 7,
+   "votes": 1,
+   "popularity": 0.5
   },
   "movie:273481": {
    "services": {
@@ -1156,7 +1420,10 @@
    },
    "title": "Sicario",
    "year": "2015",
-   "poster": "/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg"
+   "poster": "/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
+   "rating": 7.4,
+   "votes": 10154,
+   "popularity": 14.7
   },
   "movie:278990": {
    "services": {
@@ -1169,7 +1436,10 @@
    },
    "title": "Seve",
    "year": "2014",
-   "poster": "/8sf6aMGE2CYTo4KLWN8bkaHNb2W.jpg"
+   "poster": "/8sf6aMGE2CYTo4KLWN8bkaHNb2W.jpg",
+   "rating": 6.7,
+   "votes": 15,
+   "popularity": 0.4
   },
   "movie:28605": {
    "services": {
@@ -1182,7 +1452,10 @@
    },
    "title": "Ghoulies II",
    "year": "1987",
-   "poster": "/1UlogpztvssNEjdIfs1MUiD0xM0.jpg"
+   "poster": "/1UlogpztvssNEjdIfs1MUiD0xM0.jpg",
+   "rating": 5.5,
+   "votes": 169,
+   "popularity": 1.4
   },
   "movie:287426": {
    "services": {
@@ -1195,7 +1468,10 @@
    },
    "title": "Shelter",
    "year": "2014",
-   "poster": "/1EtMTtKDLp2MGhddZuLgeGZVbRk.jpg"
+   "poster": "/1EtMTtKDLp2MGhddZuLgeGZVbRk.jpg",
+   "rating": 5.8,
+   "votes": 118,
+   "popularity": 1.7
   },
   "movie:29235": {
    "services": {
@@ -1208,7 +1484,10 @@
    },
    "title": "The Premature Burial",
    "year": "1962",
-   "poster": "/lHy5kqRrLPKnO61HG2xehGW9oLX.jpg"
+   "poster": "/lHy5kqRrLPKnO61HG2xehGW9oLX.jpg",
+   "rating": 6.3,
+   "votes": 152,
+   "popularity": 1.8
   },
   "movie:29426": {
    "services": {
@@ -1221,7 +1500,10 @@
    },
    "title": "Survival of the Dead",
    "year": "2010",
-   "poster": "/2BmqSRt10J2mpJmCgZbo5YYkQLj.jpg"
+   "poster": "/2BmqSRt10J2mpJmCgZbo5YYkQLj.jpg",
+   "rating": 4.9,
+   "votes": 533,
+   "popularity": 2.4
   },
   "movie:295254": {
    "services": {
@@ -1234,7 +1516,10 @@
    },
    "title": "11:23 - 09:59 (About Fear)",
    "year": "2014",
-   "poster": "/eZc7RxFwe8F2OBqr6lCufPjlJlJ.jpg"
+   "poster": "/eZc7RxFwe8F2OBqr6lCufPjlJlJ.jpg",
+   "rating": 3.7,
+   "votes": 19,
+   "popularity": 0.6
   },
   "movie:296367": {
    "services": {
@@ -1247,7 +1532,10 @@
    },
    "title": "Morning Star",
    "year": "2014",
-   "poster": "/2lm2kaUZaUz1TyghT0oydoc4bJZ.jpg"
+   "poster": "/2lm2kaUZaUz1TyghT0oydoc4bJZ.jpg",
+   "rating": 3.4,
+   "votes": 19,
+   "popularity": 0.6
   },
   "movie:31581": {
    "services": {
@@ -1260,7 +1548,10 @@
    },
    "title": "Bloody Mama",
    "year": "1970",
-   "poster": "/nC3hrqu28L6eEC88MIN4hccARod.jpg"
+   "poster": "/nC3hrqu28L6eEC88MIN4hccARod.jpg",
+   "rating": 5.6,
+   "votes": 113,
+   "popularity": 1.6
   },
   "movie:316322": {
    "services": {
@@ -1273,7 +1564,10 @@
    },
    "title": "Barbie in Princess Power",
    "year": "2015",
-   "poster": "/nCviAdChxibrKRZfvG7MZ2wsqdR.jpg"
+   "poster": "/nCviAdChxibrKRZfvG7MZ2wsqdR.jpg",
+   "rating": 6.2,
+   "votes": 232,
+   "popularity": 2.1
   },
   "movie:318917": {
    "services": {
@@ -1286,7 +1580,10 @@
    },
    "title": "Look Who's Back",
    "year": "2015",
-   "poster": "/1CxZWytSiCzZiZA5k0AiLUFtQNA.jpg"
+   "poster": "/1CxZWytSiCzZiZA5k0AiLUFtQNA.jpg",
+   "rating": 6.8,
+   "votes": 2003,
+   "popularity": 3.6
   },
   "movie:32083": {
    "services": {
@@ -1299,7 +1596,10 @@
    },
    "title": "Married to It",
    "year": "1991",
-   "poster": "/fSRbQbEU5eeRsMeUG4pQWaXze98.jpg"
+   "poster": "/fSRbQbEU5eeRsMeUG4pQWaXze98.jpg",
+   "rating": 6,
+   "votes": 29,
+   "popularity": 1.2
   },
   "movie:321221": {
    "services": {
@@ -1312,7 +1612,10 @@
    },
    "title": "Alice Cares",
    "year": "2015",
-   "poster": "/tzycncOSwdzy0sDcfl1TSP2m4cn.jpg"
+   "poster": "/tzycncOSwdzy0sDcfl1TSP2m4cn.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 0.1
   },
   "movie:324538": {
    "services": {
@@ -1325,7 +1628,10 @@
    },
    "title": "Damascus Cover",
    "year": "2017",
-   "poster": "/fstGX2lMtdPvDbrfg58MqB7kNzP.jpg"
+   "poster": "/fstGX2lMtdPvDbrfg58MqB7kNzP.jpg",
+   "rating": 5.4,
+   "votes": 81,
+   "popularity": 1.2
   },
   "movie:325133": {
    "services": {
@@ -1338,7 +1644,10 @@
    },
    "title": "Neighbors 2: Sorority Rising",
    "year": "2016",
-   "poster": "/eyjcLLwxuRXACbglIbwWwaXK9DN.jpg"
+   "poster": "/eyjcLLwxuRXACbglIbwWwaXK9DN.jpg",
+   "rating": 5.8,
+   "votes": 4755,
+   "popularity": 5.1
   },
   "movie:32812": {
    "services": {
@@ -1351,7 +1660,10 @@
    },
    "title": "Doing Hard Time",
    "year": "2004",
-   "poster": "/dfTCHXJnBVrNaHWRawS42MJ0ZFD.jpg"
+   "poster": "/dfTCHXJnBVrNaHWRawS42MJ0ZFD.jpg",
+   "rating": 5,
+   "votes": 62,
+   "popularity": 2.1
   },
   "movie:331986": {
    "services": {
@@ -1364,7 +1676,10 @@
    },
    "title": "The Public",
    "year": "2019",
-   "poster": "/2WVIjVrGvV6yNQNhKUuZhWveHTa.jpg"
+   "poster": "/2WVIjVrGvV6yNQNhKUuZhWveHTa.jpg",
+   "rating": 6.5,
+   "votes": 91,
+   "popularity": 1.6
   },
   "movie:338789": {
    "services": {
@@ -1377,7 +1692,10 @@
    },
    "title": "Chop Shop - Die Autodiebe",
    "year": "2014",
-   "poster": "/UZtlr9TmcF5BcI23dfQ1UQL2EK.jpg"
+   "poster": "/UZtlr9TmcF5BcI23dfQ1UQL2EK.jpg",
+   "rating": 5,
+   "votes": 14,
+   "popularity": 0.7
   },
   "movie:339397": {
    "services": {
@@ -1390,7 +1708,10 @@
    },
    "title": "Café Society",
    "year": "2016",
-   "poster": "/q9fohCRpQ7m8OTyi82fxa3B86te.jpg"
+   "poster": "/q9fohCRpQ7m8OTyi82fxa3B86te.jpg",
+   "rating": 6.4,
+   "votes": 2888,
+   "popularity": 3
   },
   "movie:339530": {
    "services": {
@@ -1403,7 +1724,10 @@
    },
    "title": "Tremors 5: Bloodlines",
    "year": "2015",
-   "poster": "/xGoCQeYGW63Is0iaAxVEcpCFNwY.jpg"
+   "poster": "/xGoCQeYGW63Is0iaAxVEcpCFNwY.jpg",
+   "rating": 5.6,
+   "votes": 493,
+   "popularity": 2.4
   },
   "movie:339751": {
    "services": {
@@ -1416,7 +1740,10 @@
    },
    "title": "Hitchcock/Truffaut",
    "year": "2015",
-   "poster": "/hzNasVeTKenNnS8eS4EOtQA5TVY.jpg"
+   "poster": "/hzNasVeTKenNnS8eS4EOtQA5TVY.jpg",
+   "rating": 7.2,
+   "votes": 261,
+   "popularity": 1.5
   },
   "movie:341244": {
    "services": {
@@ -1429,7 +1756,10 @@
    },
    "title": "The Movie of My Life",
    "year": "2017",
-   "poster": "/7ESfxMWXQpYCHgDJWnCH9ywMbQu.jpg"
+   "poster": "/7ESfxMWXQpYCHgDJWnCH9ywMbQu.jpg",
+   "rating": 7.3,
+   "votes": 124,
+   "popularity": 1.4
   },
   "movie:345680": {
    "services": {
@@ -1442,7 +1772,10 @@
    },
    "title": "Sleepwalker",
    "year": "2017",
-   "poster": "/qvLsMp60r6aiY01cxwM2XZz1AHq.jpg"
+   "poster": "/qvLsMp60r6aiY01cxwM2XZz1AHq.jpg",
+   "rating": 4.7,
+   "votes": 73,
+   "popularity": 1.2
   },
   "movie:347375": {
    "services": {
@@ -1455,7 +1788,10 @@
    },
    "title": "Mile 22",
    "year": "2018",
-   "poster": "/2L8ehd95eSW9x7KINYtZmRkAlrZ.jpg"
+   "poster": "/2L8ehd95eSW9x7KINYtZmRkAlrZ.jpg",
+   "rating": 6.3,
+   "votes": 2578,
+   "popularity": 5.1
   },
   "movie:348677": {
    "services": {
@@ -1468,7 +1804,10 @@
    },
    "title": "The Model",
    "year": "2016",
-   "poster": "/8kxdItrqseNI0jVana5Qi960kiI.jpg"
+   "poster": "/8kxdItrqseNI0jVana5Qi960kiI.jpg",
+   "rating": 5.8,
+   "votes": 127,
+   "popularity": 1.4
   },
   "movie:35200": {
    "services": {
@@ -1481,7 +1820,10 @@
    },
    "title": "The Return of a Man Called Horse",
    "year": "1976",
-   "poster": "/rY1APSm1zlu0nX9VeIe10J67SRA.jpg"
+   "poster": "/rY1APSm1zlu0nX9VeIe10J67SRA.jpg",
+   "rating": 5.7,
+   "votes": 62,
+   "popularity": 2.2
   },
   "movie:35711": {
    "services": {
@@ -1494,7 +1836,10 @@
    },
    "title": "Cooley High",
    "year": "1975",
-   "poster": "/pObzSME61i5IszazNQm3cqLMAGZ.jpg"
+   "poster": "/pObzSME61i5IszazNQm3cqLMAGZ.jpg",
+   "rating": 7,
+   "votes": 78,
+   "popularity": 1.4
   },
   "movie:3587": {
    "services": {
@@ -1507,7 +1852,10 @@
    },
    "title": "Bogus",
    "year": "1996",
-   "poster": "/unp3wg7uzIV3HikMexGQJpO0OHc.jpg"
+   "poster": "/unp3wg7uzIV3HikMexGQJpO0OHc.jpg",
+   "rating": 5.8,
+   "votes": 253,
+   "popularity": 2.4
   },
   "movie:363862": {
    "services": {
@@ -1520,7 +1868,10 @@
    },
    "title": "Apollo Astronauts: Training NASA's Moon Men",
    "year": "2015",
-   "poster": "/zZcY2M7sAs2rEImPd70dWuoFrJc.jpg"
+   "poster": "/zZcY2M7sAs2rEImPd70dWuoFrJc.jpg",
+   "rating": 7.8,
+   "votes": 7,
+   "popularity": 0.3
   },
   "movie:364220": {
    "services": {
@@ -1533,7 +1884,10 @@
    },
    "title": "The Keeping Hours",
    "year": "2017",
-   "poster": "/34IyXcl44VG9VVEps0rBgNo9jQb.jpg"
+   "poster": "/34IyXcl44VG9VVEps0rBgNo9jQb.jpg",
+   "rating": 7,
+   "votes": 178,
+   "popularity": 2
   },
   "movie:36670": {
    "services": {
@@ -1546,7 +1900,10 @@
    },
    "title": "Never Say Never Again",
    "year": "1983",
-   "poster": "/zhoAL4o1STGgLbLxJ9r1ijfyHC9.jpg"
+   "poster": "/zhoAL4o1STGgLbLxJ9r1ijfyHC9.jpg",
+   "rating": 6.1,
+   "votes": 1729,
+   "popularity": 10
   },
   "movie:371464": {
    "services": {
@@ -1559,7 +1916,10 @@
    },
    "title": "Wild",
    "year": "2016",
-   "poster": "/l6k6lwelksvyNhikBaXFGNTX8y5.jpg"
+   "poster": "/l6k6lwelksvyNhikBaXFGNTX8y5.jpg",
+   "rating": 6.1,
+   "votes": 61,
+   "popularity": 1.1
   },
   "movie:376660": {
    "services": {
@@ -1572,7 +1932,10 @@
    },
    "title": "The Edge of Seventeen",
    "year": "2016",
-   "poster": "/15FykQKiM0aYpC1MuybR43xl8eF.jpg"
+   "poster": "/15FykQKiM0aYpC1MuybR43xl8eF.jpg",
+   "rating": 7.1,
+   "votes": 4378,
+   "popularity": 5.2
   },
   "movie:37970": {
    "services": {
@@ -1585,7 +1948,10 @@
    },
    "title": "Hide",
    "year": "2008",
-   "poster": "/iKizezJWWm3Kf6DS1pknWTRlkDd.jpg"
+   "poster": "/iKizezJWWm3Kf6DS1pknWTRlkDd.jpg",
+   "rating": 5.2,
+   "votes": 29,
+   "popularity": 0.8
   },
   "movie:38317": {
    "services": {
@@ -1598,7 +1964,10 @@
    },
    "title": "Zookeeper",
    "year": "2011",
-   "poster": "/y3b4AYw8dr4hIKTfEAjxUxx0z8G.jpg"
+   "poster": "/y3b4AYw8dr4hIKTfEAjxUxx0z8G.jpg",
+   "rating": 5.5,
+   "votes": 1846,
+   "popularity": 5.7
   },
   "movie:400535": {
    "services": {
@@ -1611,7 +1980,10 @@
    },
    "title": "Sicario: Day of the Soldado",
    "year": "2018",
-   "poster": "/OdD7A0LgLXPjqzmfcEl9sTYVPo.jpg"
+   "poster": "/OdD7A0LgLXPjqzmfcEl9sTYVPo.jpg",
+   "rating": 7,
+   "votes": 4309,
+   "popularity": 8
   },
   "movie:406107": {
    "services": {
@@ -1624,7 +1996,10 @@
    },
    "title": "Dead Awake",
    "year": "2016",
-   "poster": "/2962UpmXU2flDWCQj9ImeHfWXRG.jpg"
+   "poster": "/2962UpmXU2flDWCQj9ImeHfWXRG.jpg",
+   "rating": 5.2,
+   "votes": 165,
+   "popularity": 1.3
   },
   "movie:42109": {
    "services": {
@@ -1637,7 +2012,10 @@
    },
    "title": "Gabriela",
    "year": "1983",
-   "poster": "/ho99cPnYeKj1RepZxB4XWYzTyfY.jpg"
+   "poster": "/ho99cPnYeKj1RepZxB4XWYzTyfY.jpg",
+   "rating": 5.9,
+   "votes": 46,
+   "popularity": 1.8
   },
   "movie:427641": {
    "services": {
@@ -1650,7 +2028,10 @@
    },
    "title": "Rampage",
    "year": "2018",
-   "poster": "/MGADip4thVSErP34FAAfzFBTZ5.jpg"
+   "poster": "/MGADip4thVSErP34FAAfzFBTZ5.jpg",
+   "rating": 6.5,
+   "votes": 7838,
+   "popularity": 10.8
   },
   "movie:433941": {
    "services": {
@@ -1663,7 +2044,10 @@
    },
    "title": "Dave Made a Maze",
    "year": "2017",
-   "poster": "/f2sMi0iBt44E0M5jmSCaOAnGVZp.jpg"
+   "poster": "/f2sMi0iBt44E0M5jmSCaOAnGVZp.jpg",
+   "rating": 6.4,
+   "votes": 291,
+   "popularity": 2.3
   },
   "movie:436398": {
    "services": {
@@ -1676,7 +2060,10 @@
    },
    "title": "Dead Over Heels: An Aurora Teagarden Mystery",
    "year": "2017",
-   "poster": "/p6TUrrWS9R2pNGRw7NMw2cyLqkv.jpg"
+   "poster": "/p6TUrrWS9R2pNGRw7NMw2cyLqkv.jpg",
+   "rating": 7,
+   "votes": 105,
+   "popularity": 2
   },
   "movie:440267": {
    "services": {
@@ -1689,7 +2076,10 @@
    },
    "title": "If I Think of Germany at Night",
    "year": "2017",
-   "poster": "/rc1WOcMNQVpoYAbWSEgxs6OoIeF.jpg"
+   "poster": "/rc1WOcMNQVpoYAbWSEgxs6OoIeF.jpg",
+   "rating": 5.3,
+   "votes": 9,
+   "popularity": 0.7
   },
   "movie:44381": {
    "services": {
@@ -1702,7 +2092,10 @@
    },
    "title": "Napoleon",
    "year": "1995",
-   "poster": "/c3wcjhGgC9usb8MhrKNeVjIr1Lz.jpg"
+   "poster": "/c3wcjhGgC9usb8MhrKNeVjIr1Lz.jpg",
+   "rating": 6.4,
+   "votes": 99,
+   "popularity": 1.7
   },
   "movie:452551": {
    "services": {
@@ -1715,7 +2108,10 @@
    },
    "title": "The Adventurers",
    "year": "2017",
-   "poster": "/5Vml5t3V1mnRAPyduPFUc8ew8HN.jpg"
+   "poster": "/5Vml5t3V1mnRAPyduPFUc8ew8HN.jpg",
+   "rating": 5.9,
+   "votes": 196,
+   "popularity": 1.9
   },
   "movie:454626": {
    "services": {
@@ -1728,7 +2124,10 @@
    },
    "title": "Sonic the Hedgehog",
    "year": "2020",
-   "poster": "/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg"
+   "poster": "/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg",
+   "rating": 7.3,
+   "votes": 10693,
+   "popularity": 11.3
   },
   "movie:483094": {
    "services": {
@@ -1741,7 +2140,10 @@
    },
    "title": "Resistance Is Life",
    "year": "2017",
-   "poster": "/4341Djx0LNHOuRdSDIMjOmeOiDH.jpg"
+   "poster": "/4341Djx0LNHOuRdSDIMjOmeOiDH.jpg",
+   "rating": 6,
+   "votes": 11,
+   "popularity": 0.1
   },
   "movie:490445": {
    "services": {
@@ -1754,7 +2156,10 @@
    },
    "title": "Dumped",
    "year": "2018",
-   "poster": "/aN5kxWVoYsWemJLm7VroXsOFXQM.jpg"
+   "poster": "/aN5kxWVoYsWemJLm7VroXsOFXQM.jpg",
+   "rating": 6,
+   "votes": 385,
+   "popularity": 1
   },
   "movie:51052": {
    "services": {
@@ -1767,7 +2172,10 @@
    },
    "title": "Arthur Christmas",
    "year": "2011",
-   "poster": "/brELZkSbkLrcCXJ0xt5hQUMXhut.jpg"
+   "poster": "/brELZkSbkLrcCXJ0xt5hQUMXhut.jpg",
+   "rating": 6.8,
+   "votes": 1715,
+   "popularity": 8.4
   },
   "movie:523371": {
    "services": {
@@ -1780,7 +2188,10 @@
    },
    "title": "Patients of a Saint",
    "year": "2020",
-   "poster": "/eTCzAp24aaMCB3MxhIBSGFYCdU4.jpg"
+   "poster": "/eTCzAp24aaMCB3MxhIBSGFYCdU4.jpg",
+   "rating": 6.3,
+   "votes": 132,
+   "popularity": 1.7
   },
   "movie:528187": {
    "services": {
@@ -1793,7 +2204,10 @@
    },
    "title": "Bearkittens",
    "year": "2018",
-   "poster": "/8RcvogEyCPQgMv9Z5VOafgg1yLR.jpg"
+   "poster": "/8RcvogEyCPQgMv9Z5VOafgg1yLR.jpg",
+   "rating": 5,
+   "votes": 6,
+   "popularity": 0.5
   },
   "movie:528807": {
    "services": {
@@ -1806,7 +2220,10 @@
    },
    "title": "The Pretend One",
    "year": "2019",
-   "poster": "/gYg8HB6qAVfjJAiaMp9Rv8oAoGA.jpg"
+   "poster": "/gYg8HB6qAVfjJAiaMp9Rv8oAoGA.jpg",
+   "rating": 4.5,
+   "votes": 2,
+   "popularity": 0.6
   },
   "movie:52916": {
    "services": {
@@ -1819,7 +2236,10 @@
    },
    "title": "Sabata",
    "year": "1969",
-   "poster": "/pbM3vxFTYIpz6BZg4OP5S9f5mKo.jpg"
+   "poster": "/pbM3vxFTYIpz6BZg4OP5S9f5mKo.jpg",
+   "rating": 6.4,
+   "votes": 133,
+   "popularity": 1.9
   },
   "movie:532671": {
    "services": {
@@ -1832,7 +2252,10 @@
    },
    "title": "The Prodigy",
    "year": "2019",
-   "poster": "/yyejodyk3lWncVjVhhrEkPctY9o.jpg"
+   "poster": "/yyejodyk3lWncVjVhhrEkPctY9o.jpg",
+   "rating": 6.2,
+   "votes": 1130,
+   "popularity": 3.9
   },
   "movie:558449": {
    "services": {
@@ -1845,7 +2268,10 @@
    },
    "title": "Gladiator II",
    "year": "2024",
-   "poster": "/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg"
+   "poster": "/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg",
+   "rating": 6.6,
+   "votes": 4928,
+   "popularity": 20.6
   },
   "movie:568158": {
    "services": {
@@ -1858,7 +2284,10 @@
    },
    "title": "Black Ghost",
    "year": "2018",
-   "poster": "/3UAJidWenKgKXSnGHT7QmKsdrrT.jpg"
+   "poster": "/3UAJidWenKgKXSnGHT7QmKsdrrT.jpg",
+   "rating": 4,
+   "votes": 2,
+   "popularity": 0.3
   },
   "movie:569109": {
    "services": {
@@ -1871,7 +2300,10 @@
    },
    "title": "Pathinettam Padi",
    "year": "2019",
-   "poster": "/g1nM5OseZbexzd8VJIiuOxEARHg.jpg"
+   "poster": "/g1nM5OseZbexzd8VJIiuOxEARHg.jpg",
+   "rating": 5.3,
+   "votes": 27,
+   "popularity": 1.1
   },
   "movie:58363": {
    "services": {
@@ -1884,7 +2316,10 @@
    },
    "title": "Hot War",
    "year": "1998",
-   "poster": "/vYPvxB22pehLDwMtDPdzyBaKT0T.jpg"
+   "poster": "/vYPvxB22pehLDwMtDPdzyBaKT0T.jpg",
+   "rating": 5.8,
+   "votes": 10,
+   "popularity": 1.3
   },
   "movie:606870": {
    "services": {
@@ -1897,7 +2332,10 @@
    },
    "title": "The Survivor",
    "year": "2022",
-   "poster": "/oZWJ20tGWZ5xO9CrTCVavmDRy7J.jpg"
+   "poster": "/oZWJ20tGWZ5xO9CrTCVavmDRy7J.jpg",
+   "rating": 6.8,
+   "votes": 216,
+   "popularity": 2.6
   },
   "movie:64239": {
    "services": {
@@ -1910,7 +2348,10 @@
    },
    "title": "Kamikaze",
    "year": "1986",
-   "poster": "/dFlp634hsv9eCOItzhNdhh4QurQ.jpg"
+   "poster": "/dFlp634hsv9eCOItzhNdhh4QurQ.jpg",
+   "rating": 6.3,
+   "votes": 27,
+   "popularity": 1.2
   },
   "movie:646": {
    "services": {
@@ -1923,7 +2364,10 @@
    },
    "title": "Dr. No",
    "year": "1962",
-   "poster": "/9zCOLJmLNst0sCPZlkW1IRoH65E.jpg"
+   "poster": "/9zCOLJmLNst0sCPZlkW1IRoH65E.jpg",
+   "rating": 7,
+   "votes": 4280,
+   "popularity": 15.1
   },
   "movie:654": {
    "services": {
@@ -1936,7 +2380,10 @@
    },
    "title": "On the Waterfront",
    "year": "1954",
-   "poster": "/d4S8LpbCyFJsh1tGgwGQSJdGzKm.jpg"
+   "poster": "/d4S8LpbCyFJsh1tGgwGQSJdGzKm.jpg",
+   "rating": 7.8,
+   "votes": 1894,
+   "popularity": 6.9
   },
   "movie:667": {
    "services": {
@@ -1949,7 +2396,10 @@
    },
    "title": "You Only Live Twice",
    "year": "1967",
-   "poster": "/fdRbvRcEXcf2rC4ghLFZzCWPSmB.jpg"
+   "poster": "/fdRbvRcEXcf2rC4ghLFZzCWPSmB.jpg",
+   "rating": 6.6,
+   "votes": 2641,
+   "popularity": 9.4
   },
   "movie:670266": {
    "services": {
@@ -1962,7 +2412,10 @@
    },
    "title": "Tremors: Shrieker Island",
    "year": "2020",
-   "poster": "/46qwaON7l11M407rqh8lD4vXcAR.jpg"
+   "poster": "/46qwaON7l11M407rqh8lD4vXcAR.jpg",
+   "rating": 6,
+   "votes": 283,
+   "popularity": 3.5
   },
   "movie:681": {
    "services": {
@@ -1975,7 +2428,10 @@
    },
    "title": "Diamonds Are Forever",
    "year": "1971",
-   "poster": "/ooDT0eKrWCxJCsn9JehPkD0QYNj.jpg"
+   "poster": "/ooDT0eKrWCxJCsn9JehPkD0QYNj.jpg",
+   "rating": 6.4,
+   "votes": 2509,
+   "popularity": 8
   },
   "movie:682507": {
    "services": {
@@ -1988,7 +2444,10 @@
    },
    "title": "Where the Crawdads Sing",
    "year": "2022",
-   "poster": "/n1el846gLDXfhOvrRCsyvaAOQWv.jpg"
+   "poster": "/n1el846gLDXfhOvrRCsyvaAOQWv.jpg",
+   "rating": 7.5,
+   "votes": 2460,
+   "popularity": 9.1
   },
   "movie:68724": {
    "services": {
@@ -2001,7 +2460,10 @@
    },
    "title": "Elysium",
    "year": "2013",
-   "poster": "/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg"
+   "poster": "/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg",
+   "rating": 6.5,
+   "votes": 9992,
+   "popularity": 8.6
   },
   "movie:70199": {
    "services": {
@@ -2014,7 +2476,10 @@
    },
    "title": "Dead of Winter",
    "year": "1987",
-   "poster": "/t98G6rq7UpGGiFdURecUDCiBqaT.jpg"
+   "poster": "/t98G6rq7UpGGiFdURecUDCiBqaT.jpg",
+   "rating": 6,
+   "votes": 132,
+   "popularity": 1.4
   },
   "movie:718930": {
    "services": {
@@ -2027,7 +2492,10 @@
    },
    "title": "Bullet Train",
    "year": "2022",
-   "poster": "/j8szC8OgrejDQjjMKSVXyaAjw3V.jpg"
+   "poster": "/j8szC8OgrejDQjjMKSVXyaAjw3V.jpg",
+   "rating": 7.4,
+   "votes": 8202,
+   "popularity": 16.8
   },
   "movie:72872": {
    "services": {
@@ -2040,7 +2508,10 @@
    },
    "title": "Forever Hardcore: The Documentary",
    "year": "2005",
-   "poster": "/ne40QrxMbfiUNrvw8UvVy42EH8Z.jpg"
+   "poster": "/ne40QrxMbfiUNrvw8UvVy42EH8Z.jpg",
+   "rating": 5.5,
+   "votes": 10,
+   "popularity": 0.5
   },
   "movie:750253": {
    "services": {
@@ -2053,7 +2524,10 @@
    },
    "title": "My Son",
    "year": "2021",
-   "poster": "/jrnCkZnktMTNYOEN5uo63nKKKHN.jpg"
+   "poster": "/jrnCkZnktMTNYOEN5uo63nKKKHN.jpg",
+   "rating": 6.1,
+   "votes": 543,
+   "popularity": 2.3
   },
   "movie:760195": {
    "services": {
@@ -2066,7 +2540,10 @@
    },
    "title": "Separation",
    "year": "2021",
-   "poster": "/jNJ8vKNKT75EW4cvpiWCMvg5TFS.jpg"
+   "poster": "/jNJ8vKNKT75EW4cvpiWCMvg5TFS.jpg",
+   "rating": 5.6,
+   "votes": 347,
+   "popularity": 2
   },
   "movie:762899": {
    "services": {
@@ -2079,7 +2556,10 @@
    },
    "title": "The Restless Garden",
    "year": "1993",
-   "poster": "/m9D3P7HoMHo3gCvwCb9tgt2O9hp.jpg"
+   "poster": "/m9D3P7HoMHo3gCvwCb9tgt2O9hp.jpg",
+   "rating": 4.7,
+   "votes": 3,
+   "popularity": 0.4
   },
   "movie:776654": {
    "services": {
@@ -2092,7 +2572,10 @@
    },
    "title": "Bergen",
    "year": "2022",
-   "poster": "/mxGDZUBAP5bsEONiiYvMhc4GJS5.jpg"
+   "poster": "/mxGDZUBAP5bsEONiiYvMhc4GJS5.jpg",
+   "rating": 6,
+   "votes": 48,
+   "popularity": 0.8
   },
   "movie:784344": {
    "services": {
@@ -2105,7 +2588,10 @@
    },
    "title": "Meet Me in the Woods",
    "year": "2018",
-   "poster": "/cVIcw2tH3XhcjjdmOu0HnllvLjO.jpg"
+   "poster": "/cVIcw2tH3XhcjjdmOu0HnllvLjO.jpg",
+   "rating": 9,
+   "votes": 1,
+   "popularity": 0.4
   },
   "movie:826": {
    "services": {
@@ -2118,7 +2604,10 @@
    },
    "title": "The Bridge on the River Kwai",
    "year": "1957",
-   "poster": "/7paXMt2e3Tr5dLmEZOGgFEn2Vo7.jpg"
+   "poster": "/7paXMt2e3Tr5dLmEZOGgFEn2Vo7.jpg",
+   "rating": 7.8,
+   "votes": 2535,
+   "popularity": 8.8
   },
   "movie:827449": {
    "services": {
@@ -2131,7 +2620,10 @@
    },
    "title": "America's arctic – A Refuge Imperiled",
    "year": "2020",
-   "poster": "/txsajx5YZt1QjWr35tsy8SZdisw.jpg"
+   "poster": "/txsajx5YZt1QjWr35tsy8SZdisw.jpg",
+   "rating": 7,
+   "votes": 1,
+   "popularity": 0.3
   },
   "movie:860810": {
    "services": {
@@ -2144,7 +2636,10 @@
    },
    "title": "The Land",
    "year": "2021",
-   "poster": "/qgmkHhik5AX4HOrIN7EnhJLGEMy.jpg"
+   "poster": "/qgmkHhik5AX4HOrIN7EnhJLGEMy.jpg",
+   "rating": 5.2,
+   "votes": 20,
+   "popularity": 1.1
   },
   "movie:881415": {
    "services": {
@@ -2157,7 +2652,10 @@
    },
    "title": "Love Me",
    "year": "2025",
-   "poster": "/uX8Z3qWJ5OjV1uP7yT6yRlw9UL9.jpg"
+   "poster": "/uX8Z3qWJ5OjV1uP7yT6yRlw9UL9.jpg",
+   "rating": 6,
+   "votes": 86,
+   "popularity": 1.7
   },
   "movie:927": {
    "services": {
@@ -2170,7 +2668,10 @@
    },
    "title": "Gremlins",
    "year": "1984",
-   "poster": "/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg"
+   "poster": "/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+   "rating": 7.1,
+   "votes": 7290,
+   "popularity": 12.5
   },
   "movie:937393": {
    "services": {
@@ -2183,7 +2684,10 @@
    },
    "title": "Bloat",
    "year": "2025",
-   "poster": "/xZVoA1FuQjovjZSqMT3HqXWzUfG.jpg"
+   "poster": "/xZVoA1FuQjovjZSqMT3HqXWzUfG.jpg",
+   "rating": 5.1,
+   "votes": 52,
+   "popularity": 1.3
   },
   "movie:937753": {
    "services": {
@@ -2196,7 +2700,10 @@
    },
    "title": "Love Destiny: The Movie",
    "year": "2022",
-   "poster": "/281qQxPxuzzWmKBSJ8rr8lTz07i.jpg"
+   "poster": "/281qQxPxuzzWmKBSJ8rr8lTz07i.jpg",
+   "rating": 7.1,
+   "votes": 18,
+   "popularity": 1.5
   },
   "movie:95519": {
    "services": {
@@ -2209,7 +2716,10 @@
    },
    "title": "Native",
    "year": "2011",
-   "poster": "/tMyWDITBJ20Lubm8fDLc2H0tpnc.jpg"
+   "poster": "/tMyWDITBJ20Lubm8fDLc2H0tpnc.jpg",
+   "rating": 10,
+   "votes": 1,
+   "popularity": 0.2
   },
   "movie:9667": {
    "services": {
@@ -2222,7 +2732,10 @@
    },
    "title": "The Jacket",
    "year": "2005",
-   "poster": "/bt89UfRhjAvJDAO9CWJnRFXAN3p.jpg"
+   "poster": "/bt89UfRhjAvJDAO9CWJnRFXAN3p.jpg",
+   "rating": 6.9,
+   "votes": 1822,
+   "popularity": 4.4
   },
   "movie:969681": {
    "services": {
@@ -2235,7 +2748,10 @@
    },
    "title": "Spider-Man: Brand New Day",
    "year": "2026",
-   "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+   "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+   "rating": 8.5,
+   "votes": 7141,
+   "popularity": 295.9
   },
   "movie:9767": {
    "services": {
@@ -2248,7 +2764,10 @@
    },
    "title": "The Break-Up",
    "year": "2006",
-   "poster": "/ghCLIPRZNAndBoIZJ8f7lN5Mlly.jpg"
+   "poster": "/ghCLIPRZNAndBoIZJ8f7lN5Mlly.jpg",
+   "rating": 5.9,
+   "votes": 2947,
+   "popularity": 5.1
   },
   "movie:978998": {
    "services": {
@@ -2261,7 +2780,10 @@
    },
    "title": "Lucy Goes Gangsta",
    "year": "2022",
-   "poster": "/ySKXEnc5jn1Jz3bjtnnq61ytiK0.jpg"
+   "poster": "/ySKXEnc5jn1Jz3bjtnnq61ytiK0.jpg",
+   "rating": 5.7,
+   "votes": 7,
+   "popularity": 0.7
   },
   "movie:99620": {
    "services": {
@@ -2274,7 +2796,10 @@
    },
    "title": "The Vicious Circle",
    "year": "1957",
-   "poster": "/8qoLbhMyyl6Rew3XBN9Vll5bala.jpg"
+   "poster": "/8qoLbhMyyl6Rew3XBN9Vll5bala.jpg",
+   "rating": 6.5,
+   "votes": 21,
+   "popularity": 1
   },
   "movie:999324": {
    "services": {
@@ -2287,7 +2812,10 @@
    },
    "title": "The Best of Netflix Is a Joke: The Festival",
    "year": "2022",
-   "poster": "/1SgaLTkwxLvLYQWXnz3sfRhC3AE.jpg"
+   "poster": "/1SgaLTkwxLvLYQWXnz3sfRhC3AE.jpg",
+   "rating": 2.5,
+   "votes": 4,
+   "popularity": 1.1
   },
   "tv:103254": {
    "services": {
@@ -2300,7 +2828,10 @@
    },
    "title": "Yashahime: Princess Half-Demon",
    "year": "2020",
-   "poster": "/78l5gFTXyLp9KE4uSWJgSRb9RGj.jpg"
+   "poster": "/78l5gFTXyLp9KE4uSWJgSRb9RGj.jpg",
+   "rating": 8.3,
+   "votes": 173,
+   "popularity": 33.3
   },
   "tv:104810": {
    "services": {
@@ -2313,7 +2844,10 @@
    },
    "title": "Die Silicon Valley-Revolution: Wie ein paar Freaks die Welt veränderten",
    "year": "2016",
-   "poster": "/iXFEbksgSkXBzaTcPB5K3aYrfz8.jpg"
+   "poster": "/iXFEbksgSkXBzaTcPB5K3aYrfz8.jpg",
+   "rating": 3,
+   "votes": 2,
+   "popularity": 0.6
   },
   "tv:222314": {
    "services": {
@@ -2326,7 +2860,10 @@
    },
    "title": "American Manhunt: The Boston Marathon Bombing",
    "year": "2023",
-   "poster": "/yagaaZpOgmX3cku7fgMCb4dyNeC.jpg"
+   "poster": "/yagaaZpOgmX3cku7fgMCb4dyNeC.jpg",
+   "rating": 7.5,
+   "votes": 75,
+   "popularity": 6.1
   },
   "tv:253811": {
    "services": {
@@ -2339,7 +2876,10 @@
    },
    "title": "Tougen Anki",
    "year": "2025",
-   "poster": "/vnasRNhwT5M3OvTAMzYn4i5fQcT.jpg"
+   "poster": "/vnasRNhwT5M3OvTAMzYn4i5fQcT.jpg",
+   "rating": 7.7,
+   "votes": 119,
+   "popularity": 26.8
   },
   "tv:259781": {
    "services": {
@@ -2352,7 +2892,10 @@
    },
    "title": "Secrets",
    "year": "2024",
-   "poster": "/1UDVjcVG1x0GYfqmTA0yoGx5Mqn.jpg"
+   "poster": "/1UDVjcVG1x0GYfqmTA0yoGx5Mqn.jpg",
+   "rating": 6,
+   "votes": 1,
+   "popularity": 3.3
   },
   "tv:276193": {
    "services": {
@@ -2365,7 +2908,10 @@
    },
    "title": "THE GOLDEN COMBI",
    "year": "2024",
-   "poster": "/3NQOYpmNKPdpkVW52jQ7JgMhi3q.jpg"
+   "poster": "/3NQOYpmNKPdpkVW52jQ7JgMhi3q.jpg",
+   "rating": 9,
+   "votes": 1,
+   "popularity": 0.9
   },
   "tv:300397": {
    "services": {
@@ -2378,7 +2924,10 @@
    },
    "title": "JUST MAKEUP",
    "year": "2025",
-   "poster": "/r7OUQhkuJolddrmSAh9tAir01ui.jpg"
+   "poster": "/r7OUQhkuJolddrmSAh9tAir01ui.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 1.7
   },
   "tv:302837": {
    "services": {
@@ -2391,7 +2940,10 @@
    },
    "title": "Toos: The Van der Valk Kidnapping",
    "year": "2026",
-   "poster": "/wVMnb4zWFeLGUJF7y6SqNbXSgV6.jpg"
+   "poster": "/wVMnb4zWFeLGUJF7y6SqNbXSgV6.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 14.5
   },
   "tv:303264": {
    "services": {
@@ -2404,7 +2956,10 @@
    },
    "title": "Amazing - Fabio de Luigi",
    "year": "2023",
-   "poster": "/6NEwhxvEk5bzRXXMCHS2qsuonA1.jpg"
+   "poster": "/6NEwhxvEk5bzRXXMCHS2qsuonA1.jpg",
+   "rating": 7,
+   "votes": 1,
+   "popularity": 0.6
   },
   "tv:304723": {
    "services": {
@@ -2417,7 +2972,10 @@
    },
    "title": "Super Race Freestyle",
    "year": "2025",
-   "poster": "/nCHAdlgcp90MXXGXzoVINQUZA7Z.jpg"
+   "poster": "/nCHAdlgcp90MXXGXzoVINQUZA7Z.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 1.6
   },
   "tv:30623": {
    "services": {
@@ -2430,7 +2988,10 @@
    },
    "title": "Crayon Shin-chan",
    "year": "1992",
-   "poster": "/zg19Paur3lVVSh8J4LJVO1wgBIg.jpg"
+   "poster": "/zg19Paur3lVVSh8J4LJVO1wgBIg.jpg",
+   "rating": 7.7,
+   "votes": 120,
+   "popularity": 66.4
   },
   "tv:313701": {
    "services": {
@@ -2443,7 +3004,10 @@
    },
    "title": "A Filipino Christmas",
    "year": "2026",
-   "poster": "/zYUsYASG6gLiSnddKEj2fNRS4R3.jpg"
+   "poster": "/zYUsYASG6gLiSnddKEj2fNRS4R3.jpg",
+   "rating": 0,
+   "votes": 0,
+   "popularity": 6.7
   },
   "tv:314784": {
    "services": {
@@ -2456,7 +3020,10 @@
    },
    "title": "Absolute Value of Romance",
    "year": "2026",
-   "poster": "/wY4rhPE90jJ4bp1JZOFY0MeRJQX.jpg"
+   "poster": "/wY4rhPE90jJ4bp1JZOFY0MeRJQX.jpg",
+   "rating": 8.8,
+   "votes": 51,
+   "popularity": 7
   },
   "tv:326247": {
    "services": {
@@ -2469,7 +3036,10 @@
    },
    "title": "Fool Night",
    "year": "2026",
-   "poster": "/7kHLQwQZKbQOZJGx1mIDYIKeBYv.jpg"
+   "poster": "/7kHLQwQZKbQOZJGx1mIDYIKeBYv.jpg",
+   "rating": 8.7,
+   "votes": 3,
+   "popularity": 34.7
   },
   "tv:33001": {
    "services": {
@@ -2482,7 +3052,10 @@
    },
    "title": "Haven",
    "year": "2010",
-   "poster": "/aceumwROgphFLSyOXFfijaoSZJE.jpg"
+   "poster": "/aceumwROgphFLSyOXFfijaoSZJE.jpg",
+   "rating": 7.5,
+   "votes": 528,
+   "popularity": 45.3
   },
   "tv:338930": {
    "services": {
@@ -2495,7 +3068,10 @@
    },
    "title": "Always on Call",
    "year": "2026",
-   "poster": "/oQUJId55qF6YZ3bhPZ12WP1c5m4.jpg"
+   "poster": "/oQUJId55qF6YZ3bhPZ12WP1c5m4.jpg",
+   "rating": 8.1,
+   "votes": 4,
+   "popularity": 17
   },
   "tv:35464": {
    "services": {
@@ -2508,7 +3084,10 @@
    },
    "title": "Strike Witches",
    "year": "2008",
-   "poster": "/8313VGYl6CWVButaAWIP4G9ViuR.jpg"
+   "poster": "/8313VGYl6CWVButaAWIP4G9ViuR.jpg",
+   "rating": 5.8,
+   "votes": 39,
+   "popularity": 15.5
   },
   "tv:35935": {
    "services": {
@@ -2521,7 +3100,10 @@
    },
    "title": "Berserk",
    "year": "1997",
-   "poster": "/xctRBSZzvoHDHz38ZZUGxRYetvG.jpg"
+   "poster": "/xctRBSZzvoHDHz38ZZUGxRYetvG.jpg",
+   "rating": 8.5,
+   "votes": 888,
+   "popularity": 24.6
   },
   "tv:59369": {
    "services": {
@@ -2534,7 +3116,10 @@
    },
    "title": "Spellbound",
    "year": "2023",
-   "poster": "/t7l0XbTTT8NUISOBfPsop4kHbVc.jpg"
+   "poster": "/t7l0XbTTT8NUISOBfPsop4kHbVc.jpg",
+   "rating": 8.1,
+   "votes": 7,
+   "popularity": 3.9
   },
   "tv:61873": {
    "services": {
@@ -2547,7 +3132,10 @@
    },
    "title": "Street Fighter: Assassin's Fist",
    "year": "2014",
-   "poster": "/1qrk8cVHgQZoq3Lo4BdqlWaHV8m.jpg"
+   "poster": "/1qrk8cVHgQZoq3Lo4BdqlWaHV8m.jpg",
+   "rating": 6.4,
+   "votes": 146,
+   "popularity": 3.9
   },
   "tv:67202": {
    "services": {
@@ -2560,7 +3148,10 @@
    },
    "title": "EastSiders",
    "year": "2012",
-   "poster": "/3rXnh7Tph8QI500BzB0QjwvBYvV.jpg"
+   "poster": "/3rXnh7Tph8QI500BzB0QjwvBYvV.jpg",
+   "rating": 6.3,
+   "votes": 38,
+   "popularity": 10.6
   },
   "tv:67716": {
    "services": {
@@ -2573,7 +3164,10 @@
    },
    "title": "National Treasure",
    "year": "2016",
-   "poster": "/hIlXvv5sn7TFOGRQOnPWJ2HxMZS.jpg"
+   "poster": "/hIlXvv5sn7TFOGRQOnPWJ2HxMZS.jpg",
+   "rating": 6.5,
+   "votes": 43,
+   "popularity": 4.1
   },
   "tv:69463": {
    "services": {
@@ -2586,7 +3180,10 @@
    },
    "title": "Cold Case: Door of Truth",
    "year": "2016",
-   "poster": "/9ecALrD5NqtIZyjO53H0mUXumZV.jpg"
+   "poster": "/9ecALrD5NqtIZyjO53H0mUXumZV.jpg",
+   "rating": 8.2,
+   "votes": 15,
+   "popularity": 16.2
   },
   "tv:77977": {
    "services": {
@@ -2599,7 +3196,10 @@
    },
    "title": "The Remix",
    "year": "2018",
-   "poster": "/dAHwENOQrRrN8pIJcuijbtRhcGK.jpg"
+   "poster": "/dAHwENOQrRrN8pIJcuijbtRhcGK.jpg",
+   "rating": 3,
+   "votes": 3,
+   "popularity": 0.8
   },
   "tv:79622": {
    "services": {
@@ -2612,7 +3212,10 @@
    },
    "title": "Hunters",
    "year": "2020",
-   "poster": "/mjsz10d1abJXZwT9b8CTgniRJh9.jpg"
+   "poster": "/mjsz10d1abJXZwT9b8CTgniRJh9.jpg",
+   "rating": 7.1,
+   "votes": 663,
+   "popularity": 19.6
   },
   "tv:81114": {
    "services": {
@@ -2625,7 +3228,10 @@
    },
    "title": "God Friended Me",
    "year": "2018",
-   "poster": "/u2LsYYVniqK95fKHid85x2kngRT.jpg"
+   "poster": "/u2LsYYVniqK95fKHid85x2kngRT.jpg",
+   "rating": 7.7,
+   "votes": 216,
+   "popularity": 16.3
   },
   "tv:83054": {
    "services": {
@@ -2638,7 +3244,10 @@
    },
    "title": "Karakuri Circus",
    "year": "2018",
-   "poster": "/pUhEiAZXI6OqlUnIbUjlANzY8V9.jpg"
+   "poster": "/pUhEiAZXI6OqlUnIbUjlANzY8V9.jpg",
+   "rating": 8.1,
+   "votes": 134,
+   "popularity": 13.8
   },
   "tv:83936": {
    "services": {
@@ -2651,7 +3260,10 @@
    },
    "title": "Das Boot",
    "year": "2018",
-   "poster": "/pIWOJV7NAfJJ7B9ocV66zT2X5pu.jpg"
+   "poster": "/pIWOJV7NAfJJ7B9ocV66zT2X5pu.jpg",
+   "rating": 7.1,
+   "votes": 168,
+   "popularity": 20.1
   },
   "tv:87548": {
    "services": {
@@ -2664,7 +3276,10 @@
    },
    "title": "Love and Fortune",
    "year": "2018",
-   "poster": "/3wu56sYfaeeBDVTJaQBWQTdsxkk.jpg"
+   "poster": "/3wu56sYfaeeBDVTJaQBWQTdsxkk.jpg",
+   "rating": 6.9,
+   "votes": 14,
+   "popularity": 5.7
   },
   "tv:93028": {
    "services": {
@@ -2677,7 +3292,10 @@
    },
    "title": "Skulls & Roses",
    "year": "2019",
-   "poster": "/x9HmVocbPZ3zGR4yYl1VJvL0ub8.jpg"
+   "poster": "/x9HmVocbPZ3zGR4yYl1VJvL0ub8.jpg",
+   "rating": 5,
+   "votes": 3,
+   "popularity": 0.5
   },
   "tv:93522": {
    "services": {
@@ -2690,7 +3308,10 @@
    },
    "title": "The Barrier",
    "year": "2020",
-   "poster": "/qvlAuCWqBkXH9tO9kO6CTupA9XT.jpg"
+   "poster": "/qvlAuCWqBkXH9tO9kO6CTupA9XT.jpg",
+   "rating": 7,
+   "votes": 138,
+   "popularity": 4.9
   },
   "tv:97854": {
    "services": {
@@ -2703,7 +3324,10 @@
    },
    "title": "Ricky Zoom",
    "year": "2019",
-   "poster": "/hxK6T6o1kAfWvMPStntkZVsrCYv.jpg"
+   "poster": "/hxK6T6o1kAfWvMPStntkZVsrCYv.jpg",
+   "rating": 6,
+   "votes": 6,
+   "popularity": 6.4
   },
   "tv:98028": {
    "services": {
@@ -2716,7 +3340,10 @@
    },
    "title": "Russell Peters: Deported",
    "year": "2020",
-   "poster": "/urWtjLvb1aYumnz170OKQr13lnc.jpg"
+   "poster": "/urWtjLvb1aYumnz170OKQr13lnc.jpg",
+   "rating": 5.7,
+   "votes": 3,
+   "popularity": 0.4
   },
   "tv:99210": {
    "services": {
@@ -2729,7 +3356,10 @@
    },
    "title": "Zauberhaftes Albanien",
    "year": "2016",
-   "poster": "/htI7fJtC6O3Y2vVxWLGCiahJcHv.jpg"
+   "poster": "/htI7fJtC6O3Y2vVxWLGCiahJcHv.jpg",
+   "rating": 6.7,
+   "votes": 3,
+   "popularity": 0.1
   },
   "tv:99494": {
    "services": {
@@ -2742,7 +3372,10 @@
    },
    "title": "Flower of Evil",
    "year": "2020",
-   "poster": "/ozPDfBmsrJDFF9ZhwQNxcGLXvzm.jpg"
+   "poster": "/ozPDfBmsrJDFF9ZhwQNxcGLXvzm.jpg",
+   "rating": 8.3,
+   "votes": 618,
+   "popularity": 9.5
   }
  },
  "removed": {

@@ -90,10 +90,13 @@ function serviceInfo(show, change, previous) {
   };
 }
 
-/** Replaces Streaming Availability's signed poster URLs with TMDB poster paths, a few at a time. */
+/**
+ * Adds TMDB details a few at a time: the poster (Streaming Availability's are signed URLs that expire),
+ * plus rating, vote count and popularity, so the app can put recognisable titles first.
+ */
 async function addTmdbPosters(catalog) {
   if (!TMDB_TOKEN) return;
-  const todo = Object.entries(catalog.titles).filter(([, t]) => !t.poster?.startsWith('/'));
+  const todo = Object.entries(catalog.titles).filter(([, t]) => !t.poster?.startsWith('/') || t.popularity === undefined);
   for (let i = 0; i < todo.length; i += 8) {
     await Promise.all(
       todo.slice(i, i + 8).map(async ([key, t]) => {
@@ -105,6 +108,9 @@ async function addTmdbPosters(catalog) {
           if (!res.ok) return;
           const d = await res.json();
           if (d.poster_path) t.poster = d.poster_path;
+          t.rating = Math.round((d.vote_average ?? 0) * 10) / 10;
+          t.votes = d.vote_count ?? 0;
+          t.popularity = Math.round((d.popularity ?? 0) * 10) / 10;
         } catch {
           /* keep the fallback poster */
         }
