@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { providerIdsFor, serviceById } from '../lib/services';
-import { itemKey, useSettings, useWatchlist } from '../lib/store';
+import { itemKey, useRecent, useSettings, useWatchlist } from '../lib/store';
 import { discover, img, interleave, type MediaType, type Sort, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
@@ -51,6 +51,7 @@ export function Home() {
   const providers = providerIdsFor(settings.services);
   const deps = [filter, providers.join(','), settings.language];
   const typeParam = filter === 'all' ? '' : `type=${filter}&`;
+  const recent = useRecent();
 
   return (
     <div className="home">
@@ -62,6 +63,13 @@ export function Home() {
           </button>
         ))}
       </div>
+      {recent.length > 0 && (
+        <Row
+          title="Continue watching"
+          load={async () => recent.map((r) => ({ ...r, services: [serviceById(r.service)] }))}
+          deps={[recent]}
+        />
+      )}
       <Row
         title="Popular on your services"
         load={() => loadRow(filter, providers, 'popular')}

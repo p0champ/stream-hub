@@ -1,13 +1,15 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import type { Title } from '../lib/tmdb';
+import type { Service } from '../lib/services';
 import { useAsync } from '../lib/useAsync';
-import { PosterCard, SkeletonCard } from './PosterCard';
+import { PosterCard, SkeletonCard, type CardTitle } from './PosterCard';
+
+export type RowItem = CardTitle & { services?: Service[] };
 
 interface RowProps {
   title: string;
   accent?: string;
-  load: () => Promise<Title[]>;
+  load: () => Promise<RowItem[]>;
   deps: unknown[];
   seeAll?: string;
 }
@@ -49,7 +51,7 @@ export function Row({ title, accent, load, deps, seeAll }: RowProps) {
         <div className="row-scroll" ref={scroller}>
           {loading && !data
             ? Array.from({ length: 8 }, (_, i) => <SkeletonCard key={i} />)
-            : data!.map((t) => <PosterCard key={`${t.type}:${t.id}`} t={t} />)}
+            : data!.map((t) => <PosterCard key={`${t.type}:${t.id}`} t={t} services={t.services} />)}
         </div>
       )}
     </section>

@@ -7,6 +7,7 @@ const ALLOWED: RegExp[] = [
   /^\/search\/multi$/,
   /^\/(movie|tv)\/\d+$/,
   /^\/(movie|tv)\/\d+\/watch\/providers$/,
+  /^\/tv\/\d+\/season\/\d+$/,
   /^\/genre\/(movie|tv)\/list$/,
   /^\/watch\/providers\/(movie|tv)$/,
   /^\/trending\/(all|movie|tv)\/(day|week)$/,

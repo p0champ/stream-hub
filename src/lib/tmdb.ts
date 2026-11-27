@@ -169,50 +169,137 @@ export function otherStreaming(a: Availability, mine: ServiceId[]): Provider[] {
   return a.streaming.filter((p) => !mineIds.includes(p.id));
 }
 
+export interface Season {
+  number: number;
+  name: string;
+  episodes: number;
+  year: string;
+}
+
 export interface Detail extends Title {
   tagline: string;
   genres: string[];
   runtime: number | null;
-  seasons: number | null;
-  trailer: string | null;
+  seasons: Season[];
+  ageRating: string | null;
+  originalTitle: string | null;
+  directors: string[];
+  directorLabel: string;
+  writers: string[];
+  trailerKey: string | null;
   cast: { name: string; character: string; photo: string | null }[];
+  recommendations: Title[];
   availability: Availability;
+}
+
+interface RawCrew {
+  name: string;
+  job: string;
 }
 
 interface RawDetail extends RawTitle {
   tagline?: string;
+  original_title?: string;
+  original_name?: string;
   genres?: { id: number; name: string }[];
   runtime?: number | null;
   episode_run_time?: number[];
-  number_of_seasons?: number;
+  seasons?: { season_number: number; name: string; episode_count: number; air_date: string | null }[];
+  created_by?: { name: string }[];
   videos?: { results: { key: string; site: string; type: string; official?: boolean }[] };
-  credits?: { cast: { name: string; character?: string; profile_path: string | null }[] };
+  credits?: { cast: { name: string; character?: string; profile_path: string | null }[]; crew: RawCrew[] };
+  release_dates?: { results: { iso_3166_1: string; release_dates: { certification: string }[] }[] };
+  content_ratings?: { results: { iso_3166_1: string; rating: string }[] };
+  recommendations?: Page<RawTitle>;
+  similar?: Page<RawTitle>;
   'watch/providers'?: RawProviders;
+}
+
+const unique = (xs: string[]) => [...new Set(xs)];
+
+function ageRating(d: RawDetail): string | null {
+  const movie = d.release_dates?.results.find((r) => r.iso_3166_1 === REGION);
+  const fromMovie = movie?.release_dates.map((r) => r.certification).find(Boolean);
+  const fromTv = d.content_ratings?.results.find((r) => r.iso_3166_1 === REGION)?.rating;
+  const rating = fromMovie || fromTv;
+  return rating ? `FSK ${rating}` : null;
 }
 
 export async function details(type: MediaType, id: number): Promise<Detail> {
   const lang = settingsStore.get().language.slice(0, 2);
+  const extras = type === 'movie' ? 'release_dates' : 'content_ratings';
   const d = await get<RawDetail>(`/${type}/${id}`, {
-    append_to_response: 'watch/providers,videos,credits',
+    append_to_response: `watch/providers,videos,credits,recommendations,similar,${extras}`,
     include_video_language: `${lang},en,null`,
   });
   const videos = (d.videos?.results ?? []).filter((v) => v.site === 'YouTube');
   const trailer =
     videos.find((v) => v.type === 'Trailer' && v.official) ?? videos.find((v) => v.type === 'Trailer') ?? videos[0];
+  const crew = d.credits?.crew ?? [];
+  const base = toTitle(d, type);
+  const original = d.original_title ?? d.original_name ?? null;
+  const recs = d.recommendations?.results.length ? d.recommendations.results : (d.similar?.results ?? []);
   return {
-    ...toTitle(d, type),
+    ...base,
     tagline: d.tagline ?? '',
     genres: (d.genres ?? []).map((g) => g.name),
     runtime: d.runtime ?? d.episode_run_time?.[0] ?? null,
-    seasons: d.number_of_seasons ?? null,
-    trailer: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null,
-    cast: (d.credits?.cast ?? []).slice(0, 12).map((c) => ({
+    seasons: (d.seasons ?? [])
+      .filter((s) => s.season_number > 0 && s.episode_count > 0)
+      .map((s) => ({ number: s.season_number, name: s.name, episodes: s.episode_count, year: (s.air_date ?? '').slice(0, 4) })),
+    ageRating: ageRating(d),
+    originalTitle: original && original !== base.title ? original : null,
+    directors:
+      type === 'tv'
+        ? (d.created_by ?? []).map((c) => c.name)
+        : unique(crew.filter((c) => c.job === 'Director').map((c) => c.name)),
+    directorLabel: type === 'tv' ? 'Created by' : 'Directed by',
+    writers: unique(
+      crew.filter((c) => ['Screenplay', 'Writer', 'Novel', 'Story', 'Characters'].includes(c.job)).map((c) => c.name),
+    ).slice(0, 4),
+    trailerKey: trailer?.key ?? null,
+    cast: (d.credits?.cast ?? []).slice(0, 15).map((c) => ({
       name: c.name,
       character: c.character ?? '',
       photo: c.profile_path,
     })),
+    recommendations: recs.map((r) => toTitle(r, type)),
     availability: parseAvailability(d['watch/providers']?.results?.[REGION]),
   };
+}
+
+export interface Episode {
+  number: number;
+  name: string;
+  overview: string;
+  still: string | null;
+  runtime: number | null;
+  airDate: string;
+}
+
+export async function season(id: number, number: number): Promise<Episode[]> {
+  const data = await get<{
+    episodes: { episode_number: number; name: string; overview: string; still_path: string | null; runtime: number | null; air_date: string | null }[];
+  }>(`/tv/${id}/season/${number}`);
+  return data.episodes.map((e) => ({
+    number: e.episode_number,
+    name: e.name,
+    overview: e.overview,
+    still: e.still_path,
+    runtime: e.runtime,
+    airDate: e.air_date ?? '',
+  }));
+}
+
+/** Keeps only titles streaming on the user's services, tagged with which ones. */
+export async function onMyServices(titles: Title[], mine: ServiceId[]): Promise<(Title & { services: Service[] })[]> {
+  const checked = await Promise.all(
+    titles.map(async (t) => {
+      const a = await availability(t.type, t.id).catch(() => null);
+      return { ...t, services: a ? myServicesFor(a, mine) : [] };
+    }),
+  );
+  return checked.filter((t) => t.services.length > 0);
 }
 
 export async function genres(type: MediaType): Promise<{ id: number; name: string }[]> {

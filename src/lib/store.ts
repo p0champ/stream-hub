@@ -94,3 +94,22 @@ export function useWatchlist() {
       ),
   };
 }
+
+/** Titles the user opened in a service: powers "Continue watching". The service itself remembers the position. */
+export interface RecentItem extends WatchItem {
+  service: ServiceId;
+}
+
+export const recentStore = createStore<RecentItem[]>('streamhub.recent', []);
+
+export function markOpened(item: Omit<WatchItem, 'addedAt'>, service: ServiceId) {
+  recentStore.set((prev) => [{ ...item, service, addedAt: Date.now() }, ...prev.filter((i) => i.key !== item.key)].slice(0, 30));
+}
+
+export function markFinished(key: string) {
+  recentStore.set((prev) => prev.filter((i) => i.key !== key));
+}
+
+export function useRecent(): RecentItem[] {
+  return useSyncExternalStore(recentStore.subscribe, recentStore.get);
+}

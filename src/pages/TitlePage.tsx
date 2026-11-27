@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { img, details, myServicesFor, otherStreaming, type MediaType } from '../lib/tmdb';
-import { itemKey, useSettings, useWatchlist } from '../lib/store';
+import { Row } from '../components/Row';
+import { serviceById } from '../lib/services';
+import { itemKey, markFinished, markOpened, useRecent, useSettings, useWatchlist } from '../lib/store';
+import { details, img, myServicesFor, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
@@ -9,25 +12,110 @@ function runtimeLabel(min: number | null) {
   return h ? `${h} h ${min % 60} min` : `${min} min`;
 }
 
+function TrailerModal({ videoKey, onClose }: { videoKey: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="modal" role="dialog" aria-label="Trailer" onClick={onClose}>
+      <div className="modal-video" onClick={(e) => e.stopPropagation()}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&rel=0`}
+          title="Trailer"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      </div>
+      <button className="modal-close" onClick={onClose} aria-label="Close trailer">
+        ✕
+      </button>
+    </div>
+  );
+}
+
+function Seasons({ d }: { d: Detail }) {
+  const [current, setCurrent] = useState(d.seasons[0]?.number ?? 1);
+  const episodes = useAsync(() => season(d.id, current), [d.id, current]);
+  if (!d.seasons.length) return null;
+  return (
+    <section className="seasons pad">
+      <div className="row-head flush">
+        <h2>Episodes</h2>
+        {d.seasons.length > 1 && (
+          <select value={current} onChange={(e) => setCurrent(Number(e.target.value))} aria-label="Season">
+            {d.seasons.map((s) => (
+              <option key={s.number} value={s.number}>
+                {s.name} ({s.episodes})
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      {episodes.error && <p className="error">{episodes.error.message}</p>}
+      <ol className="episodes">
+        {episodes.loading && !episodes.data
+          ? Array.from({ length: 4 }, (_, i) => <li key={i} className="episode skeleton" />)
+          : episodes.data?.map((e) => (
+              <li key={e.number} className="episode">
+                <div className="episode-still">
+                  {e.still ? <img src={img(e.still, 'w342')!} alt="" loading="lazy" /> : <span>{e.number}</span>}
+                </div>
+                <div className="episode-text">
+                  <h3>
+                    {e.number}. {e.name}
+                  </h3>
+                  <p className="card-meta">{[runtimeLabel(e.runtime), e.airDate.slice(0, 4)].filter(Boolean).join(' · ')}</p>
+                  {e.overview && <p className="episode-overview">{e.overview}</p>}
+                </div>
+              </li>
+            ))}
+      </ol>
+    </section>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: string | null | undefined }) {
+  if (!value) return null;
+  return (
+    <div className="fact">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
+}
+
 export function TitlePage() {
   const params = useParams();
   const type: MediaType = params.type === 'tv' ? 'tv' : 'movie';
   const id = Number(params.id);
   const [settings] = useSettings();
   const watchlist = useWatchlist();
+  const recent = useRecent();
+  const [trailerOpen, setTrailerOpen] = useState(false);
   const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language]);
 
   if (error) return <p className="error page">{error.message}</p>;
   if (loading && !d) return <div className="title-hero skeleton" />;
   if (!d) return null;
 
-  const mine = myServicesFor(d.availability, settings.services);
-  const others = otherStreaming(d.availability, settings.services);
   const key = itemKey(type, id);
+  const card = { key, id, type, title: d.title, poster: d.poster, year: d.year };
+  const lastOpened = recent.find((r) => r.key === key);
+  const mine = myServicesFor(d.availability, settings.services).sort((a, b) =>
+    a.id === lastOpened?.service ? -1 : b.id === lastOpened?.service ? 1 : 0,
+  );
+  const others = otherStreaming(d.availability, settings.services);
   const saved = watchlist.has(key);
   const meta = [
     d.year,
-    type === 'tv' ? (d.seasons ? `${d.seasons} season${d.seasons > 1 ? 's' : ''}` : 'Series') : runtimeLabel(d.runtime),
+    type === 'tv'
+      ? d.seasons.length
+        ? `${d.seasons.length} season${d.seasons.length > 1 ? 's' : ''}`
+        : 'Series'
+      : runtimeLabel(d.runtime),
+    d.ageRating,
     d.rating ? `★ ${d.rating.toFixed(1)}` : null,
   ].filter(Boolean);
 
@@ -46,7 +134,7 @@ export function TitlePage() {
           <section className="watch">
             {mine.length > 0 ? (
               <>
-                <h2>Watch on your services</h2>
+                <h2>{lastOpened ? 'Continue watching' : 'Watch on your services'}</h2>
                 <div className="watch-buttons">
                   {mine.map((s) => (
                     <a
@@ -56,12 +144,13 @@ export function TitlePage() {
                       href={s.searchUrl(d.title)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => markOpened(card, s.id)}
                     >
-                      ▶ Open in {s.name}
+                      ▶ {lastOpened?.service === s.id ? 'Resume' : 'Play'} in {s.name}
                     </a>
                   ))}
                 </div>
-                <p className="hint">Opens {mine.length > 1 ? 'that service’s' : `${mine[0].name}’s`} search for this title.</p>
+                <p className="hint">For now this opens {mine.length > 1 ? 'the service’s' : `${mine[0].name}’s`} search for this title.</p>
               </>
             ) : (
               <>
@@ -87,16 +176,18 @@ export function TitlePage() {
               </div>
             )}
             <div className="title-actions">
-              <button
-                className={`btn${saved ? ' on' : ''}`}
-                onClick={() => watchlist.toggle({ key, id, type, title: d.title, poster: d.poster, year: d.year })}
-              >
+              <button className={`btn${saved ? ' on' : ''}`} onClick={() => watchlist.toggle(card)}>
                 {saved ? '✓ On watchlist' : '+ Watchlist'}
               </button>
-              {d.trailer && (
-                <a className="btn" href={d.trailer} target="_blank" rel="noopener noreferrer">
+              {d.trailerKey && (
+                <button className="btn" onClick={() => setTrailerOpen(true)}>
                   Trailer
-                </a>
+                </button>
+              )}
+              {lastOpened && (
+                <button className="btn" onClick={() => markFinished(key)} title={`Last opened in ${serviceById(lastOpened.service).name}`}>
+                  ✓ Finished
+                </button>
               )}
               {d.availability.link && (
                 <a className="btn ghost" href={d.availability.link} target="_blank" rel="noopener noreferrer">
@@ -108,8 +199,18 @@ export function TitlePage() {
 
           {d.tagline && <p className="tagline">“{d.tagline}”</p>}
           {d.overview && <p className="overview">{d.overview}</p>}
+
+          <dl className="facts">
+            <Fact label={d.directorLabel} value={d.directors.join(', ')} />
+            <Fact label="Written by" value={d.writers.join(', ')} />
+            <Fact label="Starring" value={d.cast.slice(0, 4).map((c) => c.name).join(', ')} />
+            <Fact label="Original title" value={d.originalTitle} />
+            <Fact label="Age rating" value={d.ageRating} />
+          </dl>
         </div>
       </div>
+
+      {type === 'tv' && <Seasons d={d} />}
 
       {d.cast.length > 0 && (
         <section className="row">
@@ -127,9 +228,17 @@ export function TitlePage() {
           </div>
         </section>
       )}
+
+      <Row
+        title="More like this on your services"
+        load={() => onMyServices(d.recommendations.slice(0, 20), settings.services)}
+        deps={[type, id, settings.services.join(','), settings.language]}
+      />
+
       <p className="attribution pad">
         Streaming data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
       </p>
+      {trailerOpen && d.trailerKey && <TrailerModal videoKey={d.trailerKey} onClose={() => setTrailerOpen(false)} />}
     </article>
   );
 }
