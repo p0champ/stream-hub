@@ -74,14 +74,17 @@ occasionally has mistakes.
 Size of each service's catalog in Germany as tracked (Nov 2026, movies / series):
 Netflix 5,767 / 3,349 · Prime Video 8,429 / 1,851 · Disney+ 2,965 / 1,201 · HBO Max 789 / 708 · Apple TV 124 / 226.
 
+**Measured (27 Nov 2026):** of the 25 most recent Prime Video additions, TMDB/JustWatch was missing 5 a few days
+later. The nightly second source had all of them.
+
 **Ideas:**
 
 | Idea | Status |
 |---|---|
 | Live data on every screen, nothing stored that can go stale | **Built** |
 | "Double-check inside your apps" under every search: one tap searches each real app for the same words | **Built** |
-| "It's on Prime but Stream Hub missed it" button: you mark it once, Stream Hub remembers, and the gap gets logged | Next |
-| Spot-check job: every night, sample new releases and compare sources (TMDB/JustWatch vs. Wikidata vs. Apple's free iTunes Search API) to measure how often titles are missed | Later |
+| **Second source, synced every night, merged automatically** (Streaming Availability API, free plan): adds titles TMDB/JustWatch is late on, drops removed ones it still lists, adds exact play links and leaving dates. Powers "New on your services" and "Leaving soon" | **Built** (`scripts/sync-catalog.mjs`, GitHub Action) |
+| Look up any title live in the second source when it's opened (limited by the free plan's ~25 spare requests a day) | Later, if gaps remain |
 | Google TV app: the "double-check" button sends the search straight into each service's app | With the TV app |
 | Log into the services to read the real catalog | Not possible (against their terms) |
 

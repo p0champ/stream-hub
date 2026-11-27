@@ -8,6 +8,7 @@ export interface CardTitle {
   title: string;
   poster: string | null;
   year: string;
+  note?: string;
 }
 
 export function PosterCard({ t, services }: { t: CardTitle; services?: Service[] }) {
@@ -28,8 +29,12 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
       </div>
       <div className="card-title">{t.title}</div>
       <div className="card-meta">
-        {t.year || '—'}
-        {t.type === 'tv' ? ' · Series' : ''}
+        {t.note ?? (
+          <>
+            {t.year || '—'}
+            {t.type === 'tv' ? ' · Series' : ''}
+          </>
+        )}
       </div>
     </Link>
   );

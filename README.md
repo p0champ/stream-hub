@@ -23,6 +23,19 @@ The exact link into each service comes free from Wikidata (`api/links.ts`):
 - **⌕ Find in …** is used when no exact link is known, and opens the service's search for the title.
 - **Direct links (TMDB)** opens TMDB's watch page, which also links to the title on each service.
 
+## Two data sources, merged
+
+1. **TMDB** (streaming data from JustWatch): the full catalog, asked live.
+2. **Streaming Availability API** (free plan): a GitHub Action (`.github/workflows/sync-catalog.yml`) runs
+   `scripts/sync-catalog.mjs` every night and commits `public/catalog.json` with the titles added to,
+   removed from and leaving your services, including exact play links. A night uses about 7 of the
+   1,000 free monthly requests.
+
+The app shows a title as available if either source says so (and hides it if the nightly feed saw it removed).
+
+Repository secrets the Action needs (Settings → Secrets and variables → Actions):
+`MOTN_API_KEY` (Streaming Availability key) and `TMDB_TOKEN` (for posters).
+
 ## Run locally
 
 ```bash
@@ -43,6 +56,7 @@ It stays on the server: the browser only talks to `/api/tmdb`.
 
 - `api/tmdb.ts`: server proxy to TMDB (a Vercel function in production, Vite middleware in dev)
 - `api/links.ts`: exact per-service links from Wikidata
+- `scripts/sync-catalog.mjs`: nightly sync of the second source into `public/catalog.json`
 - `src/lib/services.ts`: the services, their TMDB provider IDs and link builders
 - `src/lib/tmdb.ts`: data fetching
 - `src/lib/store.ts`: settings and watchlist (localStorage)

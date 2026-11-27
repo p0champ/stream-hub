@@ -1,9 +1,10 @@
 import { settingsStore } from './store';
-import { SERVICES, type Service, type ServiceId } from './services';
+import { loadCatalog, type CatalogService } from './catalog';
+import { SERVICES, serviceById, serviceForProvider, type Service, type ServiceId } from './services';
 
 export const REGION = 'DE';
 export const img = (path: string | null, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
-  path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
+  path ? (path.startsWith('http') ? path : `https://image.tmdb.org/t/p/${size}${path}`) : null;
 
 export type MediaType = 'movie' | 'tv';
 
@@ -136,6 +137,8 @@ export interface Availability {
   rentOrBuy: Provider[];
   /** TMDB's watch page for the title, which links straight to it on each service. */
   link: string | null;
+  /** Exact links and leaving dates from the nightly-synced catalog. */
+  services: Partial<Record<ServiceId, CatalogService>>;
 }
 
 interface RawProvider {
@@ -171,12 +174,31 @@ function parseAvailability(raw: RawRegionProviders | undefined): Availability {
     streaming: uniqueProviders([raw?.flatrate, raw?.ads, raw?.free]),
     rentOrBuy: uniqueProviders([raw?.rent, raw?.buy]),
     link: raw?.link ?? null,
+    services: {},
   };
+}
+
+/** Merges the nightly catalog into TMDB's answer: adds late arrivals, drops removed titles. */
+async function withCatalog(a: Availability, type: MediaType, id: number): Promise<Availability> {
+  const catalog = await loadCatalog();
+  const key = `${type}:${id}`;
+  const removed = catalog.removed[key] ?? {};
+  const services = catalog.titles[key]?.services ?? {};
+  const streaming = a.streaming.filter((p) => {
+    const s = serviceForProvider(p.id);
+    return !s || !removed[s.id] || services[s.id];
+  });
+  for (const svc of Object.keys(services) as ServiceId[]) {
+    const s = serviceById(svc);
+    if (!streaming.some((p) => s.providerIds.includes(p.id)))
+      streaming.push({ id: s.providerIds[0], name: s.name, logo: null });
+  }
+  return { ...a, streaming, services };
 }
 
 export async function availability(type: MediaType, id: number): Promise<Availability> {
   const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  return parseAvailability(data.results?.[REGION]);
+  return withCatalog(parseAvailability(data.results?.[REGION]), type, id);
 }
 
 /** Which of the user's services stream this title. */
@@ -285,7 +307,7 @@ export async function details(type: MediaType, id: number): Promise<Detail> {
       photo: c.profile_path,
     })),
     recommendations: recs.map((r) => toTitle(r, type)),
-    availability: parseAvailability(d['watch/providers']?.results?.[REGION]),
+    availability: await withCatalog(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id),
   };
 }
 
@@ -346,4 +368,63 @@ export async function exactLinks(type: MediaType, id: number): Promise<Partial<R
   } catch {
     return {};
   }
+}
+
+export interface CatalogRowItem extends Title {
+  services: Service[];
+  note: string;
+}
+
+const shortDate = (ts: number) => new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+/** Titles newly added to the user's services, newest first. */
+export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
+  return catalogRow(mine, type, (info) => info.added, (a, b) => b - a, (ts) => `Added ${shortDate(ts)}`);
+}
+
+/** Titles leaving the user's services soon, soonest first. */
+export async function leavingMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
+  const now = Date.now() / 1000;
+  return catalogRow(
+    mine,
+    type,
+    (info) => (info.expires && info.expires > now ? info.expires : null),
+    (a, b) => a - b,
+    (ts) => `Leaves ${shortDate(ts)}`,
+  );
+}
+
+async function catalogRow(
+  mine: ServiceId[],
+  type: MediaType | undefined,
+  pick: (info: CatalogService) => number | null,
+  order: (a: number, b: number) => number,
+  note: (ts: number) => string,
+): Promise<CatalogRowItem[]> {
+  const catalog = await loadCatalog();
+  const rows: (CatalogRowItem & { ts: number })[] = [];
+  for (const [key, t] of Object.entries(catalog.titles)) {
+    const [kind, id] = key.split(':') as [MediaType, string];
+    if (type && kind !== type) continue;
+    const hits = mine.filter((svc) => {
+      const info = t.services[svc];
+      return info && pick(info) !== null;
+    });
+    if (!hits.length) continue;
+    const ts = hits.map((svc) => pick(t.services[svc]!)!).sort(order)[0];
+    rows.push({
+      id: Number(id),
+      type: kind,
+      title: t.title,
+      year: t.year,
+      poster: t.poster,
+      backdrop: null,
+      overview: '',
+      rating: 0,
+      services: hits.map(serviceById),
+      note: note(ts),
+      ts,
+    });
+  }
+  return rows.sort((a, b) => order(a.ts, b.ts)).slice(0, 40);
 }

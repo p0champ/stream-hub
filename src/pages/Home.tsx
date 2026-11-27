@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { providerIdsFor, serviceById } from '../lib/services';
 import { itemKey, useRecent, useSettings, useWatchlist } from '../lib/store';
-import { discover, img, interleave, type MediaType, type Sort, type Title } from '../lib/tmdb';
+import { discover, img, interleave, leavingMyServices, newOnMyServices, type MediaType, type Sort, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 type Filter = 'all' | MediaType;
@@ -70,6 +70,16 @@ export function Home() {
           deps={[recent]}
         />
       )}
+      <Row
+        title="New on your services"
+        load={() => newOnMyServices(settings.services, filter === 'all' ? undefined : filter)}
+        deps={[...deps, settings.services.join(',')]}
+      />
+      <Row
+        title="Leaving soon"
+        load={() => leavingMyServices(settings.services, filter === 'all' ? undefined : filter)}
+        deps={[...deps, settings.services.join(',')]}
+      />
       <Row
         title="Popular on your services"
         load={() => loadRow(filter, providers, 'popular')}

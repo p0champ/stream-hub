@@ -138,7 +138,8 @@ export function TitlePage() {
                 <h2>{lastOpened ? 'Continue watching' : 'Watch on your services'}</h2>
                 <div className="watch-buttons">
                   {mine.map((s) => {
-                    const exact = links[s.id];
+                    const fromCatalog = d.availability.services[s.id];
+                    const exact = fromCatalog?.play ?? fromCatalog?.link ?? links[s.id];
                     const resume = lastOpened?.service === s.id;
                     return (
                       <a
@@ -155,7 +156,16 @@ export function TitlePage() {
                     );
                   })}
                 </div>
-                {mine.some((s) => !links[s.id]) && (
+                {mine.map((s) => {
+                  const expires = d.availability.services[s.id]?.expires;
+                  return expires && expires * 1000 > Date.now() ? (
+                    <p key={s.id} className="leaving">
+                      Leaves {s.name} on{' '}
+                      {new Date(expires * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}
+                    </p>
+                  ) : null;
+                })}
+                {mine.some((s) => !d.availability.services[s.id]?.link && !links[s.id]) && (
                   <p className="hint">“Find” opens the service’s search for this title. “Play” goes straight to it.</p>
                 )}
               </>

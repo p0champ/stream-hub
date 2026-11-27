@@ -296,3 +296,5 @@ select {
 .check-apps .section-title { margin-bottom: 4px; }
 .check-apps .watch-buttons { margin-top: 12px; }
 .watch-btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
+
+.leaving { margin: 10px 0 0; color: var(--accent); font-weight: 700; font-size: 14px; }
