@@ -21,12 +21,11 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
         <div className="poster">
           {src ? <img src={src} alt="" loading="lazy" /> : <div className="poster-fallback">{t.title}</div>}
           {services && services.length > 0 && (
-            <div className="card-badges">
-              {services.map((s) => (
-                <span key={s.id} className="mini-badge" style={{ ['--dot' as string]: s.color }} title={s.name}>
-                  {s.name}
-                </span>
-              ))}
+            <div className="card-badges" title={services.map((s) => s.name).join(', ')}>
+              <span className="mini-badge" style={{ ['--dot' as string]: services[0].color }}>
+                {services[0].name}
+              </span>
+              {services.length > 1 && <span className="mini-badge more">+{services.length - 1}</span>}
             </div>
           )}
         </div>

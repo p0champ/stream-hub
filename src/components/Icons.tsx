@@ -49,3 +49,33 @@ export const CloseIcon = () => (
     <path d="M6 6l12 12M18 6 6 18" />
   </svg>
 );
+export const HomeIcon = () => (
+  <svg {...base}>
+    <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z" />
+  </svg>
+);
+/** Heimdall's Watch: a watchtower beacon. */
+export const WatchIcon = () => (
+  <svg {...base}>
+    <path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.6L6 20V5.5a1 1 0 0 1 1-1Z" />
+  </svg>
+);
+/** Realms: four linked worlds. */
+export const RealmsIcon = () => (
+  <svg {...base}>
+    <rect x="4" y="4" width="7" height="7" rx="2" />
+    <rect x="13" y="4" width="7" height="7" rx="2" />
+    <rect x="4" y="13" width="7" height="7" rx="2" />
+    <rect x="13" y="13" width="7" height="7" rx="2" />
+  </svg>
+);
+export const BackIcon = () => (
+  <svg {...base}>
+    <path d="M15 5l-7 7 7 7" />
+  </svg>
+);
+export const ChevronDownIcon = () => (
+  <svg {...base} width={16} height={16}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);

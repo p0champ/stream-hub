@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { HALL_COLORS, useHalls } from '../lib/store';
-import { TREE_VARIANT } from '../lib/treeChoice';
 import { PlusIcon } from './Icons';
-import { TreeIcon } from './WorldTree';
+import { TreeEngraving } from './WorldTree';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const DOOR_MS = 1450;
@@ -14,7 +13,7 @@ function Door({ side, doorRef }: { side: 'left' | 'right'; doorRef: React.RefObj
         <div className="door-panel top" />
         <div className="door-panel bottom" />
         <div className="door-emblem">
-          <TreeIcon variant={TREE_VARIANT} size={640} mono />
+          <TreeEngraving size={640} />
         </div>
         <div className="door-spill" />
         <div className="door-shade" />
@@ -77,6 +76,7 @@ export function HallGate({ onChosen, onEntered }: { onChosen: () => void; onEnte
       <div className="gate-seam" aria-hidden />
       <div className="gate-light" aria-hidden />
 
+      <div className="gate-sky" aria-hidden />
       <div className="gate-content">
         <p className="gate-brand">Yggdrasil</p>
         <h1 className="gate-title">{adding && !halls.length ? 'Raise your Hall' : 'Choose your Hall'}</h1>

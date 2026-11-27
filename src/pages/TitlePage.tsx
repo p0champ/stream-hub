@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
-import { BifrostButton, RealmLink, Thumbs, WatchButton } from '../components/Actions';
-import { bifrostTargets } from '../lib/bifrost';
+import { BifrostButton, EpisodePlay, RealmLink, Thumbs, WatchButton } from '../components/Actions';
+import { Dropdown } from '../components/Dropdown';
+import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
 import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
 import { details, exactLinks, img, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
@@ -10,8 +11,9 @@ import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
   if (!min) return null;
-  const h = Math.floor(min / 60);
-  return h ? `${h} h ${min % 60} min` : `${min} min`;
+  if (min < 100) return `${min} min`;
+  const m = min % 60;
+  return m ? `${Math.floor(min / 60)} h ${m} min` : `${min / 60} h`;
 }
 
 function TrailerModal({ videoKey, onClose }: { videoKey: string; onClose: () => void }) {
@@ -37,7 +39,7 @@ function TrailerModal({ videoKey, onClose }: { videoKey: string; onClose: () => 
   );
 }
 
-function Seasons({ d }: { d: Detail }) {
+function Seasons({ d, target, card }: { d: Detail; target?: BifrostTarget; card: import('../lib/store').TitleRef }) {
   const [current, setCurrent] = useState(d.seasons[0]?.number ?? 1);
   const episodes = useAsync(() => season(d.id, current), [d.id, current]);
   if (!d.seasons.length) return null;
@@ -46,13 +48,12 @@ function Seasons({ d }: { d: Detail }) {
       <div className="row-head flush">
         <h2>Episodes</h2>
         {d.seasons.length > 1 && (
-          <select value={current} onChange={(e) => setCurrent(Number(e.target.value))} aria-label="Season">
-            {d.seasons.map((s) => (
-              <option key={s.number} value={s.number}>
-                {s.name} ({s.episodes})
-              </option>
-            ))}
-          </select>
+          <Dropdown
+            label="Season"
+            value={current}
+            onChange={setCurrent}
+            options={d.seasons.map((s) => ({ value: s.number, label: `${s.name} · ${s.episodes} episodes` }))}
+          />
         )}
       </div>
       {episodes.error && <p className="error">{episodes.error.message}</p>}
@@ -63,6 +64,7 @@ function Seasons({ d }: { d: Detail }) {
               <li key={e.number} className="episode">
                 <div className="episode-still">
                   {e.still ? <img src={img(e.still, 'w342')!} alt="" loading="lazy" /> : <span>{e.number}</span>}
+                  {target && <EpisodePlay target={target} title={card} episode={`episode ${e.number}, ${e.name}`} />}
                 </div>
                 <div className="episode-text">
                   <h3>
@@ -115,8 +117,8 @@ export function TitlePage() {
         : 'Series'
       : runtimeLabel(d.runtime),
     d.ageRating,
-    d.rating ? `★ ${d.rating.toFixed(1)}` : null,
   ].filter(Boolean);
+  const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.join(', ')].filter(Boolean);
 
   return (
     <article className="title-page">
@@ -128,28 +130,29 @@ export function TitlePage() {
         <div className="title-info">
           <h1>{d.title}</h1>
           <p className="title-meta">{meta.join(' · ')}</p>
-          {d.genres.length > 0 && <p className="title-genres">{d.genres.join(', ')}</p>}
+          {subMeta.length > 0 && <p className="title-genres">{subMeta.join(' · ')}</p>}
 
           <section className="watch">
             {targets.length > 0 ? (
               <>
                 <div className="watch-primary">
-                  <BifrostButton target={targets[0]} title={card} label={lastOpened ? 'Bifrost · Resume' : 'Bifrost'} />
+                  <BifrostButton target={targets[0]} title={card} label={lastOpened ? 'Resume' : 'Bifrost'} showService />
                   <WatchButton title={card} />
                   <Thumbs title={card} />
                 </div>
-                <p className="hint">
-                  {targets[0].exact ? 'Opens' : 'Searches for it in'} {targets[0].service.name}
-                  {(() => {
-                    const leaves = d.availability.services[targets[0].service.id]?.expires;
-                    return leaves && leaves * 1000 > Date.now()
-                      ? ` · leaves on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
-                      : '';
-                  })()}
-                </p>
+                {(() => {
+                  const leaves = d.availability.services[targets[0].service.id]?.expires;
+                  const notes = [
+                    !targets[0].exact ? `Opens ${targets[0].service.name}’s search for this title` : null,
+                    leaves && leaves * 1000 > Date.now()
+                      ? `Leaves ${targets[0].service.name} on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
+                      : null,
+                  ].filter(Boolean);
+                  return notes.length ? <p className="hint">{notes.join(' · ')}</p> : null;
+                })()}
                 {targets.length > 1 && (
                   <div className="also-in">
-                    <span className="muted small">Also in</span>
+                    <span className="muted small">Also streaming in</span>
                     {targets.slice(1).map((t) => (
                       <RealmLink key={t.service.id} target={t} title={card} />
                     ))}
@@ -172,9 +175,8 @@ export function TitlePage() {
                 </div>
               </>
             )}
-            {others.length > 0 && (
+            {targets.length === 0 && others.length > 0 && (
               <div className="providers">
-                {targets.length > 0 && <span className="muted small">Other services: </span>}
                 {others.slice(0, 6).map((p) => (
                   <span key={p.id} className="provider" title={p.name}>
                     {p.logo && <img src={img(p.logo, 'w92')!} alt="" />}
@@ -210,12 +212,11 @@ export function TitlePage() {
             <Fact label="Written by" value={d.writers.join(', ')} />
             <Fact label="Starring" value={d.cast.slice(0, 4).map((c) => c.name).join(', ')} />
             <Fact label="Original title" value={d.originalTitle} />
-            <Fact label="Age rating" value={d.ageRating} />
           </dl>
         </div>
       </div>
 
-      {type === 'tv' && <Seasons d={d} />}
+      {type === 'tv' && <Seasons d={d} target={targets[0]} card={card} />}
 
       {d.cast.length > 0 && (
         <section className="row">

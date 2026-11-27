@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useHalls } from '../lib/store';
 import { TREE_VARIANT } from '../lib/treeChoice';
-import { SearchIcon } from './Icons';
+import { BackIcon, HomeIcon, RealmsIcon, SearchIcon, WatchIcon } from './Icons';
 import { OdinsEye } from './OdinsEye';
 import { TreeIcon, WorldTree } from './WorldTree';
 
@@ -62,14 +62,21 @@ function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
 
 export function Layout({ children, onChangeHall, entering }: { children: ReactNode; onChangeHall: () => void; entering?: boolean }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate('/'));
 
   return (
     <div className={`app${entering ? ' entering' : ''}`}>
       <WorldTree variant={TREE_VARIANT} />
       <header className="topbar">
+        {pathname !== '/' && (
+          <button className="back-btn" onClick={goBack} aria-label="Back">
+            <BackIcon />
+          </button>
+        )}
         <Link to="/" className="logo" aria-label="Yggdrasil home">
           <TreeIcon variant={TREE_VARIANT} size={22} />
           <span className="wordmark">Yggdrasil</span>
@@ -94,12 +101,22 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
       <main>{children}</main>
       <nav className="bottom-nav" aria-label="Main">
         <NavLink to="/" end>
+          <HomeIcon />
           Home
         </NavLink>
-        <NavLink to="/watch">Watch</NavLink>
+        <NavLink to="/watch">
+          <WatchIcon />
+          Watch
+        </NavLink>
         <OdinsEye placement="nav" />
-        <NavLink to="/realms">Realms</NavLink>
-        <NavLink to="/search">Search</NavLink>
+        <NavLink to="/realms">
+          <RealmsIcon />
+          Realms
+        </NavLink>
+        <NavLink to="/search">
+          <SearchIcon />
+          Search
+        </NavLink>
       </nav>
     </div>
   );

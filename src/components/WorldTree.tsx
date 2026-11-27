@@ -128,7 +128,7 @@ export function WorldTree({ variant }: { variant: TreeVariant }) {
           <circle key={`j${i}`} cx={j.x} cy={j.y} r={j.r} fill={j.fill} />
         ))}
         {t.parts.map((p, i) => (
-          <path key={i} d={p.d} fill={p.grad ? `url(#limb-${i})` : p.fill} />
+          <path key={i} d={p.d} fill={p.grad ? `url(#limb-${i})` : p.fill} data-d={p.depth} />
         ))}
       </g>
       <g className="tree-tips" filter="url(#tree-glow)">
@@ -160,6 +160,23 @@ export function TreeIcon({ size = 26, mono = false }: { variant?: TreeVariant; s
           const c = tip ? sweep[Math.max(0, Math.min(2, Math.floor((x - 330) / 130)))] : 'currentColor';
           return <path key={i} d={p.d} fill={c} stroke={c} strokeWidth={Math.max(0, 16 - (p.depth ?? 0) * 3)} />;
         })}
+      </g>
+    </svg>
+  );
+}
+
+/** The full, fine-branched tree as a flat engraving (no aurora), for the Hall doors. */
+export function TreeEngraving({ size = 640 }: { size?: number }) {
+  const t = treeShape('b');
+  return (
+    <svg className="tree-engraving" width={size} height={size} viewBox={limbsBox(t, 9)} aria-hidden focusable="false">
+      <g fill="currentColor">
+        {t.parts.map((p, i) => (
+          <path key={i} d={p.d} />
+        ))}
+        {t.joints?.map((j, i) => (
+          <circle key={`j${i}`} cx={j.x} cy={j.y} r={j.r} />
+        ))}
       </g>
     </svg>
   );

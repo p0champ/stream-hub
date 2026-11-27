@@ -1,12 +1,34 @@
+import { useLayoutEffect, useRef } from 'react';
 import { bifrostHref, crossBifrost, type BifrostTarget } from '../lib/bifrost';
 import { useRatings, useWatchlist, type TitleRef } from '../lib/store';
 import { CheckIcon, PlayIcon, PlusIcon, ThumbDownIcon, ThumbUpIcon } from './Icons';
 
 /** The Bifrost button: opens the title in its streaming service's own app. */
-export function BifrostButton({ target, title, label }: { target: BifrostTarget; title: TitleRef; label?: string }) {
+/** Keeps every Bifrost button's aurora on the same beat, wherever and whenever it appears. */
+function useSharedAurora<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.style.animationDelay = `-${Math.round(performance.now() % 9000)}ms`;
+  }, []);
+  return ref;
+}
+
+export function BifrostButton({
+  target,
+  title,
+  label,
+  showService = false,
+}: {
+  target: BifrostTarget;
+  title: TitleRef;
+  label?: string;
+  showService?: boolean;
+}) {
   const { href, newTab } = bifrostHref(target);
+  const ref = useSharedAurora<HTMLAnchorElement>();
   return (
     <a
+      ref={ref}
       className="bifrost"
       href={href}
       target={newTab ? '_blank' : undefined}
@@ -19,6 +41,12 @@ export function BifrostButton({ target, title, label }: { target: BifrostTarget;
     >
       <PlayIcon />
       <span>{label ?? 'Bifrost'}</span>
+      {showService && (
+        <span className="bifrost-svc">
+          <span className="bifrost-dot" style={{ background: target.service.color }} />
+          {target.service.name}
+        </span>
+      )}
     </a>
   );
 }
@@ -74,6 +102,25 @@ export function RealmLink({ target, title }: { target: BifrostTarget; title: Tit
       }}
     >
       {target.service.name}
+    </a>
+  );
+}
+
+/** A round play button for an episode, opening the series in its service. */
+export function EpisodePlay({ target, title, episode }: { target: BifrostTarget; title: TitleRef; episode: string }) {
+  const { href, newTab } = bifrostHref(target);
+  return (
+    <a
+      className="ep-play"
+      href={href}
+      target={newTab ? '_blank' : undefined}
+      rel="noopener noreferrer"
+      aria-label={`Play ${episode} in ${target.service.name}`}
+      onClick={(e) => {
+        if (crossBifrost(target, title, true)) e.preventDefault();
+      }}
+    >
+      <PlayIcon />
     </a>
   );
 }

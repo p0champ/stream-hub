@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Dropdown } from '../components/Dropdown';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
+import { ServiceLogo } from '../components/ServiceLogo';
 import { SERVICES, providerIdsFor, type ServiceId } from '../lib/services';
 import { useSettings } from '../lib/store';
 import { discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
@@ -66,57 +68,57 @@ export function Browse() {
     setParams(next, { replace: true });
   };
 
+  // All of the user's realms are active until they narrow it down; a realm can't be switched off if it's the last.
+  const active = fromUrl.length ? fromUrl : settings.services;
   const toggleService = (id: ServiceId) => {
-    const on = fromUrl.length ? fromUrl : [];
-    const next = on.includes(id) ? on.filter((s) => s !== id) : [...on, id];
-    update({ service: next.length && next.length < settings.services.length ? next.join(',') : undefined });
+    const next = active.includes(id) ? active.filter((s) => s !== id) : [...active, id];
+    if (!next.length) return;
+    update({ service: next.length < settings.services.length ? next.join(',') : undefined });
   };
 
   return (
     <div className="page">
       <h1 className="page-title">Realms</h1>
-      <div className="filters">
+      <div className="filter-bar" role="toolbar" aria-label="Filters">
         <div className="segmented">
           {(['movie', 'tv'] as MediaType[]).map((t) => (
-            <button key={t} className={type === t ? 'on' : ''} onClick={() => update({ type: t, genre: undefined })}>
+            <button key={t} aria-pressed={type === t} className={type === t ? 'on' : ''} onClick={() => update({ type: t, genre: undefined })}>
               {t === 'movie' ? 'Films' : 'Series'}
             </button>
           ))}
         </div>
-        <select value={sort} onChange={(e) => update({ sort: e.target.value })} aria-label="Sort">
-          <option value="popular">Most popular</option>
-          <option value="new">Newest</option>
-          <option value="top">Top rated</option>
-        </select>
-        <select value={genre ?? ''} onChange={(e) => update({ genre: e.target.value || undefined })} aria-label="Genre">
-          <option value="">All genres</option>
-          {genreList.data?.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="chips">
+        <Dropdown
+          label="Sort"
+          value={sort}
+          onChange={(v) => update({ sort: v })}
+          options={[
+            { value: 'popular' as Sort, label: 'Most popular' },
+            { value: 'new' as Sort, label: 'Newest' },
+            { value: 'top' as Sort, label: 'Top rated' },
+          ]}
+        />
+        <Dropdown
+          label="Genre"
+          value={genre ?? 0}
+          onChange={(v) => update({ genre: v ? String(v) : undefined })}
+          options={[{ value: 0, label: 'All genres' }, ...(genreList.data ?? []).map((g) => ({ value: g.id, label: g.name }))]}
+        />
+        <span className="filter-divider" aria-hidden />
         {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => {
-          const on = fromUrl.includes(s.id);
+          const on = active.includes(s.id);
           return (
             <button
-              aria-pressed={on}
               key={s.id}
-              className={`chip svc${on ? ' on' : ''}`}
+              aria-pressed={on}
+              className={`realm-chip${on ? ' on' : ''}`}
               style={{ ['--svc' as string]: s.color }}
               onClick={() => toggleService(s.id)}
             >
+              <ServiceLogo service={s} />
               {s.name}
             </button>
           );
         })}
-        {fromUrl.length > 0 && (
-          <button className="chip ghost" onClick={() => update({ service: undefined })}>
-            All my realms
-          </button>
-        )}
       </div>
 
       {error && <p className="error">{error}</p>}

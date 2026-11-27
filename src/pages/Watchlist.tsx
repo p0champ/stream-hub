@@ -1,43 +1,92 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PosterCard } from '../components/PosterCard';
-import { useSettings, useWatchlist, type WatchItem } from '../lib/store';
+import { WatchIcon } from '../components/Icons';
+import { PosterCard, SkeletonCard } from '../components/PosterCard';
+import type { Service } from '../lib/services';
+import { useHalls, useSettings, useWatchlist } from '../lib/store';
 import { availability, myServicesFor } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
-function WatchCard({ item }: { item: WatchItem }) {
-  const [settings] = useSettings();
-  const { data } = useAsync(() => availability(item.type, item.id), [item.key]);
-  const services = data ? myServicesFor(data, settings.services) : undefined;
-  return (
-    <div className="watch-card">
-      <PosterCard t={item} services={services} />
-      {data && services?.length === 0 && <span className="elsewhere-note">Not in your realms</span>}
-    </div>
-  );
-}
+type Order = 'recent' | 'az';
 
 export function Watchlist() {
   const { items } = useWatchlist();
+  const { current } = useHalls();
+  const [settings] = useSettings();
+  const [order, setOrder] = useState<Order>('recent');
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const where = useAsync(
+    async () => {
+      const pairs = await Promise.all(
+        items.map(async (i) => [i.key, await availability(i.type, i.id).then((a) => myServicesFor(a, settings.services)).catch(() => [])] as const),
+      );
+      return new Map<string, Service[]>(pairs);
+    },
+    [items.map((i) => i.key).join(','), settings.services.join(',')],
+  );
+
+  if (items.length === 0)
+    return (
+      <div className="page">
+        <div className="empty-state">
+          <span className="empty-orb" aria-hidden>
+            <WatchIcon />
+          </span>
+          <h1 className="page-title">Heimdall’s Watch</h1>
+          <p>Nothing on watch yet.</p>
+          <p className="muted">
+            Heimdall sees all nine realms. Press <strong>+ Heimdall’s Watch</strong> on any film or series and he’ll keep it here for{' '}
+            {current?.name ?? 'you'}, with word of where it’s streaming.
+          </p>
+          <Link className="ghost-btn" to="/">
+            Explore your realms
+          </Link>
+        </div>
+      </div>
+    );
+
+  let shown = [...items];
+  if (order === 'az') shown.sort((a, b) => a.title.localeCompare(b.title));
+  if (onlyAvailable && where.data) shown = shown.filter((i) => (where.data!.get(i.key) ?? []).length > 0);
+  const availableCount = where.data ? items.filter((i) => (where.data!.get(i.key) ?? []).length > 0).length : null;
+
   return (
     <div className="page">
       <h1 className="page-title">Heimdall’s Watch</h1>
-      {items.length === 0 ? (
-        <div className="empty">
-          <p>Heimdall is watching over nothing yet.</p>
-          <p className="muted">
-            Press <strong>+ Heimdall’s Watch</strong> on any film or series to keep it here. <Link to="/">Explore</Link>
-          </p>
+      <p className="lede">
+        {items.length} {items.length === 1 ? 'title' : 'titles'} kept for {current?.name ?? 'you'}
+        {availableCount !== null && ` · ${availableCount} streaming in your realms now`}
+      </p>
+      <div className="filter-bar" role="toolbar" aria-label="Sort and filter">
+        <div className="segmented">
+          {(
+            [
+              ['recent', 'Recently added'],
+              ['az', 'A–Z'],
+            ] as [Order, string][]
+          ).map(([o, label]) => (
+            <button key={o} aria-pressed={order === o} className={order === o ? 'on' : ''} onClick={() => setOrder(o)}>
+              {label}
+            </button>
+          ))}
         </div>
-      ) : (
-        <>
-          <p className="muted small">Kept for this Hall on this device. Badges show which realms have each title now.</p>
-          <div className="grid">
-            {items.map((i) => (
-              <WatchCard key={i.key} item={i} />
-            ))}
-          </div>
-        </>
-      )}
+        <button aria-pressed={onlyAvailable} className={`chip${onlyAvailable ? ' on' : ''}`} onClick={() => setOnlyAvailable(!onlyAvailable)}>
+          Available now
+        </button>
+      </div>
+      <div className="grid">
+        {shown.map((i) => {
+          const services = where.data?.get(i.key);
+          return (
+            <div key={i.key} className="watch-card">
+              <PosterCard t={i} services={services} />
+              {services && services.length === 0 && <span className="elsewhere-note">Not in your realms right now</span>}
+            </div>
+          );
+        })}
+        {where.loading && !where.data && shown.length === 0 && <SkeletonCard />}
+      </div>
+      {onlyAvailable && shown.length === 0 && <p className="muted center">None of these are streaming in your realms right now.</p>}
     </div>
   );
 }

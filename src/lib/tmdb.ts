@@ -437,3 +437,9 @@ export async function recommendationsFor(type: MediaType, id: number): Promise<T
   const data = await get<Page<RawTitle>>(`/${type}/${id}/recommendations`);
   return data.results.map((r) => toTitle(r, (r.media_type as MediaType) ?? type));
 }
+
+/** Provider id → TMDB logo path, for showing each service's own logo. */
+export async function providerLogos(): Promise<Record<number, string>> {
+  const data = await get<{ results: RawProvider[] }>('/watch/providers/movie', { watch_region: REGION });
+  return Object.fromEntries(data.results.filter((p) => p.logo_path).map((p) => [p.provider_id, p.logo_path!]));
+}
