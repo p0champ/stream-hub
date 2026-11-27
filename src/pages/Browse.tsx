@@ -6,14 +6,16 @@ import { ServiceLogo } from '../components/ServiceLogo';
 import { CheckIcon } from '../components/Icons';
 import { SERVICES, providerIdsFor, type ServiceId } from '../lib/services';
 import { useSettings } from '../lib/store';
-import { discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
+import { CLASSICS, discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 export function Browse() {
   const [settings] = useSettings();
   const [params, setParams] = useSearchParams();
   const type: MediaType = params.get('type') === 'tv' ? 'tv' : 'movie';
-  const sort = (['popular', 'top', 'new'].includes(params.get('sort') ?? '') ? params.get('sort') : 'popular') as Sort;
+  const classic = params.get('era') === 'classic' && type === 'movie';
+  const sort = (['popular', 'top', 'new'].includes(params.get('sort') ?? '') ? params.get('sort') : classic ? 'top' : 'popular') as Sort;
+  const era = classic ? CLASSICS : {};
   const genre = params.get('genre') ? Number(params.get('genre')) : undefined;
   const fromUrl = (params.get('service') ?? '').split(',').filter((s): s is ServiceId => settings.services.includes(s as ServiceId));
   const selected = fromUrl.length ? fromUrl : settings.services;
@@ -26,14 +28,14 @@ export function Browse() {
   const [error, setError] = useState<string>();
   const genreList = useAsync(() => genres(type), [type, settings.language]);
 
-  const key = [type, sort, genre, providers.join(','), settings.language].join('|');
+  const key = [type, sort, genre, providers.join(','), settings.language, classic].join('|');
   useEffect(() => {
     let live = true;
     setItems([]);
     setPage(1);
     setLoading(true);
     setError(undefined);
-    discover({ type, providers, sort, genre, page: 1 }).then(
+    discover({ type, providers, sort, genre, page: 1, ...era }).then(
       (r) => {
         if (!live) return;
         setItems(r.items);
@@ -51,7 +53,7 @@ export function Browse() {
   const loadMore = async () => {
     setLoading(true);
     try {
-      const r = await discover({ type, providers, sort, genre, page: page + 1 });
+      const r = await discover({ type, providers, sort, genre, page: page + 1, ...era });
       setItems((prev) => {
         const seen = new Set(prev.map((t) => t.id));
         return [...prev, ...r.items.filter((t) => !seen.has(t.id))];
@@ -102,6 +104,11 @@ export function Browse() {
           onChange={(v) => update({ genre: v ? String(v) : undefined })}
           options={[{ value: 0, label: 'All genres' }, ...(genreList.data ?? []).map((g) => ({ value: g.id, label: g.name }))]}
         />
+        {classic && (
+          <button className="chip on" aria-pressed onClick={() => update({ era: undefined })} aria-label="Old Classics: show all years">
+            Old Classics ✕
+          </button>
+        )}
         <span className="filter-divider" aria-hidden />
         <button aria-pressed={!fromUrl.length} className={`realm-chip all${!fromUrl.length ? ' on' : ''}`} onClick={() => update({ service: undefined })}>
           {!fromUrl.length && <CheckIcon />}

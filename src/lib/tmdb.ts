@@ -80,6 +80,10 @@ export interface DiscoverOptions {
   sort?: Sort;
   genre?: number;
   page?: number;
+  /** Only titles released on or before this date (YYYY-MM-DD). */
+  releasedBefore?: string;
+  /** Minimum number of TMDB votes (keeps to well-known titles). */
+  minVotes?: number;
 }
 
 export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; totalPages: number }> {
@@ -91,8 +95,8 @@ export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; to
     with_watch_providers: o.providers.join('|'),
     with_watch_monetization_types: 'flatrate|ads|free',
     sort_by: { popular: 'popularity.desc', top: 'vote_average.desc', new: `${dateField}.desc` }[sort],
-    'vote_count.gte': sort === 'top' ? (o.type === 'movie' ? 1000 : 300) : sort === 'new' ? 15 : undefined,
-    [`${dateField}.lte`]: sort === 'new' ? new Date().toISOString().slice(0, 10) : undefined,
+    'vote_count.gte': o.minVotes ?? (sort === 'top' ? (o.type === 'movie' ? 1000 : 300) : sort === 'new' ? 15 : undefined),
+    [`${dateField}.lte`]: o.releasedBefore ?? (sort === 'new' ? new Date().toISOString().slice(0, 10) : undefined),
     with_genres: o.genre,
     // Leave out news and talk shows, which crowd the series lists.
     without_genres: o.type === 'tv' ? '10763,10767' : undefined,
@@ -460,4 +464,19 @@ export async function recommendationsFor(type: MediaType, id: number): Promise<T
 export async function providerLogos(): Promise<Record<number, string>> {
   const data = await get<{ results: RawProvider[] }>('/watch/providers/movie', { watch_region: REGION });
   return Object.fromEntries(data.results.filter((p) => p.logo_path).map((p) => [p.provider_id, p.logo_path!]));
+}
+
+/** Old Classics: acclaimed, well-known films from before 1980 in the user's realms, reshuffled each day. */
+export const CLASSICS = { releasedBefore: '1979-12-31', minVotes: 400 };
+export async function oldClassics(providers: number[]): Promise<Title[]> {
+  const [a, b] = await Promise.all(
+    [1, 2].map((page) => discover({ type: 'movie', providers, sort: 'top', page, ...CLASSICS }).catch(() => ({ items: [] as Title[], totalPages: 0 }))),
+  );
+  const pool = [...a.items, ...b.items];
+  let seed = Math.floor(Date.now() / 86400000);
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  return pool
+    .map((t) => ({ t, k: rand() }))
+    .sort((x, y) => x.k - y.k)
+    .map((x) => x.t);
 }

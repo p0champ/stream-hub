@@ -14,6 +14,7 @@ import {
   interleave,
   leavingMyServices,
   newOnMyServices,
+  oldClassics,
   type MediaType,
   type Sort,
   type Title,
@@ -142,6 +143,14 @@ export function Home() {
           />
         );
       })}
+      {filter !== 'tv' && (
+        <Row
+          title="Old Classics"
+          load={() => oldClassics(providers)}
+          deps={[providers.join(','), settings.language]}
+          seeAll="/realms?type=movie&era=classic"
+        />
+      )}
       <Row
         title="Leaving soon"
         load={() => leavingMyServices(settings.services, filter === 'all' ? undefined : filter)}
