@@ -4,6 +4,53 @@
 
 const URL_ = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+// ---- Title-by-title merging (kept in step with src/lib/merge.ts) ----
+
+interface MergeDoc {
+  items: unknown;
+  removed: Record<string, number>;
+}
+
+type Entry = { key: string; ts: number; item: unknown };
+
+function entries(prefix: string, items: unknown): Entry[] {
+  if (!items) return [];
+  if (prefix === 'ratings') {
+    return Object.values(items as Record<string, { key: string; at: number }>).map((r) => ({ key: r.key, ts: r.at ?? 0, item: r }));
+  }
+  return (items as { key: string; addedAt: number }[]).map((r) => ({ key: r.key, ts: r.addedAt ?? 0, item: r }));
+}
+
+/** Accepts the current shape, or a plain list/record from before merging existed. */
+function asDoc(value: unknown): MergeDoc {
+  if (value && typeof value === 'object' && 'items' in (value as object) && 'removed' in (value as object)) return value as MergeDoc;
+  return { items: value ?? null, removed: {} };
+}
+
+function mergeDocs(prefix: string, a: unknown, b: unknown): MergeDoc {
+  const x = asDoc(a);
+  const y = asDoc(b);
+  const removed: Record<string, number> = { ...x.removed };
+  for (const [k, t] of Object.entries(y.removed)) removed[k] = Math.max(removed[k] ?? 0, t);
+  const best = new Map<string, Entry>();
+  for (const e of [...entries(prefix, x.items), ...entries(prefix, y.items)]) {
+    const cur = best.get(e.key);
+    if (!cur || e.ts > cur.ts) best.set(e.key, e);
+  }
+  const alive = [...best.values()].filter((e) => e.ts > (removed[e.key] ?? 0)).sort((p, q) => q.ts - p.ts);
+  // Forget removals older than 180 days.
+  const cutoff = Date.now() - 180 * 86400000;
+  for (const [k, t] of Object.entries(removed)) if (t < cutoff) delete removed[k];
+  const items =
+    prefix === 'ratings'
+      ? Object.fromEntries(alive.map((e) => [e.key, e.item]))
+      : prefix === 'recent'
+        ? alive.slice(0, 30).map((e) => e.item)
+        : alive.map((e) => e.item);
+  return { items, removed };
+}
+
+
 const HASH = 'ygg:state';
 const DOC_ID = /^(settings|halls|(watch|ratings|recent):[a-z0-9-]{1,40})$/;
 const MAX_BYTES = 256 * 1024;
@@ -65,8 +112,14 @@ export async function handleState(request: Request): Promise<Response> {
       const { key, value, t } = JSON.parse(text) as { key: string; value: unknown; t: number };
       if (!DOC_ID.test(key) || typeof t !== 'number') return json(400, { error: 'Bad document' });
       const existing = await getOne(key);
-      const existingT = existing ? (JSON.parse(existing) as { t: number }).t : 0;
-      if (existingT > t) return json(200, { ok: true, kept: 'newer' });
+      const prev = existing ? (JSON.parse(existing) as { v: unknown; t: number }) : null;
+      if (key.includes(':')) {
+        // Lists merge title by title, so two devices adding at once both keep their titles.
+        const merged = mergeDocs(key.split(':')[0], prev?.v, value);
+        await setOne(key, JSON.stringify({ v: merged, t: Math.max(prev?.t ?? 0, t) }));
+        return json(200, { ok: true, v: merged });
+      }
+      if ((prev?.t ?? 0) > t) return json(200, { ok: true, kept: 'newer' });
       await setOne(key, JSON.stringify({ v: value, t }));
       return json(200, { ok: true });
     }

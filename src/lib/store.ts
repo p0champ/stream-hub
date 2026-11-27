@@ -24,6 +24,13 @@ function write(key: string, value: unknown) {
   }
 }
 
+/** When titles were removed, per document: { "watch:bastian": { "movie:123": time } }. */
+const tombs: Record<string, Record<string, number>> = read('ygg.tombs') ?? {};
+function tomb(docId: string, key: string) {
+  (tombs[docId] ??= {})[key] = Date.now();
+  write('ygg.tombs', tombs);
+}
+
 /** Sync is told about every local change. */
 let onDirty: (docId: string) => void = () => {};
 export function setOnDirty(fn: (docId: string) => void) {
@@ -228,12 +235,18 @@ export function useWatchlist() {
     items,
     has: (key: string) => items.some((i) => i.key === key),
     toggle: (item: TitleRef) =>
-      watch.set((prev) =>
-        prev.some((i) => i.key === item.key)
-          ? prev.filter((i) => i.key !== item.key)
-          : [{ ...item, addedAt: Date.now() }, ...prev],
-      ),
-    clear: () => watch.set(() => []),
+      watch.set((prev) => {
+        if (prev.some((i) => i.key === item.key)) {
+          tomb(`watch:${currentHallId()}`, item.key);
+          return prev.filter((i) => i.key !== item.key);
+        }
+        return [{ ...item, addedAt: Date.now() }, ...prev];
+      }),
+    clear: () =>
+      watch.set((prev) => {
+        prev.forEach((i) => tomb(`watch:${currentHallId()}`, i.key));
+        return [];
+      }),
   };
 }
 
@@ -256,8 +269,10 @@ export function useRatings() {
     rate: (item: TitleRef, value: 1 | -1) =>
       ratings.set((prev) => {
         const next = { ...prev };
-        if (prev[item.key]?.value === value) delete next[item.key];
-        else next[item.key] = { ...item, value, at: Date.now() };
+        if (prev[item.key]?.value === value) {
+          delete next[item.key];
+          tomb(`ratings:${currentHallId()}`, item.key);
+        } else next[item.key] = { ...item, value, at: Date.now() };
         return next;
       }),
   };
@@ -278,6 +293,7 @@ export function markOpened(item: TitleRef, service: ServiceId) {
 }
 
 export function markFinished(key: string) {
+  tomb(`recent:${currentHallId()}`, key);
   recent.set((prev) => prev.filter((i) => i.key !== key));
 }
 
@@ -299,12 +315,16 @@ export const syncDocs = {
     }
     if (id === 'halls') return hallsListStore.get();
     const [prefix, hall] = id.split(':');
-    return scoped.find((s) => s.prefix === prefix)?.store.get()[hall];
+    const items = scoped.find((s) => s.prefix === prefix)?.store.get()[hall];
+    return { items: items ?? (prefix === 'ratings' ? {} : []), removed: tombs[id] ?? {} };
   },
+  /** Lists merge title by title; settings and the Hall list take the newest version. */
+  isMerged: (id: string) => id.includes(':'),
   hasData(id: string): boolean {
     const v = syncDocs.read(id);
     if (id === 'settings' || id === 'halls') return v !== undefined;
-    return Array.isArray(v) ? v.length > 0 : !!v && Object.keys(v as object).length > 0;
+    const items = (v as { items: unknown }).items;
+    return Array.isArray(items) ? items.length > 0 : !!items && Object.keys(items as object).length > 0;
   },
   write(id: string, value: unknown) {
     if (id === 'settings') {
@@ -320,6 +340,9 @@ export const syncDocs = {
     }
     const [prefix, hall] = id.split(':');
     const s = scoped.find((x) => x.prefix === prefix) as { store: { get: () => Record<string, unknown>; apply: (v: Record<string, unknown>) => void } } | undefined;
-    if (s) s.store.apply({ ...s.store.get(), [hall]: value });
+    const doc = value as { items: unknown; removed: Record<string, number> };
+    if (s) s.store.apply({ ...s.store.get(), [hall]: doc.items });
+    tombs[id] = doc.removed ?? {};
+    write('ygg.tombs', tombs);
   },
 };

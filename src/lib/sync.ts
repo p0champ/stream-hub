@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { mergeDocs, sameDoc, asDoc } from './merge';
 import { setOnDirty, syncDocs } from './store';
 
 // Keeps every device in step: local changes are sent to /api/state, other devices' changes are pulled in.
@@ -58,6 +59,13 @@ async function push() {
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
+      // The server merges lists; take in anything another device added meanwhile.
+      const body = (await res.json()) as { v?: unknown };
+      if (syncDocs.isMerged(id) && body.v) {
+        const local = asDoc(syncDocs.read(id));
+        const merged = mergeDocs(id.split(':')[0], local, body.v);
+        if (!sameDoc(merged, local)) syncDocs.write(id, merged);
+      }
     }
     setStatus('synced');
   } catch {
@@ -78,17 +86,25 @@ async function pull() {
     }
     if (!res.ok) throw new Error(String(res.status));
     const { docs } = (await res.json()) as { docs: Record<string, { v: unknown; t: number }> };
-    // Newer on the server: take it. (Halls first, so their documents exist.)
+    // Halls first, so their documents exist.
     const ids = Object.keys(docs).sort((a, b) => (a === 'halls' ? -1 : b === 'halls' ? 1 : 0));
     for (const id of ids) {
-      if (docs[id].t > (times[id] ?? 0) && !queue.has(id)) {
+      if (syncDocs.isMerged(id)) {
+        // Lists: combine both sides title by title. Apply what's new here; send what the server lacks.
+        const local = asDoc(syncDocs.read(id));
+        const merged = mergeDocs(id.split(':')[0], local, docs[id].v);
+        if (!sameDoc(merged, local)) syncDocs.write(id, merged);
+        if (!sameDoc(merged, asDoc(docs[id].v))) queue.add(id);
+        times[id] = Math.max(times[id] ?? 0, docs[id].t);
+      } else if (docs[id].t > (times[id] ?? 0) && !queue.has(id)) {
+        // Settings and the Hall list: newest wins.
         syncDocs.write(id, docs[id].v);
         times[id] = docs[id].t;
       }
     }
-    // Newer here, or the server doesn't have it yet: send it.
+    // Lists the server doesn't have yet, and settings changed here since: send them.
     for (const id of syncDocs.list()) {
-      if ((times[id] ?? 0) > (docs[id]?.t ?? 0)) queue.add(id);
+      if (!docs[id] ? syncDocs.hasData(id) || (times[id] ?? 0) > 1 : !syncDocs.isMerged(id) && (times[id] ?? 0) > docs[id].t) queue.add(id);
     }
     saveTimes();
     if (queue.size) await push();
