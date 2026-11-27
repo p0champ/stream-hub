@@ -70,7 +70,7 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
 
   return (
     <div className={`app${entering ? ' entering' : ''}`}>
-      <WorldTree variant={TREE_VARIANT} />
+      <WorldTree variant={TREE_VARIANT} dim={pathname !== '/'} />
       <header className="topbar">
         {(pathname.startsWith('/title/') || pathname === '/settings') && (
           <button className="back-btn" onClick={goBack} aria-label="Back">

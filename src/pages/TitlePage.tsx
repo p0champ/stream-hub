@@ -146,19 +146,21 @@ export function TitlePage() {
               <>
                 <div className="watch-primary">
                   <BifrostButton target={targets[0]} title={card} label={lastOpened ? 'Resume' : 'Bifrost'} showService />
-                  <WatchButton title={card} />
-                  <Thumbs title={card} />
+                  {(() => {
+                    const leaves = d.availability.services[targets[0].service.id]?.expires;
+                    const notes = [
+                      !targets[0].exact ? `Opens ${targets[0].service.name}’s search for this title` : null,
+                      leaves && leaves * 1000 > Date.now()
+                        ? `Leaves ${targets[0].service.name} on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
+                        : null,
+                    ].filter(Boolean);
+                    return notes.length ? <p className="hint">{notes.join(' · ')}</p> : null;
+                  })()}
+                  <div className="watch-secondary">
+                    <WatchButton title={card} />
+                    <Thumbs title={card} />
+                  </div>
                 </div>
-                {(() => {
-                  const leaves = d.availability.services[targets[0].service.id]?.expires;
-                  const notes = [
-                    !targets[0].exact ? `Opens ${targets[0].service.name}’s search for this title` : null,
-                    leaves && leaves * 1000 > Date.now()
-                      ? `Leaves ${targets[0].service.name} on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
-                      : null,
-                  ].filter(Boolean);
-                  return notes.length ? <p className="hint">{notes.join(' · ')}</p> : null;
-                })()}
                 {targets.length > 1 && (
                   <div className="also-in">
                     <span className="muted small">Also streaming in</span>

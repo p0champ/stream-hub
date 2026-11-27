@@ -38,12 +38,12 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
           {[t.year, t.rating ? `★ ${t.rating.toFixed(1)}` : null, v.services.map((s) => s.name).join(', ')].filter(Boolean).join(' · ')}
         </p>
         {t.overview && <p className="vision-overview">{t.overview}</p>}
-        <div className="vision-watch">
-          <WatchButton title={ref} />
-        </div>
       </div>
       <div className="vision-footer">
-        {target && <BifrostButton target={target} title={ref} showService />}
+        <div className="vision-actions">
+          {target && <BifrostButton target={target} title={ref} showService />}
+          <WatchButton title={ref} />
+        </div>
         <div className="vision-foot">
           <Thumbs title={ref} />
           <button className="text-btn" onClick={onNext}>

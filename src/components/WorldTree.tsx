@@ -41,12 +41,12 @@ function useNearestGlow(svg: React.RefObject<SVGSVGElement>) {
 }
 
 /** The large, faint Yggdrasil behind the content. */
-export function WorldTree({ variant }: { variant: TreeVariant }) {
+export function WorldTree({ variant, inline = false, dim = false }: { variant: TreeVariant; inline?: boolean; dim?: boolean }) {
   const t = treeShape(variant);
   const ref = useRef<SVGSVGElement>(null);
   useNearestGlow(ref);
   return (
-    <svg ref={ref} className={`world-tree tree-${variant}`} viewBox={t.viewBox ?? '0 0 1000 1000'} aria-hidden focusable="false">
+    <svg ref={ref} className={`${inline ? 'tree-art' : 'world-tree'}${dim ? ' dim' : ''} tree-${variant}`} viewBox={t.viewBox ?? '0 0 1000 1000'} aria-hidden focusable="false">
       <defs>
         <filter id="tree-mist" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000">
           <feGaussianBlur stdDeviation="70" />
