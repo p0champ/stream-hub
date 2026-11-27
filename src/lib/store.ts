@@ -2,9 +2,10 @@ import { useSyncExternalStore } from 'react';
 import { SERVICES, type ServiceId } from './services';
 import type { MediaType } from './tmdb';
 
-// Small localStorage-backed stores. Everything stays on this device.
-// Shared settings (services, language) apply to the whole household; watchlist, ratings and
-// recently opened titles belong to one Hall (profile).
+// Stores for everything the household keeps. Each is saved on the device (so the app works offline) and
+// synced across all devices through /api/state (see sync.ts). Sync works per "document":
+//   settings · halls · watch:<hall> · ratings:<hall> · recent:<hall>
+// The Hall chosen on this device is the only thing that stays local.
 
 function read<T>(key: string): T | undefined {
   try {
@@ -13,6 +14,20 @@ function read<T>(key: string): T | undefined {
   } catch {
     return undefined;
   }
+}
+
+function write(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage unavailable: keep in memory */
+  }
+}
+
+/** Sync is told about every local change. */
+let onDirty: (docId: string) => void = () => {};
+export function setOnDirty(fn: (docId: string) => void) {
+  onDirty = fn;
 }
 
 function createStore<T>(key: string, initial: T, legacyKey?: string) {
@@ -32,13 +47,16 @@ function createStore<T>(key: string, initial: T, legacyKey?: string) {
 
   return {
     get: () => value,
+    /** A change made on this device. */
     set(next: T | ((prev: T) => T)) {
       value = typeof next === 'function' ? (next as (prev: T) => T)(value) : next;
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        /* storage unavailable: keep in memory */
-      }
+      write(key, value);
+      emit();
+    },
+    /** A change that arrived from another device (not sent back out). */
+    apply(next: T) {
+      value = next;
+      write(key, value);
       emit();
     },
     subscribe(listener: () => void) {
@@ -62,13 +80,19 @@ export interface Settings {
 
 export const settingsStore = createStore<Settings>(
   'ygg.settings',
-  { services: SERVICES.map((s) => s.id), language: 'en-US', onboarded: false },
+  { services: SERVICES.map((s) => s.id), language: 'en-US', onboarded: true },
   'streamhub.settings',
 );
 
 export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
   const settings = useSyncExternalStore(settingsStore.subscribe, settingsStore.get);
-  return [settings, (patch) => settingsStore.set((prev) => ({ ...prev, ...patch }))];
+  return [
+    settings,
+    (patch) => {
+      settingsStore.set((prev) => ({ ...prev, ...patch }));
+      onDirty('settings');
+    },
+  ];
 }
 
 /* ---------- Halls (profiles) ---------- */
@@ -81,55 +105,101 @@ export interface Hall {
   color: string;
 }
 
-interface HallsState {
-  halls: Hall[];
-  current: string | null;
-}
+/** The household's Halls: the same two on every device. */
+export const DEFAULT_HALLS: Hall[] = [
+  { id: 'bastian', name: 'Bastian', color: '#2DD4BF' },
+  { id: 'brenda', name: 'Brenda', color: '#A78BFA' },
+];
 
-export const hallsStore = createStore<HallsState>('ygg.halls', { halls: [], current: null });
+const DATA_PREFIXES = ['watch', 'ratings', 'recent'] as const;
+
+/** Earlier versions gave Halls random IDs on each device; map them to the shared ones by name. */
+function migrateHalls() {
+  if (read<boolean>('ygg.migrated.halls')) return;
+  const old = read<{ halls?: Hall[]; current?: string | null }>('ygg.halls');
+  const rename: Record<string, string> = {};
+  for (const h of old?.halls ?? []) {
+    const n = h.name.trim().toLowerCase();
+    if (['bastian', 'bastion', 'basti'].includes(n)) rename[h.id] = 'bastian';
+    else if (n === 'brenda') rename[h.id] = 'brenda';
+  }
+  for (const prefix of DATA_PREFIXES) {
+    const all = read<Record<string, unknown>>(`ygg.${prefix}`);
+    if (!all) continue;
+    const moved: Record<string, unknown> = {};
+    for (const [id, data] of Object.entries(all)) {
+      const to = rename[id] ?? id;
+      const existing = moved[to];
+      // Two old Halls for the same person: keep both lists.
+      moved[to] = Array.isArray(existing) && Array.isArray(data) ? [...existing, ...data] : existing && typeof existing === 'object' ? { ...(data as object), ...(existing as object) } : data;
+    }
+    write(`ygg.${prefix}`, moved);
+  }
+  const extra = (old?.halls ?? []).filter((h) => !rename[h.id]);
+  write('ygg.halls.list', [...DEFAULT_HALLS, ...extra]);
+  if (old?.current) write('ygg.current', rename[old.current] ?? old.current);
+  write('ygg.migrated.halls', true);
+}
+migrateHalls();
+
+export const hallsListStore = createStore<Hall[]>('ygg.halls.list', DEFAULT_HALLS);
+const currentStore = createStore<string | null>('ygg.current', null);
+
+/** Kept for compatibility: { halls, current }. */
+export const hallsStore = {
+  get: () => ({ halls: hallsListStore.get(), current: currentStore.get() }),
+  subscribe: (l: () => void) => {
+    const a = hallsListStore.subscribe(l);
+    const b = currentStore.subscribe(l);
+    return () => {
+      a();
+      b();
+    };
+  },
+};
 
 export function useHalls() {
-  const state = useSyncExternalStore(hallsStore.subscribe, hallsStore.get);
+  const halls = useSyncExternalStore(hallsListStore.subscribe, hallsListStore.get);
+  const current = useSyncExternalStore(currentStore.subscribe, currentStore.get);
   return {
-    halls: state.halls,
-    current: state.halls.find((h) => h.id === state.current) ?? null,
-    choose: (id: string) => hallsStore.set((s) => ({ ...s, current: id })),
+    halls,
+    current: halls.find((h) => h.id === current) ?? null,
+    choose: (id: string) => currentStore.set(id),
     add: (name: string, color: string): Hall => {
-      const hall = { id: Math.random().toString(36).slice(2, 10), name: name.trim(), color };
-      const first = hallsStore.get().halls.length === 0;
-      hallsStore.set((s) => ({ ...s, halls: [...s.halls, hall] }));
-      if (first) adoptLegacyData(hall.id);
+      const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'hall';
+      const id = halls.some((h) => h.id === slug) ? `${slug}-${Math.random().toString(36).slice(2, 6)}` : slug;
+      const hall = { id, name: name.trim(), color };
+      hallsListStore.set((list) => [...list, hall]);
+      onDirty('halls');
       return hall;
     },
     remove: (id: string) => {
-      hallsStore.set((s) => ({ halls: s.halls.filter((h) => h.id !== id), current: s.current === id ? null : s.current }));
-      dropHall(watchStore, id);
-      dropHall(ratingsStore, id);
-      dropHall(recentStore, id);
+      if (DEFAULT_HALLS.some((h) => h.id === id)) return;
+      hallsListStore.set((list) => list.filter((h) => h.id !== id));
+      if (currentStore.get() === id) currentStore.set(null);
+      onDirty('halls');
     },
   };
 }
 
-function dropHall<T>(store: { set: (fn: (all: Record<string, T>) => Record<string, T>) => void }, id: string) {
-  store.set((all) => Object.fromEntries(Object.entries(all).filter(([k]) => k !== id)));
-}
+const currentHallId = () => currentStore.get() ?? '';
 
-const currentHallId = () => hallsStore.get().current ?? '';
-
-/** Data that belongs to one Hall, stored as { hallId: value }. */
-function hallScoped<T>(key: string, initial: T) {
-  const store = createStore<Record<string, T>>(key, {});
+/** Data that belongs to one Hall, stored as { hallId: value } and synced as "<prefix>:<hallId>". */
+function hallScoped<T>(prefix: (typeof DATA_PREFIXES)[number], initial: T) {
+  const store = createStore<Record<string, T>>(`ygg.${prefix}`, {});
   const get = (): T => store.get()[currentHallId()] ?? initial;
   const set = (fn: (prev: T) => T) => {
     const id = currentHallId();
-    if (id) store.set((all) => ({ ...all, [id]: fn(all[id] ?? initial) }));
+    if (!id) return;
+    store.set((all) => ({ ...all, [id]: fn(all[id] ?? initial) }));
+    onDirty(`${prefix}:${id}`);
   };
   function use(): T {
     const all = useSyncExternalStore(store.subscribe, store.get);
-    const { current } = useSyncExternalStore(hallsStore.subscribe, hallsStore.get);
+    const current = useSyncExternalStore(currentStore.subscribe, currentStore.get);
     return all[current ?? ''] ?? initial;
   }
-  return { store, get, set, use };
+  return { store, get, set, use, prefix };
 }
 
 /* ---------- Heimdall's Watch (watchlist) ---------- */
@@ -147,8 +217,7 @@ export interface WatchItem extends TitleRef {
   addedAt: number;
 }
 
-const watch = hallScoped<WatchItem[]>('ygg.watch', []);
-const watchStore = watch.store;
+const watch = hallScoped<WatchItem[]>('watch', []);
 export const getWatchlist = watch.get;
 
 export const itemKey = (type: MediaType, id: number) => `${type}:${id}`;
@@ -175,8 +244,7 @@ export interface Rating extends TitleRef {
   at: number;
 }
 
-const ratings = hallScoped<Record<string, Rating>>('ygg.ratings', {});
-const ratingsStore = ratings.store;
+const ratings = hallScoped<Record<string, Rating>>('ratings', {});
 export const getRatings = ratings.get;
 
 export function useRatings() {
@@ -201,8 +269,7 @@ export interface RecentItem extends WatchItem {
   service: ServiceId;
 }
 
-const recent = hallScoped<RecentItem[]>('ygg.recent', []);
-const recentStore = recent.store;
+const recent = hallScoped<RecentItem[]>('recent', []);
 export const getRecent = recent.get;
 export const useRecent = recent.use;
 
@@ -214,10 +281,45 @@ export function markFinished(key: string) {
   recent.set((prev) => prev.filter((i) => i.key !== key));
 }
 
-/** Moves a watchlist and history saved before Halls existed into the first Hall. */
-function adoptLegacyData(hallId: string) {
-  const oldWatch = read<WatchItem[]>('streamhub.watchlist');
-  const oldRecent = read<RecentItem[]>('streamhub.recent');
-  if (oldWatch?.length) watchStore.set((all) => ({ ...all, [hallId]: oldWatch }));
-  if (oldRecent?.length) recentStore.set((all) => ({ ...all, [hallId]: oldRecent }));
-}
+/* ---------- Sync documents ---------- */
+
+const scoped = [watch, ratings, recent];
+
+/** Every document this device knows about, and how to read and write each one. */
+export const syncDocs = {
+  list(): string[] {
+    const ids = ['settings', 'halls'];
+    for (const h of hallsListStore.get()) for (const s of scoped) ids.push(`${s.prefix}:${h.id}`);
+    return ids;
+  },
+  read(id: string): unknown {
+    if (id === 'settings') {
+      const { services, language } = settingsStore.get();
+      return { services, language };
+    }
+    if (id === 'halls') return hallsListStore.get();
+    const [prefix, hall] = id.split(':');
+    return scoped.find((s) => s.prefix === prefix)?.store.get()[hall];
+  },
+  hasData(id: string): boolean {
+    const v = syncDocs.read(id);
+    if (id === 'settings' || id === 'halls') return v !== undefined;
+    return Array.isArray(v) ? v.length > 0 : !!v && Object.keys(v as object).length > 0;
+  },
+  write(id: string, value: unknown) {
+    if (id === 'settings') {
+      settingsStore.apply({ ...settingsStore.get(), ...(value as Partial<Settings>), onboarded: true });
+      return;
+    }
+    if (id === 'halls') {
+      const list = Array.isArray(value) ? (value as Hall[]) : [];
+      // The household Halls always exist, whatever arrives.
+      const merged = [...DEFAULT_HALLS, ...list.filter((h) => !DEFAULT_HALLS.some((d) => d.id === h.id))];
+      hallsListStore.apply(merged);
+      return;
+    }
+    const [prefix, hall] = id.split(':');
+    const s = scoped.find((x) => x.prefix === prefix) as { store: { get: () => Record<string, unknown>; apply: (v: Record<string, unknown>) => void } } | undefined;
+    if (s) s.store.apply({ ...s.store.get(), [hall]: value });
+  },
+};

@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
 import { listenForInstall } from './lib/install';
+import { startSync } from './lib/sync';
 import { isTv, startTvMode } from './lib/tv';
 
 listenForInstall();
+startSync();
 if (isTv()) startTvMode();
 
 createRoot(document.getElementById('root')!).render(

@@ -1,12 +1,14 @@
 import { ServicePicker } from '../components/ServicePicker';
 import { useInstall } from '../lib/install';
-import { useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
+import { DEFAULT_HALLS, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
+import { useSyncStatus } from '../lib/sync';
 
 export function Settings() {
   const [settings, update] = useSettings();
   const { halls, current, remove } = useHalls();
   const watch = useWatchlist();
   const { canInstall, installed, install } = useInstall();
+  const sync = useSyncStatus();
   return (
     <div className="page narrow">
       <h1 className="page-title">Settings</h1>
@@ -26,7 +28,7 @@ export function Settings() {
               <span className="hall-dot" style={{ background: h.color }} />
               {h.name}
               {h.id === current?.id ? <span className="muted small"> (current)</span> : null}
-              {h.id !== current?.id && (
+              {h.id !== current?.id && !DEFAULT_HALLS.some((d) => d.id === h.id) && (
                 <button className="text-btn danger" onClick={() => confirm(`Remove ${h.name}’s Hall and everything in it?`) && remove(h.id)}>
                   Remove
                 </button>
@@ -34,6 +36,21 @@ export function Settings() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="settings-section">
+        <h2>On every device</h2>
+        <p className="muted small">
+          {
+            {
+              starting: 'Connecting…',
+              syncing: 'Saving…',
+              synced: 'Halls, Heimdall’s Watch, thumbs and settings are the same on every device.',
+              offline: 'Offline right now. Changes are kept here and sent when you’re back online.',
+              'not-set-up': 'Sync isn’t switched on yet: everything is saved on this device only.',
+            }[sync]
+          }
+        </p>
       </section>
 
       <section className="settings-section">

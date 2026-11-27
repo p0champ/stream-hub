@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { HallGate } from './components/HallGate';
 import { Layout } from './components/Layout';
-import { useSettings } from './lib/store';
 import { Browse } from './pages/Browse';
 import { Home } from './pages/Home';
-import { Onboarding } from './pages/Onboarding';
 import { Search } from './pages/Search';
 import { Settings } from './pages/Settings';
 import { TitlePage } from './pages/TitlePage';
@@ -14,10 +12,8 @@ import { Watchlist } from './pages/Watchlist';
 type Gate = 'closed' | 'opening' | 'open';
 
 export function App() {
-  const [settings] = useSettings();
   // The Hall gate shows on every launch, and again when switching Halls.
   const [gate, setGate] = useState<Gate>('closed');
-  if (!settings.onboarded) return <Onboarding />;
   return (
     <BrowserRouter>
       {gate !== 'closed' && (
