@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { SearchIcon } from '../components/Icons';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
 import { SERVICES, type Service } from '../lib/services';
 import { useSettings, type Settings } from '../lib/store';
@@ -39,8 +40,22 @@ function useDebounced<T>(value: T, ms: number): T {
 
 export function Search() {
   const [settings] = useSettings();
-  const [params] = useSearchParams();
-  const query = useDebounced((params.get('q') ?? '').trim(), 300);
+  const [params, setParams] = useSearchParams();
+  const raw = params.get('q') ?? '';
+  const query = useDebounced(raw.trim(), 300);
+  const box = (
+    <form className="search-field" role="search" onSubmit={(e) => e.preventDefault()}>
+      <SearchIcon />
+      <input
+        type="search"
+        autoFocus
+        placeholder="Search every realm"
+        aria-label="Search every realm"
+        value={raw}
+        onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+      />
+    </form>
+  );
   const { data, loading, error } = useAsync(
     () => (query.length < 2 ? Promise.resolve([]) : searchEverywhere(query, settings.services)),
     [query, settings.services.join(','), settings.language],
@@ -50,7 +65,8 @@ export function Search() {
     return (
       <div className="page">
         <h1 className="page-title">Search</h1>
-        <p className="muted">Type a movie or series name above. Stream Hub checks all your services at once.</p>
+        {box}
+        <p className="muted">One search across all your realms.</p>
       </div>
     );
 
@@ -59,7 +75,8 @@ export function Search() {
 
   return (
     <div className="page">
-      <h1 className="page-title">Results for “{query}”</h1>
+      <h1 className="page-title">Search</h1>
+      {box}
       {error && <p className="error">{error.message}</p>}
       {loading && !data ? (
         <div className="grid">
@@ -69,7 +86,7 @@ export function Search() {
         </div>
       ) : (
         <>
-          <h2 className="section-title">On your services</h2>
+          <h2 className="section-title">In your realms</h2>
           {onMine.length ? (
             <div className="grid">
               {onMine.map((r) => (
@@ -77,11 +94,11 @@ export function Search() {
               ))}
             </div>
           ) : (
-            <p className="muted">None of the matches are streaming on your services in Germany right now.</p>
+            <p className="muted">None of the matches are streaming in your realms in Germany right now.</p>
           )}
           {elsewhere.length > 0 && (
             <>
-              <h2 className="section-title">Not on your services</h2>
+              <h2 className="section-title">Not in your realms</h2>
               <ul className="elsewhere">
                 {elsewhere.map((r) => (
                   <li key={`${r.title.type}:${r.title.id}`}>

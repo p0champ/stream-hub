@@ -74,12 +74,12 @@ export function Browse() {
 
   return (
     <div className="page">
-      <h1 className="page-title">Browse</h1>
+      <h1 className="page-title">Realms</h1>
       <div className="filters">
         <div className="segmented">
           {(['movie', 'tv'] as MediaType[]).map((t) => (
             <button key={t} className={type === t ? 'on' : ''} onClick={() => update({ type: t, genre: undefined })}>
-              {t === 'movie' ? 'Movies' : 'Series'}
+              {t === 'movie' ? 'Films' : 'Series'}
             </button>
           ))}
         </div>
@@ -102,6 +102,7 @@ export function Browse() {
           const on = fromUrl.includes(s.id);
           return (
             <button
+              aria-pressed={on}
               key={s.id}
               className={`chip svc${on ? ' on' : ''}`}
               style={{ ['--svc' as string]: s.color }}
@@ -113,7 +114,7 @@ export function Browse() {
         })}
         {fromUrl.length > 0 && (
           <button className="chip ghost" onClick={() => update({ service: undefined })}>
-            All my services
+            All my realms
           </button>
         )}
       </div>

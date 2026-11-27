@@ -11,7 +11,7 @@ function WatchCard({ item }: { item: WatchItem }) {
   return (
     <div className="watch-card">
       <PosterCard t={item} services={services} />
-      {data && services?.length === 0 && <span className="elsewhere-note">Not on your services</span>}
+      {data && services?.length === 0 && <span className="elsewhere-note">Not in your realms</span>}
     </div>
   );
 }
@@ -20,17 +20,17 @@ export function Watchlist() {
   const { items } = useWatchlist();
   return (
     <div className="page">
-      <h1 className="page-title">Watchlist</h1>
+      <h1 className="page-title">Heimdall’s Watch</h1>
       {items.length === 0 ? (
         <div className="empty">
-          <p>Nothing saved yet.</p>
+          <p>Heimdall is watching over nothing yet.</p>
           <p className="muted">
-            Tap <strong>+ Watchlist</strong> on any movie or series. <Link to="/">Find something</Link>
+            Press <strong>+ Heimdall’s Watch</strong> on any film or series to keep it here. <Link to="/">Explore</Link>
           </p>
         </div>
       ) : (
         <>
-          <p className="muted small">Saved on this device. Badges show which of your services have it now.</p>
+          <p className="muted small">Kept for this Hall on this device. Badges show which realms have each title now.</p>
           <div className="grid">
             {items.map((i) => (
               <WatchCard key={i.key} item={i} />

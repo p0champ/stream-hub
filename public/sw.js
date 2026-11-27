@@ -1,5 +1,5 @@
 // Minimal offline shell: cache app files, always fetch movie data fresh.
-const CACHE = 'streamhub-v2';
+const CACHE = 'yggdrasil-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {

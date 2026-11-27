@@ -43,7 +43,7 @@ export async function exactLinks(url: URL): Promise<Response> {
     const res = await fetch(`https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`, {
       headers: {
         accept: 'application/sparql-results+json',
-        'user-agent': 'StreamHub/0.1 (personal streaming catalog)',
+        'user-agent': 'Yggdrasil/0.1 (personal streaming catalog)',
       },
     });
     if (!res.ok) return json(502, { error: `Wikidata answered ${res.status}` });

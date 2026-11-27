@@ -11,21 +11,25 @@ export interface CardTitle {
   note?: string;
 }
 
+/** A poster. On hover or keyboard focus it lifts forward with an aurora glow behind it. */
 export function PosterCard({ t, services }: { t: CardTitle; services?: Service[] }) {
   const src = img(t.poster, 'w342');
   return (
     <Link to={`/title/${t.type}/${t.id}`} className="card">
-      <div className="poster">
-        {src ? <img src={src} alt="" loading="lazy" /> : <div className="poster-fallback">{t.title}</div>}
-        {services && services.length > 0 && (
-          <div className="card-badges">
-            {services.map((s) => (
-              <span key={s.id} className="mini-badge" style={{ background: s.color }} title={s.name}>
-                {s.short}
-              </span>
-            ))}
-          </div>
-        )}
+      <div className="lift">
+        <div className="aurora-glow" aria-hidden />
+        <div className="poster">
+          {src ? <img src={src} alt="" loading="lazy" /> : <div className="poster-fallback">{t.title}</div>}
+          {services && services.length > 0 && (
+            <div className="card-badges">
+              {services.map((s) => (
+                <span key={s.id} className="mini-badge" style={{ ['--dot' as string]: s.color }} title={s.name}>
+                  {s.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       <div className="card-title">{t.title}</div>
       <div className="card-meta">
@@ -43,7 +47,9 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
 export function SkeletonCard() {
   return (
     <div className="card" aria-hidden>
-      <div className="poster skeleton" />
+      <div className="lift">
+        <div className="poster skeleton" />
+      </div>
       <div className="card-title skeleton-line" />
     </div>
   );

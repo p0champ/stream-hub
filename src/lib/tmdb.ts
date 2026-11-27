@@ -17,6 +17,7 @@ export interface Title {
   backdrop: string | null;
   overview: string;
   rating: number;
+  genreIds: number[];
 }
 
 interface RawTitle {
@@ -30,6 +31,7 @@ interface RawTitle {
   backdrop_path?: string | null;
   overview?: string;
   vote_average?: number;
+  genre_ids?: number[];
 }
 
 interface Page<T> {
@@ -66,6 +68,7 @@ function toTitle(r: RawTitle, type: MediaType): Title {
     backdrop: r.backdrop_path ?? null,
     overview: r.overview ?? '',
     rating: r.vote_average ?? 0,
+    genreIds: r.genre_ids ?? [],
   };
 }
 
@@ -421,10 +424,16 @@ async function catalogRow(
       backdrop: null,
       overview: '',
       rating: 0,
+      genreIds: [],
       services: hits.map(serviceById),
       note: note(ts),
       ts,
     });
   }
   return rows.sort((a, b) => order(a.ts, b.ts)).slice(0, 40);
+}
+
+export async function recommendationsFor(type: MediaType, id: number): Promise<Title[]> {
+  const data = await get<Page<RawTitle>>(`/${type}/${id}/recommendations`);
+  return data.results.map((r) => toTitle(r, (r.media_type as MediaType) ?? type));
 }

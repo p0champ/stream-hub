@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
+import { BifrostButton, Thumbs, WatchButton } from '../components/Actions';
+import { bifrostTargets, crossBifrost } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
-import { itemKey, markFinished, markOpened, useRecent, useSettings, useWatchlist } from '../lib/store';
-import { details, exactLinks, img, myServicesFor, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
+import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
+import { details, exactLinks, img, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
@@ -91,7 +93,6 @@ export function TitlePage() {
   const type: MediaType = params.type === 'tv' ? 'tv' : 'movie';
   const id = Number(params.id);
   const [settings] = useSettings();
-  const watchlist = useWatchlist();
   const recent = useRecent();
   const [trailerOpen, setTrailerOpen] = useState(false);
   const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language]);
@@ -104,11 +105,8 @@ export function TitlePage() {
   const key = itemKey(type, id);
   const card = { key, id, type, title: d.title, poster: d.poster, year: d.year };
   const lastOpened = recent.find((r) => r.key === key);
-  const mine = myServicesFor(d.availability, settings.services).sort((a, b) =>
-    a.id === lastOpened?.service ? -1 : b.id === lastOpened?.service ? 1 : 0,
-  );
+  const targets = bifrostTargets(d.title, d.availability, settings.services, links, lastOpened?.service);
   const others = otherStreaming(d.availability, settings.services);
-  const saved = watchlist.has(key);
   const meta = [
     d.year,
     type === 'tv'
@@ -133,58 +131,53 @@ export function TitlePage() {
           {d.genres.length > 0 && <p className="title-genres">{d.genres.join(', ')}</p>}
 
           <section className="watch">
-            {mine.length > 0 ? (
+            {targets.length > 0 ? (
               <>
-                <h2>{lastOpened ? 'Continue watching' : 'Watch on your services'}</h2>
-                <div className="watch-buttons">
-                  {mine.map((s) => {
-                    const fromCatalog = d.availability.services[s.id];
-                    const exact = fromCatalog?.play ?? fromCatalog?.link ?? links[s.id];
-                    const resume = lastOpened?.service === s.id;
-                    return (
-                      <a
-                        key={s.id}
-                        className={`watch-btn${exact ? '' : ' search'}`}
-                        style={{ background: s.color }}
-                        href={exact ?? s.searchUrl(d.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => markOpened(card, s.id)}
-                      >
-                        {exact ? `▶ ${resume ? 'Resume' : 'Play'} in ${s.name}` : `⌕ Find in ${s.name}`}
-                      </a>
-                    );
-                  })}
+                <div className="watch-primary">
+                  <BifrostButton target={targets[0]} title={card} label={lastOpened ? 'Bifrost · Resume' : 'Bifrost'} />
+                  <WatchButton title={card} />
+                  <Thumbs title={card} />
                 </div>
-                {mine.map((s) => {
-                  const expires = d.availability.services[s.id]?.expires;
-                  return expires && expires * 1000 > Date.now() ? (
-                    <p key={s.id} className="leaving">
-                      Leaves {s.name} on{' '}
-                      {new Date(expires * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}
-                    </p>
-                  ) : null;
-                })}
-                {mine.some((s) => !d.availability.services[s.id]?.link && !links[s.id]) && (
-                  <p className="hint">“Find” opens the service’s search for this title. “Play” goes straight to it.</p>
+                <p className="hint">
+                  {targets[0].exact ? 'Opens' : 'Searches for it in'} {targets[0].service.name}
+                  {(() => {
+                    const leaves = d.availability.services[targets[0].service.id]?.expires;
+                    return leaves && leaves * 1000 > Date.now()
+                      ? ` · leaves on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
+                      : '';
+                  })()}
+                </p>
+                {targets.length > 1 && (
+                  <div className="also-in">
+                    <span className="muted small">Also in</span>
+                    {targets.slice(1).map((t) => (
+                      <button key={t.service.id} className="realm-btn" style={{ ['--svc' as string]: t.service.color }} onClick={() => crossBifrost(t, card)}>
+                        {t.service.name}
+                      </button>
+                    ))}
+                  </div>
                 )}
               </>
             ) : (
               <>
-                <h2>Not on your services</h2>
+                <h2>Not in your realms</h2>
                 <p className="muted">
                   {others.length
-                    ? 'It’s streaming somewhere else in Germany:'
+                    ? 'It’s streaming elsewhere in Germany:'
                     : d.availability.rentOrBuy.length
                       ? 'Only available to rent or buy in Germany.'
                       : 'Not available to stream in Germany right now.'}
                 </p>
+                <div className="watch-primary">
+                  <WatchButton title={card} />
+                  <Thumbs title={card} />
+                </div>
               </>
             )}
             {others.length > 0 && (
               <div className="providers">
-                {mine.length > 0 && <span className="muted small">Also on </span>}
-                {others.slice(0, 8).map((p) => (
+                {targets.length > 0 && <span className="muted small">Other services: </span>}
+                {others.slice(0, 6).map((p) => (
                   <span key={p.id} className="provider" title={p.name}>
                     {p.logo && <img src={img(p.logo, 'w92')!} alt="" />}
                     {p.name}
@@ -193,22 +186,19 @@ export function TitlePage() {
               </div>
             )}
             <div className="title-actions">
-              <button className={`btn${saved ? ' on' : ''}`} onClick={() => watchlist.toggle(card)}>
-                {saved ? '✓ On watchlist' : '+ Watchlist'}
-              </button>
               {d.trailerKey && (
-                <button className="btn" onClick={() => setTrailerOpen(true)}>
-                  Trailer
+                <button className="text-btn" onClick={() => setTrailerOpen(true)}>
+                  Watch trailer
                 </button>
               )}
               {lastOpened && (
-                <button className="btn" onClick={() => markFinished(key)} title={`Last opened in ${serviceById(lastOpened.service).name}`}>
-                  ✓ Finished
+                <button className="text-btn" onClick={() => markFinished(key)} title={`Last opened in ${serviceById(lastOpened.service).name}`}>
+                  Mark as finished
                 </button>
               )}
               {d.availability.link && (
-                <a className="btn ghost" href={d.availability.link} target="_blank" rel="noopener noreferrer">
-                  Direct links (TMDB) ↗
+                <a className="text-btn" href={d.availability.link} target="_blank" rel="noopener noreferrer">
+                  All links (TMDB) ↗
                 </a>
               )}
             </div>
@@ -247,7 +237,7 @@ export function TitlePage() {
       )}
 
       <Row
-        title="More like this on your services"
+        title="More like this in your realms"
         load={() => onMyServices(d.recommendations.slice(0, 20), settings.services)}
         deps={[type, id, settings.services.join(','), settings.language]}
       />

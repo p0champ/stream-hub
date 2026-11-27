@@ -1,4 +1,4 @@
-// The streaming services Stream Hub knows about, with their TMDB provider IDs for Germany.
+// The streaming services Yggdrasil knows about, with their TMDB provider IDs for Germany.
 // "Free" version: links open the service's own search for the title.
 
 export type ServiceId = 'netflix' | 'prime' | 'disney' | 'hbomax' | 'appletv';

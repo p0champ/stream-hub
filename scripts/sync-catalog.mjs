@@ -15,7 +15,7 @@ const TMDB_TOKEN = process.env.TMDB_TOKEN;
 const FILE = new URL('../public/catalog.json', import.meta.url);
 const COUNTRY = 'de';
 const CATALOGS = 'netflix,prime.subscription,disney,hbo,apple.subscription';
-/** Streaming Availability service id → Stream Hub service id. */
+/** Streaming Availability service id → Yggdrasil service id. */
 const SERVICE = { netflix: 'netflix', prime: 'prime', disney: 'disney', hbo: 'hbomax', apple: 'appletv' };
 const DAY = 86400;
 const WINDOW = 31 * DAY - 600; // the API allows at most 31 days back or ahead

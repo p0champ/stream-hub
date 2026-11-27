@@ -1,51 +1,66 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useHalls } from '../lib/store';
+import { TREE_VARIANT } from '../lib/treeChoice';
+import { SearchIcon } from './Icons';
+import { OdinsEye } from './OdinsEye';
+import { TreeIcon, WorldTree } from './WorldTree';
 
 const NAV = [
-  { to: '/', label: 'Home', icon: '⌂' },
-  { to: '/browse', label: 'Browse', icon: '▦' },
-  { to: '/watchlist', label: 'Watchlist', icon: '♡' },
-  { to: '/settings', label: 'Settings', icon: '⚙' },
+  { to: '/', label: 'Home', short: 'Home' },
+  { to: '/watch', label: 'Heimdall’s Watch', short: 'Watch' },
+  { to: '/realms', label: 'Realms', short: 'Realms' },
 ];
 
-function SearchBox() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const onSearch = location.pathname === '/search';
-  const urlQuery = onSearch ? (new URLSearchParams(location.search).get('q') ?? '') : '';
-  const [value, setValue] = useState(urlQuery);
-
+function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
+  const { current } = useHalls();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!onSearch) setValue('');
-  }, [onSearch]);
-
+    if (!open) return;
+    const close = (e: MouseEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [open]);
+  if (!current) return null;
   return (
-    <form
-      className="search-box"
-      role="search"
-      onSubmit={(e) => {
-        e.preventDefault();
-        navigate(`/search?q=${encodeURIComponent(value)}`, { replace: onSearch });
-      }}
-    >
-      <span className="search-icon" aria-hidden>
-        ⌕
-      </span>
-      <input
-        type="search"
-        placeholder="Search all your services"
-        aria-label="Search all your services"
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-          navigate(`/search?q=${encodeURIComponent(e.target.value)}`, { replace: onSearch });
-        }}
-      />
-    </form>
+    <div className="hall-menu" ref={box}>
+      <button
+        className="hall-avatar"
+        style={{ ['--hall' as string]: current.color }}
+        aria-label={`Hall: ${current.name}. Open Hall menu`}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {current.name.slice(0, 1).toUpperCase()}
+      </button>
+      {open && (
+        <div className="hall-popover" role="menu">
+          <p className="hall-popover-name">{current.name}’s Hall</p>
+          <button
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onChangeHall();
+            }}
+          >
+            Switch Hall
+          </button>
+          <Link role="menuitem" to="/settings" onClick={() => setOpen(false)}>
+            Settings
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, onChangeHall }: { children: ReactNode; onChangeHall: () => void }) {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -53,27 +68,32 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="app">
+      <WorldTree variant={TREE_VARIANT} />
       <header className="topbar">
-        <NavLink to="/" className="logo">
-          Stream<span>Hub</span>
-        </NavLink>
-        <nav className="top-nav">
+        <Link to="/" className="logo" aria-label="Yggdrasil home">
+          <TreeIcon variant={TREE_VARIANT} />
+          <span className="wordmark">Yggdrasil</span>
+        </Link>
+        <nav className="top-nav" aria-label="Main">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'}>
               {n.label}
             </NavLink>
           ))}
         </nav>
-        <SearchBox />
+        <div className="top-actions">
+          <OdinsEye />
+          <Link to="/search" className="round-btn search-btn" aria-label="Search">
+            <SearchIcon />
+          </Link>
+          <HallMenu onChangeHall={onChangeHall} />
+        </div>
       </header>
       <main>{children}</main>
-      <nav className="bottom-nav">
-        {NAV.map((n) => (
+      <nav className="bottom-nav" aria-label="Main">
+        {[...NAV, { to: '/search', label: 'Search', short: 'Search' }].map((n) => (
           <NavLink key={n.to} to={n.to} end={n.to === '/'}>
-            <span className="nav-icon" aria-hidden>
-              {n.icon}
-            </span>
-            {n.label}
+            {n.short}
           </NavLink>
         ))}
       </nav>
