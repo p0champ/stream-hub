@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useInstall } from '../lib/install';
 import { useHalls } from '../lib/store';
 import { TREE_VARIANT } from '../lib/treeChoice';
 import { BackIcon, HomeIcon, RealmsIcon, SearchIcon, WatchIcon } from './Icons';
@@ -14,6 +15,7 @@ const NAV = [
 
 function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
   const { current } = useHalls();
+  const { canInstall, install } = useInstall();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -54,6 +56,17 @@ function HallMenu({ onChangeHall }: { onChangeHall: () => void }) {
           <Link role="menuitem" to="/settings" onClick={() => setOpen(false)}>
             Settings
           </Link>
+          {canInstall && (
+            <button
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                install();
+              }}
+            >
+              Install Yggdrasil app
+            </button>
+          )}
         </div>
       )}
     </div>

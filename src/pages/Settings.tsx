@@ -1,10 +1,12 @@
 import { ServicePicker } from '../components/ServicePicker';
+import { useInstall } from '../lib/install';
 import { useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
 
 export function Settings() {
   const [settings, update] = useSettings();
   const { halls, current, remove } = useHalls();
   const watch = useWatchlist();
+  const { canInstall, installed, install } = useInstall();
   return (
     <div className="page narrow">
       <h1 className="page-title">Settings</h1>
@@ -32,6 +34,25 @@ export function Settings() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="settings-section">
+        <h2>Yggdrasil as an app</h2>
+        {installed ? (
+          <p className="muted small">You’re using the installed app.</p>
+        ) : canInstall ? (
+          <>
+            <p className="muted small">Install Yggdrasil to open it in its own window, with its icon in your dock or taskbar.</p>
+            <button className="bifrost" onClick={install}>
+              Install Yggdrasil
+            </button>
+          </>
+        ) : (
+          <p className="muted small">
+            Chrome or Edge: the install icon at the right end of the address bar. Safari on a Mac: File → Add to Dock. iPhone: Share → Add
+            to Home Screen.
+          </p>
+        )}
       </section>
 
       <section className="settings-section">

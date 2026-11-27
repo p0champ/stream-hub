@@ -62,8 +62,26 @@ It stays on the server: the browser only talks to `/api/tmdb`.
 - `src/lib/store.ts`: settings and watchlist (localStorage)
 - `src/pages/`: Home, Browse, Search, Title, Watchlist, Settings, Onboarding
 
-## Next
+## On a computer
 
-- Google TV app for Chromecast with Google TV, using the same `/api/tmdb` backend
+Open the site in Chrome or Edge and use the install icon in the address bar (or Settings → Yggdrasil as an app).
+On a Mac with Safari: File → Add to Dock.
+
+## Google TV app (Chromecast with Google TV)
+
+`tv/` is a small Android TV app (Java, no extra libraries). It shows the live web app in TV mode
+(`?tv=1`: arrow-key navigation, Back handling, TV sizing) and opens titles in the streaming services'
+own TV apps (Netflix, Prime Video, Disney+, HBO Max, Apple TV), falling back to opening the app.
+
+Build: `cd tv && gradle assembleRelease` (needs the Android SDK; `local.properties` points at it).
+The signed APK is published as `public/yggdrasil-tv.apk`, so it downloads from `/yggdrasil-tv.apk`.
+
+Install on the Chromecast:
+1. Settings → System → About → select "Android TV OS build" 7 times (developer mode).
+2. Install **Downloader** (by AFTVnews) from the Play Store.
+3. Settings → Apps → Security & restrictions → Unknown sources → allow Downloader.
+4. In Downloader, enter `yggdrasil-gray.vercel.app/yggdrasil-tv.apk` and install.
+
+The keystore in `tv/` is only for personal sideloading, so later versions install over earlier ones.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

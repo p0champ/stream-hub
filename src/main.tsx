@@ -2,6 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
+import { listenForInstall } from './lib/install';
+import { isTv, startTvMode } from './lib/tv';
+
+listenForInstall();
+if (isTv()) startTvMode();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

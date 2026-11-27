@@ -1,5 +1,6 @@
 import { SERVICES, type Service, type ServiceId } from './services';
 import { markOpened, type TitleRef } from './store';
+import { tvOpen } from './tv';
 import type { Availability } from './tmdb';
 
 // Bifrost: the bridge from Yggdrasil into a streaming service's own app.
@@ -53,9 +54,10 @@ export function bifrostTargets(
    iPhone home-screen app: links can open in an in-app browser instead, so use the app's own link where one
    is known (iOS asks "Open in …?"), falling back to the website if the app didn't open. */
 
-type Platform = 'desktop' | 'android' | 'ios' | 'ios-standalone';
+type Platform = 'desktop' | 'android' | 'ios' | 'ios-standalone' | 'tv';
 
 export function platform(): Platform {
+  if (window.YggdrasilTV) return 'tv';
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (ios) {
@@ -79,6 +81,7 @@ export function bifrostHref(target: BifrostTarget): { href: string; newTab: bool
         : { href: target.url, newTab: false };
     case 'ios':
     case 'ios-standalone':
+    case 'tv':
       return { href: target.url, newTab: false };
     default:
       return { href: target.url, newTab: true };
@@ -89,6 +92,8 @@ export function bifrostHref(target: BifrostTarget): { href: string; newTab: bool
 export function crossBifrost(target: BifrostTarget, title: TitleRef, fromLink = false): boolean {
   markOpened(title, target.service.id);
   const where = platform();
+  // On the TV, the Yggdrasil TV app opens the service's own TV app.
+  if (where === 'tv' && tvOpen(target.url, target.service.id)) return true;
   if (where === 'ios-standalone') {
     const app = target.service.iosAppUrl?.(new URL(target.url));
     if (app) {
