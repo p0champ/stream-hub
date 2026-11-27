@@ -931,7 +931,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(167, 139, 250, 0.2)); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.4);
 }
 .ghost-tile-title { font: 600 14px var(--serif); letter-spacing: 0.06em; color: var(--text); }
-.ghost-tile-sub { font-size: 12px; line-height: 1.35; }
+.ghost-tile-sub { font-size: 12px; line-height: 1.35; color: #c3ccd9; }
 
 /* 1. Phone hero: the synopsis gets a proper scrim. */
 @media (max-width: 640px) {
