@@ -82,7 +82,9 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
           ))}
         </nav>
         <div className="top-actions">
-          <OdinsEye />
+          <span className="odin-top">
+            <OdinsEye />
+          </span>
           <Link to="/search" className="round-btn search-btn" aria-label="Search">
             <SearchIcon />
           </Link>
@@ -91,11 +93,13 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
       </header>
       <main>{children}</main>
       <nav className="bottom-nav" aria-label="Main">
-        {[...NAV, { to: '/search', label: 'Search', short: 'Search' }].map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.to === '/'}>
-            {n.short}
-          </NavLink>
-        ))}
+        <NavLink to="/" end>
+          Home
+        </NavLink>
+        <NavLink to="/watch">Watch</NavLink>
+        <OdinsEye placement="nav" />
+        <NavLink to="/realms">Realms</NavLink>
+        <NavLink to="/search">Search</NavLink>
       </nav>
     </div>
   );

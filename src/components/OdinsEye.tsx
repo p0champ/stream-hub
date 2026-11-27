@@ -52,7 +52,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
   );
 }
 
-export function OdinsEye() {
+export function OdinsEye({ placement = 'top' }: { placement?: 'top' | 'nav' }) {
   const [open, setOpen] = useState(false);
   const [list, setList] = useState<Vision[]>();
   const [index, setIndex] = useState(0);
@@ -78,10 +78,19 @@ export function OdinsEye() {
   const v = list?.[index];
   return (
     <>
-      <button className="odin-btn" onClick={show} aria-label="Odin’s Eye: recommend a film">
-        <EyeIcon />
-        <span className="odin-label">Odin’s Eye</span>
-      </button>
+      {placement === 'top' ? (
+        <button className="odin-btn" onClick={show} aria-label="Odin’s Eye: recommend a film">
+          <EyeIcon />
+          <span className="odin-label">Odin’s Eye</span>
+        </button>
+      ) : (
+        <button className="odin-nav" onClick={show} aria-label="Odin’s Eye: recommend a film">
+          <span className="odin-nav-orb">
+            <EyeIcon />
+          </span>
+          <span>Odin’s Eye</span>
+        </button>
+      )}
       <dialog
         ref={dialog}
         className="odin-dialog"
