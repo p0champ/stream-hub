@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { BifrostButton, EpisodePlay, RealmLink, Thumbs, WatchButton } from '../components/Actions';
@@ -139,14 +139,6 @@ export function TitlePage() {
     [d],
   );
 
-  // TV: if the description runs past the bottom of the first screen, its last lines fade out instead of being
-  // sliced (it can be focused to read in full).
-  const about = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const o = about.current?.querySelector('.overview');
-    if (TV && o) o.classList.toggle('cut', o.getBoundingClientRect().bottom > innerHeight);
-  });
-
   if (error) return <p className="error page">{error.message}</p>;
   if (loading && !d) return <TitleSkeleton preview={preview} />;
   if (!d) return null;
@@ -270,7 +262,8 @@ export function TitlePage() {
             )}
           </section>
 
-          <div className="title-about" tabIndex={TV ? 0 : undefined} ref={about}>
+          {/* On the TV a focus stop, so the whole description can be brought on screen and read. */}
+          <div className="title-about" tabIndex={TV ? 0 : undefined}>
             <div>
               {d.tagline && <p className="tagline">“{d.tagline}”</p>}
               {d.overview && <p className="overview">{d.overview}</p>}

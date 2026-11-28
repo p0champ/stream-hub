@@ -79,16 +79,36 @@ interface Box {
   r: DOMRect;
 }
 
-/** The best element in the pressed direction among these boxes, or null. */
+/**
+ * The best element in the pressed direction among these boxes, or null. Up and Down first take the nearest band
+ * of elements (the next line of the page), then the one closest across within it, so Up and Down retrace the same
+ * path; Left and Right weigh distance ahead against distance sideways.
+ */
 function nearest(dir: Dir, c: DOMRect, boxes: Box[]): HTMLElement | null {
   const cx = c.left + c.width / 2;
   const cy = c.top + c.height / 2;
+  const ahead = boxes.filter(({ r }) =>
+    dir === 'left' ? r.right <= c.left + 4 : dir === 'right' ? r.left >= c.right - 4 : dir === 'up' ? r.bottom <= c.top + 4 : r.top >= c.bottom - 4,
+  );
+  if (dir === 'up' || dir === 'down') {
+    const gap = ({ r }: Box) => (dir === 'down' ? r.top - c.bottom : c.top - r.bottom);
+    const min = Math.min(...ahead.map(gap));
+    const band = ahead.filter((b) => gap(b) <= min + 12);
+    let pick: HTMLElement | null = null;
+    let across = Infinity;
+    for (const { el, r } of band) {
+      // Horizontal distance: zero when they overlap, else the space between them.
+      const d = Math.max(0, r.left - c.right, c.left - r.right) + Math.abs(r.left + r.width / 2 - cx) * 0.01;
+      if (d < across) {
+        across = d;
+        pick = el;
+      }
+    }
+    return pick;
+  }
   let best: HTMLElement | null = null;
   let bestScore = Infinity;
-  for (const { el, r } of boxes) {
-    const ok =
-      dir === 'left' ? r.right <= c.left + 4 : dir === 'right' ? r.left >= c.right - 4 : dir === 'up' ? r.bottom <= c.top + 4 : r.top >= c.bottom - 4;
-    if (!ok) continue;
+  for (const { el, r } of ahead) {
     const dx = r.left + r.width / 2 - cx;
     const dy = r.top + r.height / 2 - cy;
     // Prefer elements straight ahead; penalise sideways distance.
