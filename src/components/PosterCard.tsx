@@ -18,6 +18,7 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
     <Link to={`/title/${t.type}/${t.id}`} className="card">
       <div className="lift">
         <div className="aurora-glow" aria-hidden />
+        <div className="bifrost-rim" aria-hidden />
         <div className="poster">
           {src ? <img src={src} alt="" loading="lazy" /> : <div className="poster-fallback">{t.title}</div>}
           {services && services.length > 0 && (
