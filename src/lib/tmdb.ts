@@ -152,7 +152,7 @@ async function onAskedServices(t: Title, asked: ServiceId[]): Promise<boolean> {
 /** Runs at most 6 of these lookups at once, so a screen full of rows doesn't flood the network. */
 let running = 0;
 const waiting: (() => void)[] = [];
-async function limited<T>(job: () => Promise<T>): Promise<T> {
+export async function limited<T>(job: () => Promise<T>): Promise<T> {
   if (running >= 6) await new Promise<void>((go) => waiting.push(go));
   running++;
   try {

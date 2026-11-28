@@ -4,14 +4,16 @@ import { BifrostButton, WatchButton } from '../components/Actions';
 import { EyeIcon } from '../components/Icons';
 import { Row } from '../components/Row';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
-import { providerIdsFor, serviceById } from '../lib/services';
-import { itemKey, useRecent, useSettings, useWatchlist } from '../lib/store';
+import { providerIdsFor, serviceById, type ServiceId } from '../lib/services';
+import { itemKey, useRecent, useSettings, useWatchlist, type RecentItem } from '../lib/store';
 import {
   availability,
   discoverAtLeast,
   exactLinks,
   img,
   interleave,
+  limited,
+  myServicesFor,
   leavingMyServices,
   newOnMyServices,
   oldClassics,
@@ -22,6 +24,29 @@ import {
 import { useAsync } from '../lib/useAsync';
 
 type Filter = 'all' | MediaType;
+
+/**
+ * "Continue your journey": the titles opened through Bifrost, checked again now. A title no longer streaming on
+ * any of your services is left out; the others are labelled with where they actually are (the service used last
+ * time first). If a title can't be checked just now, it stays, but without claiming a service.
+ */
+async function stillStreaming(items: RecentItem[], mine: ServiceId[]) {
+  const checked = await Promise.all(
+    items.map((r) =>
+      limited(async () => {
+        try {
+          const now = myServicesFor(await availability(r.type, r.id), mine);
+          if (!now.length) return null;
+          const last = now.find((s) => s.id === r.service);
+          return { ...r, services: last ? [last, ...now.filter((s) => s !== last)] : now };
+        } catch {
+          return { ...r, services: [] };
+        }
+      }),
+    ),
+  );
+  return checked.filter((x) => x !== null);
+}
 
 async function loadRow(filter: Filter, providers: number[], sort: Sort): Promise<Title[]> {
   if (filter !== 'all') return discoverAtLeast({ type: filter, providers, sort }, 16);
@@ -95,8 +120,8 @@ export function Home() {
       {recent.length > 0 && (
         <Row
           title="Continue your journey"
-          load={async () => only(recent).map((r) => ({ ...r, services: [serviceById(r.service)] }))}
-          deps={[recent, filter]}
+          load={() => stillStreaming(only(recent), settings.services)}
+          deps={[recent, filter, settings.services.join(',')]}
         />
       )}
       {watch.items.length >= 6 && (
