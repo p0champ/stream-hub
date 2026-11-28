@@ -12,6 +12,8 @@ on_top() { resumed | grep -q "$1"; }
 alive() { [ "$(a shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; }
 
 echo "== Android $(a shell getprop ro.build.version.release) ($(a shell getprop ro.build.characteristics))"
+# Let the system settle after boot before testing.
+sleep 30
 a install -r "$DIR/yggdrasil-tv.apk" || fail=1
 a install -r "$DIR/yggdrasil-button.apk" || fail=1
 
@@ -28,6 +30,7 @@ key_test() {
   resumed
   on_top app.yggdrasil.tv
 }
+a logcat -b crash -c || true
 key=0
 if key_test a shell input keyevent 191; then echo "KEY (input keyevent 191): PASS"; key=1; else echo "KEY (input keyevent 191): no"; fi
 if key_test sh -c 'timeout 20 adb emu event send EV_KEY:259:1 && timeout 20 adb emu event send EV_SYN:0:0 && timeout 20 adb emu event send EV_KEY:259:0 && timeout 20 adb emu event send EV_SYN:0:0'; then
@@ -41,6 +44,7 @@ a shell settings put secure enabled_accessibility_services '""'
 sleep 3
 if key_test a shell input keyevent 191; then echo "CONTROL: Yggdrasil opened without the service (key test inconclusive)"; else echo "CONTROL: PASS"; fi
 a shell appops get app.yggdrasil.tv.button ACCESS_RESTRICTED_SETTINGS || true
+echo "-- crash log so far:"; a logcat -b crash -d | tail -40 || true
 
 echo "== Launch Yggdrasil"
 a shell input keyevent KEYCODE_HOME
@@ -59,5 +63,6 @@ else
   fi
 fi
 
+echo "-- crash log:"; a logcat -b crash -d | tail -40 || true
 echo "== Result: $([ $fail = 0 ] && echo PASS || echo FAIL)"
 exit $fail
