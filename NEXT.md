@@ -36,6 +36,15 @@
    layer churn, the WorldTree glow, the animated halo, the full-screen background layers, large DOM (~7,800 nodes
    on Home).
 
+9. **A real computer app** for Bastian's Windows PC and Brenda's Mac (do this before item 8).
+   Today the site can be "installed" from Chrome/Edge or Safari (Add to Dock), but he wants a proper app.
+   Options to weigh: a small native wrapper (Tauri: tiny downloads, .msi/.exe for Windows and .dmg for Mac) around
+   the live site, like the TV app is, so updates arrive without reinstalling. Or polish the installable web app.
+   Decide which, then make install as simple as possible for both of them: exact steps per computer, and ask which
+   macOS and Windows versions they run before giving a plan. Bifrost on a computer: open the service's own desktop
+   app where one exists (Netflix and Apple TV on Windows; Apple TV on Mac), else the website. Mac downloads need
+   signing/notarising or clear "open anyway" steps.
+
 8. **Last, after everything else: a design review loop until 10/10.** Spawn an independent critic agent that goes
    through the whole app (phone, computer and TV sizes; every page: Hall gate, Home, title page, Realms/Browse,
    Search, Watchlist, Odin's Eye, Settings) from screenshots. It judges whether it looks clean and professional, as if
