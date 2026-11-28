@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useHalls, type Hall } from '../lib/store';
+import { DEFAULT_HALLS, hallAvatar, useHalls, type Hall } from '../lib/store';
 import { img, search, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 import { CloseIcon, SearchIcon } from './Icons';
@@ -48,6 +48,8 @@ export function AvatarPicker({ hall, onClose }: { hall: Hall; onClose: () => voi
     dialog.current?.showModal();
   }, []);
 
+  const original = DEFAULT_HALLS.find((d) => d.id === hall.id)?.avatar ?? null;
+
   const choose = (avatar: string | null) => {
     setAvatar(hall.id, avatar);
     onClose();
@@ -80,6 +82,11 @@ export function AvatarPicker({ hall, onClose }: { hall: Hall; onClose: () => voi
               <button className="ghost-btn" onClick={() => file.current?.click()}>
                 Upload a photo
               </button>
+              {original && hallAvatar(hall) !== original && (
+                <button className="text-btn" onClick={() => choose(original)}>
+                  Back to the original picture
+                </button>
+              )}
               {hall.avatar !== null && (
                 <button className="text-btn" onClick={() => choose(null)}>
                   Use the initial instead
