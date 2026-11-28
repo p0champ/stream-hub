@@ -27,12 +27,17 @@ key_test() {
   sleep 4
   "$@"
   sleep 3
-  # Read the log straight away: starting Yggdrasil's web view can make the cloud emulator stop responding.
-  a logcat -d | grep -E "YggdrasilButton|START u0.*app.yggdrasil" | tail -4
+  # Read the streamed log: starting Yggdrasil's web view can make the cloud emulator stop responding.
+  grep -E "YggdrasilButton|START u0.*app.yggdrasil" "$LOG" | tail -4
+  if grep -q "START u0.*app.yggdrasil.tv" "$LOG"; then : > "$LOG"; return 0; fi
   resumed
   on_top app.yggdrasil.tv
 }
 a logcat -b crash -c || true
+# Stream the button's log and activity starts to this machine, so they survive the emulator falling over.
+LOG="$DIR/../button-log.txt"
+adb logcat -c
+(adb logcat -v brief YggdrasilButton:I ActivityTaskManager:I '*:S' > "$LOG" 2>/dev/null &)
 key=0
 if key_test a shell input keyevent 191; then echo "KEY (input keyevent 191): PASS"; key=1; else echo "KEY (input keyevent 191): no"; fi
 # A real key press, from a virtual input device (Android's uinput tool), like a Bluetooth remote's: these go through
@@ -47,13 +52,12 @@ press_like_a_remote() {
     echo '{"id":1,"command":"delay","duration":1500}'
   } | timeout 30 adb shell uinput -
 }
-a logcat -c
 if key_test press_like_a_remote; then
   echo "KEY (remote press): PASS"; key=1
 else
   echo "KEY (remote press): no"
 fi
-echo "-- button log:"; a logcat -d -s YggdrasilButton:I | tail -5
+echo "-- button log:"; grep YggdrasilButton "$LOG" | tail -5
 [ "$key" = 1 ] && echo "BUTTON: PASS" || echo "BUTTON: not confirmed in the emulator"
 # With the service off, the key must not open Yggdrasil (shows it was the service).
 a shell settings put secure enabled_accessibility_services '""'
