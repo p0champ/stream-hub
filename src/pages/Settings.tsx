@@ -76,7 +76,7 @@ function TvApp() {
         <h2>TV app</h2>
         <p className="muted small">
           A new version of the TV app is ready: HBO Max opens the film, updates come by themselves, and the remote’s Netflix button can open
-          Yggdrasil. In Downloader, enter yggdrasil-gray.vercel.app/yggdrasil-tv.apk and install it over this one.
+          Yggdrasil. In TV Bro, go to yggdrasil-gray.vercel.app/yggdrasil-tv.apk and install it over this one.
         </p>
       </section>
     );

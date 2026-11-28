@@ -117,9 +117,9 @@ From version 2 the TV app:
 
 Install on the Chromecast:
 1. Settings → System → About → select "Android TV OS build" 7 times (developer mode).
-2. Install **Downloader** (by AFTVnews) from the Play Store.
-3. Settings → Apps → Security & restrictions → Unknown sources → allow Downloader.
-4. In Downloader, enter `yggdrasil-gray.vercel.app/yggdrasil-tv.apk` and install.
+2. Install the **TV Bro** browser from the Play Store and allow it to install unknown apps.
+3. In TV Bro, go to `yggdrasil-gray.vercel.app/yggdrasil-tv.apk` and install it.
+   (From version 2, later versions install from inside Yggdrasil.)
 
 The keystore in `tv/` is only for personal sideloading, so later versions install over earlier ones.
 
