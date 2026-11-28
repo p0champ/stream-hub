@@ -30,6 +30,12 @@
    Fix: run every row (including Continue your journey) through the same checks, and drop titles not on any of his
    services. Getting the key on Vercel is what makes the rest accurate.
 
+7. **Smoother everywhere:** not just the TV. The phone (iPhone, browser and home-screen app) and the computer need
+   to feel smoother too. Measure each the same way as the TV: a scrolling/hover benchmark in Playwright at phone
+   size (iPhone 13 emulation, CPU slowed ~4×) and desktop size. Fix whatever drops frames. Likely shared causes:
+   layer churn, the WorldTree glow, the animated halo, the full-screen background layers, large DOM (~7,800 nodes
+   on Home).
+
 ## 1. TV lag: measured so far
 
 Benchmark: `tvperf.cjs` in the session scratchpad (TV mode, 1080p, CPU slowed 6×, arrow keys along and down rows).
