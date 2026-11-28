@@ -13,6 +13,23 @@
    in `tv.ts` `move()`. Fix idea: on Up, prefer anything in `main` above the current element (scroll it into view);
    only reach the top bar when nothing in the page is above (i.e. at the top of the page).
 
+5. **HBO Max never opens the film on the TV**, not once; Prime and others do. Things to check:
+   - Do HBO titles have an exact link at all? Before the key is on Vercel, HBO links come only from Wikidata (~40%
+     coverage). Without one, the TV app gets a search URL and just opens HBO Max's home screen.
+   - Does the HBO Max TV app accept `https://play.hbomax.com/movie/<id>` / `/video/watch/<id>`? Maybe it only takes
+     `play.max.com`, or the installed package is `com.wbd.hbomax` rather than `com.wbd.stream` (research agent's
+     finding). This would need a TV app (APK) update: try both packages and both hosts, plus `START_PLAYBACK`.
+   - Ideally confirm on his TV which package and hosts are installed (`pm get-app-links`), without making him do work.
+6. **Breathless still shows, and other old films that aren't available anywhere.** He told us it's not on HBO Max.
+   Check where:
+   - "Continue your journey" lists recently opened titles with no availability check. He opened Breathless via
+     Bifrost, so it's there labelled HBO Max.
+   - Watchlist.
+   - Old Classics / Browse classics: still on JustWatch's word until the second check runs (key not on Vercel yet),
+     so other wrong HBO Max classics can still appear.
+   Fix: run every row (including Continue your journey) through the same checks, and drop titles not on any of his
+   services. Getting the key on Vercel is what makes the rest accurate.
+
 ## 1. TV lag: measured so far
 
 Benchmark: `tvperf.cjs` in the session scratchpad (TV mode, 1080p, CPU slowed 6×, arrow keys along and down rows).
