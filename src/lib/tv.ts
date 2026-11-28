@@ -161,6 +161,11 @@ function reveal(el: HTMLElement, vertical: boolean, behavior: ScrollBehavior) {
     window.scrollTo({ top: 0, behavior });
     return;
   }
+  // A title's description (a focus stop on the TV so it can be read in full): to the top of the screen.
+  if (el.matches('.title-about')) {
+    el.scrollIntoView({ block: 'start', behavior });
+    return;
+  }
   // Grids (Realms, Heimdall's Watch, search results): the first row sits under the filters, with the page title
   // scrolled away; any later row comes to the top. Whole rows with their captions are always on screen.
   const item = vertical ? el.closest<HTMLElement>('.grid > *') : null;

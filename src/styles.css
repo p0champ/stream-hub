@@ -1188,3 +1188,11 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv .grid > * { scroll-margin-top: 44px; }
 .tv .filter-bar, .tv .search-field { scroll-margin-top: 28px; }
 .tv .page-title { margin-bottom: 34px; }
+
+/* ============ Design review, round 4 (TV) ============ */
+.tv .grid { row-gap: 56px; }
+.tv .lede { margin-bottom: 44px; }
+.tv .title-about { scroll-margin-top: 28px; border-radius: 12px; }
+.tv .title-about:focus { outline: none; }
+.tv .title-about:focus .overview { color: #fff; }
+.tv .title-about:not(:focus) .overview.cut { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
