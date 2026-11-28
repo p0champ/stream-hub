@@ -1206,4 +1206,4 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv .app::after { bottom: 0; height: 56px; background: linear-gradient(rgba(7, 11, 20, 0), #070b14); }
 .tv.bar-away .app::before { top: 0; height: 28px; background: linear-gradient(#070b14, rgba(7, 11, 20, 0)); }
 .tv main a, .tv main button, .tv main [tabindex] { scroll-margin-bottom: 64px; }
-.tv .card { scroll-margin: 28px 0 64px; }
+.tv .card { scroll-margin-bottom: 64px; }
