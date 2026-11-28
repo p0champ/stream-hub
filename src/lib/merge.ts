@@ -35,9 +35,10 @@ export function mergeDocs(prefix: string, a: unknown, b: unknown): MergeDoc {
     if (!cur || e.ts > cur.ts) best.set(e.key, e);
   }
   const alive = [...best.values()].filter((e) => e.ts > (removed[e.key] ?? 0)).sort((p, q) => q.ts - p.ts);
-  // Forget removals older than 180 days.
+  // Forget removals older than 180 days, except undone "not there" reports: forgetting those would bring back
+  // a built-in report the household had undone.
   const cutoff = Date.now() - 180 * 86400000;
-  for (const [k, t] of Object.entries(removed)) if (t < cutoff) delete removed[k];
+  if (prefix !== 'reports') for (const [k, t] of Object.entries(removed)) if (t < cutoff) delete removed[k];
   const items =
     prefix === 'ratings'
       ? Object.fromEntries(alive.map((e) => [e.key, e.item]))

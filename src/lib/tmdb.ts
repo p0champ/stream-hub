@@ -1,6 +1,7 @@
-import { settingsStore } from './store';
-import { loadCatalog, type CatalogService } from './catalog';
+import { getReports, settingsStore } from './store';
+import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
 import { SERVICES, serviceById, serviceForProvider, type Service, type ServiceId } from './services';
+import { decide, isChecked, reportKey, type Verdict, type Verified, type Why } from './verify';
 
 export const REGION = 'DE';
 export const img = (path: string | null, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
@@ -102,7 +103,46 @@ export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; to
     without_genres: o.type === 'tv' ? '10763,10767' : undefined,
     page: o.page ?? 1,
   });
-  return { items: data.results.map((r) => toTitle(r, o.type)), totalPages: Math.min(data.total_pages, 500) };
+  const asked = SERVICES.filter((s) => s.providerIds.some((p) => o.providers.includes(p))).map((s) => s.id);
+  const titles = data.results.map((r) => toTitle(r, o.type));
+  const keep = await Promise.all(titles.map((t) => onAskedServices(t, asked)));
+  return { items: titles.filter((_, i) => keep[i]), totalPages: Math.min(data.total_pages, 500) };
+}
+
+/**
+ * TMDB/JustWatch picked this title for some of the asked-for services, without saying which.
+ * Keeps it only if it really is on one of them: decided from the checks alone where possible,
+ * otherwise from the title's own availability.
+ */
+async function onAskedServices(t: Title, asked: ServiceId[]): Promise<boolean> {
+  const checks = await loadChecks();
+  const key = `${t.type}:${t.id}`;
+  let onJustWatchsWord = 0;
+  for (const svc of asked) {
+    if (verdict(checks, key, svc, false).show) return true; // confirmed by the second source
+    if (verdict(checks, key, svc, true).show) onJustWatchsWord++;
+  }
+  if (onJustWatchsWord === 0) return false; // hidden on every asked service, whatever JustWatch says
+  // JustWatch lists it on at least one asked service; if every one of them would be shown on its word, keep it.
+  if (onJustWatchsWord === asked.length) return true;
+  // Some asked services are ruled out: find out which ones JustWatch actually lists. If that can't be found out
+  // right now, keep the title: its own page decides with full information when it's opened.
+  const a = await limited(() => availability(t.type, t.id)).catch(() => null);
+  return !a || SERVICES.some((s) => asked.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)));
+}
+
+/** Runs at most 6 of these lookups at once, so a screen full of rows doesn't flood the network. */
+let running = 0;
+const waiting: (() => void)[] = [];
+async function limited<T>(job: () => Promise<T>): Promise<T> {
+  if (running >= 6) await new Promise<void>((go) => waiting.push(go));
+  running++;
+  try {
+    return await job();
+  } finally {
+    running--;
+    waiting.shift()?.();
+  }
 }
 
 /**
@@ -144,8 +184,12 @@ export interface Availability {
   rentOrBuy: Provider[];
   /** TMDB's watch page for the title, which links straight to it on each service. */
   link: string | null;
-  /** Exact links and leaving dates from the nightly-synced catalog. */
+  /** Exact links and leaving dates from the nightly-synced second source. */
   services: Partial<Record<ServiceId, CatalogService>>;
+  /** Services the second source has confirmed (the rest of `streaming` among ours is JustWatch's word only). */
+  confirmed: ServiceId[];
+  /** Services of ours that Yggdrasil doesn't show, though JustWatch may list them, and why. */
+  hidden: { service: ServiceId; why: Why }[];
 }
 
 interface RawProvider {
@@ -182,30 +226,69 @@ function parseAvailability(raw: RawRegionProviders | undefined): Availability {
     rentOrBuy: uniqueProviders([raw?.rent, raw?.buy]),
     link: raw?.link ?? null,
     services: {},
+    confirmed: [],
+    hidden: [],
   };
 }
 
-/** Merges the nightly catalog into TMDB's answer: adds late arrivals, drops removed titles. */
-async function withCatalog(a: Availability, type: MediaType, id: number): Promise<Availability> {
-  const catalog = await loadCatalog();
-  const key = `${type}:${id}`;
-  const removed = catalog.removed[key] ?? {};
-  const services = catalog.titles[key]?.services ?? {};
-  const streaming = a.streaming.filter((p) => {
-    const s = serviceForProvider(p.id);
-    return !s || !removed[s.id] || services[s.id];
+interface Checks {
+  catalog: Catalog;
+  verified: Verified;
+  reports: Map<string, number>;
+}
+
+async function loadChecks(): Promise<Checks> {
+  const [catalog, verified] = await Promise.all([loadCatalog(), loadVerified()]);
+  return { catalog, verified, reports: getReports() };
+}
+
+/** Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). */
+function verdict(c: Checks, key: string, svc: ServiceId, justwatch: boolean): Verdict {
+  const feed = c.catalog.titles[key]?.services[svc];
+  return decide({
+    justwatch,
+    verified: c.verified.titles[key]?.[svc],
+    feed: feed ? { added: feed.added } : undefined,
+    removedAt: c.catalog.removed[key]?.[svc] ?? null,
+    checked: isChecked(c.verified, svc),
+    reportedAt: c.reports.get(reportKey(key, svc)) ?? null,
   });
-  for (const svc of Object.keys(services) as ServiceId[]) {
-    const s = serviceById(svc);
-    if (!streaming.some((p) => s.providerIds.includes(p.id)))
-      streaming.push({ id: s.providerIds[0], name: s.name, logo: null });
+}
+
+/** Checks TMDB/JustWatch's answer against the second source and the household's reports. */
+async function withChecks(a: Availability, type: MediaType, id: number): Promise<Availability> {
+  const c = await loadChecks();
+  const key = `${type}:${id}`;
+  // Services that aren't ours pass through as JustWatch lists them.
+  const streaming = a.streaming.filter((p) => !serviceForProvider(p.id));
+  const services: Availability['services'] = {};
+  const confirmed: ServiceId[] = [];
+  const hidden: Availability['hidden'] = [];
+  for (const s of SERVICES) {
+    const listed = a.streaming.filter((p) => s.providerIds.includes(p.id));
+    const v = verdict(c, key, s.id, listed.length > 0);
+    if (!v.show) {
+      if (v.why) hidden.push({ service: s.id, why: v.why });
+      continue;
+    }
+    streaming.push(...(listed.length ? listed : [{ id: s.providerIds[0], name: s.name, logo: null }]));
+    if (v.confirmed) confirmed.push(s.id);
+    const found = c.verified.titles[key]?.[s.id];
+    const feed = c.catalog.titles[key]?.services[s.id];
+    if (found || feed)
+      services[s.id] = {
+        link: found?.l ?? feed?.link ?? null,
+        play: found?.p ?? feed?.play ?? null,
+        added: feed?.added ?? null,
+        expires: feed?.expires ?? null,
+      };
   }
-  return { ...a, streaming, services };
+  return { ...a, streaming, services, confirmed, hidden };
 }
 
 export async function availability(type: MediaType, id: number): Promise<Availability> {
   const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  return withCatalog(parseAvailability(data.results?.[REGION]), type, id);
+  return withChecks(parseAvailability(data.results?.[REGION]), type, id);
 }
 
 /** Which of the user's services stream this title. */
@@ -314,7 +397,7 @@ export async function details(type: MediaType, id: number): Promise<Detail> {
       photo: c.profile_path,
     })),
     recommendations: recs.map((r) => toTitle(r, type)),
-    availability: await withCatalog(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id),
+    availability: await withChecks(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id),
   };
 }
 
@@ -426,14 +509,14 @@ async function catalogRow(
   note: (ts: number) => string,
   limit = 40,
 ): Promise<CatalogRowItem[]> {
-  const catalog = await loadCatalog();
+  const checks = await loadChecks();
   const rows: CatalogRowItem[] = [];
-  for (const [key, t] of Object.entries(catalog.titles)) {
+  for (const [key, t] of Object.entries(checks.catalog.titles)) {
     const [kind, id] = key.split(':') as [MediaType, string];
     if (type && kind !== type) continue;
     const hits = mine.filter((svc) => {
       const info = t.services[svc];
-      return info && pick(info) !== null;
+      return info && pick(info) !== null && verdict(checks, key, svc, false).show;
     });
     if (!hits.length) continue;
     const ts = hits.map((svc) => pick(t.services[svc]!)!).sort(order)[0];

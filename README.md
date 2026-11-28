@@ -23,15 +23,22 @@ The exact link into each service comes free from Wikidata (`api/links.ts`):
 - **⌕ Find in …** is used when no exact link is known, and opens the service's search for the title.
 - **Direct links (TMDB)** opens TMDB's watch page, which also links to the title on each service.
 
-## Two data sources, merged
+## Two data sources, checked against each other
 
 1. **TMDB** (streaming data from JustWatch): the full catalog, asked live.
 2. **Streaming Availability API** (free plan): a GitHub Action (`.github/workflows/sync-catalog.yml`) runs
-   `scripts/sync-catalog.mjs` every night and commits `public/catalog.json` with the titles added to,
-   removed from and leaving your services, including exact play links. A night uses about 7 of the
-   1,000 free monthly requests.
+   `scripts/sync-catalog.mjs` every night. It reads the changes feed (titles added, removed and leaving) into
+   `public/catalog.json`, and walks each service's whole German catalog, a few pages a night within the free quota,
+   into `public/verified.json`, with exact links.
 
-The app shows a title as available if either source says so (and hides it if the nightly feed saw it removed).
+What the app may claim (`src/lib/verify.ts`, tested in `tests/verify.test.mjs`):
+
+- Once a service's whole catalog has been walked, a title only shows on that service if the second source has it.
+  JustWatch alone is not enough (it listed Breathless and The Graduate on HBO Max in Germany, where they aren't).
+- Before that, JustWatch's listing shows, marked "Not yet confirmed by the second check".
+- **Not on HBO Max?** on a title page: the household's own word beats every source. It hides the title there on
+  every device (synced as `reports:household`) and can be undone (title page or Settings → Second check).
+- Settings → Second check shows how far each service's check has got.
 
 Repository secrets the Action needs (Settings → Secrets and variables → Actions):
 `MOTN_API_KEY` (Streaming Availability key) and `TMDB_TOKEN` (for posters).

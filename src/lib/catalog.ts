@@ -1,4 +1,5 @@
 import type { ServiceId } from './services';
+import { EMPTY_VERIFIED, type Verified } from './verify';
 
 // The nightly-synced second source (public/catalog.json, built by scripts/sync-catalog.mjs).
 // Fills in titles TMDB/JustWatch adds late, drops ones it still lists after removal,
@@ -37,4 +38,14 @@ export function loadCatalog(): Promise<Catalog> {
     .then((r) => (r.ok ? (r.json() as Promise<Catalog>) : EMPTY))
     .catch(() => EMPTY);
   return promise;
+}
+
+let verifiedPromise: Promise<Verified> | undefined;
+
+/** The second source's full check of each service's German catalog (public/verified.json, built nightly). */
+export function loadVerified(): Promise<Verified> {
+  verifiedPromise ??= fetch('/verified.json')
+    .then((r) => (r.ok ? (r.json() as Promise<Verified>) : EMPTY_VERIFIED))
+    .catch(() => EMPTY_VERIFIED);
+  return verifiedPromise;
 }

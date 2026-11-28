@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:verify": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "npm run test:verify"
   },
   "dependencies": {
     "react": "18.3.1",

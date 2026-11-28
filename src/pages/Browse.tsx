@@ -29,17 +29,35 @@ export function Browse() {
   const genreList = useAsync(() => genres(type), [type, settings.language]);
 
   const key = [type, sort, genre, providers.join(','), settings.language, classic].join('|');
+
+  /**
+   * Pages of titles from `from` on. Titles the checks rule out are dropped, which can leave a page short or empty,
+   * so it reads on (up to 5 pages) until there's a decent handful.
+   */
+  const fetchFrom = async (from: number) => {
+    let found: Title[] = [];
+    let last = from - 1;
+    let total = 0;
+    do {
+      last++;
+      const r = await discover({ type, providers, sort, genre, page: last, ...era });
+      total = r.totalPages;
+      found = [...found, ...r.items];
+    } while (found.length < 10 && last < total && last - from < 4);
+    return { found, last, total };
+  };
   useEffect(() => {
     let live = true;
     setItems([]);
     setPage(1);
     setLoading(true);
     setError(undefined);
-    discover({ type, providers, sort, genre, page: 1, ...era }).then(
+    fetchFrom(1).then(
       (r) => {
         if (!live) return;
-        setItems(r.items);
-        setTotalPages(r.totalPages);
+        setItems(r.found);
+        setPage(r.last);
+        setTotalPages(r.total);
         setLoading(false);
       },
       (e: Error) => live && (setError(e.message), setLoading(false)),
@@ -53,12 +71,12 @@ export function Browse() {
   const loadMore = async () => {
     setLoading(true);
     try {
-      const r = await discover({ type, providers, sort, genre, page: page + 1, ...era });
+      const r = await fetchFrom(page + 1);
       setItems((prev) => {
         const seen = new Set(prev.map((t) => t.id));
-        return [...prev, ...r.items.filter((t) => !seen.has(t.id))];
+        return [...prev, ...r.found.filter((t) => !seen.has(t.id))];
       });
-      setPage(page + 1);
+      setPage(r.last);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -139,7 +157,9 @@ export function Browse() {
         ))}
         {loading && Array.from({ length: items.length ? 6 : 18 }, (_, i) => <SkeletonCard key={`s${i}`} />)}
       </div>
-      {!loading && items.length === 0 && !error && <p className="muted center">Nothing matches these filters.</p>}
+      {!loading && items.length === 0 && !error && (
+        <p className="muted center">{page < totalPages ? 'Nothing confirmed in the first pages yet.' : 'Nothing matches these filters.'}</p>
+      )}
       {!loading && page < totalPages && (
         <div className="center">
           <button className="btn" onClick={loadMore}>

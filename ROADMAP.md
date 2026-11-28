@@ -84,6 +84,8 @@ later. The nightly second source had all of them.
 | Live data on every screen, nothing stored that can go stale | **Built** |
 | "Double-check inside your apps" under every search: one tap searches each real app for the same words | **Built** |
 | **Second source, synced every night, merged automatically** (Streaming Availability API, free plan): adds titles TMDB/JustWatch is late on, drops removed ones it still lists, adds exact play links and leaving dates. Powers "New on your services" and "Leaving soon" | **Built** (`scripts/sync-catalog.mjs`, GitHub Action) |
+| **Never claim a title is on a service unless a second source confirms it**: nightly walk through each service's whole German catalog (`public/verified.json`); JustWatch-only listings are hidden once a service is fully checked | **Built** (Nov 2026, after Breathless and The Graduate showed on HBO Max but weren't there) |
+| **"Not on HBO Max?"** button: one tap hides a wrong listing on every device, for good | **Built** |
 | Look up any title live in the second source when it's opened (limited by the free plan's ~25 spare requests a day) | Later, if gaps remain |
 | Google TV app: the "double-check" button sends the search straight into each service's app | With the TV app |
 | Log into the services to read the real catalog | Not possible (against their terms) |
