@@ -1,58 +1,44 @@
-import { useEffect, useRef } from 'react';
+import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 import { limbsBox, treeShape, type TreeVariant } from '../lib/tree';
-import { isTv } from '../lib/tv';
 
-/**
- * When a poster is hovered, the aurora streaks nearest to it brighten a little, so the tree feels connected to
- * the poster's glow. Only with a mouse: on the TV and on touch screens it would cost smoothness for little.
- */
-function useNearestGlow(svg: React.RefObject<SVGSVGElement>) {
-  useEffect(() => {
-    const el = svg.current;
-    if (!el || isTv() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const lit = new Set<Element>();
-    // Ray positions in the tree's own coordinates, measured once.
-    let rays: { el: Element; x: number; y: number }[] | null = null;
-    let lastCard: Element | null = null;
-    const clear = () => {
-      lit.forEach((v) => v.classList.remove('lit'));
-      lit.clear();
-    };
-    const light = (e: Event) => {
-      const card = (e.target as Element | null)?.closest?.('.card') ?? null;
-      if (card === lastCard) return;
-      lastCard = card;
-      clear();
-      if (!card) return;
-      rays ??= [...el.querySelectorAll('.tree-veils rect')].map((v) => {
-        const b = (v as SVGRectElement).getBBox();
-        return { el: v, x: b.x + b.width / 2, y: b.y + b.height };
-      });
-      const box = card.getBoundingClientRect();
-      const ctm = el.getScreenCTM();
-      if (!ctm) return;
-      const pt = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(ctm.inverse());
-      rays
-        .map((r) => ({ el: r.el, d: Math.hypot(r.x - pt.x, r.y - pt.y) }))
-        .sort((a, b) => a.d - b.d)
-        .slice(0, 40)
-        .forEach((x) => {
-          x.el.classList.add('lit');
-          lit.add(x.el);
-        });
-    };
-    document.addEventListener('pointerover', light);
-    return () => document.removeEventListener('pointerover', light);
-  }, [svg]);
+/** The background tree, drawn once into a picture per variant (blob URL), shared by every page. */
+const pictures = new Map<TreeVariant, string>();
+
+/** Turn the live tree into a stand-alone SVG picture: page CSS doesn't reach inside an image, so inline it. */
+function toPicture(svg: SVGSVGElement): string {
+  const copy = svg.cloneNode(true) as SVGSVGElement;
+  copy.querySelectorAll<SVGElement>('[style]').forEach((el) => {
+    const o = el.style.getPropertyValue('--o');
+    if (o) el.setAttribute('opacity', o);
+    el.removeAttribute('style');
+  });
+  copy.removeAttribute('class');
+  const markup = new XMLSerializer().serializeToString(copy);
+  return URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml' }));
 }
 
-/** The large, faint Yggdrasil behind the content. */
+/**
+ * The large, faint Yggdrasil behind the content. As a background it is shown as a picture drawn once: as a live
+ * SVG (941 shapes with blurs) the browser redrew it while scrolling, which cost about a third of the frames.
+ */
 export function WorldTree({ variant, inline = false, dim = false }: { variant: TreeVariant; inline?: boolean; dim?: boolean }) {
-  const t = treeShape(variant);
   const ref = useRef<SVGSVGElement>(null);
-  useNearestGlow(ref);
+  const [picture, setPicture] = useState(() => (inline ? null : pictures.get(variant) ?? null));
+  useLayoutEffect(() => {
+    if (inline || picture || !ref.current) return;
+    const url = toPicture(ref.current);
+    pictures.set(variant, url);
+    setPicture(url);
+  }, [inline, picture, variant]);
+  const className = `${inline ? 'tree-art' : 'world-tree'}${dim ? ' dim' : ''} tree-${variant}`;
+  if (picture) return <img className={className} src={picture} alt="" aria-hidden decoding="async" />;
+  return <TreeSvg ref={ref} variant={variant} className={className} />;
+}
+
+const TreeSvg = forwardRef<SVGSVGElement, { variant: TreeVariant; className: string }>(function TreeSvg({ variant, className }, ref) {
+  const t = treeShape(variant);
   return (
-    <svg ref={ref} className={`${inline ? 'tree-art' : 'world-tree'}${dim ? ' dim' : ''} tree-${variant}`} viewBox={t.viewBox ?? '0 0 1000 1000'} aria-hidden focusable="false">
+    <svg ref={ref} className={className} viewBox={t.viewBox ?? '0 0 1000 1000'} aria-hidden focusable="false">
       <defs>
         <filter id="tree-mist" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000">
           <feGaussianBlur stdDeviation="70" />
@@ -144,7 +130,7 @@ export function WorldTree({ variant, inline = false, dim = false }: { variant: T
       </g>
     </svg>
   );
-}
+});
 
 function squareBox(box: string) {
   const [x, y, w, h] = box.split(' ').map(Number);

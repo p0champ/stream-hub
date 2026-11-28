@@ -164,8 +164,8 @@ h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; }
   -webkit-mask-image: radial-gradient(closest-side at 50% 45%, #000 20%, transparent 60%);
           mask-image: radial-gradient(closest-side at 50% 45%, #000 20%, transparent 60%);
 }
-.world-tree .tree-veils rect { opacity: var(--o); transition: opacity 0.3s ease-in; }
-.world-tree .tree-veils rect.lit { opacity: calc(var(--o) * 1.7 + 0.1); }
+.world-tree { object-fit: contain; }
+.world-tree .tree-veils rect { opacity: var(--o); }
 @media (max-width: 820px) {
   .world-tree { left: 50%; transform: translateX(-50%); height: auto; width: 96vw; max-width: none; bottom: 0; opacity: 0.5; }
 }
@@ -266,17 +266,23 @@ main { padding-bottom: 56px; position: relative; }
 }
 
 /* ============ Buttons ============ */
-@keyframes bifrost-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+/* The Bifrost colours drift slowly. Moved with a transform (on the GPU), not background-position, which would
+   repaint the button on every frame on every screen. 160% wide; shifting 37.5% of that = 60% of the button. */
+@keyframes bifrost-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-37.5%, 0, 0); } }
 @keyframes aurora-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
 .bifrost {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 48px; padding: 0 24px 0 20px; border-radius: 999px; border: 0;
-  background: linear-gradient(90deg, #5eead4, #86efac 30%, #93c5fd 62%, #c4b5fd) 0 0 / 160% 100%;
-  animation: bifrost-drift 10s ease-in-out infinite alternate;
+  position: relative; overflow: hidden; isolation: isolate; background: #93c5fd;
   color: #06121a; font-weight: 600; font-size: 15px; letter-spacing: 0.01em; text-decoration: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.bifrost::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 160%; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #5eead4, #86efac 30%, #93c5fd 62%, #c4b5fd);
+  animation: bifrost-drift 10s ease-in-out infinite alternate;
 }
 .bifrost svg { width: 18px; height: 18px; }
 .bifrost:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 26px rgba(45, 212, 191, 0.35), 0 0 34px rgba(167, 139, 250, 0.22); }
@@ -814,7 +820,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .card:hover .lift, .card:focus-visible .lift { transform: none; }
-  .bifrost { animation: none; background-position: 30% 50%; }
+  .bifrost::before { animation: none; transform: translate3d(-11%, 0, 0); }
   .bifrost:hover { transform: none; }
   .gate.opening .door-left, .gate.opening .door-right, .gate.opening .gate-light, .gate.opening .gate-seam, .gate.opening .door-spill, .app.entering main { animation: none; }
   .gate.opening { animation: gate-fade 0.35s ease forwards !important; animation-duration: 0.35s !important; }
@@ -967,7 +973,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 
 /* ============ TV mode (Google TV app) ============ */
 .tv { font-size: 16px; }
-.tv body::after, .tv .bifrost, .tv .odin-orb { animation: none !important; }
+.tv body::after, .tv .bifrost::before, .tv .odin-orb { animation: none !important; }
 .tv .topbar, .tv .dd-menu, .tv .odin-dialog::backdrop, .tv .bottom-nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tv .topbar { background: #070b14; }
 .tv .arrow { display: none; }
@@ -981,7 +987,6 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv .hall:focus .hall-ring { transform: scale(1.08); box-shadow: inset 0 0 0 3px var(--hall, #a3b1c6), 0 0 50px color-mix(in srgb, var(--hall, #a3b1c6) 50%, transparent); }
 .tv .hall:focus { outline: none; }
 .tv .row-scroll { scroll-snap-type: none; }
-.tv .world-tree .tree-veils { filter: none; }
 .tv .hero, .tv .hero-empty { min-height: 430px; }
 .tv .hero-inner { padding-bottom: 28px; }
 .tv .title-hero { height: 300px; }
