@@ -7,6 +7,12 @@
 3. **Hover glow too much now:** "exaggerated and distracting". Wants a smooth, clean rainbow glow *behind* the poster:
    clearly visible (pronounced) but calm, not busy. Still never pride-flag-like (no striped ROYGBIV); Bifrost/aurora feel.
 
+4. **Up jumps to the logo:** on the TV, on the leftmost poster, pressing Up goes to the Yggdrasil logo in the top
+   bar instead of the row above. He usually just wants to go up a row.
+   Likely cause: the top bar is fixed, so once the row above has scrolled off-screen, the logo is nearer than that row
+   in `tv.ts` `move()`. Fix idea: on Up, prefer anything in `main` above the current element (scroll it into view);
+   only reach the top bar when nothing in the page is above (i.e. at the top of the page).
+
 ## 1. TV lag: measured so far
 
 Benchmark: `tvperf.cjs` in the session scratchpad (TV mode, 1080p, CPU slowed 6×, arrow keys along and down rows).
