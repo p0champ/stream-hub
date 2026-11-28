@@ -5,8 +5,8 @@ import { BifrostButton, EpisodePlay, RealmLink, Thumbs, WatchButton } from '../c
 import { Dropdown } from '../components/Dropdown';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
-import { itemKey, markFinished, reportMissing, undoReport, useRecent, useReports, useSettings } from '../lib/store';
-import { details, exactLinks, img, onMyServices, otherStreaming, season, type Detail, type MediaType } from '../lib/tmdb';
+import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
+import { details, exactLinks, img, needsLiveCheck, onMyServices, otherStreaming, season, withLiveCheck, type Detail, type MediaType } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
@@ -106,19 +106,27 @@ export function TitlePage() {
   const [settings] = useSettings();
   const recent = useRecent();
   const [trailerOpen, setTrailerOpen] = useState(false);
-  const reports = useReports();
-  const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language, reports]);
+  const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language]);
   const links = useAsync(() => exactLinks(type, id), [type, id]).data ?? {};
+  // Anything the nightly check hasn't confirmed is checked live; the page shows "Checking…" meanwhile.
+  const live = useAsync(
+    async () => (d ? { key: `${d.type}:${d.id}`, a: await withLiveCheck(d.availability, d.type, d.id) } : null),
+    [d],
+  );
 
   if (error) return <p className="error page">{error.message}</p>;
   if (loading && !d) return <div className="title-hero skeleton" />;
   if (!d) return null;
 
   const key = itemKey(type, id);
+  // Only a finished live answer for this very title counts (not one still loading, or the previous title's).
+  const liveDone = !live.loading && live.data?.key === key;
+  const checking = needsLiveCheck(d.availability) && !liveDone;
+  const avail = liveDone ? live.data!.a : d.availability;
   const card = { key, id, type, title: d.title, poster: d.poster, year: d.year };
   const lastOpened = recent.find((r) => r.key === key);
-  const targets = bifrostTargets(d.title, d.availability, settings.services, links, lastOpened?.service);
-  const others = otherStreaming(d.availability, settings.services);
+  const targets = bifrostTargets(d.title, avail, settings.services, links, lastOpened?.service);
+  const others = otherStreaming(avail, settings.services);
   const meta = [
     d.year,
     type === 'tv'
@@ -129,31 +137,6 @@ export function TitlePage() {
     d.ageRating,
   ].filter(Boolean);
   const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).map((g) => SHORT_GENRE[g] ?? g).join(', ')].filter(Boolean);
-
-  const hiddenNotes = d.availability.hidden.map(({ service, why }) => {
-    const name = serviceById(service).name;
-    if (!settings.services.includes(service)) return null;
-    if (why === 'reported')
-      return (
-        <p key={service} className="hint">
-          You marked it as not on {name}, so Yggdrasil won’t show it there.{' '}
-          <button className="text-btn inline" onClick={() => undoReport(key, service)}>
-            Undo
-          </button>
-        </p>
-      );
-    if (why === 'not-in-catalog')
-      return (
-        <p key={service} className="hint">
-          JustWatch lists {name}, but the full check of {name}’s German catalog didn’t find it, so it’s left out.
-        </p>
-      );
-    return (
-      <p key={service} className="hint">
-        {name} removed it recently.
-      </p>
-    );
-  });
 
   return (
     <article className="title-page">
@@ -168,14 +151,21 @@ export function TitlePage() {
           {subMeta.length > 0 && <p className="title-genres">{subMeta.join(' · ')}</p>}
 
           <section className="watch">
-            {targets.length > 0 ? (
+            {checking ? (
+              <>
+                <p className="muted checking">Checking your realms…</p>
+                <div className="watch-primary">
+                  <WatchButton title={card} />
+                  <Thumbs title={card} />
+                </div>
+              </>
+            ) : targets.length > 0 ? (
               <>
                 <div className="watch-primary">
                   <BifrostButton target={targets[0]} title={card} label={lastOpened ? 'Resume' : 'Bifrost'} showService />
                   {(() => {
-                    const leaves = d.availability.services[targets[0].service.id]?.expires;
+                    const leaves = avail.services[targets[0].service.id]?.expires;
                     const notes = [
-                      !d.availability.confirmed.includes(targets[0].service.id) ? 'Not yet confirmed by the second check' : null,
                       !targets[0].exact ? `Opens ${targets[0].service.name}’s search for this title` : null,
                       leaves && leaves * 1000 > Date.now()
                         ? `Leaves ${targets[0].service.name} on ${new Date(leaves * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
@@ -200,13 +190,14 @@ export function TitlePage() {
             ) : (
               <>
                 <h2>Not in your realms</h2>
-                {hiddenNotes}
                 <p className="muted">
-                  {others.length
-                    ? 'It’s streaming elsewhere in Germany:'
-                    : d.availability.rentOrBuy.length
-                      ? 'Only available to rent or buy in Germany.'
-                      : 'Not available to stream in Germany right now.'}
+                  {avail.unchecked.length
+                    ? `Couldn’t confirm it on ${avail.unchecked.map((s) => serviceById(s).name).join(' or ')} just now.${others.length ? ' Elsewhere in Germany:' : ''}`
+                    : others.length
+                      ? 'It’s streaming elsewhere in Germany:'
+                      : avail.rentOrBuy.length
+                        ? 'Only available to rent or buy in Germany.'
+                        : 'Not available to stream in Germany right now.'}
                 </p>
                 {others.length > 0 && (
                   <div className="providers">
@@ -224,7 +215,6 @@ export function TitlePage() {
                 </div>
               </>
             )}
-            {targets.length > 0 && hiddenNotes}
             <div className="title-actions">
               {d.trailerKey && (
                 <button className="text-btn" onClick={() => setTrailerOpen(true)}>
@@ -236,18 +226,8 @@ export function TitlePage() {
                   Mark as finished
                 </button>
               )}
-              {targets.map((t) => (
-                <button
-                  key={t.service.id}
-                  className="text-btn"
-                  onClick={() => reportMissing(card, t.service.id)}
-                  title={`Tell Yggdrasil it isn’t on ${t.service.name}: it disappears there on every device`}
-                >
-                  Not on {t.service.name}?
-                </button>
-              ))}
-              {d.availability.link && (
-                <a className="text-btn" href={d.availability.link} target="_blank" rel="noopener noreferrer">
+              {avail.link && (
+                <a className="text-btn" href={avail.link} target="_blank" rel="noopener noreferrer">
                   All links (TMDB) ↗
                 </a>
               )}

@@ -20,7 +20,7 @@ export function Watchlist() {
   const where = useAsync(
     async () => {
       const pairs = await Promise.all(
-        items.map(async (i) => [i.key, await availability(i.type, i.id).then((a) => myServicesFor(a, settings.services)).catch(() => [])] as const),
+        items.map(async (i) => [i.key, await availability(i.type, i.id, { live: true }).then((a) => myServicesFor(a, settings.services)).catch(() => [])] as const),
       );
       return new Map<string, Service[]>(pairs);
     },

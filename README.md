@@ -19,7 +19,7 @@ Stream Hub doesn't play video itself. It shows where a title is streaming and se
 TMDB (with streaming data from JustWatch) says *which* service has a title.
 The exact link into each service comes free from Wikidata (`api/links.ts`):
 
-- **▶ Play in …** goes straight to the title in that service.
+- **▶ Play in …** goes straight to the title in that service (exact German links from the second check, else Wikidata).
 - **⌕ Find in …** is used when no exact link is known, and opens the service's search for the title.
 - **Direct links (TMDB)** opens TMDB's watch page, which also links to the title on each service.
 
@@ -31,17 +31,28 @@ The exact link into each service comes free from Wikidata (`api/links.ts`):
    `public/catalog.json`, and walks each service's whole German catalog, a few pages a night within the free quota,
    into `public/verified.json`, with exact links.
 
-What the app may claim (`src/lib/verify.ts`, tested in `tests/verify.test.mjs`):
+What the app may claim (`src/lib/verify.ts`, tested in `tests/verify.test.mjs`), fully automatic:
 
-- Once a service's whole catalog has been walked, a title only shows on that service if the second source has it.
-  JustWatch alone is not enough (it listed Breathless and The Graduate on HBO Max in Germany, where they aren't).
-- Before that, JustWatch's listing shows, marked "Not yet confirmed by the second check".
-- **Not on HBO Max?** on a title page: the household's own word beats every source. It hides the title there on
-  every device (synced as `reports:household`) and can be undone (title page or Settings → Second check).
+- While the second check is running, a title only shows on a service if the second check found it there, with an
+  exact German link, so Bifrost always goes straight to the title. JustWatch alone is never enough (it listed
+  Breathless and The Graduate on HBO Max in Germany, where they weren't).
+- Each week the sync first confirms what the rows show most (per service: most popular, best rated, Old Classics,
+  newest), then carries on walking the whole catalogs. Search fills in as the walk completes.
+- If there's no recent second-check data at all (never set up, or stopped for 7 days), the app falls back to
+  JustWatch, minus listings known to be wrong.
 - Settings → Second check shows how far each service's check has got.
 
-Repository secrets the Action needs (Settings → Secrets and variables → Actions):
-`MOTN_API_KEY` (Streaming Availability key) and `TMDB_TOKEN` (for posters).
+**Set-up, once:** put the Streaming Availability key on Vercel as the environment variable `MOTN_API_KEY`
+(Project → Settings → Environment Variables), then redeploy. Everything else is automatic:
+
+- `api/verify.ts` uses it for the live check of a single title (cached 12 h, at most 40 fresh lookups a day).
+- The nightly GitHub Action reaches the API through `api/motn.ts`, proving it is this repository's own workflow
+  with a short-lived GitHub OIDC token, so no copy of the key is needed in GitHub. (A `MOTN_API_KEY` repository
+  secret also works, and is used instead if present.)
+- `TMDB_TOKEN` as a repository secret is optional: without it, posters come through the site's own TMDB proxy.
+- Without any key the nightly run does nothing (no failure emails) and the app falls back to JustWatch.
+
+Tests: `npm test` (rules, nightly walk, live check, OIDC check). They also run after each nightly sync.
 
 ## Run locally
 

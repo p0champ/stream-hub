@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:verify": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:verify": "node --experimental-strip-types --import ./tests/ts-resolve.mjs --test tests/*.test.mjs",
     "test": "npm run test:verify"
   },
   "dependencies": {

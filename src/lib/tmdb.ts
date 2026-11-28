@@ -1,7 +1,7 @@
-import { getReports, settingsStore } from './store';
+import { settingsStore } from './store';
 import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
 import { SERVICES, serviceById, serviceForProvider, type Service, type ServiceId } from './services';
-import { decide, isChecked, reportKey, type Verdict, type Verified, type Why } from './verify';
+import { decide, isActive, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
 
 export const REGION = 'DE';
 export const img = (path: string | null, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
@@ -109,6 +109,24 @@ export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; to
   return { items: titles.filter((_, i) => keep[i]), totalPages: Math.min(data.total_pages, 500) };
 }
 
+/** Reads on through a few pages until there are at least `min` titles, since the checks can thin a page out. */
+export async function discoverAtLeast(o: DiscoverOptions, min = 12, maxPages = 3): Promise<Title[]> {
+  const out: Title[] = [];
+  const seen = new Set<number>();
+  for (let page = o.page ?? 1, read = 0; read < maxPages; page++, read++) {
+    let r: { items: Title[]; totalPages: number };
+    try {
+      r = await discover({ ...o, page });
+    } catch (e) {
+      if (!out.length) throw e; // nothing at all: let the row show its error
+      break; // keep the pages that did load
+    }
+    for (const t of r.items) if (!seen.has(t.id) && seen.add(t.id)) out.push(t);
+    if (out.length >= min || page >= r.totalPages) break;
+  }
+  return out;
+}
+
 /**
  * TMDB/JustWatch picked this title for some of the asked-for services, without saying which.
  * Keeps it only if it really is on one of them: decided from the checks alone where possible,
@@ -190,6 +208,8 @@ export interface Availability {
   confirmed: ServiceId[];
   /** Services of ours that Yggdrasil doesn't show, though JustWatch may list them, and why. */
   hidden: { service: ServiceId; why: Why }[];
+  /** Services JustWatch lists that couldn't be checked live just now (so "not available" would be untrue). */
+  unchecked: ServiceId[];
 }
 
 interface RawProvider {
@@ -228,18 +248,19 @@ function parseAvailability(raw: RawRegionProviders | undefined): Availability {
     services: {},
     confirmed: [],
     hidden: [],
+    unchecked: [],
   };
 }
 
 interface Checks {
   catalog: Catalog;
   verified: Verified;
-  reports: Map<string, number>;
+  active: boolean;
 }
 
 async function loadChecks(): Promise<Checks> {
   const [catalog, verified] = await Promise.all([loadCatalog(), loadVerified()]);
-  return { catalog, verified, reports: getReports() };
+  return { catalog, verified, active: isActive(verified) };
 }
 
 /** Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). */
@@ -248,10 +269,10 @@ function verdict(c: Checks, key: string, svc: ServiceId, justwatch: boolean): Ve
   return decide({
     justwatch,
     verified: c.verified.titles[key]?.[svc],
-    feed: feed ? { added: feed.added } : undefined,
+    feed: feed ? { link: feed.link } : undefined,
     removedAt: c.catalog.removed[key]?.[svc] ?? null,
-    checked: isChecked(c.verified, svc),
-    reportedAt: c.reports.get(reportKey(key, svc)) ?? null,
+    active: c.active,
+    knownWrong: KNOWN_WRONG.has(listingKey(key, svc)),
   });
 }
 
@@ -286,9 +307,104 @@ async function withChecks(a: Availability, type: MediaType, id: number): Promise
   return { ...a, streaming, services, confirmed, hidden };
 }
 
-export async function availability(type: MediaType, id: number): Promise<Availability> {
+type LiveServices = Partial<Record<ServiceId, { l: string; p: string | null }>>;
+
+/** Live answers per title, kept for 12 hours (also across reloads) so every screen agrees with the title page. */
+const LIVE_KEY = 'ygg.live';
+const LIVE_TTL = 12 * 3600_000;
+const liveAnswers: Record<string, { at: number; services: LiveServices }> = (() => {
+  try {
+    const all = JSON.parse(localStorage.getItem(LIVE_KEY) ?? '{}') as Record<string, { at: number; services: LiveServices }>;
+    return Object.fromEntries(Object.entries(all).filter(([, v]) => Date.now() - v.at < LIVE_TTL));
+  } catch {
+    return {};
+  }
+})();
+function rememberLive(key: string, services: LiveServices) {
+  liveAnswers[key] = { at: Date.now(), services };
+  const newest = Object.entries(liveAnswers).sort(([, a], [, b]) => b.at - a.at).slice(0, 300);
+  try {
+    localStorage.setItem(LIVE_KEY, JSON.stringify(Object.fromEntries(newest)));
+  } catch {
+    /* storage full or unavailable: keep in memory */
+  }
+}
+const knownLive = (key: string): LiveServices | null => {
+  const v = liveAnswers[key];
+  return v && Date.now() - v.at < LIVE_TTL ? v.services : null;
+};
+
+/** Asks the second source about one title right now (api/verify.ts); null if it can't be asked just now. */
+async function liveCheck(type: MediaType, id: number): Promise<LiveServices | null> {
+  const key = `${type}:${id}`;
+  const known = knownLive(key);
+  if (known) return known;
+  try {
+    const r = await fetch(`/api/verify?type=${type}&id=${id}`, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return null;
+    const services = ((await r.json()) as { services?: LiveServices }).services;
+    if (!services) return null;
+    rememberLive(key, services);
+    return services;
+  } catch {
+    return null;
+  }
+}
+
+/** Services of ours that a live check could settle: hidden for lack of confirmation, or shown on JustWatch's word. */
+function livePending(a: Availability) {
+  const mine = SERVICES.filter((s) => settingsStore.get().services.includes(s.id));
+  return {
+    hidden: a.hidden.filter((h) => (h.why === 'unconfirmed' || h.why === 'known-wrong') && mine.some((s) => s.id === h.service)),
+    shown: mine.filter((s) => !a.confirmed.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id))),
+  };
+}
+
+/** Whether opening this title would ask the second source live (the title page shows "Checking…" meanwhile). */
+export const needsLiveCheck = (a: Availability) => {
+  const p = livePending(a);
+  return p.hidden.length + p.shown.length > 0;
+};
+
+/** Folds a live answer into what the nightly checks said. */
+function applyLive(a: Availability, live: LiveServices | null): Availability {
+  const pending = livePending(a);
+  if (!pending.hidden.length && !pending.shown.length) return a;
+  if (!live) return { ...a, unchecked: pending.hidden.filter((h) => h.why === 'unconfirmed').map((h) => h.service) };
+  const services = { ...a.services };
+  const confirmed = [...a.confirmed];
+  const hidden: Availability['hidden'] = a.hidden.filter((h) => !pending.hidden.includes(h));
+  let streaming = [...a.streaming];
+  for (const s of [...pending.hidden.map((h) => serviceById(h.service)), ...pending.shown]) {
+    const found = live[s.id];
+    if (found) {
+      if (!streaming.some((p) => s.providerIds.includes(p.id))) streaming.push({ id: s.providerIds[0], name: s.name, logo: null });
+      confirmed.push(s.id);
+      services[s.id] = { ...services[s.id], link: found.l, play: found.p, added: services[s.id]?.added ?? null, expires: services[s.id]?.expires ?? null };
+    } else {
+      streaming = streaming.filter((p) => !s.providerIds.includes(p.id));
+      hidden.push({ service: s.id, why: 'not-found' });
+    }
+  }
+  return { ...a, streaming, services, confirmed, hidden };
+}
+
+/**
+ * Services JustWatch lists that the nightly check hasn't confirmed get checked live, so a title the nightly walk
+ * hasn't reached yet still opens straight into the right service. Used by the title page, the Watchlist and the
+ * top search results; other screens reuse answers already known.
+ */
+export async function withLiveCheck(a: Availability, type: MediaType, id: number): Promise<Availability> {
+  if (!needsLiveCheck(a)) return a;
+  return applyLive(a, await liveCheck(type, id));
+}
+
+export async function availability(type: MediaType, id: number, opts: { live?: boolean } = {}): Promise<Availability> {
   const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  return withChecks(parseAvailability(data.results?.[REGION]), type, id);
+  const a = await withChecks(parseAvailability(data.results?.[REGION]), type, id);
+  if (opts.live) return withLiveCheck(a, type, id);
+  const known = knownLive(`${type}:${id}`);
+  return known ? applyLive(a, known) : a;
 }
 
 /** Which of the user's services stream this title. */
@@ -397,7 +513,12 @@ export async function details(type: MediaType, id: number): Promise<Detail> {
       photo: c.profile_path,
     })),
     recommendations: recs.map((r) => toTitle(r, type)),
-    availability: await withChecks(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id),
+    // The live check (if any) is applied by the title page afterwards, so the page doesn't wait for it.
+    availability: await (async () => {
+      const a = await withChecks(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id);
+      const known = knownLive(`${type}:${id}`);
+      return known ? applyLive(a, known) : a;
+    })(),
   };
 }
 
@@ -552,10 +673,7 @@ export async function providerLogos(): Promise<Record<number, string>> {
 /** Old Classics: acclaimed, well-known films from before 1980 in the user's realms, reshuffled each day. */
 export const CLASSICS = { releasedBefore: '1979-12-31', minVotes: 400 };
 export async function oldClassics(providers: number[]): Promise<Title[]> {
-  const [a, b] = await Promise.all(
-    [1, 2].map((page) => discover({ type: 'movie', providers, sort: 'top', page, ...CLASSICS }).catch(() => ({ items: [] as Title[], totalPages: 0 }))),
-  );
-  const pool = [...a.items, ...b.items];
+  const pool = await discoverAtLeast({ type: 'movie', providers, sort: 'top', ...CLASSICS }, 30, 4).catch(() => [] as Title[]);
   let seed = Math.floor(Date.now() / 86400000);
   const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
   return pool

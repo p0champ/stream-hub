@@ -2,66 +2,68 @@
 // Run: npm run test:verify
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeReports, decide, isChecked, KNOWN_WRONG, reportKey } from '../src/lib/verify.ts';
-import { crawl, crawlBudget, finishPass, pickService, recordShow } from '../scripts/sync-catalog.mjs';
+import { decide, isActive, isChecked, KNOWN_WRONG, listingKey } from '../src/lib/verify.ts';
+import { access, crawl, crawlBudget, deepPopular, DEEP_PAGES, finishPass, pickService, prioritySweep, quota, recordShow, SWEEPS } from '../scripts/sync-catalog.mjs';
+
+access.mode = 'key'; // the walk tests below answer every request with a mocked fetch
 
 const DAY = 86400;
 const nowS = Math.floor(Date.now() / 1000);
 const entry = { l: 'https://play.hbomax.com/movie/x', p: null, d: Math.floor(nowS / DAY) };
-
-test('JustWatch alone is not enough once the service has been fully checked', () => {
-  assert.deepEqual(decide({ justwatch: true, checked: true }), { show: false, why: 'not-in-catalog' });
+const SERVICES = ['hbomax', 'appletv', 'disney', 'netflix', 'prime'];
+/** The weekly and monthly popular checks already done, so a test sees only the walk. */
+const walkOnly = (v) => ({
+  ...v,
+  sweptAt: nowS,
+  deepAt: nowS,
+  deep: Object.fromEntries(SERVICES.map((s) => [s, { pages: 1, cursor: null, done: true, fails: 0 }])),
 });
 
-test('before a full check, a JustWatch listing shows but is marked unconfirmed', () => {
-  assert.deepEqual(decide({ justwatch: true, checked: false }), { show: true, confirmed: false });
+test('while the second check runs, JustWatch alone never puts a title in a realm', () => {
+  assert.deepEqual(decide({ justwatch: true, active: true }), { show: false, why: 'unconfirmed' });
 });
 
-test('the second source finding it confirms it, even when JustWatch is late', () => {
-  assert.deepEqual(decide({ justwatch: false, checked: true, verified: entry }), { show: true, confirmed: true });
-  assert.deepEqual(decide({ justwatch: false, checked: false, feed: { added: nowS } }), { show: true, confirmed: true });
+test('found by the second check with an exact link → shown, even when JustWatch is late', () => {
+  assert.deepEqual(decide({ justwatch: false, active: true, verified: entry }), { show: true, confirmed: true });
+  assert.deepEqual(decide({ justwatch: true, active: true, feed: { link: 'https://www.netflix.com/title/1' } }), { show: true, confirmed: true });
 });
 
-test('seen removed by the second source → hidden', () => {
-  assert.deepEqual(decide({ justwatch: true, checked: false, removedAt: nowS }), { show: false, why: 'removed' });
+test('a changes-feed entry without an exact link is not enough', () => {
+  assert.equal(decide({ justwatch: true, active: true, feed: { link: null } }).show, false);
 });
 
-test("the household's report beats every source", () => {
-  const reportedAt = Date.now();
-  assert.deepEqual(decide({ justwatch: true, checked: true, verified: entry, reportedAt }), { show: false, why: 'reported' });
-  assert.deepEqual(decide({ justwatch: true, checked: false, reportedAt }), { show: false, why: 'reported' });
+test('seen removed by the second check → hidden', () => {
+  assert.deepEqual(decide({ justwatch: true, active: false, removedAt: nowS }), { show: false, why: 'removed' });
 });
 
-test('a report is lifted only when the title is newly added after it', () => {
-  const reportedAt = Date.now() - 5 * DAY * 1000;
-  assert.deepEqual(decide({ justwatch: true, checked: false, feed: { added: nowS }, reportedAt }), { show: true, confirmed: true });
-  assert.deepEqual(
-    decide({ justwatch: true, checked: false, feed: { added: nowS - 10 * DAY }, reportedAt }),
-    { show: false, why: 'reported' },
-  );
+test('with no second-check data at all, the app falls back to JustWatch', () => {
+  assert.deepEqual(decide({ justwatch: true, active: false }), { show: true, confirmed: false });
+  assert.deepEqual(decide({ justwatch: false, active: false }), { show: false, why: null });
 });
 
-test('Breathless and The Graduate are never shown on HBO Max, whatever JustWatch says', () => {
-  const reports = activeReports([], {});
+test('Breathless and The Graduate never show on HBO Max unless the second check finds them there', () => {
   for (const id of [269, 37247]) {
-    const reportedAt = reports.get(reportKey(`movie:${id}`, 'hbomax'));
-    assert.ok(reportedAt, `movie:${id} has a report`);
-    for (const checked of [true, false]) assert.equal(decide({ justwatch: true, checked, reportedAt }).show, false);
+    const knownWrong = KNOWN_WRONG.has(listingKey(`movie:${id}`, 'hbomax'));
+    assert.ok(knownWrong, `movie:${id} is a known wrong listing`);
+    for (const active of [true, false]) assert.equal(decide({ justwatch: true, active, knownWrong }).show, false);
+    // If HBO Max's German catalog really has it, the exact link takes you straight there.
+    assert.equal(decide({ justwatch: true, active: true, knownWrong, verified: entry }).show, true);
   }
 });
 
-test('undoing a report removes it; reporting again brings it back', () => {
-  const key = KNOWN_WRONG[0].key;
-  assert.equal(activeReports([], { [key]: KNOWN_WRONG[0].addedAt + 1 }).has(key), false);
-  const again = { key, addedAt: KNOWN_WRONG[0].addedAt + 5 };
-  assert.equal(activeReports([again], { [key]: KNOWN_WRONG[0].addedAt + 1 }).has(key), true);
+test('a known wrong listing stays hidden even when old feed data has a link-less entry for it', () => {
+  assert.equal(decide({ justwatch: true, active: false, knownWrong: true, feed: { link: null } }).show, false);
+  assert.equal(decide({ justwatch: true, active: false, removedAt: nowS, feed: { link: null } }).show, false);
+  assert.equal(decide({ justwatch: false, active: false, feed: { link: null } }).show, true, 'other feed entries still count');
 });
 
-test('a full check only counts while the nightly sync is running', () => {
+test('second-check data counts only while the nightly sync keeps it recent', () => {
   const v = { syncedAt: nowS, services: { hbomax: { complete: nowS - DAY } }, titles: {} };
+  assert.equal(isActive(v), true);
+  assert.equal(isActive({ ...v, syncedAt: 0 }), false);
+  assert.equal(isActive({ ...v, syncedAt: nowS - 8 * DAY }), false);
   assert.equal(isChecked(v, 'hbomax'), true);
   assert.equal(isChecked(v, 'netflix'), false);
-  assert.equal(isChecked({ ...v, syncedAt: nowS - 8 * DAY }, 'hbomax'), false);
 });
 
 /* ---------- The nightly walk ---------- */
@@ -106,11 +108,11 @@ test('the walk does smallest services first and finishes one before starting ano
 
 test('a whole walk over several pages, with a title that left the service', async () => {
   const day = Math.floor(nowS / DAY);
-  const v = {
+  const v = walkOnly({
     syncedAt: nowS,
     services: { hbomax: { complete: null, finished: null, count: 0, pass: null } },
     titles: { 'movie:999': { hbomax: { l: 'old', p: null, d: day - 40 } } },
-  };
+  });
   // Every other service was just checked, so only HBO Max is walked.
   for (const s of ['appletv', 'disney', 'netflix', 'prime']) v.services[s] = { complete: nowS, finished: day * DAY, count: 1, pass: null };
   const pages = [
@@ -152,11 +154,11 @@ test('the nightly budget never spends the monthly quota early', () => {
 
 test('a walk the API leaves stuck halfway never removes anything', async () => {
   const day = Math.floor(nowS / DAY);
-  const v = {
+  const v = walkOnly({
     syncedAt: nowS,
     services: { hbomax: { complete: null, finished: null, count: 0, pass: null } },
     titles: { 'movie:999': { hbomax: { l: 'old', p: null, d: day - 40 } } },
-  };
+  });
   for (const s of ['appletv', 'disney', 'netflix', 'prime']) v.services[s] = { complete: nowS, finished: day * DAY, count: 1, pass: null };
   const realFetch = globalThis.fetch;
   let calls = 0;
@@ -176,7 +178,7 @@ test('a walk the API leaves stuck halfway never removes anything', async () => {
 });
 
 test('a failing page keeps the night’s progress instead of throwing it away', async () => {
-  const v = { syncedAt: nowS, services: {}, titles: {} };
+  const v = walkOnly({ syncedAt: nowS, services: {}, titles: {} });
   const realFetch = globalThis.fetch;
   let calls = 0;
   globalThis.fetch = async () => {
@@ -192,4 +194,89 @@ test('a failing page keeps the night’s progress instead of throwing it away', 
   }
   assert.ok(v.titles['movie:1'].hbomax);
   assert.equal(v.services.hbomax.pass.cursor, 'c1', 'next night carries on from page 2');
+});
+
+/** A mocked API: every catalog page holds one title on the asked-for service, with more to come. */
+function mockCatalogApi(asked, failOn = () => false) {
+  return async (url) => {
+    const u = new URL(String(url));
+    asked.push(u);
+    if (failOn(u, asked.length)) return new Response('bad gateway', { status: 502 });
+    const svc = u.searchParams.get('catalogs').split('.')[0];
+    const id = `movie/${asked.length}`;
+    return new Response(JSON.stringify({ shows: [show(id, [[svc, 'subscription']])], hasMore: true, nextCursor: `c${asked.length}` }), { status: 200 });
+  };
+}
+
+async function withFetch(fake, fn) {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = fake;
+  try {
+    return await fn();
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+test('the weekly priority check confirms what the rows show first, for every service', async () => {
+  const v = { syncedAt: 0, services: {}, titles: {} };
+  const asked = [];
+  const pages = await withFetch(mockCatalogApi(asked), () => prioritySweep(v, 1000));
+  const perService = SWEEPS.reduce((n, s) => n + s.pages, 0);
+  assert.equal(pages, 5 * perService);
+  assert.equal(Object.keys(v.titles).length, 5 * perService);
+  assert.ok(asked.some((u) => u.searchParams.get('order_by') === 'rating' && u.searchParams.get('year_max') === '1979'), 'Old Classics covered');
+  assert.ok(asked.every((u) => u.searchParams.get('order_direction') === 'desc'));
+  assert.ok(v.sweptAt && !v.sweep, 'finished, and not repeated until next week');
+  assert.equal(await prioritySweep(v, 1000), 0);
+});
+
+test('the priority check picks up where it stopped, and skips a step that keeps failing', async () => {
+  const v = { syncedAt: 0, services: {}, titles: {} };
+  const asked = [];
+  // Night 1: only 4 requests allowed.
+  await withFetch(mockCatalogApi(asked), () => prioritySweep(v, 4));
+  assert.equal(asked.length, 4);
+  assert.equal(v.sweep.step, 4);
+  assert.equal(v.sweep.cursor, 'c4', 'the next page carries on from the last one');
+  // Nights 2 and 3: the 'rating' order fails each time; after two failures it is skipped.
+  const failRating = (u) => u.searchParams.get('order_by') === 'rating' && !u.searchParams.get('year_max');
+  await withFetch(mockCatalogApi(asked, failRating), () => prioritySweep(v, 1000));
+  await withFetch(mockCatalogApi(asked, failRating), () => prioritySweep(v, 1000));
+  const stuck = v.sweep.step;
+  await withFetch(mockCatalogApi(asked, failRating), () => prioritySweep(v, 1000));
+  assert.ok(v.sweep === null || v.sweep.step > stuck, 'moved past the failing step');
+});
+
+test('the deep popular check covers up to 500 titles per service still being walked, then stops', async () => {
+  const v = { syncedAt: 0, services: { hbomax: { complete: nowS } }, titles: {} };
+  const asked = [];
+  const pages = await withFetch(mockCatalogApi(asked), () => deepPopular(v, 1000));
+  assert.equal(pages, 4 * DEEP_PAGES, 'HBO Max is already fully walked, so 4 services');
+  assert.ok(asked.every((u) => u.searchParams.get('order_by') === 'popularity_alltime'));
+  assert.ok(!asked.some((u) => u.searchParams.get('catalogs') === 'hbo'));
+  assert.equal(await withFetch(mockCatalogApi(asked), () => deepPopular(v, 1000)), 0, 'done until next month');
+});
+
+test('with a reported quota, a sweep night stays within that night’s budget', async () => {
+  Object.assign(quota, { remaining: 600, resetSeconds: 20 * DAY });
+  const budget = crawlBudget(quota, '');
+  const v = { syncedAt: 0, services: {}, titles: {} };
+  let remaining = 600;
+  const asked = [];
+  const fake = async (url) => {
+    asked.push(String(url));
+    remaining--;
+    const svc = new URL(String(url)).searchParams.get('catalogs').split('.')[0];
+    return new Response(JSON.stringify({ shows: [show(`movie/${asked.length}`, [[svc, 'subscription']])], hasMore: true, nextCursor: `c${asked.length}` }), {
+      status: 200,
+      headers: { 'x-ratelimit-requests-remaining': String(remaining), 'x-ratelimit-requests-reset': String(20 * DAY) },
+    });
+  };
+  try {
+    await withFetch(fake, () => crawl(v));
+  } finally {
+    Object.assign(quota, { remaining: null, resetSeconds: null });
+  }
+  assert.ok(asked.length <= budget, `${asked.length} requests, budget ${budget}`);
 });

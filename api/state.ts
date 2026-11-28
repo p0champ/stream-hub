@@ -1,4 +1,4 @@
-// Shared household state (Halls, Heimdall's Watch, ratings, history, settings, "not there" reports) for every device.
+// Shared household state (Halls, Heimdall's Watch, ratings, history, settings) for every device.
 // Stored in Upstash Redis (Vercel → Storage → Upstash for Redis, free tier). GET returns every document;
 // POST stores one, keeping whichever version is newer.
 
@@ -38,10 +38,9 @@ function mergeDocs(prefix: string, a: unknown, b: unknown): MergeDoc {
     if (!cur || e.ts > cur.ts) best.set(e.key, e);
   }
   const alive = [...best.values()].filter((e) => e.ts > (removed[e.key] ?? 0)).sort((p, q) => q.ts - p.ts);
-  // Forget removals older than 180 days, except undone "not there" reports: forgetting those would bring back
-  // a built-in report the household had undone.
+  // Forget removals older than 180 days.
   const cutoff = Date.now() - 180 * 86400000;
-  if (prefix !== 'reports') for (const [k, t] of Object.entries(removed)) if (t < cutoff) delete removed[k];
+  for (const [k, t] of Object.entries(removed)) if (t < cutoff) delete removed[k];
   const items =
     prefix === 'ratings'
       ? Object.fromEntries(alive.map((e) => [e.key, e.item]))
@@ -53,7 +52,7 @@ function mergeDocs(prefix: string, a: unknown, b: unknown): MergeDoc {
 
 
 const HASH = 'ygg:state';
-const DOC_ID = /^(settings|halls|(watch|ratings|recent|reports):[a-z0-9-]{1,40})$/;
+const DOC_ID = /^(settings|halls|(watch|ratings|recent):[a-z0-9-]{1,40})$/;
 const MAX_BYTES = 256 * 1024;
 
 // Local development without Redis: an in-memory stand-in.
@@ -111,6 +110,8 @@ export async function handleState(request: Request): Promise<Response> {
       const text = await request.text();
       if (text.length > MAX_BYTES) return json(413, { error: 'Too large' });
       const { key, value, t } = JSON.parse(text) as { key: string; value: unknown; t: number };
+      // An older app version may still send its "not there" reports; accept and drop them so its sync carries on.
+      if (typeof key === 'string' && key.startsWith('reports:')) return json(200, { ok: true, ignored: true });
       if (!DOC_ID.test(key) || typeof t !== 'number') return json(400, { error: 'Bad document' });
       const existing = await getOne(key);
       const prev = existing ? (JSON.parse(existing) as { v: unknown; t: number }) : null;

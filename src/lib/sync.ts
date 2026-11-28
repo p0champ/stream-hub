@@ -8,6 +8,7 @@ import { setOnDirty, syncDocs } from './store';
 type Status = 'starting' | 'synced' | 'syncing' | 'offline' | 'not-set-up';
 
 const TIMES_KEY = 'ygg.sync.times';
+const KNOWN_DOC = /^(settings|halls|(watch|ratings|recent):[a-z0-9-]{1,40})$/;
 let times: Record<string, number> = {};
 try {
   times = JSON.parse(localStorage.getItem(TIMES_KEY) ?? '{}');
@@ -89,6 +90,8 @@ async function pull() {
     // Halls first, so their documents exist.
     const ids = Object.keys(docs).sort((a, b) => (a === 'halls' ? -1 : b === 'halls' ? 1 : 0));
     for (const id of ids) {
+      // A document from a feature that no longer exists (e.g. an old version's reports): leave it alone.
+      if (!KNOWN_DOC.test(id)) continue;
       if (syncDocs.isMerged(id)) {
         // Lists: combine both sides title by title. Apply what's new here; send what the server lacks.
         const local = asDoc(syncDocs.read(id));

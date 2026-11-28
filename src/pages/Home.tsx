@@ -8,7 +8,7 @@ import { providerIdsFor, serviceById } from '../lib/services';
 import { itemKey, useRecent, useSettings, useWatchlist } from '../lib/store';
 import {
   availability,
-  discover,
+  discoverAtLeast,
   exactLinks,
   img,
   interleave,
@@ -24,12 +24,12 @@ import { useAsync } from '../lib/useAsync';
 type Filter = 'all' | MediaType;
 
 async function loadRow(filter: Filter, providers: number[], sort: Sort): Promise<Title[]> {
-  if (filter !== 'all') return (await discover({ type: filter, providers, sort })).items;
+  if (filter !== 'all') return discoverAtLeast({ type: filter, providers, sort }, 16);
   const [movies, series] = await Promise.all([
-    discover({ type: 'movie', providers, sort }),
-    discover({ type: 'tv', providers, sort }),
+    discoverAtLeast({ type: 'movie', providers, sort }, 10),
+    discoverAtLeast({ type: 'tv', providers, sort }, 10),
   ]);
-  return interleave(movies.items, series.items);
+  return interleave(movies, series);
 }
 
 function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[] }) {

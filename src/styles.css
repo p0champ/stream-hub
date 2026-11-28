@@ -301,7 +301,6 @@ main { padding-bottom: 56px; position: relative; }
 
 .text-btn { padding: 6px 2px; border: 0; background: none; color: var(--muted); font-weight: 500; text-decoration: none; font-size: 14px; }
 .text-btn:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-.text-btn.inline { padding: 0; font-size: inherit; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; position: relative; z-index: 2; }
 .chip {
@@ -1006,4 +1005,6 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 
 /* Second check status (Settings) */
 .check-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-.small-heading { font-size: 14px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
+.watch .checking { margin: 4px 0 14px; animation: checking-pulse 1.6s ease-in-out infinite; }
+@keyframes checking-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .watch .checking { animation: none; } }

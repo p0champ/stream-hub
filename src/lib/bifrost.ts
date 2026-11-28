@@ -88,12 +88,27 @@ export function bifrostHref(target: BifrostTarget): { href: string; newTab: bool
   }
 }
 
+/**
+ * Netflix's Google TV app opens the title itself (and starts it) only when the link carries source=30;
+ * without it, it just opens or resumes whatever was last watched (Home Assistant's tested TV docs, 2026).
+ */
+export function tvUrl(target: BifrostTarget): string {
+  if (target.service.id !== 'netflix' || !target.exact) return target.url;
+  try {
+    const u = new URL(target.url);
+    if (/^\/(title|watch)\//.test(u.pathname)) u.searchParams.set('source', '30');
+    return u.toString();
+  } catch {
+    return target.url;
+  }
+}
+
 /** Called from the user's tap. Returns true when it handled navigation itself. */
 export function crossBifrost(target: BifrostTarget, title: TitleRef, fromLink = false): boolean {
   markOpened(title, target.service.id);
   const where = platform();
   // On the TV, the Yggdrasil TV app opens the service's own TV app.
-  if (where === 'tv' && tvOpen(target.url, target.service.id)) return true;
+  if (where === 'tv' && tvOpen(tvUrl(target), target.service.id)) return true;
   if (where === 'ios-standalone') {
     const app = target.service.iosAppUrl?.(new URL(target.url));
     if (app) {

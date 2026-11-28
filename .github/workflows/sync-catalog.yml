@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # proves to the site that this is the repository's own sync, so the key can stay on the site
 
 concurrency: sync-catalog
 

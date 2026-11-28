@@ -1,11 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import { SERVICES, type ServiceId } from './services';
 import type { MediaType } from './tmdb';
-import { activeReports, KNOWN_WRONG, reportKey, type Report } from './verify';
 
 // Stores for everything the household keeps. Each is saved on the device (so the app works offline) and
 // synced across all devices through /api/state (see sync.ts). Sync works per "document":
-//   settings · halls · watch:<hall> · ratings:<hall> · recent:<hall> · reports:household
+//   settings · halls · watch:<hall> · ratings:<hall> · recent:<hall>
 // The Hall chosen on this device is the only thing that stays local.
 
 function read<T>(key: string): T | undefined {
@@ -310,52 +309,6 @@ export function markFinished(key: string) {
   recent.set((prev) => prev.filter((i) => i.key !== key));
 }
 
-/* ---------- "Not on this service": the household's own corrections ---------- */
-
-const REPORTS_DOC = 'reports:household';
-const reportsStore = createStore<Report[]>('ygg.reports', []);
-
-/** Reported titles, as { "movie:269|hbomax": when }, including the known ones and minus any undone. */
-let reportsCache: { items: Report[]; undone: Record<string, number> | undefined; map: Map<string, number> } | undefined;
-export function getReports(): Map<string, number> {
-  const items = reportsStore.get();
-  const undone = tombs[REPORTS_DOC];
-  if (!reportsCache || reportsCache.items !== items || reportsCache.undone !== undone)
-    reportsCache = { items, undone, map: activeReports(items, undone ?? {}) };
-  return reportsCache.map;
-}
-
-export function useReports(): Map<string, number> {
-  useSyncExternalStore(reportsStore.subscribe, reportsStore.get);
-  return getReports();
-}
-
-/** Every active report with its title's name, newest first. */
-export function reportList(): { titleKey: string; service: ServiceId; title: string; at: number }[] {
-  const names = new Map([...KNOWN_WRONG, ...reportsStore.get()].map((r) => [r.key, r.title ?? r.key]));
-  return [...getReports()]
-    .map(([key, at]) => {
-      const [titleKey, service] = key.split('|') as [string, ServiceId];
-      return { titleKey, service, title: names.get(key) ?? titleKey, at };
-    })
-    .sort((a, b) => b.at - a.at);
-}
-
-/** "It isn't on this service": hides the title there on every device. */
-export function reportMissing(item: TitleRef, service: ServiceId) {
-  const key = reportKey(item.key, service);
-  reportsStore.set((prev) => [{ key, addedAt: Date.now(), title: item.title }, ...prev.filter((r) => r.key !== key)]);
-  onDirty(REPORTS_DOC);
-}
-
-export function undoReport(titleKey: string, service: ServiceId) {
-  const key = reportKey(titleKey, service);
-  tombs[REPORTS_DOC] = { ...tombs[REPORTS_DOC], [key]: Date.now() };
-  write('ygg.tombs', tombs);
-  reportsStore.set((prev) => prev.filter((r) => r.key !== key));
-  onDirty(REPORTS_DOC);
-}
-
 /* ---------- Sync documents ---------- */
 
 const scoped = [watch, ratings, recent];
@@ -363,7 +316,7 @@ const scoped = [watch, ratings, recent];
 /** Every document this device knows about, and how to read and write each one. */
 export const syncDocs = {
   list(): string[] {
-    const ids = ['settings', 'halls', REPORTS_DOC];
+    const ids = ['settings', 'halls'];
     for (const h of hallsListStore.get()) for (const s of scoped) ids.push(`${s.prefix}:${h.id}`);
     return ids;
   },
@@ -373,7 +326,6 @@ export const syncDocs = {
       return { services, language };
     }
     if (id === 'halls') return hallsListStore.get();
-    if (id === REPORTS_DOC) return { items: reportsStore.get(), removed: tombs[id] ?? {} };
     const [prefix, hall] = id.split(':');
     const items = scoped.find((s) => s.prefix === prefix)?.store.get()[hall];
     return { items: items ?? (prefix === 'ratings' ? {} : []), removed: tombs[id] ?? {} };
@@ -399,13 +351,6 @@ export const syncDocs = {
         ...list.filter((h) => !DEFAULT_HALLS.some((d) => d.id === h.id)),
       ];
       hallsListStore.apply(merged);
-      return;
-    }
-    if (id === REPORTS_DOC) {
-      const doc = value as { items: Report[] | null; removed: Record<string, number> };
-      tombs[id] = doc.removed ?? {};
-      write('ygg.tombs', tombs);
-      reportsStore.apply(Array.isArray(doc.items) ? doc.items : []);
       return;
     }
     const [prefix, hall] = id.split(':');

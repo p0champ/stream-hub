@@ -1,72 +1,55 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { HallAvatar } from '../components/HallAvatar';
 import { ServicePicker } from '../components/ServicePicker';
 import { useInstall } from '../lib/install';
-import { Link } from 'react-router-dom';
 import { loadVerified } from '../lib/catalog';
-import { serviceById } from '../lib/services';
-import { DEFAULT_HALLS, reportList, type Hall, undoReport, useHalls, useReports, useSettings, useWatchlist, type Language } from '../lib/store';
+import { serviceById, type ServiceId } from '../lib/services';
+import { DEFAULT_HALLS, type Hall, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
 import { useSyncStatus } from '../lib/sync';
 import { useAsync } from '../lib/useAsync';
-import { CHECK_MAX_AGE_DAYS, isChecked } from '../lib/verify';
+import { isActive, isChecked } from '../lib/verify';
 
 const day = (s: number) => new Date(s * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** How far the second check has got, per service, and the titles the household marked as not there. */
-function Checks({ services }: { services: import('../lib/services').ServiceId[] }) {
+/** How far the automatic second check has got, per service. Nothing to do here: it's for information. */
+function Checks({ services }: { services: ServiceId[] }) {
   const verified = useAsync(loadVerified, []).data;
-  useReports();
-  const reports = reportList().filter((r) => services.includes(r.service));
-  const stale = !!verified?.syncedAt && verified.syncedAt * 1000 < Date.now() - CHECK_MAX_AGE_DAYS * 86400000;
+  // Titles confirmed per service, counted in one pass (the file holds tens of thousands of titles).
+  const found = useMemo(() => {
+    const n: Partial<Record<ServiceId, number>> = {};
+    for (const t of Object.values(verified?.titles ?? {})) for (const svc of Object.keys(t) as ServiceId[]) n[svc] = (n[svc] ?? 0) + 1;
+    return n;
+  }, [verified]);
+  if (!verified) return null;
+  const active = isActive(verified);
   return (
     <section className="settings-section">
       <h2>Second check</h2>
       <p className="muted small">
-        Every night Yggdrasil checks each service’s whole German catalog against a second source (Streaming Availability).
-        Once a service is fully checked, a title only shows there if both agree. Until then it’s marked “not yet confirmed”.
+        {active
+          ? 'Every night Yggdrasil checks each service’s German catalog with a second source. A title only shows in a realm when the check found it there, and Bifrost goes straight to it.'
+          : verified.syncedAt
+            ? `The nightly check last ran on ${day(verified.syncedAt)}. Until it runs again, titles come from JustWatch alone.`
+            : 'The nightly check hasn’t run yet. Until it does, titles come from JustWatch alone.'}
       </p>
-      {verified && (
+      {active && (
         <ul className="check-list">
           {services.map((id) => {
             const s = verified.services[id];
-            const confirmed = isChecked(verified, id);
+            const count = found[id] ?? 0;
             return (
               <li key={id}>
                 <strong>{serviceById(id).name}</strong>{' '}
                 <span className="muted small">
-                  {confirmed
-                    ? `whole catalog checked (${s?.count?.toLocaleString('en-GB') ?? '?'} titles), last finished ${day(s?.finished ?? s?.complete ?? 0)}`
-                    : s?.pass
-                      ? `first check under way (${s.pass.pages} pages so far)`
-                      : 'not checked yet'}
+                  {isChecked(verified, id)
+                    ? `whole catalog checked (${(s?.count ?? count).toLocaleString('en-GB')} titles), last finished ${day(s?.finished ?? s?.complete ?? 0)}`
+                    : `${count.toLocaleString('en-GB')} titles confirmed so far${s?.pass ? ', full check under way' : ''}`}
                 </span>
               </li>
             );
           })}
         </ul>
-      )}
-      {verified && !verified.syncedAt && <p className="muted small">The nightly check hasn’t run yet.</p>}
-      {stale && (
-        <p className="muted small">
-          The nightly check last ran on {day(verified.syncedAt)}. Until it runs again, titles are marked “not yet confirmed”.
-        </p>
-      )}
-      {reports.length > 0 && (
-        <>
-          <h3 className="small-heading">You marked as not there</h3>
-          <ul className="hall-list">
-            {reports.map((r) => (
-              <li key={`${r.titleKey}|${r.service}`}>
-                <Link to={`/title/${r.titleKey.replace(':', '/')}`}>{r.title}</Link>
-                <span className="muted small"> · not on {serviceById(r.service).name}</span>
-                <button className="text-btn push" onClick={() => undoReport(r.titleKey, r.service)}>
-                  Undo
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
       )}
     </section>
   );

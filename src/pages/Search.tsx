@@ -17,8 +17,9 @@ interface Result {
 async function searchEverywhere(query: string, mine: Settings['services']): Promise<Result[]> {
   const titles = (await search(query)).slice(0, 40);
   return Promise.all(
-    titles.map(async (title) => {
-      const a = await availability(title.type, title.id).catch(() => null);
+    // The top few results are checked live if the nightly check hasn't confirmed them yet.
+    titles.map(async (title, i) => {
+      const a = await availability(title.type, title.id, { live: i < 6 }).catch(() => null);
       return {
         title,
         mine: a ? myServicesFor(a, mine) : [],
