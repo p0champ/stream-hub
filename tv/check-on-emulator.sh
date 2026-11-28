@@ -33,11 +33,25 @@ key_test() {
 a logcat -b crash -c || true
 key=0
 if key_test a shell input keyevent 191; then echo "KEY (input keyevent 191): PASS"; key=1; else echo "KEY (input keyevent 191): no"; fi
-if key_test sh -c 'timeout 20 adb emu event send EV_KEY:259:1 && timeout 20 adb emu event send EV_SYN:0:0 && timeout 20 adb emu event send EV_KEY:259:0 && timeout 20 adb emu event send EV_SYN:0:0'; then
-  echo "KEY (device press): PASS"; key=1
+# A real key press, from a virtual input device (Android's uinput tool), like a Bluetooth remote's: these go through
+# accessibility key filtering, unlike adb's injected keys. Scan code 259 (BTN_3) is BUTTON_4 in Generic.kl.
+press_like_a_remote() {
+  {
+    echo '{"id":1,"command":"register","name":"Test remote","vid":6353,"pid":38992,"bus":"bluetooth","configuration":[{"type":100,"data":[1]},{"type":101,"data":[259,28]}]}'
+    echo '{"id":1,"command":"delay","duration":2000}'
+    echo '{"id":1,"command":"inject","events":[1,259,1,0,0,0]}'
+    echo '{"id":1,"command":"delay","duration":120}'
+    echo '{"id":1,"command":"inject","events":[1,259,0,0,0,0]}'
+    echo '{"id":1,"command":"delay","duration":1500}'
+  } | timeout 30 adb shell uinput -
+}
+a logcat -c
+if key_test press_like_a_remote; then
+  echo "KEY (remote press): PASS"; key=1
 else
-  echo "KEY (device press): no"
+  echo "KEY (remote press): no"
 fi
+echo "-- button log:"; a logcat -d -s YggdrasilButton:I | tail -5
 [ "$key" = 1 ] && echo "BUTTON: PASS" || echo "BUTTON: not confirmed in the emulator"
 # With the service off, the key must not open Yggdrasil (shows it was the service).
 a shell settings put secure enabled_accessibility_services '""'

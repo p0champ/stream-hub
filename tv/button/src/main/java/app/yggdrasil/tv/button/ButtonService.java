@@ -2,6 +2,7 @@ package app.yggdrasil.tv.button;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Intent;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 
@@ -18,8 +19,14 @@ public class ButtonService extends AccessibilityService {
     static final int NETFLIX_BUTTON = KeyEvent.KEYCODE_BUTTON_4;
 
     @Override
+    protected void onServiceConnected() {
+        Log.i("YggdrasilButton", "on");
+    }
+
+    @Override
     protected boolean onKeyEvent(KeyEvent event) {
         if (event.getKeyCode() != NETFLIX_BUTTON) return false;
+        Log.i("YggdrasilButton", "Netflix button " + (event.getAction() == KeyEvent.ACTION_DOWN ? "down" : "up"));
         // Take both the press and the release, so the TV doesn't also open Netflix; act on the release.
         if (event.getAction() == KeyEvent.ACTION_UP && event.getRepeatCount() == 0) openYggdrasil();
         return true;
