@@ -85,14 +85,35 @@ It stays on the server: the browser only talks to `/api/tmdb`.
 Open the site in Chrome or Edge and use the install icon in the address bar (or Settings → Yggdrasil as an app).
 On a Mac with Safari: File → Add to Dock.
 
+## Windows and Mac app
+
+`desktop/` is a small Tauri app: the live site in its own window (so it's always up to date), with links that
+leave Yggdrasil opened in the browser or the service's app. `.github/workflows/build-desktop.yml` builds the
+Windows installer and the Mac disk image (Apple Silicon and Intel) and saves them in `public/downloads/`;
+Settings offers them on computers. They aren't signed with paid certificates, so Windows shows "Windows protected
+your PC" (More info → Run anyway) and the Mac asks once in System Settings → Privacy & Security → Open Anyway.
+
 ## Google TV app (Chromecast with Google TV)
 
 `tv/` is a small Android TV app (Java, no extra libraries). It shows the live web app in TV mode
 (`?tv=1`: arrow-key navigation, Back handling, TV sizing) and opens titles in the streaming services'
 own TV apps (Netflix, Prime Video, Disney+, HBO Max, Apple TV), falling back to opening the app.
 
-Build: `cd tv && gradle assembleRelease` (needs the Android SDK; `local.properties` points at it).
-The signed APK is published as `public/yggdrasil-tv.apk`, so it downloads from `/yggdrasil-tv.apk`.
+Build: the workflow `.github/workflows/build-tv.yml` builds `tv/app` and `tv/button` on every change under
+`tv/`, checks them in an Android 14 emulator (`tv/check-on-emulator.sh`) and saves the signed APKs as
+`public/yggdrasil-tv.apk` and `public/yggdrasil-button.apk`. Locally: `cd tv && gradle assembleRelease` (needs the
+Android SDK).
+
+From version 2 the TV app:
+- updates itself: on start it reads `public/tv-app.json` and, if `versionCode` is higher, offers the new APK
+  (one confirmation; Android asks once to allow Yggdrasil to install apps). Raise `versionCode` in
+  `tv/app/build.gradle.kts` and in `tv-app.json` together.
+- opens HBO Max at the title: it tries each HBO Max package (`com.wbd.stream`, `com.wbd.hbomax`, `com.hbo.hbonow`)
+  and starts it afresh at the title's page link (HBO Max ignores links while it's already open).
+- offers the **Yggdrasil button** (Settings on the TV): a tiny separate app, `tv/button`, installed from inside
+  Yggdrasil, whose accessibility service turns the remote's Netflix button (KEYCODE_BUTTON_4) into "open Yggdrasil".
+  It is separate because Android 13+ blocks accessibility services in apps installed from a downloaded file;
+  installed from inside Yggdrasil it can be switched on.
 
 Install on the Chromecast:
 1. Settings → System → About → select "Android TV OS build" 7 times (developer mode).
