@@ -86,3 +86,10 @@ export const RefreshIcon = () => (
     <path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4" />
   </svg>
 );
+
+export const FilmIcon = () => (
+  <svg {...base}>
+    <rect x="3.5" y="5" width="17" height="14" rx="2" />
+    <path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4" />
+  </svg>
+);

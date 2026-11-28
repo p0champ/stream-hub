@@ -138,6 +138,10 @@ function move(dir: Dir, held = false) {
     const onScreen = page.filter((b) => b.r.right > 0 && b.r.left < innerWidth);
     best = nearest(dir, c, onScreen) ?? nearest(dir, c, page);
   }
+  if (!best && dir === 'up' && !inBar) {
+    // Leaving the page for the top bar: go to the current page's tab, not whatever happens to be nearest.
+    best = document.querySelector<HTMLElement>('.top-nav a.active') ?? document.querySelector<HTMLElement>('.top-nav a');
+  }
   best ??= nearest(dir, c, boxes);
   if (best) {
     best.focus({ preventScroll: true });
@@ -156,7 +160,12 @@ function reveal(el: HTMLElement, vertical: boolean, behavior: ScrollBehavior) {
     return;
   }
   const row = vertical ? el.closest('section.row') : null;
-  el.scrollIntoView({ block: row ? 'nearest' : 'center', inline: 'nearest', behavior });
+  if (vertical && !row && el.getBoundingClientRect().top + window.scrollY < innerHeight * 0.75) {
+    // Near the top of the page (a page title, filters, the first row of a grid): show the page from its top.
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior });
   row?.scrollIntoView({ block: 'start', behavior });
 }
 

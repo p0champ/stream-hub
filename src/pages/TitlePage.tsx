@@ -3,7 +3,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { BifrostButton, EpisodePlay, RealmLink, Thumbs, WatchButton } from '../components/Actions';
 import { Dropdown } from '../components/Dropdown';
-import { PlayIcon } from '../components/Icons';
+import { FilmIcon } from '../components/Icons';
 import { isTv, tvOpen } from '../lib/tv';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
@@ -163,11 +163,12 @@ export function TitlePage() {
   ].filter(Boolean);
   const trailer = d.trailerKey ? (
     <button
-      className="ghost-btn"
+      className="ghost-btn trailer-btn"
+      aria-label="Trailer"
       onClick={() => (TV && tvOpen(`https://www.youtube.com/watch?v=${d.trailerKey}`, '') ? undefined : setTrailerOpen(true))}
     >
-      <PlayIcon />
-      Trailer
+      <FilmIcon />
+      <span>Trailer</span>
     </button>
   ) : null;
   const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).map((g) => SHORT_GENRE[g] ?? g).join(', ')].filter(Boolean);

@@ -16,7 +16,7 @@ export interface CardTitle {
 }
 
 /** A poster. On hover or focus it lifts forward with a soft aurora halo behind it (CSS: .lift::before). */
-export function PosterCard({ t, services }: { t: CardTitle; services?: Service[] }) {
+export function PosterCard({ t, services, svcLine = false }: { t: CardTitle; services?: Service[]; svcLine?: boolean }) {
   const src = img(t.poster, 'w342');
   return (
     // The card hands its poster and name to the title page, so the page shows them at once while it loads.
@@ -35,12 +35,14 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
           </>
         )}
       </div>
-      {services && services.length > 0 && (
+      {services && services.length > 0 ? (
         <div className="card-svc" title={services.map((s) => s.name).join(', ')}>
           <span className="svc-dot" style={{ background: services[0].color }} />
           {services[0].name}
-          {services.length > 1 && <span className="muted"> +{services.length - 1}</span>}
+          {services.length > 1 && <span> +{services.length - 1}</span>}
         </div>
+      ) : (
+        svcLine && <div className="card-svc" aria-hidden />
       )}
     </Link>
   );

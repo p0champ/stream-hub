@@ -1038,15 +1038,13 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .svc-dot { width: 8px; height: 8px; margin: 0; }
 .accent-bar { width: 8px; height: 8px; border-radius: 50%; }
 .card-meta { font-size: 13px; }
-.card-svc { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; color: #c3ccd9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-svc { display: flex; align-items: center; gap: 6px; min-height: 19px; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .service-tile .service-name { display: inline-flex; align-items: center; gap: 10px; }
 .service-tile.on { border-color: rgba(234, 240, 247, 0.28); box-shadow: none; }
 .service-tile.on .check { color: #5eead4; }
-.service-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 640px) {
-  .service-picker { grid-template-columns: 1fr; gap: 8px; }
-  .service-tile { min-height: 52px; }
-}
+/* Services: one row each at every size, like the Halls list below. */
+.service-picker { grid-template-columns: 1fr; gap: 8px; }
+.service-tile { min-height: 52px; white-space: nowrap; }
 .search-in { gap: 8px; }
 
 /* Headings: one size for every section heading; 17px on phones so row titles stay on one line. */
@@ -1139,3 +1137,47 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv section.row { scroll-margin-top: 8px; }
 .tv .search-field input:focus { outline: none; border-color: #5eead4; box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.35); }
 .tv .card-meta, .tv .card-svc { font-size: 13px; }
+
+/* ============ Design review, round 2 ============ */
+/* Heimdall's Watch grid: wrapped cards may shrink like any grid item (long titles no longer widen a column). */
+.watch-card { min-width: 0; }
+.dd-menu button[aria-selected='true'] { color: var(--text); }
+.dd-menu button[aria-selected='true'] svg { color: #5eead4; }
+
+/* Title page, wide: each fact's label sits right above its value, facts spaced apart. */
+@media (min-width: 1200px) {
+  .title-about .facts { gap: 2px; }
+  .title-about .fact dd { margin-bottom: 14px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  /* Title page: Heimdall's Watch, the trailer and the thumbs on one row. */
+  .watch-secondary { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; width: 100%; }
+  .trailer-btn { width: 46px; padding: 0; justify-content: center; }
+  .trailer-btn span { display: none; }
+  /* Home: Bifrost and a round "+" side by side, and the first posters in view. */
+  .hero { min-height: 340px; }
+  .hero-inner { padding-bottom: 18px; }
+  .hero-actions { flex-wrap: nowrap; }
+  .hero-actions > .bifrost { flex: 1 1 auto; }
+  .hero-actions > .watch-toggle { flex: none; width: 48px; min-height: 48px; padding: 0; border-radius: 50%; justify-content: center; }
+  .hero-actions > .watch-toggle span { display: none; }
+  .home > .chips { margin-top: 0; }
+  /* Search inside your apps: a tidy two-column grid. */
+  .check-apps .watch-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+  .check-apps .search-in { justify-content: flex-start; }
+}
+
+/* TV */
+.tv .hall:focus .hall-ring.has-photo { box-shadow: 0 0 0 3px #0a101c, 0 0 0 6px #fff, 0 0 44px color-mix(in srgb, var(--hall) 55%, transparent); }
+.tv .halls:focus-within .hall:not(:focus) { opacity: 0.55; }
+.tv .hall:focus .hall-name { color: #fff; }
+/* Rows settle clear of the screen's edge (overscan), and a focused poster grows evenly, clear of its heading. */
+.tv section.row { scroll-margin-top: 28px; }
+.tv .row-head { margin-bottom: 24px; }
+.tv .lift { transform-origin: 50% 55%; }
+.tv .grid { padding-top: 40px; }
+.tv .card { scroll-margin: 28px 0 36px; }
+.tv .page { padding-top: 36px; }
+.tv .odin-dialog::backdrop { background: rgba(3, 6, 12, 0.92); }

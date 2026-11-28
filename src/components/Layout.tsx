@@ -2,11 +2,14 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useInstall } from '../lib/install';
 import { useHalls } from '../lib/store';
+import { isTv } from '../lib/tv';
 import { TREE_VARIANT } from '../lib/treeChoice';
 import { HallAvatar } from './HallAvatar';
 import { BackIcon, HomeIcon, RealmsIcon, SearchIcon, WatchIcon } from './Icons';
 import { OdinsEye } from './OdinsEye';
 import { TreeIcon, WorldTree } from './WorldTree';
+
+const TV = isTv();
 
 const NAV = [
   { to: '/', label: 'Home', short: 'Home' },
@@ -85,7 +88,7 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
             <BackIcon />
           </button>
         )}
-        <Link to="/" className="logo" aria-label="Yggdrasil home">
+        <Link to="/" className="logo" aria-label="Yggdrasil home" tabIndex={TV ? -1 : undefined}>
           <TreeIcon variant={TREE_VARIANT} size={22} />
           <span className="wordmark">Yggdrasil</span>
         </Link>

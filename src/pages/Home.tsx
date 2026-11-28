@@ -22,8 +22,16 @@ import {
   type Title,
 } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
+import { isTv } from '../lib/tv';
+import { servicesOf } from '../lib/useServices';
 
 type Filter = 'all' | MediaType;
+
+const TV = isTv();
+
+/** Watch-list titles with the line saying which of your services each is on. */
+const withWhere = <T extends { type: MediaType; id: number }>(items: T[], mine: ServiceId[]) =>
+  Promise.all(items.map(async (t) => ({ ...t, services: await servicesOf(t, mine).catch(() => []) })));
 
 /**
  * "Continue your journey": the titles opened through Bifrost, checked again now. A title no longer streaming on
@@ -90,7 +98,9 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
       <div className="hero-inner">
         <p className="eyebrow">Featured{target ? ` · ${target.service.name}` : ''}</p>
         <h1>
-          <Link to={`/title/${t.type}/${t.id}`}>{t.title}</Link>
+          <Link to={`/title/${t.type}/${t.id}`} tabIndex={TV ? -1 : undefined}>
+            {t.title}
+          </Link>
         </h1>
         <p className="hero-overview">{t.overview}</p>
         <div className="hero-actions">
@@ -130,7 +140,7 @@ export function Home() {
         />
       )}
       {watch.items.length >= 6 && (
-        <Row title="Heimdall’s Watch" load={async () => only(watch.items)} deps={[watch.items, filter]} seeAll="/watch" />
+        <Row title="Heimdall’s Watch" load={() => withWhere(only(watch.items), settings.services)} deps={[watch.items, filter]} seeAll="/watch" />
       )}
       <Row
         title="New in your realms"
@@ -140,7 +150,7 @@ export function Home() {
       {watch.items.length > 0 && watch.items.length < 6 && (
         <Row
           title="Heimdall’s Watch"
-          load={async () => only(watch.items)}
+          load={() => withWhere(only(watch.items), settings.services)}
           deps={[watch.items, filter]}
           
           tail={

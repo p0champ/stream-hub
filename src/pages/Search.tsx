@@ -102,7 +102,7 @@ export function Search() {
         </div>
       ) : (
         <>
-          <h2 className="section-title">In your realms</h2>
+          {data && data.length === 0 ? null : <h2 className="section-title">In your realms</h2>}
           {onMine.length ? (
             <div className="grid">
               {onMine.map((r) => (
@@ -110,7 +110,9 @@ export function Search() {
               ))}
             </div>
           ) : (
-            <p className="muted">None of the matches are streaming in your realms in Germany right now.</p>
+            <p className="muted">
+              {data && data.length === 0 ? `Nothing found for “${query}”.` : 'None of the matches are streaming in your realms in Germany right now.'}
+            </p>
           )}
           {elsewhere.length > 0 && (
             <>
@@ -140,9 +142,8 @@ export function Search() {
         <div className="watch-buttons">
           {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => (
             <a key={s.id} className="ghost-btn search-in" href={s.searchUrl(query)} target="_blank" rel="noopener noreferrer">
-              <SearchIcon />
               <span className="svc-dot" style={{ background: s.color }} />
-              {s.name}
+              Search {s.name}
             </a>
           ))}
         </div>

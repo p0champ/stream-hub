@@ -56,7 +56,7 @@ export function WatchButton({ title }: { title: TitleRef }) {
   const watch = useWatchlist();
   const on = watch.has(title.key);
   return (
-    <button className={`ghost-btn${on ? ' on' : ''}`} onClick={() => watch.toggle(title)} aria-pressed={on}>
+    <button className={`ghost-btn watch-toggle${on ? ' on' : ''}`} onClick={() => watch.toggle(title)} aria-pressed={on} aria-label="Heimdall’s Watch">
       {on ? <CheckIcon /> : <PlusIcon />}
       <span>Heimdall’s Watch</span>
     </button>

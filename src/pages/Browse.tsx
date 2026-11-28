@@ -6,6 +6,7 @@ import { SERVICES, providerIdsFor, serviceById, type ServiceId } from '../lib/se
 import { useSettings } from '../lib/store';
 import { CLASSICS, discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
+import { useServicesOf } from '../lib/useServices';
 
 export function Browse() {
   const [settings] = useSettings();
@@ -94,6 +95,10 @@ export function Browse() {
     return () => io.disconnect();
   }, [canLoadMore, items.length]);
 
+  // With more than one realm shown, each poster says which one it's in.
+  const labelled = selected.length > 1;
+  const where = useServicesOf(labelled ? items : [], selected);
+
   const update = (patch: Record<string, string | undefined>) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(patch)) v ? next.set(k, v) : next.delete(k);
@@ -154,7 +159,7 @@ export function Browse() {
       {error && <p className="error">{error}</p>}
       <div className="grid">
         {items.map((t) => (
-          <PosterCard key={t.id} t={t} />
+          <PosterCard key={t.id} t={t} services={where.get(`${t.type}:${t.id}`)} svcLine={labelled} />
         ))}
         {loading && Array.from({ length: items.length ? 6 : 18 }, (_, i) => <SkeletonCard key={`s${i}`} />)}
       </div>
