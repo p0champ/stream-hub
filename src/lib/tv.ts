@@ -3,12 +3,19 @@
 
 interface TvBridge {
   open: (json: string) => void;
+  /** TV app 2 and later. */
+  version?: () => number;
+  buttonState?: () => 'off' | 'installed' | 'on';
+  setUpButton?: () => void;
+  checkForUpdates?: () => void;
 }
 
 declare global {
   interface Window {
     YggdrasilTV?: TvBridge;
     __yggBack?: () => boolean;
+    /** Set by the Windows and Mac app. */
+    __YGG_DESKTOP?: boolean;
   }
 }
 

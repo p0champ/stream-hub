@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { HallAvatar } from '../components/HallAvatar';
 import { ServicePicker } from '../components/ServicePicker';
 import { useInstall } from '../lib/install';
+import { platform } from '../lib/bifrost';
+import { isTv } from '../lib/tv';
 import { loadVerified } from '../lib/catalog';
 import { serviceById, type ServiceId } from '../lib/services';
 import { DEFAULT_HALLS, type Hall, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
@@ -50,6 +52,101 @@ function Checks({ services }: { services: ServiceId[] }) {
             );
           })}
         </ul>
+      )}
+    </section>
+  );
+}
+
+/** The Google TV app: the Yggdrasil button (the remote's Netflix button opens Yggdrasil) and updates. */
+function TvApp() {
+  const bridge = window.YggdrasilTV;
+  const [button, setButton] = useState(() => bridge?.buttonState?.() ?? null);
+  useEffect(() => {
+    // Coming back from the TV's settings: show whether the button is on now.
+    const refresh = () => setButton(window.YggdrasilTV?.buttonState?.() ?? null);
+    window.addEventListener('ygg:tv-resume', refresh);
+    return () => window.removeEventListener('ygg:tv-resume', refresh);
+  }, []);
+  if (!bridge) return null;
+  if (!bridge.version) {
+    return (
+      <section className="settings-section">
+        <h2>TV app</h2>
+        <p className="muted small">
+          A new version of the TV app is ready: HBO Max opens the film, updates come by themselves, and the remote’s Netflix button can open
+          Yggdrasil. In Downloader, enter yggdrasil-gray.vercel.app/yggdrasil-tv.apk and install it over this one.
+        </p>
+      </section>
+    );
+  }
+  return (
+    <section className="settings-section">
+      <h2>Yggdrasil button</h2>
+      <p className="muted small">
+        {button === 'on'
+          ? 'On: the Netflix button on the remote opens Yggdrasil.'
+          : 'Make the Netflix button on the remote open Yggdrasil. Netflix titles still open in Netflix through Bifrost.'}
+      </p>
+      {button !== 'on' && (
+        <button className="bifrost" onClick={() => bridge.setUpButton?.()}>
+          {button === 'installed' ? 'Switch it on' : 'Set it up'}
+        </button>
+      )}
+      <h2 className="sub-heading">Updates</h2>
+      <p className="muted small">Yggdrasil looks for a new version each time it opens and asks before installing it.</p>
+      <button className="ghost-btn" onClick={() => bridge.checkForUpdates?.()}>
+        Check now
+      </button>
+    </section>
+  );
+}
+
+/** On a computer: the Windows and Mac app. On a phone: the home-screen app. */
+function AppSection({ canInstall, installed, install }: { canInstall: boolean; installed: boolean; install: () => void }) {
+  if (window.__YGG_DESKTOP) {
+    return (
+      <section className="settings-section">
+        <h2>Yggdrasil app</h2>
+        <p className="muted small">You’re using the Yggdrasil app for this computer. It’s always up to date: improvements arrive by themselves.</p>
+      </section>
+    );
+  }
+  const where = platform();
+  if (where === 'desktop') {
+    const mac = /Mac/.test(navigator.userAgent);
+    const downloads = [
+      { name: 'Windows', href: '/downloads/Yggdrasil-Setup.exe' },
+      { name: 'Mac', href: '/downloads/Yggdrasil.dmg' },
+    ];
+    if (mac) downloads.reverse();
+    return (
+      <section className="settings-section">
+        <h2>Yggdrasil app for your computer</h2>
+        <p className="muted small">Its own window and icon, always up to date. Bifrost opens the service’s app or website as usual.</p>
+        <div className="download-row">
+          {downloads.map((d, i) => (
+            <a key={d.name} className={i === 0 ? 'bifrost' : 'ghost-btn'} href={d.href} download>
+              Download for {d.name}
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section className="settings-section">
+      <h2>Yggdrasil as an app</h2>
+      {installed ? (
+        <p className="muted small">You’re using the installed app.</p>
+      ) : canInstall ? (
+        <>
+          <p className="muted small">Install Yggdrasil to open it like an app, with its own icon.</p>
+          <button className="bifrost" onClick={install}>
+            Install Yggdrasil
+          </button>
+        </>
+      ) : (
+        <p className="muted small">iPhone: in Safari, Share → Add to Home Screen.</p>
       )}
     </section>
   );
@@ -112,24 +209,7 @@ export function Settings() {
         </p>
       </section>
 
-      <section className="settings-section">
-        <h2>Yggdrasil as an app</h2>
-        {installed ? (
-          <p className="muted small">You’re using the installed app.</p>
-        ) : canInstall ? (
-          <>
-            <p className="muted small">Install Yggdrasil to open it in its own window, with its icon in your dock or taskbar.</p>
-            <button className="bifrost" onClick={install}>
-              Install Yggdrasil
-            </button>
-          </>
-        ) : (
-          <p className="muted small">
-            Chrome or Edge: the install icon at the right end of the address bar. Safari on a Mac: File → Add to Dock. iPhone: Share → Add
-            to Home Screen.
-          </p>
-        )}
-      </section>
+      {isTv() ? <TvApp /> : <AppSection canInstall={canInstall} installed={installed} install={install} />}
 
       <section className="settings-section">
         <h2>Titles and descriptions</h2>

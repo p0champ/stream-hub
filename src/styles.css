@@ -1023,3 +1023,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .watch .checking { margin: 4px 0 14px; animation: checking-pulse 1.6s ease-in-out infinite; }
 @keyframes checking-pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .watch .checking { animation: none; } }
+
+/* Settings: app downloads and the TV app */
+.download-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.settings-section .sub-heading { font: 600 15px var(--serif); letter-spacing: 0.04em; margin: 22px 0 2px; }
