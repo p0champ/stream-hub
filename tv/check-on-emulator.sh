@@ -26,7 +26,9 @@ key_test() {
   a shell input keyevent KEYCODE_HOME
   sleep 4
   "$@"
-  sleep 6
+  sleep 3
+  # Read the log straight away: starting Yggdrasil's web view can make the cloud emulator stop responding.
+  a logcat -d | grep -E "YggdrasilButton|START u0.*app.yggdrasil" | tail -4
   resumed
   on_top app.yggdrasil.tv
 }
