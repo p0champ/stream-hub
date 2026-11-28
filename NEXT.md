@@ -36,6 +36,14 @@
    layer churn, the WorldTree glow, the animated halo, the full-screen background layers, large DOM (~7,800 nodes
    on Home).
 
+8. **Last, after everything else: a design review loop until 10/10.** Spawn an independent critic agent that goes
+   through the whole app (phone, computer and TV sizes; every page: Hall gate, Home, title page, Realms/Browse,
+   Search, Watchlist, Odin's Eye, Settings) from screenshots. It judges whether it looks clean and professional, as if
+   a high-quality engineering and design team made it, and scores it 1–10 with a concrete list of fixes.
+   Do everything on the list, send it back for a new score, and repeat until it gives 10/10.
+   Give the critic screenshots and the running app, not my opinion. Keep the brand intact: Yggdrasil, Norse, aurora,
+   night sky, calm glow (see item 3).
+
 ## 1. TV lag: measured so far
 
 Benchmark: `tvperf.cjs` in the session scratchpad (TV mode, 1080p, CPU slowed 6×, arrow keys along and down rows).
