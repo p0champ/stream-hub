@@ -35,7 +35,9 @@ export function tvOpen(url: string, service: string): boolean {
   return true;
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])';
+// Elements taken out of the focus order (tabindex="-1") are left out here too.
+const NOT_SKIPPED = ':not([tabindex="-1"])';
+const FOCUSABLE = [`a[href]${NOT_SKIPPED}`, `button:not([disabled])${NOT_SKIPPED}`, `input${NOT_SKIPPED}`, `select${NOT_SKIPPED}`, `[tabindex]${NOT_SKIPPED}`].join(', ');
 
 function visible(el: Element) {
   const r = el.getBoundingClientRect();
@@ -159,6 +161,17 @@ function reveal(el: HTMLElement, vertical: boolean, behavior: ScrollBehavior) {
     window.scrollTo({ top: 0, behavior });
     return;
   }
+  // Grids (Realms, Heimdall's Watch, search results): the first row sits under the filters, with the page title
+  // scrolled away; any later row comes to the top. Whole rows with their captions are always on screen.
+  const item = vertical ? el.closest<HTMLElement>('.grid > *') : null;
+  if (item) {
+    const grid = item.parentElement!;
+    const first = item.offsetTop === (grid.firstElementChild as HTMLElement).offsetTop;
+    const above = first ? document.querySelector('main .filter-bar, main .search-field') : null;
+    if (first && !above) window.scrollTo({ top: 0, behavior });
+    else (above ?? item).scrollIntoView({ block: 'start', behavior });
+    return;
+  }
   const row = vertical ? el.closest('section.row') : null;
   if (vertical && !row && el.getBoundingClientRect().top + window.scrollY < innerHeight * 0.75) {
     // Near the top of the page (a page title, filters, the first row of a grid): show the page from its top.
@@ -212,17 +225,73 @@ export function startTvMode() {
   const settle = () => {
     const active = document.activeElement;
     if (active && active !== document.body && active !== provisional) return;
+    // Back to a page you left by opening a title: return to that very poster, like Apple TV.
+    if (restore()) return;
     // In priority order: a Hall to choose, the Bifrost button, the first poster, then the navigation.
-    for (const sel of ['dialog[open] .bifrost', '.gate .hall', 'main .bifrost', 'main .card', 'main button, main a[href], main input', '.top-nav a.active', '.top-nav a']) {
+    for (const sel of [
+      'dialog[open] .bifrost',
+      '.gate .hall',
+      'main .bifrost',
+      'main .card',
+      `main button${NOT_SKIPPED}, main a[href]${NOT_SKIPPED}, main input${NOT_SKIPPED}`,
+      '.top-nav a.active',
+      '.top-nav a',
+    ]) {
       const el = document.querySelector<HTMLElement>(sel);
       if (el && visible(el)) {
         if (el === active) return;
         el.focus({ preventScroll: true });
-        if (!sel.includes('.gate')) el.scrollIntoView({ block: 'nearest' });
+        if (!sel.includes('.gate')) reveal(el, true, 'auto');
         provisional = sel.startsWith('.top-nav') ? el : null;
         return;
       }
     }
+  };
+
+  // Where focus was when a page was left by opening a title: the poster and its row, per history entry.
+  type Place = { href: string; row: string | null; y: number; waiting?: boolean };
+  const places = new Map<string, Place>();
+  const entry = () => (history.state as { key?: string } | null)?.key ?? location.pathname + location.search;
+  document.addEventListener(
+    'click',
+    (e) => {
+      const card = (e.target as Element | null)?.closest?.('main a.card[href]');
+      if (!card) return;
+      const row = card.closest('section.row')?.querySelector('h2')?.textContent ?? null;
+      places.set(entry(), { href: card.getAttribute('href')!, row, y: window.scrollY });
+    },
+    true,
+  );
+  /** Focuses the poster this page was left from, once it has loaded. True while that is being done. */
+  const restore = (): boolean => {
+    const key = entry();
+    const place = places.get(key);
+    if (!place) return false;
+    const rows = [...document.querySelectorAll('main section.row')].filter((r) => r.querySelector('h2')?.textContent === place.row);
+    const scopes: ParentNode[] = [...rows, document.querySelector('main') ?? document];
+    const card = scopes.map((sc) => sc.querySelector<HTMLElement>(`a.card[href="${CSS.escape(place.href)}"]`)).find(Boolean);
+    if (card) {
+      places.delete(key);
+      card.focus({ preventScroll: true });
+      reveal(card, true, 'auto');
+      provisional = null;
+      // Rows above may still be loading and push it down: keep it in place until the page has settled
+      // (unless the remote has moved on).
+      for (const t of [250, 700, 1500]) window.setTimeout(() => document.activeElement === card && reveal(card, true, 'auto'), t);
+      return true;
+    }
+    // Its row is still loading: wait for it, but not for ever; then the page where it was, and the usual focus.
+    if (!place.waiting) {
+      place.waiting = true;
+      window.setTimeout(() => {
+        if (places.get(key) !== place) return;
+        places.delete(key);
+        if (entry() !== key) return;
+        window.scrollTo(0, place.y);
+        settle();
+      }, 4000);
+    }
+    return true;
   };
   new MutationObserver(() => requestAnimationFrame(settle)).observe(document.body, { childList: true, subtree: true });
   settle();

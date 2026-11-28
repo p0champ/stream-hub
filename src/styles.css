@@ -1164,9 +1164,9 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
   .hero-actions > .watch-toggle { flex: none; width: 48px; min-height: 48px; padding: 0; border-radius: 50%; justify-content: center; }
   .hero-actions > .watch-toggle span { display: none; }
   .home > .chips { margin-top: 0; }
-  /* Search inside your apps: a tidy two-column grid. */
-  .check-apps .watch-buttons { display: grid; grid-template-columns: 1fr 1fr; }
-  .check-apps .search-in { justify-content: flex-start; }
+  /* Search inside your apps: one full-width pill per service, like the service rows in Settings. */
+  .check-apps .watch-buttons { display: grid; grid-template-columns: 1fr; }
+  .check-apps .search-in { justify-content: flex-start; white-space: nowrap; }
 }
 
 /* TV */
@@ -1181,3 +1181,10 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv .card { scroll-margin: 28px 0 36px; }
 .tv .page { padding-top: 36px; }
 .tv .odin-dialog::backdrop { background: rgba(3, 6, 12, 0.92); }
+
+/* ============ Design review, round 3 ============ */
+/* TV grids: five posters across like the Home rows; rows settle clear of the edge with their captions in view. */
+.tv .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tv .grid > * { scroll-margin-top: 44px; }
+.tv .filter-bar, .tv .search-field { scroll-margin-top: 28px; }
+.tv .page-title { margin-bottom: 34px; }
