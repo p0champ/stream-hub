@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Service } from '../lib/services';
+import { isTv } from '../lib/tv';
 import { useAsync } from '../lib/useAsync';
 import { PosterCard, SkeletonCard, type CardTitle } from './PosterCard';
 
@@ -15,6 +16,10 @@ interface RowProps {
   /** Something to end the row with (e.g. an invitation when the row is short). */
   tail?: ReactNode;
 }
+
+// On the TV, "See all" is a tile at the end of the row rather than a link beside the heading, so Up and Down only
+// ever move between rows of posters.
+const TV = isTv();
 
 export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
   const { data, error, loading } = useAsync(load, deps);
@@ -34,7 +39,7 @@ export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
           {title}
         </h2>
         <div className="row-actions">
-          {seeAll && (
+          {seeAll && !TV && (
             <Link to={seeAll} className="see-all">
               See all
             </Link>
@@ -55,6 +60,12 @@ export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
             ? Array.from({ length: 8 }, (_, i) => <SkeletonCard key={i} />)
             : data!.map((t) => <PosterCard key={`${t.type}:${t.id}`} t={t} services={t.services} />)}
           {!loading && tail}
+          {!loading && TV && seeAll && (
+            <Link to={seeAll} className="ghost-tile see-all-tile">
+              <span className="ghost-tile-title">See all</span>
+              <span className="ghost-tile-sub">{title}</span>
+            </Link>
+          )}
         </div>
       )}
     </section>

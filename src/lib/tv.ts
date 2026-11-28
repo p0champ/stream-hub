@@ -33,39 +33,51 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input, select, [tabindex]:no
 function visible(el: Element) {
   const r = el.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return false;
-  const s = getComputedStyle(el);
-  return s.visibility !== 'hidden' && s.display !== 'none' && !el.closest('[aria-hidden="true"], .bottom-nav');
+  if (el.closest('[aria-hidden="true"], .bottom-nav')) return false;
+  return typeof el.checkVisibility === 'function' ? el.checkVisibility({ visibilityProperty: true }) : true;
 }
 
-/** Candidates inside an open dialog if there is one, otherwise the whole page. */
+/**
+ * Candidates inside an open dialog if there is one, otherwise the whole page. Rows of posters far off screen are
+ * left out without measuring their posters (they skip rendering until they come near, see .row-scroll).
+ */
 function candidates(): HTMLElement[] {
   const scope = document.querySelector('dialog[open]') ?? document.querySelector('.gate') ?? document.body;
-  return [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(visible);
+  const near = new Map<Element, boolean>();
+  const margin = innerHeight * 1.5;
+  const inReach = (el: Element) => {
+    const row = el.closest('.row-scroll');
+    if (!row) return true;
+    let ok = near.get(row);
+    if (ok === undefined) {
+      const r = row.getBoundingClientRect();
+      ok = r.bottom > -margin && r.top < innerHeight + margin;
+      near.set(row, ok);
+    }
+    return ok;
+  };
+  return [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => inReach(el) && visible(el));
 }
 
-/** Spatial navigation: the nearest focusable element in the pressed direction. */
-function move(dir: 'left' | 'right' | 'up' | 'down') {
-  const all = candidates();
-  const current = document.activeElement as HTMLElement | null;
-  if (!current || current === document.body || !all.includes(current)) {
-    all[0]?.focus();
-    return;
-  }
-  const c = current.getBoundingClientRect();
+type Dir = 'left' | 'right' | 'up' | 'down';
+
+interface Box {
+  el: HTMLElement;
+  r: DOMRect;
+}
+
+/** The best element in the pressed direction among these boxes, or null. */
+function nearest(dir: Dir, c: DOMRect, boxes: Box[]): HTMLElement | null {
   const cx = c.left + c.width / 2;
   const cy = c.top + c.height / 2;
   let best: HTMLElement | null = null;
   let bestScore = Infinity;
-  for (const el of all) {
-    if (el === current || current.contains(el) || el.contains(current)) continue;
-    const r = el.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const dx = x - cx;
-    const dy = y - cy;
+  for (const { el, r } of boxes) {
     const ok =
       dir === 'left' ? r.right <= c.left + 4 : dir === 'right' ? r.left >= c.right - 4 : dir === 'up' ? r.bottom <= c.top + 4 : r.top >= c.bottom - 4;
     if (!ok) continue;
+    const dx = r.left + r.width / 2 - cx;
+    const dy = r.top + r.height / 2 - cy;
     // Prefer elements straight ahead; penalise sideways distance.
     const along = dir === 'left' || dir === 'right' ? Math.abs(dx) : Math.abs(dy);
     const across = dir === 'left' || dir === 'right' ? Math.abs(dy) : Math.abs(dx);
@@ -75,9 +87,49 @@ function move(dir: 'left' | 'right' | 'up' | 'down') {
       best = el;
     }
   }
+  return best;
+}
+
+/**
+ * Spatial navigation: the nearest focusable element in the pressed direction.
+ * Up and down move between rows of the page first: the top bar is reached only from the top of the page, so Up on
+ * the first poster of a row goes to the row above even when that row has scrolled out of sight. Within the next
+ * row, the poster that is on screen is preferred over ones scrolled off to the side.
+ */
+function move(dir: Dir) {
+  const all = candidates();
+  const current = document.activeElement as HTMLElement | null;
+  if (!current || current === document.body || !all.includes(current)) {
+    all[0]?.focus();
+    return;
+  }
+  // Along a row of posters, the next poster is simply the next one in the row: no need to measure the page.
+  // At either end of the row, Left/Right do nothing (like Apple TV), instead of jumping to another row.
+  if ((dir === 'left' || dir === 'right') && current.matches('.row-scroll > *')) {
+    const next = (dir === 'right' ? current.nextElementSibling : current.previousElementSibling) as HTMLElement | null;
+    if (next?.matches(FOCUSABLE)) {
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    }
+    return;
+  }
+  const c = current.getBoundingClientRect();
+  const boxes: Box[] = [];
+  for (const el of all) {
+    if (el === current || current.contains(el) || el.contains(current)) continue;
+    boxes.push({ el, r: el.getBoundingClientRect() });
+  }
+  let best: HTMLElement | null = null;
+  const inBar = !!current.closest('.topbar');
+  if ((dir === 'up' || dir === 'down') && !inBar) {
+    const page = boxes.filter((b) => !b.el.closest('.topbar'));
+    const onScreen = page.filter((b) => b.r.right > 0 && b.r.left < innerWidth);
+    best = nearest(dir, c, onScreen) ?? nearest(dir, c, page);
+  }
+  best ??= nearest(dir, c, boxes);
   if (best) {
     best.focus({ preventScroll: true });
-    best.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+    best.scrollIntoView({ block: best.closest('.topbar') ? 'nearest' : 'center', inline: 'nearest', behavior: 'smooth' });
   }
 }
 

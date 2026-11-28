@@ -342,7 +342,7 @@ main { padding-bottom: 56px; position: relative; }
 
 /* ============ Rows and posters ============ */
 .row { margin-top: 26px; position: relative; }
-.row-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gutter); margin-bottom: 2px; pointer-events: none; }
+.row-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gutter); margin-bottom: 12px; pointer-events: none; }
 .row-head a, .row-head button, .row-head select { pointer-events: auto; }
 .row-head h2 { font: 600 19px/1.2 var(--serif); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
 .accent-bar { width: 3px; height: 16px; border-radius: 2px; }
@@ -362,56 +362,44 @@ main { padding-bottom: 56px; position: relative; }
   scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter);
   padding: 66px var(--gutter) 44px; margin: -52px 0 -34px; scrollbar-width: none;
 }
+/* Rows far off screen skip rendering until they come near (a big part of TV smoothness). */
+.row-scroll { content-visibility: auto; contain-intrinsic-size: auto calc(clamp(118px, 30vw, 172px) * 1.5 + 159px); }
 .row-scroll::-webkit-scrollbar { display: none; }
 .row-scroll > * { scroll-snap-align: start; }
 
 .card { display: block; text-decoration: none; min-width: 0; position: relative; outline: none; }
-.lift { position: relative; transition: transform 0.35s var(--ease); }
+.lift { position: relative; transform-origin: 50% 92%; transition: transform 0.3s var(--ease); }
+/* No overflow clip on the poster: the picture rounds its own corners, which keeps the page cheap to redraw. */
 .poster {
-  position: relative; aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden;
+  position: relative; aspect-ratio: 2 / 3; border-radius: var(--radius);
   background: var(--surface-solid); box-shadow: 0 0 0 1px rgba(234, 240, 247, 0.04);
-  transition: box-shadow 0.35s var(--ease);
 }
-.poster img { width: 100%; height: 100%; object-fit: cover; }
-/* Hovering a poster lights the Bifrost: aurora light behind it and a pearl shimmer running round its edge.
-   Cool, blended hues only (teal, ice blue, violet, pearl): magical, never stripes of a flag. */
-.aurora-glow {
-  position: absolute; inset: -7px; border-radius: 18px; z-index: -1;
-  background: linear-gradient(120deg, #2dd4bf, #22d3ee 18%, #60a5fa 36%, #a78bfa 52%, #e0e7ff 60%, #67e8f9 72%, #2dd4bf 86%, #60a5fa) 0 50% / 300% 300%;
-  filter: blur(17px); opacity: 0; transition: opacity 0.35s var(--ease);
+.poster img, .poster .poster-fallback { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* Hovering or focusing a poster lights the Bifrost: one soft, steady aurora halo behind it.
+   Drawn as shadows (cheap to paint, nothing animates but its fade): teal from the lower left, violet from the
+   upper right, ice blue all round, and a fine pearl edge. Blended hues only, never stripes. */
+.lift::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius); pointer-events: none;
+  box-shadow:
+    0 0 0 1px rgba(226, 236, 255, 0.4),
+    -14px 14px 36px -6px rgba(45, 212, 191, 0.66),
+    14px -12px 36px -6px rgba(167, 139, 250, 0.62),
+    0 0 32px 3px rgba(96, 165, 250, 0.44),
+    0 0 64px 8px rgba(94, 234, 212, 0.12),
+    0 22px 38px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0; transition: opacity 0.3s var(--ease);
 }
-.bifrost-rim {
-  position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px); overflow: hidden;
-  background: linear-gradient(160deg, rgba(94, 234, 212, 0.55), rgba(147, 197, 253, 0.4), rgba(196, 181, 253, 0.55));
-  opacity: 0; transition: opacity 0.35s var(--ease);
-}
-.bifrost-rim::before {
-  /* A large square of light turning behind the poster; only the 2px edge shows, as light travelling round it. */
-  content: ''; position: absolute; left: 50%; top: 50%; width: 320%; aspect-ratio: 1;
-  background: conic-gradient(
-    transparent 0 40%, rgba(45, 212, 191, 0.9) 52%, #7dd3fc 60%, #c4b5fd 67%, #fdfcf5 72%, transparent 78%,
-    transparent 88%, rgba(167, 139, 250, 0.7) 95%, transparent
-  );
-  transform: translate(-50%, -50%);
-}
-@keyframes rim-run { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
-.card:focus-visible { z-index: 5; }
-@media (hover: hover) { .card:hover { z-index: 5; } }
 .row-scroll { position: relative; z-index: 1; }
-.row-scroll:has(.card:hover, .card:focus-visible) { z-index: 3; }
-.lift { transform-origin: 50% 92%; }
-.card:focus-visible .lift { transform: translateY(-6px) scale(1.12); }
-.card:focus-visible .aurora-glow { opacity: 1; animation: aurora-shift 6s ease-in-out infinite; }
-.card:focus-visible .bifrost-rim { opacity: 1; }
-.card:focus-visible .bifrost-rim::before { animation: rim-run 3.6s linear infinite; }
-.card:focus-visible .poster { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.card:focus-visible { z-index: 5; }
+.row-scroll:focus-within { z-index: 3; }
+.card:focus-visible .lift { transform: translateY(-4px) scale(1.08); }
+.card:focus-visible .lift::before { opacity: 1; }
 .card:focus-visible .card-title { color: #fff; }
 @media (hover: hover) {
-  .card:hover .lift { transform: translateY(-6px) scale(1.12); }
-  .card:hover .aurora-glow { opacity: 1; animation: aurora-shift 6s ease-in-out infinite; }
-  .card:hover .bifrost-rim { opacity: 1; }
-  .card:hover .bifrost-rim::before { animation: rim-run 3.6s linear infinite; }
-  .card:hover .poster { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+  .card:hover { z-index: 5; }
+  .row-scroll:hover { z-index: 3; }
+  .card:hover .lift { transform: translateY(-4px) scale(1.08); }
+  .card:hover .lift::before { opacity: 1; }
   .card:hover .card-title { color: #fff; }
 }
 @media (hover: none) {
@@ -425,7 +413,7 @@ main { padding-bottom: 56px; position: relative; }
 .mini-badge {
   display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px 3px 6px; border-radius: 6px;
   background: rgba(7, 11, 20, 0.78) !important; color: #dbe4ef; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em;
-  box-shadow: inset 0 0 0 1px rgba(234, 240, 247, 0.12); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(234, 240, 247, 0.12);
 }
 .mini-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
 .skeleton { background: linear-gradient(90deg, #0d1422 0%, #152036 50%, #0d1422 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
@@ -826,8 +814,6 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .card:hover .lift, .card:focus-visible .lift { transform: none; }
-  .card:hover .aurora-glow, .card:focus-visible .aurora-glow { animation: none; opacity: 0.8; }
-  .card:hover .bifrost-rim::before, .card:focus-visible .bifrost-rim::before { animation: none; }
   .bifrost { animation: none; background-position: 30% 50%; }
   .bifrost:hover { transform: none; }
   .gate.opening .door-left, .gate.opening .door-right, .gate.opening .gate-light, .gate.opening .gate-seam, .gate.opening .door-spill, .app.entering main { animation: none; }
@@ -939,7 +925,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 }
 
 /* Large watch cards: a quieter hover. */
-@media (hover: hover) { .watch-grid .card:hover .aurora-glow { opacity: 0.5; } }
+@media (hover: hover) { .watch-grid .card:hover .lift::before { opacity: 0.6; } }
 
 /* Title meta lines: one size and weight everywhere. */
 .title-meta, .title-genres { font: 500 15px/1.4 var(--sans); color: rgba(234, 240, 247, 0.72); }
@@ -957,6 +943,8 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 }
 .ghost-tile-title { font: 600 14px var(--serif); letter-spacing: 0.06em; color: var(--text); }
 .ghost-tile-sub { font-size: 12px; line-height: 1.35; color: #c3ccd9; }
+.see-all-tile { text-decoration: none; border-style: solid; border-color: rgba(234, 240, 247, 0.14); }
+.tv .see-all-tile:focus { outline: none; border-color: rgba(94, 234, 212, 0.8); background: rgba(45, 212, 191, 0.08); box-shadow: 0 0 30px rgba(45, 212, 191, 0.25); }
 
 /* 1. Phone hero: the synopsis gets a proper scrim. */
 @media (max-width: 640px) {
@@ -974,7 +962,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 /* Large watch cards: quieter hover (explicit, so the grid's default can't win). */
 @media (hover: hover) {
   .grid.watch-grid .card:hover .lift { transform: translateY(-4px) scale(1.02); }
-  .grid.watch-grid .card:hover .aurora-glow { opacity: 0.55; }
+  .grid.watch-grid .card:hover .lift::before { opacity: 0.6; }
 }
 
 /* ============ TV mode (Google TV app) ============ */
@@ -985,11 +973,9 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 .tv .arrow { display: none; }
 .tv :focus-visible, .tv :focus { outline: 3px solid #5eead4; outline-offset: 4px; border-radius: 12px; }
 .tv .card:focus, .tv .card:focus-visible { outline: none; z-index: 5; }
-.tv .card:focus .lift { transform: translateY(-6px) scale(1.1); }
-.tv .card:focus .aurora-glow { opacity: 1; }
-.tv .card:focus .bifrost-rim { opacity: 1; inset: -3px; border-radius: calc(var(--radius) + 3px); }
-.tv .card:focus .bifrost-rim::before { animation: rim-run 3.6s linear infinite; }
-.tv .card:focus .poster { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.tv .lift, .tv .lift::before { transition-duration: 0.22s; }
+.tv .card:focus .lift { transform: translateY(-4px) scale(1.08); }
+.tv .card:focus .lift::before { opacity: 1; }
 .tv .card:focus .card-title { color: #fff; }
 .tv .bifrost:focus { outline: 3px solid #fff; box-shadow: 0 0 0 8px rgba(94, 234, 212, 0.35), 0 0 34px rgba(45, 212, 191, 0.45); }
 .tv .hall:focus .hall-ring { transform: scale(1.08); box-shadow: inset 0 0 0 3px var(--hall, #a3b1c6), 0 0 50px color-mix(in srgb, var(--hall, #a3b1c6) 50%, transparent); }

@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { limbsBox, treeShape, type TreeVariant } from '../lib/tree';
+import { isTv } from '../lib/tv';
 
 /**
- * When a poster is hovered or focused, the two or three aurora streaks nearest to it brighten a little,
- * so the tree feels connected to the poster's glow.
+ * When a poster is hovered, the aurora streaks nearest to it brighten a little, so the tree feels connected to
+ * the poster's glow. Only with a mouse: on the TV and on touch screens it would cost smoothness for little.
  */
 function useNearestGlow(svg: React.RefObject<SVGSVGElement>) {
   useEffect(() => {
     const el = svg.current;
-    if (!el) return;
+    if (!el || isTv() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const lit = new Set<Element>();
     // Ray positions in the tree's own coordinates, measured once.
     let rays: { el: Element; x: number; y: number }[] | null = null;
@@ -41,11 +42,7 @@ function useNearestGlow(svg: React.RefObject<SVGSVGElement>) {
         });
     };
     document.addEventListener('pointerover', light);
-    document.addEventListener('focusin', light);
-    return () => {
-      document.removeEventListener('pointerover', light);
-      document.removeEventListener('focusin', light);
-    };
+    return () => document.removeEventListener('pointerover', light);
   }, [svg]);
 }
 
