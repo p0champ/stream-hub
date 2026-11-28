@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { BifrostButton, EpisodePlay, RealmLink, Thumbs, WatchButton } from '../components/Actions';
 import { Dropdown } from '../components/Dropdown';
+import { PlayIcon } from '../components/Icons';
+import { isTv, tvOpen } from '../lib/tv';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { serviceById } from '../lib/services';
 import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
@@ -99,8 +101,31 @@ function Fact({ label, value }: { label: string; value: string | null | undefine
   );
 }
 
+/** While a title loads: its poster and name as passed by the card that was opened, and quiet placeholders. */
+function TitleSkeleton({ preview }: { preview?: { title: string; poster: string | null; year: string } }) {
+  return (
+    <article className="title-page loading" aria-busy="true">
+      <div className="title-hero" />
+      <div className="title-body">
+        <div className="title-poster">{preview?.poster ? <img src={img(preview.poster, 'w342')!} alt="" /> : <div className="skeleton fill" />}</div>
+        <div className="title-info">
+          {preview ? <h1>{preview.title}</h1> : <div className="skeleton-bar h1" />}
+          {preview?.year ? <p className="title-meta">{preview.year}</p> : <div className="skeleton-bar meta" />}
+          <div className="skeleton-bar genres" />
+          <section className="watch">
+            <div className="skeleton-pill" />
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const TV = isTv();
+
 export function TitlePage() {
   const params = useParams();
+  const preview = (useLocation().state as { preview?: { title: string; poster: string | null; year: string } } | null)?.preview;
   const type: MediaType = params.type === 'tv' ? 'tv' : 'movie';
   const id = Number(params.id);
   const [settings] = useSettings();
@@ -115,7 +140,7 @@ export function TitlePage() {
   );
 
   if (error) return <p className="error page">{error.message}</p>;
-  if (loading && !d) return <div className="title-hero skeleton" />;
+  if (loading && !d) return <TitleSkeleton preview={preview} />;
   if (!d) return null;
 
   const key = itemKey(type, id);
@@ -136,6 +161,15 @@ export function TitlePage() {
       : runtimeLabel(d.runtime),
     d.ageRating,
   ].filter(Boolean);
+  const trailer = d.trailerKey ? (
+    <button
+      className="ghost-btn"
+      onClick={() => (TV && tvOpen(`https://www.youtube.com/watch?v=${d.trailerKey}`, '') ? undefined : setTrailerOpen(true))}
+    >
+      <PlayIcon />
+      Trailer
+    </button>
+  ) : null;
   const subMeta = [d.rating ? `★ ${d.rating.toFixed(1)}` : null, d.genres.slice(0, 2).map((g) => SHORT_GENRE[g] ?? g).join(', ')].filter(Boolean);
 
   return (
@@ -156,6 +190,7 @@ export function TitlePage() {
                 <p className="muted checking">Checking your realms…</p>
                 <div className="watch-primary">
                   <WatchButton title={card} />
+                  {trailer}
                   <Thumbs title={card} />
                 </div>
               </>
@@ -175,12 +210,13 @@ export function TitlePage() {
                   })()}
                   <div className="watch-secondary">
                     <WatchButton title={card} />
+                    {trailer}
                     <Thumbs title={card} />
                   </div>
                 </div>
                 {targets.length > 1 && (
                   <div className="also-in">
-                    <span className="muted small">Also streaming in</span>
+                    <span className="muted small">Also on</span>
                     {targets.slice(1).map((t) => (
                       <RealmLink key={t.service.id} target={t} title={card} />
                     ))}
@@ -211,38 +247,31 @@ export function TitlePage() {
                 )}
                 <div className="watch-primary">
                   <WatchButton title={card} />
+                  {trailer}
                   <Thumbs title={card} />
                 </div>
               </>
             )}
-            <div className="title-actions">
-              {d.trailerKey && (
-                <button className="text-btn" onClick={() => setTrailerOpen(true)}>
-                  Watch trailer
-                </button>
-              )}
-              {lastOpened && (
+            {lastOpened && (
+              <div className="title-actions">
                 <button className="text-btn" onClick={() => markFinished(key)} title={`Last opened in ${serviceById(lastOpened.service).name}`}>
                   Mark as finished
                 </button>
-              )}
-              {avail.link && (
-                <a className="text-btn" href={avail.link} target="_blank" rel="noopener noreferrer">
-                  All links (TMDB) ↗
-                </a>
-              )}
-            </div>
+              </div>
+            )}
           </section>
 
-          {d.tagline && <p className="tagline">“{d.tagline}”</p>}
-          {d.overview && <p className="overview">{d.overview}</p>}
-
-          <dl className="facts">
-            <Fact label={d.directorLabel} value={d.directors.join(', ')} />
-            <Fact label="Written by" value={d.writers.join(', ')} />
-            <Fact label="Starring" value={d.cast.slice(0, 4).map((c) => c.name).join(', ')} />
-            <Fact label="Original title" value={d.originalTitle} />
-          </dl>
+          <div className="title-about">
+            <div>
+              {d.tagline && <p className="tagline">“{d.tagline}”</p>}
+              {d.overview && <p className="overview">{d.overview}</p>}
+            </div>
+            <dl className="facts">
+              <Fact label={d.directorLabel} value={d.directors.join(', ')} />
+              <Fact label="Written by" value={d.writers.join(', ')} />
+              <Fact label="Original title" value={d.originalTitle} />
+            </dl>
+          </div>
         </div>
       </div>
 
@@ -266,7 +295,7 @@ export function TitlePage() {
       )}
 
       <Row
-        title="More like this in your realms"
+        title="More like this"
         load={() => onMyServices(d.recommendations.slice(0, 20), settings.services)}
         deps={[type, id, settings.services.join(','), settings.language]}
       />
@@ -274,6 +303,14 @@ export function TitlePage() {
       <p className="attribution pad">
         Streaming data from JustWatch via TMDB, checked against Streaming Availability. This product uses the TMDB API but is not
         endorsed or certified by TMDB.
+        {avail.link && !TV && (
+          <>
+            {' '}
+            <a href={avail.link} target="_blank" rel="noopener noreferrer">
+              All links on TMDB ↗
+            </a>
+          </>
+        )}
       </p>
       {trailerOpen && d.trailerKey && <TrailerModal videoKey={d.trailerKey} onClose={() => setTrailerOpen(false)} />}
     </article>

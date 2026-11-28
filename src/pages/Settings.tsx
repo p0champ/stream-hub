@@ -26,34 +26,36 @@ function Checks({ services }: { services: ServiceId[] }) {
   if (!verified) return null;
   const active = isActive(verified);
   return (
-    <section className="settings-section">
-      <h2>Second check</h2>
+    <div className="check-status">
       <p className="muted small">
         {active
-          ? 'Every night Yggdrasil checks each service’s German catalog with a second source. A title only shows in a realm when the check found it there, and Bifrost goes straight to it.'
+          ? 'Checked every night against a second source: a title shows in a realm only when the check found it there, and Bifrost goes straight to it.'
           : verified.syncedAt
-            ? `The nightly check last ran on ${day(verified.syncedAt)}. Until it runs again, titles come from JustWatch alone.`
-            : 'The nightly check hasn’t run yet. Until it does, titles come from JustWatch alone.'}
+            ? `The nightly second check last ran on ${day(verified.syncedAt)}. Until it runs again, titles come from JustWatch alone.`
+            : 'The nightly second check hasn’t run yet. Until it does, titles come from JustWatch alone.'}
       </p>
       {active && (
-        <ul className="check-list">
-          {services.map((id) => {
-            const s = verified.services[id];
-            const count = found[id] ?? 0;
-            return (
-              <li key={id}>
-                <strong>{serviceById(id).name}</strong>{' '}
-                <span className="muted small">
-                  {isChecked(verified, id)
-                    ? `whole catalog checked (${(s?.count ?? count).toLocaleString('en-GB')} titles), last finished ${day(s?.finished ?? s?.complete ?? 0)}`
-                    : `${count.toLocaleString('en-GB')} titles confirmed so far${s?.pass ? ', full check under way' : ''}`}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <details className="check-details">
+          <summary>How far the second check has got</summary>
+          <ul className="check-list">
+            {services.map((id) => {
+              const s = verified.services[id];
+              const count = found[id] ?? 0;
+              return (
+                <li key={id}>
+                  <strong>{serviceById(id).name}</strong>{' '}
+                  <span className="muted small">
+                    {isChecked(verified, id)
+                      ? `whole catalog checked (${(s?.count ?? count).toLocaleString('en-GB')} titles), last finished ${day(s?.finished ?? s?.complete ?? 0)}`
+                      : `${count.toLocaleString('en-GB')} titles confirmed so far${s?.pass ? ', full check under way' : ''}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
       )}
-    </section>
+    </div>
   );
 }
 
@@ -125,7 +127,7 @@ function AppSection({ canInstall, installed, install }: { canInstall: boolean; i
         <p className="muted small">Its own window and icon, always up to date. Bifrost opens the service’s app or website as usual.</p>
         <div className="download-row">
           {downloads.map((d, i) => (
-            <a key={d.name} className={i === 0 ? 'bifrost' : 'ghost-btn'} href={d.href} download>
+            <a key={d.name} className={i === 0 ? 'primary-btn' : 'ghost-btn'} href={d.href} download>
               Download for {d.name}
             </a>
           ))}
@@ -160,16 +162,15 @@ export function Settings() {
   const sync = useSyncStatus();
   const [picking, setPicking] = useState<Hall | null>(null);
   return (
-    <div className="page narrow">
+    <div className="page narrow settings">
       <h1 className="page-title">Settings</h1>
 
       <section className="settings-section">
         <h2>Your realms</h2>
         <p className="muted small">The streaming services your household pays for. Yggdrasil only shows what they include in Germany.</p>
         <ServicePicker value={settings.services} onChange={(services) => services.length && update({ services })} />
+        <Checks services={settings.services} />
       </section>
-
-      <Checks services={settings.services} />
 
       <section className="settings-section">
         <h2>Halls</h2>
@@ -194,6 +195,7 @@ export function Settings() {
         {picking && <AvatarPicker hall={picking} onClose={() => setPicking(null)} />}
       </section>
 
+      {sync !== 'synced' && sync !== 'syncing' && sync !== 'starting' && (
       <section className="settings-section">
         <h2>On every device</h2>
         <p className="muted small">
@@ -208,6 +210,7 @@ export function Settings() {
           }
         </p>
       </section>
+      )}
 
       {isTv() ? <TvApp /> : <AppSection canInstall={canInstall} installed={installed} install={install} />}
 

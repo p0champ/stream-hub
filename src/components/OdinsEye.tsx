@@ -6,7 +6,7 @@ import { visions, type Vision } from '../lib/odin';
 import { itemKey, useSettings } from '../lib/store';
 import { availability, exactLinks, img } from '../lib/tmdb';
 import { BifrostButton, Thumbs, WatchButton } from './Actions';
-import { CloseIcon, EyeIcon } from './Icons';
+import { CloseIcon, EyeIcon, RefreshIcon } from './Icons';
 import type { BifrostTarget } from '../lib/bifrost';
 
 function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onClose: () => void }) {
@@ -26,8 +26,14 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
     };
   }, [t.type, t.id, t.title, settings.services]);
 
+  // Focus starts on Bifrost (not on Close), so OK on a remote or Enter goes to the film.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (target) box.current?.querySelector<HTMLElement>('.bifrost')?.focus({ preventScroll: true });
+  }, [!!target]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
-    <div className="vision">
+    <div className="vision" ref={box}>
       <div className="vision-top">
       <Link to={`/title/${t.type}/${t.id}`} className="vision-poster" onClick={onClose}>
         {t.poster && <img src={img(t.poster, 'w342')!} alt="" />}
@@ -48,7 +54,8 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
         </div>
         <div className="vision-foot">
           <Thumbs title={ref} />
-          <button className="text-btn" onClick={onNext}>
+          <button className="ghost-btn small" onClick={onNext}>
+            <RefreshIcon />
             Another vision
           </button>
         </div>

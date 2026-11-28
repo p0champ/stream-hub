@@ -28,15 +28,20 @@ type Filter = 'all' | MediaType;
 /**
  * "Continue your journey": the titles opened through Bifrost, checked again now. A title no longer streaming on
  * any of your services is left out; the others are labelled with where they actually are (the service used last
- * time first). If a title can't be checked just now, it stays, but without claiming a service.
+ * time first). A title that can't be confirmed just now stays, without claiming a service.
  */
 async function stillStreaming(items: RecentItem[], mine: ServiceId[]) {
   const checked = await Promise.all(
     items.map((r) =>
       limited(async () => {
         try {
-          const now = myServicesFor(await availability(r.type, r.id), mine);
-          if (!now.length) return null;
+          const a = await availability(r.type, r.id);
+          const now = myServicesFor(a, mine);
+          if (!now.length) {
+            // Listed on one of your services but not confirmed yet (or not checkable right now): keep it, unlabelled.
+            const waiting = a.unchecked.some((s) => mine.includes(s)) || a.hidden.some((h) => mine.includes(h.service) && h.why === 'unconfirmed');
+            return waiting ? { ...r, services: [] } : null;
+          }
           const last = now.find((s) => s.id === r.service);
           return { ...r, services: last ? [last, ...now.filter((s) => s !== last)] : now };
         } catch {
@@ -128,7 +133,7 @@ export function Home() {
         <Row title="Heimdall’s Watch" load={async () => only(watch.items)} deps={[watch.items, filter]} seeAll="/watch" />
       )}
       <Row
-        title="New across your realms"
+        title="New in your realms"
         load={() => newOnMyServices(settings.services, filter === 'all' ? undefined : filter)}
         deps={[...deps, settings.services.join(',')]}
       />
@@ -137,7 +142,7 @@ export function Home() {
           title="Heimdall’s Watch"
           load={async () => only(watch.items)}
           deps={[watch.items, filter]}
-          seeAll="/watch"
+          
           tail={
             <button className="ghost-tile" onClick={() => window.dispatchEvent(new Event('ygg:odin'))}>
               <span className="ghost-tile-orb">
@@ -150,7 +155,7 @@ export function Home() {
         />
       )}
       <Row
-        title="Popular across your realms"
+        title="Popular in your realms"
         load={() => loadRow(filter, providers, 'popular')}
         deps={deps}
         seeAll={`/realms?${typeParam}`}
@@ -160,7 +165,7 @@ export function Home() {
         return (
           <Row
             key={id}
-            title={`Popular in ${s.name}`}
+            title={`Popular on ${s.name}`}
             accent={s.color}
             load={() => loadRow(filter, s.providerIds, 'popular')}
             deps={[...deps, id]}
@@ -170,7 +175,7 @@ export function Home() {
       })}
       {filter !== 'tv' && (
         <Row
-          title="Old Classics"
+          title="Old classics"
           load={() => oldClassics(providers)}
           deps={[providers.join(','), settings.language]}
           seeAll="/realms?type=movie&era=classic"

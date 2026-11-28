@@ -10,7 +10,7 @@ import { TreeIcon, WorldTree } from './WorldTree';
 
 const NAV = [
   { to: '/', label: 'Home', short: 'Home' },
-  { to: '/watch', label: 'Heimdall’s Watch', short: 'Watch' },
+  { to: '/watch', label: 'Heimdall’s Watch', short: 'Heimdall' },
   { to: '/realms', label: 'Realms', short: 'Realms' },
 ];
 
@@ -114,7 +114,7 @@ export function Layout({ children, onChangeHall, entering }: { children: ReactNo
         </NavLink>
         <NavLink to="/watch">
           <WatchIcon />
-          Watch
+          Heimdall
         </NavLink>
         <OdinsEye placement="nav" />
         <NavLink to="/realms">

@@ -6,6 +6,8 @@ import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -51,10 +53,15 @@ public class MainActivity extends Activity {
     private static final String BUTTON_SERVICE = BUTTON_PACKAGE + "/" + BUTTON_PACKAGE + ".ButtonService";
 
     private WebView web;
-    /** An install waiting for "Install unknown apps" to be allowed for Yggdrasil. */
-    private File pendingApk;
-    private boolean pendingIsButton;
     private boolean checkedForUpdate;
+
+    /**
+     * An install waiting for "Install unknown apps" to be allowed for Yggdrasil. Kept in preferences: changing that
+     * permission restarts the app on Android 11+, so it has to survive the restart.
+     */
+    private SharedPreferences pending() {
+        return getSharedPreferences("pending-install", MODE_PRIVATE);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,14 +101,16 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         // Back from allowing "Install unknown apps": carry on with the install that was waiting for it.
-        if (pendingApk != null && canInstall()) {
-            File apk = pendingApk;
-            pendingApk = null;
-            install(apk, pendingIsButton);
+        String waiting = pending().getString("apk", null);
+        if (waiting != null && canInstall()) {
+            boolean isButton = pending().getBoolean("button", false);
+            pending().edit().clear().apply();
+            File apk = new File(waiting);
+            if (apk.exists()) install(apk, isButton);
         }
         if (!checkedForUpdate) {
             checkedForUpdate = true;
-            checkForUpdate();
+            checkForUpdate(false);
         }
         web.evaluateJavascript("window.dispatchEvent(new Event('ygg:tv-resume'))", null);
     }
@@ -141,6 +150,8 @@ public class MainActivity extends Activity {
                 JSONObject o = new JSONObject(json);
                 final String url = o.getString("url");
                 final String service = o.optString("service", "");
+                // Web links only: nothing else may be opened through the bridge.
+                if (!url.startsWith("https://") && !url.startsWith("http://")) return;
                 runOnUiThread(() -> openExternal(url, service));
             } catch (Exception e) {
                 runOnUiThread(() -> toast("Couldn’t open that title"));
@@ -172,7 +183,7 @@ public class MainActivity extends Activity {
         /** Check for a newer version of the TV app now (Settings). */
         @JavascriptInterface
         public void checkForUpdates() {
-            runOnUiThread(() -> checkForUpdate());
+            runOnUiThread(() -> checkForUpdate(true));
         }
     }
 
@@ -220,7 +231,7 @@ public class MainActivity extends Activity {
 
     private void openExternal(String url, String service) {
         if (service == null || service.isEmpty()) service = serviceFor(url);
-        if (service == null) {
+        if (service == null || tvPackages(service).length == 0) {
             Intent any = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             if (!tryStart(any)) toast("No app on this TV can open that");
             return;
@@ -296,15 +307,21 @@ public class MainActivity extends Activity {
         return Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls();
     }
 
-    /** Looks for a newer TV app on the site; offers it with one question. Quiet when offline or up to date. */
-    private void checkForUpdate() {
+    /**
+     * Looks for a newer TV app on the site; offers it with one question. On its own (at start) it stays quiet when
+     * up to date or offline; asked from Settings, it says so.
+     */
+    private void checkForUpdate(boolean asked) {
         new Thread(() -> {
             try {
                 JSONObject info = new JSONObject(fetchText(VERSION_INFO));
                 int latest = info.optInt("versionCode", 0);
                 final String apk = SITE + info.optString("apk", "/yggdrasil-tv.apk");
                 final String notes = info.optString("notes", "");
-                if (latest <= versionCode()) return;
+                if (latest <= versionCode()) {
+                    if (asked) runOnUiThread(() -> toast("Yggdrasil is up to date"));
+                    return;
+                }
                 runOnUiThread(() -> {
                     if (isFinishing()) return;
                     new AlertDialog.Builder(this)
@@ -314,8 +331,9 @@ public class MainActivity extends Activity {
                             .setNegativeButton("Later", null)
                             .show();
                 });
-            } catch (Exception ignored) {
+            } catch (Exception e) {
                 // Offline or the site is busy: try again next time.
+                if (asked) runOnUiThread(() -> toast("Couldn’t check just now. Try again in a moment."));
             }
         }).start();
     }
@@ -362,9 +380,16 @@ public class MainActivity extends Activity {
      * to allow Yggdrasil to install apps (a single switch), then the install carries on by itself.
      */
     private void install(File apk, boolean isButton) {
+        // An update must really be newer than this app (the site's version note can run ahead of the file).
+        if (!isButton) {
+            PackageInfo info = getPackageManager().getPackageArchiveInfo(apk.getPath(), 0);
+            if (info == null || !getPackageName().equals(info.packageName) || info.versionCode <= versionCode()) {
+                toast("Yggdrasil is up to date");
+                return;
+            }
+        }
         if (!canInstall()) {
-            pendingApk = apk;
-            pendingIsButton = isButton;
+            pending().edit().putString("apk", apk.getPath()).putBoolean("button", isButton).apply();
             toast("Allow Yggdrasil, then press Back");
             Intent allow = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
             if (!tryStart(allow)) toast("Couldn’t open the setting that allows installing");

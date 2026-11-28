@@ -8,7 +8,8 @@ import { CheckIcon, PlayIcon, PlusIcon, ThumbDownIcon, ThumbUpIcon } from './Ico
 function useSharedAurora<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useLayoutEffect(() => {
-    if (ref.current) ref.current.style.animationDelay = `-${Math.round(performance.now() % 9000)}ms`;
+    // The drift is 10 s each way (a 20 s cycle) and runs on the button's ::before, which reads --drift-delay.
+    if (ref.current) ref.current.style.setProperty('--drift-delay', `-${Math.round(performance.now() % 20000)}ms`);
   }, []);
   return ref;
 }

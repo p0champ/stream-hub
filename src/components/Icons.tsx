@@ -79,3 +79,10 @@ export const ChevronDownIcon = () => (
     <path d="m6 9 6 6 6-6" />
   </svg>
 );
+
+export const RefreshIcon = () => (
+  <svg {...base}>
+    <path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4" />
+    <path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4" />
+  </svg>
+);

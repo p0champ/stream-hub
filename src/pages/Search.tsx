@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SearchIcon } from '../components/Icons';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
-import { SERVICES, type Service } from '../lib/services';
+import { Row } from '../components/Row';
+import { SERVICES, providerIdsFor, type Service } from '../lib/services';
 import { useSettings, type Settings } from '../lib/store';
-import { availability, myServicesFor, otherStreaming, search, type Provider, type Title } from '../lib/tmdb';
+import { availability, discoverAtLeast, interleave, myServicesFor, otherStreaming, search, type Provider, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 interface Result {
@@ -68,6 +69,20 @@ export function Search() {
         <h1 className="page-title">Search</h1>
         {box}
         <p className="muted">One search across all your realms.</p>
+        <div className="search-suggest">
+          <Row
+            title="Popular in your realms"
+            load={async () => {
+              const providers = providerIdsFor(settings.services);
+              const [m, t] = await Promise.all([
+                discoverAtLeast({ type: 'movie', providers, sort: 'popular' }, 10),
+                discoverAtLeast({ type: 'tv', providers, sort: 'popular' }, 10),
+              ]);
+              return interleave(m, t);
+            }}
+            deps={[settings.services.join(','), settings.language]}
+          />
+        </div>
       </div>
     );
 
@@ -124,15 +139,10 @@ export function Search() {
         <p className="muted small">Just added titles can take up to a day to show up here. One tap searches the real app.</p>
         <div className="watch-buttons">
           {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => (
-            <a
-              key={s.id}
-              className="watch-btn search small"
-              style={{ background: s.color }}
-              href={s.searchUrl(query)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ⌕ {s.name}
+            <a key={s.id} className="ghost-btn search-in" href={s.searchUrl(query)} target="_blank" rel="noopener noreferrer">
+              <SearchIcon />
+              <span className="svc-dot" style={{ background: s.color }} />
+              {s.name}
             </a>
           ))}
         </div>

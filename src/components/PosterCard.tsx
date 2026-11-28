@@ -19,18 +19,11 @@ export interface CardTitle {
 export function PosterCard({ t, services }: { t: CardTitle; services?: Service[] }) {
   const src = img(t.poster, 'w342');
   return (
-    <Link to={`/title/${t.type}/${t.id}`} className="card">
+    // The card hands its poster and name to the title page, so the page shows them at once while it loads.
+    <Link to={`/title/${t.type}/${t.id}`} state={{ preview: { title: t.title, poster: t.poster, year: t.year } }} className="card">
       <div className="lift">
         <div className="poster">
           {src ? <img src={src} alt="" loading={LOADING} decoding="async" /> : <div className="poster-fallback">{t.title}</div>}
-          {services && services.length > 0 && (
-            <div className="card-badges" title={services.map((s) => s.name).join(', ')}>
-              <span className="mini-badge" style={{ ['--dot' as string]: services[0].color }}>
-                {services[0].name}
-              </span>
-              {services.length > 1 && <span className="mini-badge more">+{services.length - 1}</span>}
-            </div>
-          )}
         </div>
       </div>
       <div className="card-title">{t.title}</div>
@@ -42,6 +35,13 @@ export function PosterCard({ t, services }: { t: CardTitle; services?: Service[]
           </>
         )}
       </div>
+      {services && services.length > 0 && (
+        <div className="card-svc" title={services.map((s) => s.name).join(', ')}>
+          <span className="svc-dot" style={{ background: services[0].color }} />
+          {services[0].name}
+          {services.length > 1 && <span className="muted"> +{services.length - 1}</span>}
+        </div>
+      )}
     </Link>
   );
 }

@@ -10,18 +10,20 @@ use tauri_plugin_opener::OpenerExt;
 const SITE: &str = "https://yggdrasil-gray.vercel.app/";
 const HOST: &str = "yggdrasil-gray.vercel.app";
 
-/// Runs in the page before it loads: links to other sites (Bifrost opens in a new tab on computers) become plain
-/// navigations, which the window turns into "open outside" below.
+/// Runs in the page before it loads: links to other sites (Bifrost opens in a new tab on computers) are sent to
+/// the marker address /__outside?u=…, which the window turns into "open outside" below. Only those leave the
+/// window, so frames inside the page (a trailer) load normally.
 const OUTSIDE_LINKS: &str = r#"
 (() => {
   window.__YGG_DESKTOP = true;
   const outside = (u) => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) && x.host !== location.host; } catch { return false; } };
+  const send = (u) => location.assign('/__outside?u=' + encodeURIComponent(new URL(u, location.href).href));
   document.addEventListener('click', (e) => {
     const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (a && outside(a.href)) { e.preventDefault(); location.assign(a.href); }
+    if (a && outside(a.href)) { e.preventDefault(); send(a.href); }
   }, true);
   const open = window.open.bind(window);
-  window.open = (u, t, f) => (u && outside(u) ? (location.assign(new URL(u, location.href).href), null) : open(u, t, f));
+  window.open = (u, t, f) => (u && outside(u) ? (send(u), null) : open(u, t, f));
 })();
 "#;
 
@@ -38,11 +40,15 @@ fn main() {
                 .background_color(Color(7, 11, 20, 255))
                 .initialization_script(OUTSIDE_LINKS)
                 .on_navigation(move |url| {
-                    let inside = url.host_str() == Some(HOST) || !matches!(url.scheme(), "http" | "https");
-                    if !inside {
-                        let _ = handle.opener().open_url(url.as_str(), None::<&str>);
+                    if url.host_str() == Some(HOST) && url.path() == "/__outside" {
+                        if let Some((_, target)) = url.query_pairs().find(|(k, _)| k == "u") {
+                            if target.starts_with("https://") || target.starts_with("http://") {
+                                let _ = handle.opener().open_url(target.as_ref(), None::<&str>);
+                            }
+                        }
+                        return false;
                     }
-                    inside
+                    true
                 })
                 .build()?;
             Ok(())

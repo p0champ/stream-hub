@@ -48,22 +48,26 @@ function visible(el: Element) {
  * Candidates inside an open dialog if there is one, otherwise the whole page. Rows of posters far off screen are
  * left out without measuring their posters (they skip rendering until they come near, see .row-scroll).
  */
-function candidates(): HTMLElement[] {
+function candidates(from?: Element | null): HTMLElement[] {
   const scope = document.querySelector('dialog[open]') ?? document.querySelector('.gate') ?? document.body;
   const near = new Map<Element, boolean>();
   const margin = innerHeight * 1.5;
+  // Measured from the focused element (which may be far from the top while a held key outruns the scrolling).
+  const at = from?.getBoundingClientRect() ?? new DOMRect(0, 0, innerWidth, innerHeight);
+  const home = from?.closest('.row-scroll');
   const inReach = (el: Element) => {
+    if (el === from) return true;
     const row = el.closest('.row-scroll');
-    if (!row) return true;
+    if (!row || row === home) return true;
     let ok = near.get(row);
     if (ok === undefined) {
       const r = row.getBoundingClientRect();
-      ok = r.bottom > -margin && r.top < innerHeight + margin;
+      ok = r.bottom > at.top - margin && r.top < at.bottom + margin;
       near.set(row, ok);
     }
     return ok;
   };
-  return [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => inReach(el) && visible(el));
+  return [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => inReach(el) && (el === from || visible(el)));
 }
 
 type Dir = 'left' | 'right' | 'up' | 'down';
@@ -103,9 +107,10 @@ function nearest(dir: Dir, c: DOMRect, boxes: Box[]): HTMLElement | null {
  * the first poster of a row goes to the row above even when that row has scrolled out of sight. Within the next
  * row, the poster that is on screen is preferred over ones scrolled off to the side.
  */
-function move(dir: Dir) {
-  const all = candidates();
+function move(dir: Dir, held = false) {
   const current = document.activeElement as HTMLElement | null;
+  const all = candidates(current);
+  const behavior: ScrollBehavior = held ? 'auto' : 'smooth';
   if (!current || current === document.body || !all.includes(current)) {
     all[0]?.focus();
     return;
@@ -116,7 +121,7 @@ function move(dir: Dir) {
     const next = (dir === 'right' ? current.nextElementSibling : current.previousElementSibling) as HTMLElement | null;
     if (next?.matches(FOCUSABLE)) {
       next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      next.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior });
     }
     return;
   }
@@ -136,8 +141,23 @@ function move(dir: Dir) {
   best ??= nearest(dir, c, boxes);
   if (best) {
     best.focus({ preventScroll: true });
-    best.scrollIntoView({ block: best.closest('.topbar') ? 'nearest' : 'center', inline: 'nearest', behavior: 'smooth' });
+    reveal(best, dir === 'up' || dir === 'down', behavior);
   }
+}
+
+/**
+ * Scrolls the focused element into view. Moving between rows brings the whole row (with its heading) to the top;
+ * the featured title at the top of Home brings back the top of the page.
+ */
+function reveal(el: HTMLElement, vertical: boolean, behavior: ScrollBehavior) {
+  if (el.closest('.topbar')) return;
+  if (vertical && el.closest('.hero')) {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  const row = vertical ? el.closest('section.row') : null;
+  el.scrollIntoView({ block: row ? 'nearest' : 'center', inline: 'nearest', behavior });
+  row?.scrollIntoView({ block: 'start', behavior });
 }
 
 /** Back on the remote: close what's open, else go back a page. Returns false when there's nothing to go back to. */
@@ -171,7 +191,8 @@ export function startTvMode() {
       const dir = map[e.key];
       if (dir && !(typing && (dir === 'left' || dir === 'right'))) {
         e.preventDefault();
-        move(dir);
+        // A held key repeats quickly: scroll instantly then, so the page keeps up with the focus.
+        move(dir, e.repeat);
       }
     },
     true,
@@ -183,17 +204,25 @@ export function startTvMode() {
     const active = document.activeElement;
     if (active && active !== document.body && active !== provisional) return;
     // In priority order: a Hall to choose, the Bifrost button, the first poster, then the navigation.
-    for (const sel of ['dialog[open] .bifrost', '.gate .hall', 'main .bifrost', 'main .card', '.top-nav a']) {
+    for (const sel of ['dialog[open] .bifrost', '.gate .hall', 'main .bifrost', 'main .card', 'main button, main a[href], main input', '.top-nav a.active', '.top-nav a']) {
       const el = document.querySelector<HTMLElement>(sel);
       if (el && visible(el)) {
         if (el === active) return;
         el.focus({ preventScroll: true });
         if (!sel.includes('.gate')) el.scrollIntoView({ block: 'nearest' });
-        provisional = sel === '.top-nav a' ? el : null;
+        provisional = sel.startsWith('.top-nav') ? el : null;
         return;
       }
     }
   };
   new MutationObserver(() => requestAnimationFrame(settle)).observe(document.body, { childList: true, subtree: true });
   settle();
+  // The top bar floats over the page and slides away while you browse further down; it comes back at the top of
+  // the page or when focus goes up into it.
+  const bar = () => {
+    const away = !document.activeElement?.closest('.topbar') && window.scrollY > 40;
+    document.documentElement.classList.toggle('bar-away', away);
+  };
+  document.addEventListener('focusin', bar);
+  window.addEventListener('scroll', bar, { passive: true });
 }

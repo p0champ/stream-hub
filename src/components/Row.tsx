@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Service } from '../lib/services';
 import { isTv } from '../lib/tv';
@@ -24,7 +24,29 @@ const TV = isTv();
 export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
   const { data, error, loading } = useAsync(load, deps);
   const scroller = useRef<HTMLDivElement>(null);
+  // The arrows show only when the row can scroll, and each dims at its end.
+  const [ends, setEnds] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || TV) return;
+    const measure = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setEnds((e) => {
+        const next = { left: el.scrollLeft > 4, right: max - el.scrollLeft > 4 };
+        return e.left === next.left && e.right === next.right ? e : next;
+      });
+    };
+    measure();
+    el.addEventListener('scroll', measure, { passive: true });
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', measure);
+      ro.disconnect();
+    };
+  }, [data, loading]);
   if (!loading && !error && data && data.length === 0) return null;
+  const scrollable = ends.left || ends.right;
 
   const scroll = (dir: 1 | -1) => {
     const el = scroller.current;
@@ -44,12 +66,16 @@ export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
               See all
             </Link>
           )}
-          <button className="arrow" onClick={() => scroll(-1)} aria-label="Scroll left">
-            ‹
-          </button>
-          <button className="arrow" onClick={() => scroll(1)} aria-label="Scroll right">
-            ›
-          </button>
+          {scrollable && (
+            <>
+              <button className="arrow" onClick={() => scroll(-1)} aria-label="Scroll left" disabled={!ends.left}>
+                ‹
+              </button>
+              <button className="arrow" onClick={() => scroll(1)} aria-label="Scroll right" disabled={!ends.right}>
+                ›
+              </button>
+            </>
+          )}
         </div>
       </div>
       {error ? (

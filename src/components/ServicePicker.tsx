@@ -15,7 +15,10 @@ export function ServicePicker({ value, onChange }: { value: ServiceId[]; onChang
             aria-pressed={on}
             onClick={() => toggle(s.id)}
           >
-            <span className="service-name">{s.name}</span>
+            <span className="service-name">
+              <span className="svc-dot" style={{ background: s.color }} />
+              {s.name}
+            </span>
             <span className="check">{on ? '✓' : '+'}</span>
           </button>
         );

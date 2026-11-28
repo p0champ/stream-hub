@@ -5,25 +5,36 @@ import { CheckIcon, ChevronDownIcon } from './Icons';
 interface Option<T> {
   value: T;
   label: string;
+  /** A service's colour, shown as a dot before its name. */
+  dot?: string;
 }
 
-/** A small, styled menu in place of the native <select>. The menu floats above everything (portal). */
+/**
+ * A small, styled menu in place of the native <select>. The menu floats above everything (portal).
+ * With `isSelected` it lets several options be picked (the menu stays open); `display` is then the button's text.
+ */
 export function Dropdown<T extends string | number>({
   value,
   options,
   onChange,
   label,
+  isSelected,
+  display,
 }: {
   value: T;
   options: Option<T>[];
   onChange: (v: T) => void;
   label: string;
+  isSelected?: (v: T) => boolean;
+  display?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0, minWidth: 0 });
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLUListElement>(null);
   const current = options.find((o) => o.value === value) ?? options[0];
+  const selected = (v: T) => (isSelected ? isSelected(v) : v === value);
+  const text = display ?? current?.label;
 
   useEffect(() => {
     if (!open) return;
@@ -56,28 +67,39 @@ export function Dropdown<T extends string | number>({
         className={`dd-btn${open ? ' open' : ''}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${label}: ${current?.label}`}
+        aria-label={`${label}: ${text}`}
         onClick={() => setOpen(!open)}
       >
-        <span>{current?.label}</span>
+        <span>{text}</span>
         <ChevronDownIcon />
       </button>
       {open &&
         createPortal(
-          <ul ref={menu} className="dd-menu" role="listbox" aria-label={label} style={{ top: pos.top, left: pos.left, minWidth: pos.minWidth }}>
+          <ul
+            ref={menu}
+            className="dd-menu"
+            role="listbox"
+            aria-label={label}
+            aria-multiselectable={isSelected ? true : undefined}
+            style={{ top: pos.top, left: pos.left, minWidth: pos.minWidth }}
+          >
             {options.map((o) => (
               <li key={String(o.value)}>
                 <button
                   role="option"
-                  aria-selected={o.value === value}
+                  aria-selected={selected(o.value)}
                   onClick={() => {
                     onChange(o.value);
+                    if (isSelected) return;
                     setOpen(false);
                     button.current?.focus();
                   }}
                 >
-                  <span>{o.label}</span>
-                  {o.value === value && <CheckIcon />}
+                  <span className="dd-label">
+                    {o.dot && <span className="svc-dot" style={{ background: o.dot }} />}
+                    {o.label}
+                  </span>
+                  {selected(o.value) && <CheckIcon />}
                 </button>
               </li>
             ))}

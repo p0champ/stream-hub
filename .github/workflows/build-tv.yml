@@ -80,9 +80,13 @@ jobs:
       - name: Save the APKs in public/
         run: |
           cp out/yggdrasil-tv.apk out/yggdrasil-button.apk public/
+          # The version note the TV app checks, written from the version just built.
+          VC=$(grep -oP 'versionCode = \K[0-9]+' tv/app/build.gradle.kts)
+          jq -n --argjson v "$VC" --arg notes "$(cat tv/release-notes.txt)" '{versionCode: $v, apk: "/yggdrasil-tv.apk", notes: $notes}' > public/tv-app.json
+          cat public/tv-app.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/yggdrasil-tv.apk public/yggdrasil-button.apk
+          git add public/yggdrasil-tv.apk public/yggdrasil-button.apk public/tv-app.json
           git diff --cached --quiet && exit 0
           git commit -m "TV apps: built and checked in the emulator"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done

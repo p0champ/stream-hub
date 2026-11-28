@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Dropdown } from '../components/Dropdown';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
-import { ServiceLogo } from '../components/ServiceLogo';
-import { CheckIcon } from '../components/Icons';
-import { SERVICES, providerIdsFor, type ServiceId } from '../lib/services';
+import { SERVICES, providerIdsFor, serviceById, type ServiceId } from '../lib/services';
 import { useSettings } from '../lib/store';
 import { CLASSICS, discover, genres, type MediaType, type Sort, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
@@ -83,6 +81,19 @@ export function Browse() {
     setLoading(false);
   };
 
+  // More titles load by themselves as the end of the grid comes near (on the TV, as focus reaches the last rows).
+  const end = useRef<HTMLDivElement>(null);
+  const more = useRef(loadMore);
+  more.current = loadMore;
+  const canLoadMore = !loading && !error && page < totalPages;
+  useEffect(() => {
+    const el = end.current;
+    if (!el || !canLoadMore) return;
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && more.current(), { rootMargin: '800px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [canLoadMore, items.length]);
+
   const update = (patch: Record<string, string | undefined>) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(patch)) v ? next.set(k, v) : next.delete(k);
@@ -127,27 +138,17 @@ export function Browse() {
             Old Classics ✕
           </button>
         )}
-        <span className="filter-divider" aria-hidden />
-        <button aria-pressed={!fromUrl.length} className={`realm-chip all${!fromUrl.length ? ' on' : ''}`} onClick={() => update({ service: undefined })}>
-          {!fromUrl.length && <CheckIcon />}
-          All realms
-        </button>
-        {SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => {
-          const on = fromUrl.includes(s.id);
-          return (
-            <button
-              key={s.id}
-              aria-pressed={on}
-              className={`realm-chip${on ? ' on' : ''}`}
-              style={{ ['--svc' as string]: s.color }}
-              onClick={() => toggleService(s.id)}
-            >
-              <ServiceLogo service={s} />
-              {s.name}
-              {on && <CheckIcon />}
-            </button>
-          );
-        })}
+        <Dropdown
+          label="Realms"
+          value={'all' as ServiceId | 'all'}
+          display={!fromUrl.length ? 'All realms' : fromUrl.length === 1 ? serviceById(fromUrl[0]).name : `${fromUrl.length} realms`}
+          isSelected={(v) => (v === 'all' ? !fromUrl.length : fromUrl.includes(v))}
+          onChange={(v) => (v === 'all' ? update({ service: undefined }) : toggleService(v))}
+          options={[
+            { value: 'all' as ServiceId | 'all', label: 'All realms' },
+            ...SERVICES.filter((s) => settings.services.includes(s.id)).map((s) => ({ value: s.id as ServiceId | 'all', label: s.name, dot: s.color })),
+          ]}
+        />
       </div>
 
       {error && <p className="error">{error}</p>}
@@ -160,13 +161,7 @@ export function Browse() {
       {!loading && items.length === 0 && !error && (
         <p className="muted center">{page < totalPages ? 'Nothing confirmed in the first pages yet.' : 'Nothing matches these filters.'}</p>
       )}
-      {!loading && page < totalPages && (
-        <div className="center">
-          <button className="btn" onClick={loadMore}>
-            Load more
-          </button>
-        </div>
-      )}
+      <div ref={end} className="grid-end" aria-hidden />
     </div>
   );
 }
