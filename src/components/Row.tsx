@@ -28,7 +28,8 @@ export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
   const [ends, setEnds] = useState({ left: false, right: false });
   useEffect(() => {
     const el = scroller.current;
-    if (!el || TV) return;
+    // Only where the arrows show (a mouse): on touch screens and the TV this would just re-render rows.
+    if (!el || TV || !matchMedia('(hover: hover)').matches) return;
     const measure = () => {
       const max = el.scrollWidth - el.clientWidth;
       setEnds((e) => {

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import type { Service } from '../lib/services';
 import { img, type MediaType } from '../lib/tmdb';
@@ -16,7 +17,7 @@ export interface CardTitle {
 }
 
 /** A poster. On hover or focus it lifts forward with a soft aurora halo behind it (CSS: .lift::before). */
-export function PosterCard({ t, services, svcLine = false }: { t: CardTitle; services?: Service[]; svcLine?: boolean }) {
+export const PosterCard = memo(function PosterCard({ t, services, svcLine = false }: { t: CardTitle; services?: Service[]; svcLine?: boolean }) {
   const src = img(t.poster, 'w342');
   return (
     // The card hands its poster and name to the title page, so the page shows them at once while it loads.
@@ -46,7 +47,7 @@ export function PosterCard({ t, services, svcLine = false }: { t: CardTitle; ser
       )}
     </Link>
   );
-}
+});
 
 export function SkeletonCard() {
   return (
