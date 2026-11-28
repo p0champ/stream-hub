@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Updates and the Yggdrasil button are installed from inside the app (Android asks once to allow it). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- A TV app: no touchscreen needed; also installable on phones for testing. -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -15,6 +17,9 @@
         <package android:name="com.amazon.avod.thirdpartyclient" />
         <package android:name="com.disney.disneyplus" />
         <package android:name="com.wbd.stream" />
+        <package android:name="com.wbd.hbomax" />
+        <package android:name="com.hbo.hbonow" />
+        <package android:name="app.yggdrasil.tv.button" />
         <package android:name="com.apple.atve.androidtv.appletv" />
         <intent>
             <action android:name="android.intent.action.VIEW" />

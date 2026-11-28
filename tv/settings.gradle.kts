@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "YggdrasilTV"
-include(":app")
+include(":app", ":button")

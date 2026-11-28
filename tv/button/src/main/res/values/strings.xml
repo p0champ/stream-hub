@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yggdrasil button</string>
+    <string name="description">Makes the Netflix button on the remote open Yggdrasil. It looks at that one button only, and reads nothing on the screen.</string>
+</resources>

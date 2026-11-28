@@ -10,6 +10,8 @@ export interface BifrostTarget {
   url: string;
   /** True when the link goes straight to the title, false when it opens the service's search. */
   exact: boolean;
+  /** The title's own page in the service, when known (some TV apps open that reliably, but not play links). */
+  page?: string;
 }
 
 /** app.primevideo.com isn't confirmed as an iOS app link; www.primevideo.com/detail/<id> is. */
@@ -38,8 +40,9 @@ export function bifrostTargets(
       // Disney+ "play" links reuse the title's page ID and can start a different film, so Disney+ always
       // opens the title page. Other services' play links carry their own, matching IDs.
       const play = service.id === 'disney' ? undefined : c?.play;
-      const exact = normalise(play ?? c?.link ?? wikidata[service.id]);
-      return { service, url: exact ?? service.searchUrl(title), exact: !!exact };
+      const page = normalise(c?.link ?? wikidata[service.id]);
+      const exact = normalise(play ?? undefined) ?? page;
+      return { service, url: exact ?? service.searchUrl(title), exact: !!exact, page };
     })
     .sort(
       (x, y) =>
@@ -93,6 +96,7 @@ export function bifrostHref(target: BifrostTarget): { href: string; newTab: bool
  * without it, it just opens or resumes whatever was last watched (Home Assistant's tested TV docs, 2026).
  */
 export function tvUrl(target: BifrostTarget): string {
+  if (target.service.id === 'hbomax') return hboTvUrl(target);
   if (target.service.id !== 'netflix' || !target.exact) return target.url;
   try {
     const u = new URL(target.url);
@@ -101,6 +105,23 @@ export function tvUrl(target: BifrostTarget): string {
   } catch {
     return target.url;
   }
+}
+
+/**
+ * HBO Max's TV app opens a title from its page link, https://play.hbomax.com/movie/<id> or /show/<id>; its
+ * web player's /video/watch/ links and other hosts (play.max.com, www.hbomax.com) are less certain there.
+ */
+export function hboTvUrl(target: BifrostTarget): string {
+  const pick = target.page ?? target.url;
+  try {
+    const u = new URL(pick);
+    if (/(^|\.)(hbomax|max)\.com$/.test(u.hostname) && /^\/(movie|show|mini-series)\/[0-9a-f-]{36}/.test(u.pathname)) {
+      return `https://play.hbomax.com${u.pathname}`;
+    }
+  } catch {
+    // fall through
+  }
+  return target.url;
 }
 
 /** Called from the user's tap. Returns true when it handled navigation itself. */
