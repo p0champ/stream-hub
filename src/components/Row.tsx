@@ -39,10 +39,17 @@ export function Row({ title, accent, load, deps, seeAll, tail }: RowProps) {
     };
     measure();
     el.addEventListener('scroll', measure, { passive: true });
+    // Rows far down the page aren't laid out until they come near (content-visibility), so they can't be measured
+    // before then: measure again when one is drawn, and when the pointer reaches it.
+    el.addEventListener('contentvisibilityautostatechange', measure);
+    const section = el.closest('section');
+    section?.addEventListener('pointerenter', measure);
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => {
       el.removeEventListener('scroll', measure);
+      el.removeEventListener('contentvisibilityautostatechange', measure);
+      section?.removeEventListener('pointerenter', measure);
       ro.disconnect();
     };
   }, [data, loading]);
