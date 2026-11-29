@@ -29,9 +29,12 @@ type Filter = 'all' | MediaType;
 
 const TV = isTv();
 
-/** Watch-list titles with the line saying which of your services each is on. */
-const withWhere = <T extends { type: MediaType; id: number }>(items: T[], mine: ServiceId[]) =>
-  Promise.all(items.map(async (t) => ({ ...t, services: await servicesOf(t, mine).catch(() => []) })));
+/**
+ * Watch-list titles you can watch now, each with the line saying which of your services it's on. Saved titles not
+ * streaming in your realms stay on the Heimdall's Watch page, listed apart; Home only offers what you can watch.
+ */
+const withWhere = async <T extends { type: MediaType; id: number }>(items: T[], mine: ServiceId[]) =>
+  (await Promise.all(items.map(async (t) => ({ ...t, services: await servicesOf(t, mine).catch(() => []) })))).filter((t) => t.services.length > 0);
 
 /**
  * "Continue your journey": the titles opened through Bifrost, checked again now. A title no longer streaming on
@@ -140,7 +143,7 @@ export function Home() {
         />
       )}
       {watch.items.length >= 6 && (
-        <Row title="Heimdall’s Watch" load={() => withWhere(only(watch.items), settings.services)} deps={[watch.items, filter]} seeAll="/watch" />
+        <Row title="Heimdall’s Watch" load={() => withWhere(only(watch.items), settings.services)} deps={[watch.items, filter, settings.services.join(',')]} seeAll="/watch" />
       )}
       <Row
         title="New in your realms"
@@ -151,7 +154,7 @@ export function Home() {
         <Row
           title="Heimdall’s Watch"
           load={() => withWhere(only(watch.items), settings.services)}
-          deps={[watch.items, filter]}
+          deps={[watch.items, filter, settings.services.join(',')]}
           
           tail={
             <button className="ghost-tile" onClick={() => window.dispatchEvent(new Event('ygg:odin'))}>

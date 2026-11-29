@@ -280,3 +280,14 @@ test('with a reported quota, a sweep night stays within that night’s budget', 
   }
   assert.ok(asked.length <= budget, `${asked.length} requests, budget ${budget}`);
 });
+
+test('a listing found wrong in practice stays hidden against old second-check data, until a fresh check confirms it', () => {
+  const feed = { link: 'https://app.primevideo.com/detail?gti=amzn1.dv.gti.x' };
+  // The nightly check isn't running (old data): the report wins.
+  assert.deepEqual(decide({ justwatch: true, active: false, feed, knownWrong: true }), { show: false, why: 'known-wrong' });
+  assert.deepEqual(decide({ justwatch: true, active: false, verified: entry, knownWrong: true }), { show: false, why: 'known-wrong' });
+  // The check is running and found it there with an exact link: shown again.
+  assert.deepEqual(decide({ justwatch: true, active: true, feed, knownWrong: true }), { show: true, confirmed: true });
+  // Not reported wrong: old second-check data still counts as before.
+  assert.deepEqual(decide({ justwatch: true, active: false, feed }), { show: true, confirmed: true });
+});

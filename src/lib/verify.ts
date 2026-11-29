@@ -56,8 +56,12 @@ export function isChecked(v: Verified, svc: ServiceId, nowMs = Date.now()): bool
   return isActive(v, nowMs) && !!v.services[svc]?.complete;
 }
 
-/** Listings found to be wrong in practice: never shown unless the second check finds them with an exact link. */
-export const KNOWN_WRONG = new Set(['movie:269|hbomax', 'movie:37247|hbomax']);
+/**
+ * Listings found to be wrong in practice: never shown unless the second check finds them with an exact link.
+ * Breathless and The Graduate on HBO Max (Nov 2026); Hitchcock/Truffaut on Prime Video (JustWatch lists it as
+ * included with Prime; it isn't, Nov 2026).
+ */
+export const KNOWN_WRONG = new Set(['movie:269|hbomax', 'movie:37247|hbomax', 'movie:339751|prime']);
 export const listingKey = (titleKey: string, svc: ServiceId) => `${titleKey}|${svc}`;
 
 export interface Evidence {
@@ -81,7 +85,10 @@ export type Why = 'removed' | 'unconfirmed' | 'known-wrong' | 'not-found';
 export type Verdict = { show: true; confirmed: boolean } | { show: false; why: Why | null };
 
 export function decide(e: Evidence): Verdict {
-  if (e.verified?.l || e.feed?.link) return { show: true, confirmed: true };
+  // A listing found wrong in practice is only shown again when the running (recent) second check confirms it;
+  // older second-check data doesn't outweigh it.
+  const found = !!(e.verified?.l || e.feed?.link);
+  if (found && (e.active || !e.knownWrong)) return { show: true, confirmed: true };
   if (e.removedAt) return { show: false, why: 'removed' };
   if (e.knownWrong) return { show: false, why: 'known-wrong' };
   // Without recent second-check data, a changes-feed entry still counts, as JustWatch's listing does.

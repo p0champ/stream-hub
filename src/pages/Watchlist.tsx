@@ -51,6 +51,9 @@ export function Watchlist() {
   if (order === 'az') shown.sort((a, b) => a.title.localeCompare(b.title));
   if (onlyAvailable && where.data) shown = shown.filter((i) => (where.data!.get(i.key) ?? []).length > 0);
   const availableCount = where.data ? items.filter((i) => (where.data!.get(i.key) ?? []).length > 0).length : null;
+  // Streaming in your realms now, and the rest (kept on watch, listed apart and dimmed).
+  const streamingNow = where.data ? shown.filter((i) => (where.data!.get(i.key) ?? []).length > 0) : [];
+  const elsewhere = where.data && !onlyAvailable ? shown.filter((i) => (where.data!.get(i.key) ?? []).length === 0) : [];
 
   return (
     <div className="page">
@@ -77,17 +80,26 @@ export function Watchlist() {
         </button>
       </div>
       <div className="grid watch-grid">
-        {shown.map((i) => {
-          const services = where.data?.get(i.key);
-          return (
-            <div key={i.key} className="watch-card">
-              <PosterCard t={i} services={services} />
-              {services && services.length === 0 && <span className="elsewhere-note">Not in your realms right now</span>}
-            </div>
-          );
-        })}
-        {where.loading && !where.data && shown.length === 0 && <SkeletonCard />}
+        {streamingNow.map((i) => (
+          <div key={i.key} className="watch-card">
+            <PosterCard t={i} services={where.data?.get(i.key)} svcLine />
+          </div>
+        ))}
+        {where.loading && !where.data && shown.length > 0 && shown.slice(0, 6).map((i) => <SkeletonCard key={i.key} />)}
       </div>
+      {elsewhere.length > 0 && (
+        <>
+          <h2 className="section-title">Not in your realms right now</h2>
+          <p className="muted small">Kept on watch: Yggdrasil will show them above as soon as one of your services has them.</p>
+          <div className="grid watch-grid away">
+            {elsewhere.map((i) => (
+              <div key={i.key} className="watch-card">
+                <PosterCard t={i} />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       {onlyAvailable && shown.length === 0 && <p className="muted center">None of these are streaming in your realms right now.</p>}
       <div className="watch-suggest">
         <Row
