@@ -91,7 +91,7 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
     return () => {
       live = false;
     };
-  }, [t?.type, t?.id, t?.title, settings.services]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [t?.type, t?.id, t?.title, settings.services, settings.region]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!t) return <section className="hero hero-empty" />;
   const ref = { key: itemKey(t.type, t.id), id: t.id, type: t.type, title: t.title, poster: t.poster, year: t.year };
@@ -119,7 +119,7 @@ export function Home() {
   const [settings] = useSettings();
   const [filter, setFilter] = useState<Filter>('all');
   const providers = providerIdsFor(settings.services);
-  const deps = [filter, providers.join(','), settings.language];
+  const deps = [filter, providers.join(','), settings.language, settings.region];
   const typeParam = filter === 'all' ? '' : `type=${filter}&`;
   const recent = useRecent();
   const watch = useWatchlist();
@@ -139,22 +139,22 @@ export function Home() {
         <Row
           title="Continue your journey"
           load={() => stillStreaming(only(recent), settings.services)}
-          deps={[recent, filter, settings.services.join(',')]}
+          deps={[recent, filter, settings.services.join(','), settings.region]}
         />
       )}
       {watch.items.length >= 6 && (
-        <Row title="Heimdall’s Watch" load={() => withWhere(only(watch.items), settings.services)} deps={[watch.items, filter, settings.services.join(',')]} seeAll="/watch" />
+        <Row title="Heimdall’s Watch" load={() => withWhere(only(watch.items), settings.services)} deps={[watch.items, filter, settings.services.join(','), settings.region]} seeAll="/watch" />
       )}
       <Row
         title="New in your realms"
         load={() => newOnMyServices(settings.services, filter === 'all' ? undefined : filter)}
-        deps={[...deps, settings.services.join(',')]}
+        deps={[...deps, settings.services.join(','), settings.region]}
       />
       {watch.items.length > 0 && watch.items.length < 6 && (
         <Row
           title="Heimdall’s Watch"
           load={() => withWhere(only(watch.items), settings.services)}
-          deps={[watch.items, filter, settings.services.join(',')]}
+          deps={[watch.items, filter, settings.services.join(','), settings.region]}
           
           tail={
             <button className="ghost-tile" onClick={() => window.dispatchEvent(new Event('ygg:odin'))}>
@@ -190,14 +190,14 @@ export function Home() {
         <Row
           title="Old classics"
           load={() => oldClassics(providers)}
-          deps={[providers.join(','), settings.language]}
+          deps={[providers.join(','), settings.language, settings.region]}
           seeAll="/realms?type=movie&era=classic"
         />
       )}
       <Row
         title="Leaving soon"
         load={() => leavingMyServices(settings.services, filter === 'all' ? undefined : filter)}
-        deps={[...deps, settings.services.join(',')]}
+        deps={[...deps, settings.services.join(','), settings.region]}
       />
       <Row title="New releases" load={() => loadRow(filter, providers, 'new')} deps={deps} seeAll={`/realms?${typeParam}sort=new`} />
       <Row title="Top rated" load={() => loadRow(filter, providers, 'top')} deps={deps} seeAll={`/realms?${typeParam}sort=top`} />

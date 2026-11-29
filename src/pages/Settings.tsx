@@ -6,7 +6,8 @@ import { useInstall } from '../lib/install';
 import { platform } from '../lib/bifrost';
 import { isTv } from '../lib/tv';
 import { loadVerified } from '../lib/catalog';
-import { serviceById, type ServiceId } from '../lib/services';
+import { COUNTRIES, countryName, serviceById, serviceCountry, type ServiceId } from '../lib/services';
+import { Dropdown } from '../components/Dropdown';
 import { DEFAULT_HALLS, type Hall, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
 import { useSyncStatus } from '../lib/sync';
 import { useAsync } from '../lib/useAsync';
@@ -166,10 +167,28 @@ export function Settings() {
       <h1 className="page-title">Settings</h1>
 
       <section className="settings-section">
-        <h2>Your realms</h2>
-        <p className="muted small">The streaming services your household pays for. Yggdrasil only shows what they include in Germany.</p>
-        <ServicePicker value={settings.services} onChange={(services) => services.length && update({ services })} />
-        <Checks services={settings.services} />
+        <h2>{current ? `${current.name}’s realms` : 'Your realms'}</h2>
+        <p className="muted small">
+          The streaming services {current ? `${current.name} watches` : 'you watch'}, and where. Yggdrasil only shows what they include in{' '}
+          {countryName(settings.region)}.
+        </p>
+        <div className="realm-country">
+          <span className="muted small">Country</span>
+          <Dropdown
+            label="Country"
+            value={settings.region}
+            onChange={(region) => update({ region })}
+            options={COUNTRIES.map((c) => ({ value: c.code, label: c.name }))}
+          />
+        </div>
+        <ServicePicker value={settings.services} country={settings.region} onChange={(services) => services.length && update({ services })} />
+        {settings.services.some((s) => serviceCountry(serviceById(s), settings.region) === 'DE') ? (
+          <Checks services={settings.services.filter((s) => serviceCountry(serviceById(s), settings.region) === 'DE')} />
+        ) : (
+          <p className="muted small check-status">
+            Titles come from JustWatch’s {countryName(settings.region)} catalog. The nightly second check covers Germany only.
+          </p>
+        )}
       </section>
 
       <section className="settings-section">

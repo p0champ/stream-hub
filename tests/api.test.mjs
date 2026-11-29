@@ -126,3 +126,21 @@ test('HBO Max links come from JustWatch’s German offer, as play.hbomax.com pag
   assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [{ monetizationType: 'FLATRATE', package: { packageId: 1825 }, standardWebURL: 'https://watch.amazon.de/detail?gti=x' }])], 'movie', '62'), null);
   assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [hbo('https://evil.example/movie/' + id)])], 'movie', '62'), null);
 });
+
+test('realms read from another country get that country’s link (Canal+ in France, Viaplay in Denmark)', async () => {
+  const { linksFromJustWatch } = await import('../api/links.ts');
+  const node = (objectType, tmdbId, offers) => ({ objectType, content: { externalIds: { tmdbId } }, offers });
+  const offer = (packageId, url, monetizationType = 'FLATRATE') => ({ monetizationType, package: { packageId }, standardWebURL: url });
+  const nodes = [
+    node('SHOW', '2190', [
+      offer(76, 'https://viaplay.dk/serier/south-park/saeson-1/afsnit-1?utm_source=partner&partner_name=just_watch'),
+      offer(381, 'https://www.canalplus.com/series/south-park/h/1_50001'),
+      offer(8, 'https://www.netflix.com/title/123', 'RENT'),
+    ]),
+  ];
+  assert.deepEqual(linksFromJustWatch(nodes, 'tv', '2190', ['viaplay', 'canal', 'netflix']), {
+    viaplay: 'https://viaplay.dk/serier/south-park/saeson-1/afsnit-1',
+    canal: 'https://www.canalplus.com/series/south-park/h/1_50001',
+  });
+  assert.deepEqual(linksFromJustWatch(nodes, 'movie', '2190', ['viaplay']), {}, 'only the title with this type and TMDB ID');
+});

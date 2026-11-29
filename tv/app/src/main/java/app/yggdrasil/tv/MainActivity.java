@@ -197,6 +197,8 @@ public class MainActivity extends Activity {
             case "disney": return new String[] {"com.disney.disneyplus"};
             case "hbomax": return new String[] {"com.wbd.stream", "com.wbd.hbomax", "com.hbo.hbonow"};
             case "appletv": return new String[] {"com.apple.atve.androidtv.appletv"};
+            case "canal": return new String[] {"com.canal.android.canal"};
+            case "viaplay": return new String[] {"com.viaplay.android"};
             default: return new String[0];
         }
     }
@@ -207,6 +209,8 @@ public class MainActivity extends Activity {
         if (url.contains("disneyplus.com")) return "disney";
         if (url.contains("hbomax.com") || url.contains("max.com")) return "hbomax";
         if (url.contains("tv.apple.com")) return "appletv";
+        if (url.contains("canalplus.com")) return "canal";
+        if (url.contains("viaplay.")) return "viaplay";
         return null;
     }
 
@@ -220,6 +224,10 @@ public class MainActivity extends Activity {
         }
         if ("hbomax".equals(service) && u.getHost() != null && u.getHost().endsWith("max.com") && !path.startsWith("/search")) {
             return "https://play.hbomax.com" + path;
+        }
+        // Viaplay's TV app opens a title from its own viaplay:// address (as Viaplay gives JustWatch for TVs).
+        if ("viaplay".equals(service) && u.getHost() != null && u.getHost().startsWith("viaplay.") && path.length() > 1) {
+            return "viaplay://" + u.getHost() + path;
         }
         return url;
     }

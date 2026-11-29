@@ -1,6 +1,11 @@
 # Stream Hub
 
-One app for all your streaming services (Netflix, Prime Video, Disney+, HBO Max, Apple TV) in Germany.
+One app for all your streaming services (Netflix, Prime Video, Disney+, HBO Max, Apple TV, Canal+, Viaplay).
+
+Each Hall (person) has its own realms and country (Settings → Country, and the realms list): Bastian in Germany
+with Canal+, Brenda in Brazil, Peter in Denmark with Viaplay. A realm not offered in the Hall's country is read from
+its home country's catalog (Canal+ from France, Viaplay from Denmark), and its links come from JustWatch's catalog
+there. The second check (below) covers the German catalogs; other countries rely on JustWatch.
 Browse and search everything you subscribe to in one place, then tap a title to open it in the right service.
 
 Stream Hub doesn't play video itself. It shows where a title is streaming and sends you to that service.

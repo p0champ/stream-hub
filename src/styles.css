@@ -1210,3 +1210,7 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 
 /* Heimdall's Watch: saved titles not streaming in your realms, listed apart. */
 .watch-grid.away .poster { opacity: 0.55; }
+
+/* Settings: each Hall's country and realms. */
+.realm-country { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; }
+.service-from { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(163, 177, 198, 0.12); color: var(--muted); font-size: 12px; font-weight: 500; }

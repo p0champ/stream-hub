@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from 'react';
-import { SERVICES, type ServiceId } from './services';
+import { useMemo, useSyncExternalStore } from 'react';
+import type { ServiceId } from './services';
 import type { MediaType } from './tmdb';
 
 // Stores for everything the household keeps. Each is saved on the device (so the app works offline) and
 // synced across all devices through /api/state (see sync.ts). Sync works per "document":
-//   settings · halls · watch:<hall> · ratings:<hall> · recent:<hall>
+//   settings (with each Hall's realms and country) · halls · watch:<hall> · ratings:<hall> · recent:<hall>
 // The Hall chosen on this device is the only thing that stays local.
 
 function read<T>(key: string): T | undefined {
@@ -79,24 +79,77 @@ function createStore<T>(key: string, initial: T, legacyKey?: string) {
 
 export type Language = 'en-US' | 'de-DE';
 
+/** A Hall's own realms (streaming services) and the country they're watched in. */
+export interface HallRealms {
+  region: string;
+  services: ServiceId[];
+}
+
 export interface Settings {
+  /** The household's realms (from before realms were per Hall): where a Hall that hasn't chosen its own starts. */
   services: ServiceId[];
   language: Language;
   onboarded: boolean;
+  /** Each Hall's own realms and country, once chosen in Settings. */
+  realms?: Record<string, HallRealms>;
 }
+
+/** The five services the household started with (Canal+ and Viaplay are added per Hall). */
+const STARTING_SERVICES: ServiceId[] = ['netflix', 'prime', 'disney', 'hbomax', 'appletv'];
 
 export const settingsStore = createStore<Settings>(
   'ygg.settings',
-  { services: SERVICES.map((s) => s.id), language: 'en-US', onboarded: true },
+  { services: STARTING_SERVICES, language: 'en-US', onboarded: true },
   'streamhub.settings',
 );
 
-export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
+/** Where each household Hall starts, until it changes its realms in Settings. */
+const STARTING_REALMS: Record<string, (household: ServiceId[]) => HallRealms> = {
+  bastian: (h) => ({ region: 'DE', services: [...h.filter((s) => s !== 'canal'), 'canal'] }),
+  brenda: (h) => ({ region: 'BR', services: h.filter((s) => s !== 'canal' && s !== 'viaplay') }),
+  peter: () => ({ region: 'DK', services: ['viaplay'] }),
+};
+const startCache = new Map<string, { key: string; value: HallRealms }>();
+
+/** A Hall's realms and country: its own choice, else where it starts (the same object each time, for React). */
+export function realmsOf(hallId: string, s: Settings = settingsStore.get()): HallRealms {
+  const own = s.realms?.[hallId];
+  if (own) return own;
+  const key = s.services.join(',');
+  const hit = startCache.get(hallId);
+  if (hit && hit.key === key) return hit.value;
+  const value = (STARTING_REALMS[hallId] ?? ((h: ServiceId[]) => ({ region: 'DE', services: h })))(s.services);
+  startCache.set(hallId, { key, value });
+  return value;
+}
+
+/** The realms and country of the Hall chosen on this device. */
+export const currentRealms = (): HallRealms => realmsOf(currentStore.get() ?? '');
+
+/**
+ * Settings as the current Hall sees them: `services` and `region` are that Hall's own realms and country
+ * (changing them changes only that Hall's); the language is the household's.
+ */
+export type HallSettings = Settings & { region: string };
+
+export function useSettings(): [HallSettings, (patch: Partial<HallSettings>) => void] {
   const settings = useSyncExternalStore(settingsStore.subscribe, settingsStore.get);
+  const hall = useSyncExternalStore(currentStore.subscribe, currentStore.get) ?? '';
+  const realms = realmsOf(hall, settings);
+  const view = useMemo(() => ({ ...settings, services: realms.services, region: realms.region }), [settings, realms]);
   return [
-    settings,
+    view,
     (patch) => {
-      settingsStore.set((prev) => ({ ...prev, ...patch }));
+      const { services, region, ...rest } = patch;
+      settingsStore.set((prev) => {
+        const next: Settings = { ...prev, ...rest };
+        if (services || region) {
+          const id = currentStore.get() ?? '';
+          const mine = realmsOf(id, prev);
+          next.realms = { ...prev.realms, [id]: { region: region ?? mine.region, services: services ?? mine.services } };
+        }
+        return next;
+      });
       onDirty('settings');
     },
   ];
@@ -114,13 +167,26 @@ export interface Hall {
   avatar?: string | null;
 }
 
-/** The household's Halls: the same two on every device. */
+/** The household's Halls: the same ones on every device (always present, even where a device's list predates them). */
 export const DEFAULT_HALLS: Hall[] = [
   // Trailer Park Boys: Julian, Bubbles and Ricky.
   { id: 'bastian', name: 'Bastian', color: '#2DD4BF', avatar: '/iOeRFeqllYNDLJejNHcIzCwnBtH.jpg' },
   // Buffy the Vampire Slayer.
   { id: 'brenda', name: 'Brenda', color: '#A78BFA', avatar: '/wlLlGzZUuEMLEe8FbomhvZBXcZF.jpg' },
+  // Brenda's father. No picture yet: his initial.
+  { id: 'peter', name: 'Peter', color: '#60A5FA' },
 ];
+
+/** A Hall list with every household Hall in it (any missing ones added after the others). */
+let lastList: Hall[] | null = null;
+let lastWithDefaults: Hall[] = DEFAULT_HALLS;
+function withDefaults(list: Hall[]): Hall[] {
+  if (list === lastList) return lastWithDefaults;
+  const missing = DEFAULT_HALLS.filter((d) => !list.some((h) => h.id === d.id));
+  lastList = list;
+  lastWithDefaults = missing.length ? [...list, ...missing] : list;
+  return lastWithDefaults;
+}
 
 /** The picture to show for a Hall: its own, else the household default. */
 export const hallAvatar = (h: Hall): string | null =>
@@ -157,7 +223,9 @@ function migrateHalls() {
 }
 migrateHalls();
 
-export const hallsListStore = createStore<Hall[]>('ygg.halls.list', DEFAULT_HALLS);
+const hallsListBase = createStore<Hall[]>('ygg.halls.list', DEFAULT_HALLS);
+/** The Hall list as stored and synced, read with every household Hall present. */
+export const hallsListStore = { ...hallsListBase, get: () => withDefaults(hallsListBase.get()) };
 const currentStore = createStore<string | null>('ygg.current', null);
 
 /** Kept for compatibility: { halls, current }. */
@@ -184,17 +252,17 @@ export function useHalls() {
       const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'hall';
       const id = halls.some((h) => h.id === slug) ? `${slug}-${Math.random().toString(36).slice(2, 6)}` : slug;
       const hall = { id, name: name.trim(), color };
-      hallsListStore.set((list) => [...list, hall]);
+      hallsListStore.set((list) => [...withDefaults(list), hall]);
       onDirty('halls');
       return hall;
     },
     setAvatar: (id: string, avatar: string | null) => {
-      hallsListStore.set((list) => list.map((h) => (h.id === id ? { ...h, avatar } : h)));
+      hallsListStore.set((list) => withDefaults(list).map((h) => (h.id === id ? { ...h, avatar } : h)));
       onDirty('halls');
     },
     remove: (id: string) => {
       if (DEFAULT_HALLS.some((h) => h.id === id)) return;
-      hallsListStore.set((list) => list.filter((h) => h.id !== id));
+      hallsListStore.set((list) => withDefaults(list).filter((h) => h.id !== id));
       if (currentStore.get() === id) currentStore.set(null);
       onDirty('halls');
     },
@@ -322,8 +390,8 @@ export const syncDocs = {
   },
   read(id: string): unknown {
     if (id === 'settings') {
-      const { services, language } = settingsStore.get();
-      return { services, language };
+      const { services, language, realms } = settingsStore.get();
+      return { services, language, realms: realms ?? {} };
     }
     if (id === 'halls') return hallsListStore.get();
     const [prefix, hall] = id.split(':');

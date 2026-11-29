@@ -1,9 +1,14 @@
-import { settingsStore } from './store';
+import { currentRealms, settingsStore } from './store';
 import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
-import { SERVICES, serviceById, serviceForProvider, type Service, type ServiceId } from './services';
+import { SERVICES, serviceById, serviceCountry, serviceForProvider, type Service, type ServiceId } from './services';
 import { decide, isActive, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
 
-export const REGION = 'DE';
+/** The country the second check (nightly walk, live check, known-wrong listings) covers. */
+export const CHECKED_COUNTRY = 'DE';
+/** The current Hall's country. */
+export const homeCountry = () => currentRealms().region;
+/** The country whose catalog a realm is read from for the current Hall (Canal+ from Germany: France). */
+export const countryOf = (svc: ServiceId) => serviceCountry(serviceById(svc), homeCountry());
 export const img = (path: string | null, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
   path ? (path.startsWith('http') ? path : `https://image.tmdb.org/t/p/${size}${path}`) : null;
 
@@ -87,12 +92,36 @@ export interface DiscoverOptions {
   minVotes?: number;
 }
 
+/**
+ * Titles on the given providers. Realms read from different countries' catalogs (a Hall in Germany with Canal+ from
+ * France) are asked country by country and merged.
+ */
 export async function discover(o: DiscoverOptions): Promise<{ items: Title[]; totalPages: number }> {
   if (o.providers.length === 0) return { items: [], totalPages: 0 };
+  const home = homeCountry();
+  const byCountry = new Map<string, number[]>();
+  for (const p of o.providers) {
+    const s = serviceForProvider(p);
+    const c = s ? serviceCountry(s, home) : home;
+    byCountry.set(c, [...(byCountry.get(c) ?? []), p]);
+  }
+  const parts = await Promise.all([...byCountry].map(([country, providers]) => discoverIn(country, { ...o, providers })));
+  if (parts.length === 1) return parts[0];
+  const seen = new Set<string>();
+  const items: Title[] = [];
+  for (let i = 0; i < Math.max(...parts.map((p) => p.items.length)); i++)
+    for (const p of parts) {
+      const t = p.items[i];
+      if (t && !seen.has(`${t.type}:${t.id}`) && seen.add(`${t.type}:${t.id}`)) items.push(t);
+    }
+  return { items, totalPages: Math.max(...parts.map((p) => p.totalPages)) };
+}
+
+async function discoverIn(country: string, o: DiscoverOptions): Promise<{ items: Title[]; totalPages: number }> {
   const sort = o.sort ?? 'popular';
   const dateField = o.type === 'movie' ? 'primary_release_date' : 'first_air_date';
   const data = await get<Page<RawTitle>>(`/discover/${o.type}`, {
-    watch_region: REGION,
+    watch_region: country,
     with_watch_providers: o.providers.join('|'),
     with_watch_monetization_types: 'flatrate|ads|free',
     sort_by: { popular: 'popularity.desc', top: 'vote_average.desc', new: `${dateField}.desc` }[sort],
@@ -240,6 +269,22 @@ function uniqueProviders(lists: (RawProvider[] | undefined)[]): Provider[] {
   return [...seen.values()];
 }
 
+/**
+ * A title's availability for the current Hall: its own country's listing, plus, for realms read from another
+ * country's catalog (Canal+ from Germany), that country's listing of them.
+ */
+function availabilityIn(results: Record<string, RawRegionProviders> | undefined): Availability {
+  const home = homeCountry();
+  const a = parseAvailability(results?.[home]);
+  for (const s of SERVICES) {
+    const c = serviceCountry(s, home);
+    if (c === home) continue;
+    for (const p of parseAvailability(results?.[c]).streaming)
+      if (s.providerIds.includes(p.id) && !a.streaming.some((x) => x.id === p.id)) a.streaming.push(p);
+  }
+  return a;
+}
+
 function parseAvailability(raw: RawRegionProviders | undefined): Availability {
   return {
     streaming: uniqueProviders([raw?.flatrate, raw?.ads, raw?.free]),
@@ -265,6 +310,8 @@ async function loadChecks(): Promise<Checks> {
 
 /** Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). */
 function verdict(c: Checks, key: string, svc: ServiceId, justwatch: boolean): Verdict {
+  // Outside Germany there's no second check yet: JustWatch's word, as before the check existed.
+  if (countryOf(svc) !== CHECKED_COUNTRY) return decide({ justwatch, active: false });
   const feed = c.catalog.titles[key]?.services[svc];
   return decide({
     justwatch,
@@ -294,8 +341,9 @@ async function withChecks(a: Availability, type: MediaType, id: number): Promise
     }
     streaming.push(...(listed.length ? listed : [{ id: s.providerIds[0], name: s.name, logo: null }]));
     if (v.confirmed) confirmed.push(s.id);
-    const found = c.verified.titles[key]?.[s.id];
-    const feed = c.catalog.titles[key]?.services[s.id];
+    const checked = countryOf(s.id) === CHECKED_COUNTRY;
+    const found = checked ? c.verified.titles[key]?.[s.id] : undefined;
+    const feed = checked ? c.catalog.titles[key]?.services[s.id] : undefined;
     if (found || feed)
       services[s.id] = {
         link: found?.l ?? feed?.link ?? null,
@@ -353,7 +401,7 @@ async function liveCheck(type: MediaType, id: number): Promise<LiveServices | nu
 
 /** Services of ours that a live check could settle: hidden for lack of confirmation, or shown on JustWatch's word. */
 function livePending(a: Availability) {
-  const mine = SERVICES.filter((s) => settingsStore.get().services.includes(s.id));
+  const mine = SERVICES.filter((s) => currentRealms().services.includes(s.id) && countryOf(s.id) === CHECKED_COUNTRY);
   return {
     hidden: a.hidden.filter((h) => (h.why === 'unconfirmed' || h.why === 'known-wrong') && mine.some((s) => s.id === h.service)),
     shown: mine.filter((s) => !a.confirmed.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id))),
@@ -401,7 +449,7 @@ export async function withLiveCheck(a: Availability, type: MediaType, id: number
 
 export async function availability(type: MediaType, id: number, opts: { live?: boolean } = {}): Promise<Availability> {
   const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  const a = await withChecks(parseAvailability(data.results?.[REGION]), type, id);
+  const a = await withChecks(availabilityIn(data.results), type, id);
   if (opts.live) return withLiveCheck(a, type, id);
   const known = knownLive(`${type}:${id}`);
   return known ? applyLive(a, known) : a;
@@ -467,11 +515,13 @@ interface RawDetail extends RawTitle {
 const unique = (xs: string[]) => [...new Set(xs)];
 
 function ageRating(d: RawDetail): string | null {
-  const movie = d.release_dates?.results.find((r) => r.iso_3166_1 === REGION);
+  const country = homeCountry();
+  const movie = d.release_dates?.results.find((r) => r.iso_3166_1 === country);
   const fromMovie = movie?.release_dates.map((r) => r.certification).find(Boolean);
-  const fromTv = d.content_ratings?.results.find((r) => r.iso_3166_1 === REGION)?.rating;
+  const fromTv = d.content_ratings?.results.find((r) => r.iso_3166_1 === country)?.rating;
   const rating = fromMovie || fromTv;
-  return rating ? `FSK ${rating}` : null;
+  if (!rating) return null;
+  return country === 'DE' ? `FSK ${rating}` : `Rated ${rating}`;
 }
 
 export async function details(type: MediaType, id: number): Promise<Detail> {
@@ -515,7 +565,7 @@ export async function details(type: MediaType, id: number): Promise<Detail> {
     recommendations: recs.map((r) => toTitle(r, type)),
     // The live check (if any) is applied by the title page afterwards, so the page doesn't wait for it.
     availability: await (async () => {
-      const a = await withChecks(parseAvailability(d['watch/providers']?.results?.[REGION]), type, id);
+      const a = await withChecks(availabilityIn(d['watch/providers']?.results), type, id);
       const known = knownLive(`${type}:${id}`);
       return known ? applyLive(a, known) : a;
     })(),
@@ -574,9 +624,14 @@ export function interleave<T>(a: T[], b: T[]): T[] {
 /** Exact links into each service for a title (free, from Wikidata). Missing services fall back to search. */
 export async function exactLinks(type: MediaType, id: number, title?: string, originalTitle?: string | null): Promise<Partial<Record<ServiceId, string>>> {
   try {
+    // Realms read from a country other than Germany get their links from that country's catalog.
+    const abroad = currentRealms()
+      .services.filter((s) => countryOf(s) !== CHECKED_COUNTRY)
+      .map((s) => `${s}:${countryOf(s)}`);
     const q =
       (title ? `&title=${encodeURIComponent(title)}` : '') +
-      (originalTitle && originalTitle !== title ? `&original=${encodeURIComponent(originalTitle)}` : '');
+      (originalTitle && originalTitle !== title ? `&original=${encodeURIComponent(originalTitle)}` : '') +
+      (abroad.length ? `&where=${abroad.join(',')}` : '');
     const r = await fetch(`/api/links?type=${type}&id=${id}${q}`, { signal: AbortSignal.timeout(5000) });
     return r.ok ? ((await r.json()) as Partial<Record<ServiceId, string>>) : {};
   } catch {
@@ -634,7 +689,9 @@ async function catalogRow(
   limit = 40,
 ): Promise<CatalogRowItem[]> {
   const checks = await loadChecks();
+  mine = mine.filter((svc) => countryOf(svc) === CHECKED_COUNTRY);
   const rows: CatalogRowItem[] = [];
+  if (!mine.length) return rows;
   for (const [key, t] of Object.entries(checks.catalog.titles)) {
     const [kind, id] = key.split(':') as [MediaType, string];
     if (type && kind !== type) continue;
@@ -669,8 +726,9 @@ export async function recommendationsFor(type: MediaType, id: number): Promise<T
 
 /** Provider id → TMDB logo path, for showing each service's own logo. */
 export async function providerLogos(): Promise<Record<number, string>> {
-  const data = await get<{ results: RawProvider[] }>('/watch/providers/movie', { watch_region: REGION });
-  return Object.fromEntries(data.results.filter((p) => p.logo_path).map((p) => [p.provider_id, p.logo_path!]));
+  const countries = [...new Set([homeCountry(), ...currentRealms().services.map(countryOf)])];
+  const lists = await Promise.all(countries.map((c) => get<{ results: RawProvider[] }>('/watch/providers/movie', { watch_region: c }).catch(() => ({ results: [] }))));
+  return Object.fromEntries(lists.flatMap((l) => l.results).filter((p) => p.logo_path).map((p) => [p.provider_id, p.logo_path!]));
 }
 
 /** Old Classics: acclaimed, well-known films from before 1980 in the user's realms, reshuffled each day. */

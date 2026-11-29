@@ -24,7 +24,7 @@ export function Watchlist() {
       );
       return new Map<string, Service[]>(pairs);
     },
-    [items.map((i) => i.key).join(','), settings.services.join(',')],
+    [items.map((i) => i.key).join(','), settings.services.join(','), settings.region],
   );
 
   if (items.length === 0)
@@ -105,7 +105,7 @@ export function Watchlist() {
         <Row
           title="Odin’s Eye suggests"
           load={async () => (await visions(settings.services)).slice(0, 12).map((v) => ({ ...v.title, services: v.services }))}
-          deps={[items.length, settings.services.join(',')]}
+          deps={[items.length, settings.services.join(','), settings.region]}
         />
       </div>
     </div>

@@ -24,7 +24,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
     return () => {
       live = false;
     };
-  }, [t.type, t.id, t.title, settings.services]);
+  }, [t.type, t.id, t.title, settings.services, settings.region]);
 
   // Focus starts on Bifrost (not on Close), so OK on a remote or Enter goes to the film.
   const box = useRef<HTMLDivElement>(null);

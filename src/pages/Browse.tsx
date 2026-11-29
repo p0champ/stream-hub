@@ -27,7 +27,7 @@ export function Browse() {
   const [error, setError] = useState<string>();
   const genreList = useAsync(() => genres(type), [type, settings.language]);
 
-  const key = [type, sort, genre, providers.join(','), settings.language, classic].join('|');
+  const key = [type, sort, genre, providers.join(','), settings.language, settings.region, classic].join('|');
 
   /**
    * Pages of titles from `from` on. Titles the checks rule out are dropped, which can leave a page short or empty,
