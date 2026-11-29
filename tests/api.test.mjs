@@ -106,3 +106,23 @@ test('the live check asks for German availability of exactly one title and cache
   }
   assert.equal((await verifyTitle(new URL('https://x/api/verify?type=movie&id=269'))).status, 503, 'no key: says so');
 });
+
+test('HBO Max links come from JustWatch’s German offer, as play.hbomax.com page links', async () => {
+  const { hboMaxFromJustWatch } = await import('../api/links.ts');
+  const node = (objectType, tmdbId, offers) => ({ objectType, content: { externalIds: { tmdbId } }, offers });
+  const hbo = (url, monetizationType = 'FLATRATE') => ({ monetizationType, package: { packageId: 1899 }, standardWebURL: url });
+  const id = 'a0c647f6-2a32-4a5d-8659-d4db83a35e3b';
+  // A film: the German web address becomes the TV app's page link.
+  assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [hbo(`https://www.hbomax.com/de/en/movie/${id}`)])], 'movie', '62'), `https://play.hbomax.com/movie/${id}`);
+  // A series: JustWatch points at the first episode; the link goes to the series.
+  assert.equal(
+    hboMaxFromJustWatch([node('SHOW', '100088', [hbo(`https://www.hbomax.com/de/en/show/${id}/s1/e1-episode-1/22137955-7f8d-440d-ab15-5dac13e494d8`)])], 'tv', '100088'),
+    `https://play.hbomax.com/show/${id}`,
+  );
+  // Only the title with this TMDB ID and type, only a streaming offer from HBO Max itself.
+  assert.equal(hboMaxFromJustWatch([node('MOVIE', '7290', [hbo(`https://www.hbomax.com/de/en/movie/${id}`)])], 'movie', '62'), null);
+  assert.equal(hboMaxFromJustWatch([node('SHOW', '62', [hbo(`https://www.hbomax.com/de/en/show/${id}`)])], 'movie', '62'), null);
+  assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [hbo(`https://www.hbomax.com/de/en/movie/${id}`, 'RENT')])], 'movie', '62'), null);
+  assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [{ monetizationType: 'FLATRATE', package: { packageId: 1825 }, standardWebURL: 'https://watch.amazon.de/detail?gti=x' }])], 'movie', '62'), null);
+  assert.equal(hboMaxFromJustWatch([node('MOVIE', '62', [hbo('https://evil.example/movie/' + id)])], 'movie', '62'), null);
+});

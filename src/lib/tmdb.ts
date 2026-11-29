@@ -572,9 +572,12 @@ export function interleave<T>(a: T[], b: T[]): T[] {
 }
 
 /** Exact links into each service for a title (free, from Wikidata). Missing services fall back to search. */
-export async function exactLinks(type: MediaType, id: number): Promise<Partial<Record<ServiceId, string>>> {
+export async function exactLinks(type: MediaType, id: number, title?: string, originalTitle?: string | null): Promise<Partial<Record<ServiceId, string>>> {
   try {
-    const r = await fetch(`/api/links?type=${type}&id=${id}`, { signal: AbortSignal.timeout(4000) });
+    const q =
+      (title ? `&title=${encodeURIComponent(title)}` : '') +
+      (originalTitle && originalTitle !== title ? `&original=${encodeURIComponent(originalTitle)}` : '');
+    const r = await fetch(`/api/links?type=${type}&id=${id}${q}`, { signal: AbortSignal.timeout(5000) });
     return r.ok ? ((await r.json()) as Partial<Record<ServiceId, string>>) : {};
   } catch {
     return {};

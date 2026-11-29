@@ -132,7 +132,8 @@ export function TitlePage() {
   const recent = useRecent();
   const [trailerOpen, setTrailerOpen] = useState(false);
   const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language]);
-  const links = useAsync(() => exactLinks(type, id), [type, id]).data ?? {};
+  // Exact links per service (HBO Max's found by the title's name, so this waits for the details).
+  const links = useAsync(() => (d ? exactLinks(type, id, d.title, d.originalTitle) : Promise.resolve({})), [type, id, d?.title]).data ?? {};
   // Anything the nightly check hasn't confirmed is checked live; the page shows "Checking…" meanwhile.
   const live = useAsync(
     async () => (d ? { key: `${d.type}:${d.id}`, a: await withLiveCheck(d.availability, d.type, d.id) } : null),

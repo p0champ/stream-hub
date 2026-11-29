@@ -83,7 +83,7 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
     availability(t.type, t.id).then((a) => {
       if (!live) return;
       setTarget(bifrostTargets(t.title, a, settings.services, {})[0]);
-      exactLinks(t.type, t.id).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));
+      exactLinks(t.type, t.id, t.title).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));
     });
     return () => {
       live = false;
