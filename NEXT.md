@@ -1,4 +1,4 @@
-# Status (28 Nov 2026)
+# Status (30 Nov 2026)
 
 All nine requests from the paused list are done:
 
@@ -14,6 +14,13 @@ All nine requests from the paused list are done:
 7. **Smoother everywhere:** see 1.
 8. **Design review:** independent critic, rounds 7 → 8 → 9 → 9.5 → (final round running).
 9. **Windows and Mac app:** desktop/ (Tauri), downloads in Settings on a computer.
+
+## Row arrows and See all (30 Nov 2026)
+
+A row raised itself while the mouse was over its posters, and its invisible padding covered its own arrows and See
+all. Fixed (row headings always on top). `npm run test:ui` (tests/e2e/controls.cjs) now checks with a moving mouse
+that every button and link on every page, menu and dialog receives its click, at computer, phone and TV sizes; it
+fails on the old bug (`OLD=1`). It runs on GitHub for every change before anything goes live.
 
 ## Waiting on Bastian
 

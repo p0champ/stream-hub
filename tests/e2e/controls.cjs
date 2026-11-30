@@ -12,7 +12,7 @@
 //   hover): every control in view must get the pointer at three points, with no exemption for pointer-events:none.
 // - Every dropdown, opened high and low on the screen: all options on screen and clickable.
 // - Odin's Eye, the Hall menu and the picture picker; phone and TV (no hover) top to bottom.
-// Movie data is replayed from tests/e2e/api-cache.json (RECORD=1 refreshes it), so a slow live site can't make
+// Movie data is replayed from tests/e2e/api-cache.json.gz (RECORD=1 refreshes it), so a slow live site can't make
 // it skip anything; a page that doesn't load counts as a failure, not a pass.
 //
 // Run: npm run build && npm run test:ui
