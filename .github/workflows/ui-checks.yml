@@ -1,0 +1,25 @@
+name: UI checks
+
+# Every visible button and link must receive its click, with the mouse moving like a person's (see
+# tests/e2e/controls.cjs). Runs on every change to the app, before it goes live.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['src/**', 'index.html', 'tests/e2e/**', 'package.json', 'package-lock.json', 'vite.config.ts', '.github/workflows/ui-checks.yml']
+  workflow_dispatch:
+
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Browser
+        run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Every control receives its click
+        run: npm run test:ui

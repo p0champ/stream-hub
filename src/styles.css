@@ -349,7 +349,9 @@ main { padding-bottom: 56px; position: relative; }
 
 /* ============ Rows and posters ============ */
 .row { margin-top: 26px; position: relative; }
-.row-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gutter); margin-bottom: 12px; pointer-events: none; }
+/* z-index 4: a row's heading, arrows and See all stay above every row of posters, including one raised while
+   the pointer is over it (z-index 3); otherwise the raised row's invisible padding covers them (Nov 2026). */
+.row-head { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--gutter); margin-bottom: 12px; pointer-events: none; }
 .row-head a, .row-head button, .row-head select { pointer-events: auto; }
 .row-head h2 { font: 600 19px/1.2 var(--serif); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
 .accent-bar { width: 3px; height: 16px; border-radius: 2px; }
