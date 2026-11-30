@@ -1214,3 +1214,8 @@ select { height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(1
 /* Settings: each Hall's country and realms. */
 .realm-country { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; }
 .service-from { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(163, 177, 198, 0.12); color: var(--muted); font-size: 12px; font-weight: 500; }
+
+/* Hall picker on phones: two by two (like a profile screen), so four Halls always fit the width. */
+@media (max-width: 640px) {
+  .halls { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 22px 36px; }
+}
