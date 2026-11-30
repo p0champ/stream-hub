@@ -29,7 +29,7 @@ export function Dropdown<T extends string | number>({
   display?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState({ top: 0, left: 0, minWidth: 0 });
+  const [pos, setPos] = useState<{ top?: number; bottom?: number; left: number; minWidth: number; maxHeight: number }>({ top: 0, left: 0, minWidth: 0, maxHeight: 360 });
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLUListElement>(null);
   const current = options.find((o) => o.value === value) ?? options[0];
@@ -38,8 +38,15 @@ export function Dropdown<T extends string | number>({
 
   useEffect(() => {
     if (!open) return;
+    // Opens below the button, or above it when there's more room there (a button low on the screen), and never
+    // runs off the screen: the menu scrolls within the space it has.
     const r = button.current!.getBoundingClientRect();
-    setPos({ top: r.bottom + 6, left: Math.min(r.left, window.innerWidth - Math.max(r.width, 200) - 12), minWidth: r.width });
+    const below = window.innerHeight - r.bottom - 18;
+    const above = r.top - 18;
+    const up = below < 200 && above > below;
+    const left = Math.min(r.left, window.innerWidth - Math.max(r.width, 200) - 12);
+    const maxHeight = Math.max(120, Math.min(360, up ? above : below));
+    setPos(up ? { bottom: window.innerHeight - r.top + 6, left, minWidth: r.width, maxHeight } : { top: r.bottom + 6, left, minWidth: r.width, maxHeight });
     const close = (e: Event) => {
       if (!menu.current?.contains(e.target as Node) && !button.current?.contains(e.target as Node)) setOpen(false);
     };
@@ -81,7 +88,7 @@ export function Dropdown<T extends string | number>({
             role="listbox"
             aria-label={label}
             aria-multiselectable={isSelected ? true : undefined}
-            style={{ top: pos.top, left: pos.left, minWidth: pos.minWidth }}
+            style={{ top: pos.top, bottom: pos.bottom, left: pos.left, minWidth: pos.minWidth, maxHeight: pos.maxHeight }}
           >
             {options.map((o) => (
               <li key={String(o.value)}>

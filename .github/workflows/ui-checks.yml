@@ -6,12 +6,14 @@ on:
   push:
     branches: ['claude/**']
     paths: ['src/**', 'index.html', 'tests/e2e/**', 'package.json', 'package-lock.json', 'vite.config.ts', '.github/workflows/ui-checks.yml']
+  pull_request:
+    paths: ['src/**', 'index.html', 'tests/e2e/**', 'package.json', 'package-lock.json', 'vite.config.ts', '.github/workflows/ui-checks.yml']
   workflow_dispatch:
 
 jobs:
   controls:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

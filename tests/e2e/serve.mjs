@@ -1,15 +1,29 @@
-// Serves the built app (dist/) for the browser checks. Movie data and links come from the live site's own API
-// (which holds the TMDB token); household sync answers as an empty, working store so nothing real is touched.
+// Serves the built app (dist/) for the browser checks. Movie data and links are replayed from a saved copy
+// (tests/e2e/api-cache.json), so a slow or unreachable live site can't make the checks skip anything; requests not
+// in it go to the live site's own API (which holds the TMDB token). RECORD=1 refreshes the saved copy.
+// Household sync answers as an empty, working store, so nothing real is touched.
 // Usage: node tests/e2e/serve.mjs [port=4300]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const port = Number(process.argv[2] ?? 4300);
 const dist = new URL('../../dist/', import.meta.url).pathname;
 const LIVE = 'https://yggdrasil-gray.vercel.app';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const cache = new Map();
+const CACHE_FILE = new URL('./api-cache.json', import.meta.url).pathname;
+const RECORD = !!process.env.RECORD;
+const cache = new Map(
+  (() => {
+    try {
+      return RECORD ? [] : Object.entries(JSON.parse(readFileSync(CACHE_FILE, 'utf8')));
+    } catch {
+      return [];
+    }
+  })(),
+);
+const save = () => writeFileSync(CACHE_FILE, JSON.stringify(Object.fromEntries([...cache].sort(([a], [b]) => a.localeCompare(b)))));
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -19,7 +33,10 @@ createServer(async (req, res) => {
       if (!body) {
         const r = await fetch(LIVE + req.url);
         body = { status: r.status, text: await r.text() };
-        if (r.ok) cache.set(req.url, body);
+        if (r.ok) {
+          cache.set(req.url, body);
+          if (RECORD) save();
+        }
       }
       res.writeHead(body.status, { 'content-type': 'application/json' });
       return res.end(body.text);
