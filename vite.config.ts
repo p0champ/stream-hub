@@ -4,7 +4,7 @@ import { handleState } from './api/state'
 
 /** /api/state in development (in-memory), so syncing works locally like on Vercel. */
 function api(): Plugin {
-  const mount = (server: { middlewares: { use: (path: string, fn: any) => void } }) =>
+  const mount = (server: { middlewares: { use: (path: string, fn: any) => void } }) => {
     server.middlewares.use('/api/state', async (req: any, res: any) => {
       const chunks: Buffer[] = []
       for await (const c of req) chunks.push(c)
@@ -18,6 +18,7 @@ function api(): Plugin {
       res.setHeader('content-type', 'application/json')
       res.end(await r.text())
     })
+  }
   return { name: 'dt-api', configureServer: mount, configurePreviewServer: mount }
 }
 

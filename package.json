@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "catalog": "node scripts/build-catalog.mjs",
-    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs",
+    "e2e": "node tests/e2e-sync.cjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.1.0",
