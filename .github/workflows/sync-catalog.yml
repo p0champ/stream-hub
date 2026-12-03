@@ -2,7 +2,7 @@ name: Sync catalog
 
 on:
   schedule:
-    - cron: '23 3 * * *' # every night, 03:23 UTC
+    - cron: '23 3,15 * * *' # twice a day, 03:23 and 15:23 UTC
   workflow_dispatch:
     inputs:
       crawl_budget:
@@ -19,12 +19,19 @@ concurrency: sync-catalog
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22.18'
+      - run: npm ci
+      # Every realm's whole current catalog (no key needed). A realm whose walk fails keeps its previous catalog;
+      # the run is marked failed at the end, after everything else is saved.
+      - name: Read every realm's current catalog
+        id: realms
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/sync-justwatch.mjs
       - name: Pull changes and check the full catalogs
         run: node scripts/sync-catalog.mjs
         env:
@@ -35,7 +42,7 @@ jobs:
         run: |
           git config user.name "stream-hub-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/catalog.json public/verified.json
+          git add public/catalog.json public/verified.json public/jw
           git diff --cached --quiet && exit 0
           git commit -m "Nightly catalog sync"
           git pull --rebase origin "${GITHUB_REF_NAME}"
@@ -43,3 +50,11 @@ jobs:
       # After the data is saved, so a failing check never holds back the night's sync; it still marks the run failed.
       - name: Check the rules the app uses to decide what's on each service
         run: npm run test:verify
+      # Would the app show anything that isn't there? Each shown title checked live with JustWatch, one by one.
+      - name: Check what the app shows against the services, title by title
+        run: node --experimental-strip-types scripts/audit-accuracy.mjs
+      - name: A realm's catalog couldn't be read
+        if: steps.realms.outcome == 'failure'
+        run: |
+          echo "::error::At least one realm's catalog couldn't be read tonight; it keeps the previous one (see the step above)."
+          exit 1

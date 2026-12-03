@@ -2,6 +2,7 @@ import { currentRealms, settingsStore } from './store';
 import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
 import { SERVICES, serviceById, serviceCountry, serviceForProvider, type Service, type ServiceId } from './services';
 import { decide, isActive, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
+import { inRealm, loadRealm, realmLink, type NewsMeta, type RealmCatalog } from './jw';
 
 /** The country the second check (nightly walk, live check, known-wrong listings) covers. */
 export const CHECKED_COUNTRY = 'DE';
@@ -164,18 +165,19 @@ export async function discoverAtLeast(o: DiscoverOptions, min = 12, maxPages = 3
 async function onAskedServices(t: Title, asked: ServiceId[]): Promise<boolean> {
   const checks = await loadChecks();
   const key = `${t.type}:${t.id}`;
-  let onJustWatchsWord = 0;
+  let onTmdbsWord = 0;
   for (const svc of asked) {
-    if (verdict(checks, key, svc, false).show) return true; // confirmed by the second source
-    if (verdict(checks, key, svc, true).show) onJustWatchsWord++;
+    // In the realm's current catalog (or confirmed by the second check): shown.
+    if (verdict(checks, key, svc, false).show) return true;
+    // A realm with a current catalog that doesn't have it: not there, whatever TMDB's search says.
+    if (!checks.realms[svc] && verdict(checks, key, svc, true).show) onTmdbsWord++;
   }
-  if (onJustWatchsWord === 0) return false; // hidden on every asked service, whatever JustWatch says
-  // JustWatch lists it on at least one asked service; if every one of them would be shown on its word, keep it.
-  if (onJustWatchsWord === asked.length) return true;
-  // Some asked services are ruled out: find out which ones JustWatch actually lists. If that can't be found out
-  // right now, keep the title: its own page decides with full information when it's opened.
+  if (onTmdbsWord === 0) return false;
+  // Realms without a current catalog: TMDB's search runs behind even its own title pages (in Dec 2026 it put Dune
+  // and The Godfather on Viaplay in Denmark; their own pages didn't), so the title's own listing decides. If that
+  // can't be had right now, the title is left out rather than risk a wrong one.
   const a = await limited(() => availability(t.type, t.id)).catch(() => null);
-  return !a || SERVICES.some((s) => asked.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)));
+  return !!a && SERVICES.some((s) => asked.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)));
 }
 
 /** Runs at most 6 of these lookups at once, so a screen full of rows doesn't flood the network. */
@@ -301,16 +303,33 @@ interface Checks {
   catalog: Catalog;
   verified: Verified;
   active: boolean;
+  /** The current Hall's realms that have a recent catalog (src/lib/jw.ts), each read from its own country. */
+  realms: Partial<Record<ServiceId, RealmCatalog>>;
 }
 
 async function loadChecks(): Promise<Checks> {
-  const [catalog, verified] = await Promise.all([loadCatalog(), loadVerified()]);
-  return { catalog, verified, active: isActive(verified) };
+  const services = currentRealms().services;
+  const [catalog, verified, realms] = await Promise.all([
+    loadCatalog(),
+    loadVerified(),
+    Promise.all(services.map((s) => loadRealm(countryOf(s), s))),
+  ]);
+  return {
+    catalog,
+    verified,
+    active: isActive(verified),
+    realms: Object.fromEntries(services.flatMap((s, i) => (realms[i] ? [[s, realms[i]]] : []))),
+  };
 }
 
-/** Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). */
-function verdict(c: Checks, key: string, svc: ServiceId, justwatch: boolean): Verdict {
-  // Outside Germany there's no second check yet: JustWatch's word, as before the check existed.
+/**
+ * Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). `tmdbListed` is
+ * TMDB's word; where the realm's current catalog is at hand, that catalog decides instead (TMDB's copy runs behind).
+ */
+function verdict(c: Checks, key: string, svc: ServiceId, tmdbListed: boolean): Verdict {
+  const realm = c.realms[svc];
+  const justwatch = realm ? inRealm(realm, key) : tmdbListed;
+  // Outside Germany there's no second check: the realm's catalog (or TMDB's word) alone.
   if (countryOf(svc) !== CHECKED_COUNTRY) return decide({ justwatch, active: false });
   const feed = c.catalog.titles[key]?.services[svc];
   return decide({
@@ -340,16 +359,19 @@ async function withChecks(a: Availability, type: MediaType, id: number): Promise
       continue;
     }
     streaming.push(...(listed.length ? listed : [{ id: s.providerIds[0], name: s.name, logo: null }]));
-    if (v.confirmed) confirmed.push(s.id);
+    const realm = c.realms[s.id];
+    const inCatalog = realm ? realmLink(realm, key) : null;
+    // Found in the realm's current catalog, with its exact page: as good as confirmed (no live check needed).
+    if (v.confirmed || inCatalog) confirmed.push(s.id);
     const checked = countryOf(s.id) === CHECKED_COUNTRY;
     const found = checked ? c.verified.titles[key]?.[s.id] : undefined;
     const feed = checked ? c.catalog.titles[key]?.services[s.id] : undefined;
-    if (found || feed)
+    if (found || inCatalog || feed)
       services[s.id] = {
-        link: found?.l ?? feed?.link ?? null,
-        play: found?.p ?? feed?.play ?? null,
-        added: feed?.added ?? null,
-        expires: feed?.expires ?? null,
+        link: found?.l ?? inCatalog ?? feed?.link ?? null,
+        play: found?.p ?? (inCatalog ? null : feed?.play) ?? null,
+        added: realm?.added[key] ?? feed?.added ?? null,
+        expires: realm ? (realm.expires[key] ?? null) : (feed?.expires ?? null),
       };
   }
   return { ...a, streaming, services, confirmed, hidden };
@@ -643,77 +665,91 @@ export interface CatalogRowItem extends Title {
   services: Service[];
   note: string;
   ts: number;
+  /** How well known and liked it is, for ordering. */
+  meta: Pick<NewsMeta, 'votes' | 'rating' | 'popularity' | 'genres'>;
 }
 
 const shortDate = (ts: number) => new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 /** Titles newly added to the user's services, newest first. */
 export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
-  const rows = await catalogRow(mine, type, (info) => info.added, (a, b) => b - a, (ts) => `Added ${shortDate(ts)}`, 200);
-  const catalog = await loadCatalog();
+  const rows = await catalogRow(mine, type, 'added', (a, b) => b - a, (ts) => `Added ${shortDate(ts)}`, 200);
   // Recognisable, well-liked titles first: skip obscure low-rated ones, then order by popularity.
-  const meta = (r: CatalogRowItem) => catalog.titles[`${r.type}:${r.id}`];
   const fortnight = Date.now() / 1000 - 14 * 86400;
   const recent = rows.filter((r) => r.ts >= fortnight);
-  const wellKnown = recent.filter((r) => (meta(r)?.votes ?? 0) >= 200 && (meta(r)?.rating ?? 0) >= 6.5);
-  const decent = recent.filter((r) => !wellKnown.includes(r) && (meta(r)?.votes ?? 0) >= 40 && (meta(r)?.rating ?? 0) >= 6.5);
+  const wellKnown = recent.filter((r) => r.meta.votes >= 200 && r.meta.rating >= 6.5);
+  const decent = recent.filter((r) => !wellKnown.includes(r) && r.meta.votes >= 40 && r.meta.rating >= 6.5);
   // Children's animation sinks unless there's little else.
   const KIDS = [16, 10751, 10762];
-  const score = (r: CatalogRowItem) => {
-    const m = meta(r);
-    const kids = (m?.genres ?? []).some((g) => KIDS.includes(g)) ? 0.25 : 1;
-    return (m?.popularity ?? 0) * kids;
-  };
+  const score = (r: CatalogRowItem) => r.meta.popularity * (r.meta.genres.some((g) => KIDS.includes(g)) ? 0.25 : 1);
   const ordered = [...wellKnown.sort((a, b) => score(b) - score(a)), ...decent.sort((a, b) => score(b) - score(a))];
   return (ordered.length >= 8 ? ordered : rows).slice(0, 40);
 }
 
 /** Titles leaving the user's services soon, soonest first. */
 export async function leavingMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
-  const now = Date.now() / 1000;
-  return catalogRow(
-    mine,
-    type,
-    (info) => (info.expires && info.expires > now ? info.expires : null),
-    (a, b) => a - b,
-    (ts) => `Leaves ${shortDate(ts)}`,
-  );
+  return catalogRow(mine, type, 'expires', (a, b) => a - b, (ts) => `Leaves ${shortDate(ts)}`);
 }
 
+/**
+ * New or leaving titles in the user's realms: from each realm's current catalog (src/lib/jw.ts), or, for a German
+ * realm without one, from the second check's changes feed. Every title still has to pass the realm's rules.
+ */
 async function catalogRow(
   mine: ServiceId[],
   type: MediaType | undefined,
-  pick: (info: CatalogService) => number | null,
+  field: 'added' | 'expires',
   order: (a: number, b: number) => number,
   note: (ts: number) => string,
   limit = 40,
 ): Promise<CatalogRowItem[]> {
   const checks = await loadChecks();
-  mine = mine.filter((svc) => countryOf(svc) === CHECKED_COUNTRY);
+  const now = Date.now() / 1000;
+  type Found = { hits: { svc: ServiceId; ts: number }[]; title: string; year: string; poster: string | null; meta: CatalogRowItem['meta'] };
+  const found = new Map<string, Found>();
+  const add = (key: string, svc: ServiceId, ts: number | null | undefined, info: Omit<Found, 'hits'>) => {
+    if (!ts || (field === 'expires' && ts <= now)) return;
+    if (type && !key.startsWith(`${type}:`)) return;
+    if (!verdict(checks, key, svc, false).show) return;
+    const f = found.get(key) ?? { ...info, hits: [] };
+    f.hits.push({ svc, ts });
+    found.set(key, f);
+  };
+  for (const svc of mine) {
+    const realm = checks.realms[svc];
+    if (realm) {
+      for (const [key, ts] of Object.entries(realm[field])) {
+        const m = realm.news[key];
+        if (m) add(key, svc, ts, { title: m.title, year: m.year, poster: m.poster, meta: { votes: m.votes, rating: m.rating, popularity: m.popularity, genres: m.genres } });
+      }
+    } else if (countryOf(svc) === CHECKED_COUNTRY) {
+      for (const [key, t] of Object.entries(checks.catalog.titles))
+        add(key, svc, t.services[svc]?.[field], {
+          title: t.title,
+          year: t.year,
+          poster: t.poster,
+          meta: { votes: t.votes ?? 0, rating: t.rating ?? 0, popularity: t.popularity ?? 0, genres: t.genres ?? [] },
+        });
+    }
+  }
   const rows: CatalogRowItem[] = [];
-  if (!mine.length) return rows;
-  for (const [key, t] of Object.entries(checks.catalog.titles)) {
+  for (const [key, f] of found) {
     const [kind, id] = key.split(':') as [MediaType, string];
-    if (type && kind !== type) continue;
-    const hits = mine.filter((svc) => {
-      const info = t.services[svc];
-      return info && pick(info) !== null && verdict(checks, key, svc, false).show;
-    });
-    if (!hits.length) continue;
-    const ts = hits.map((svc) => pick(t.services[svc]!)!).sort(order)[0];
+    const ts = f.hits.map((h) => h.ts).sort(order)[0];
     rows.push({
       id: Number(id),
       type: kind,
-      title: t.title,
-      year: t.year,
-      poster: t.poster,
+      title: f.title,
+      year: f.year,
+      poster: f.poster,
       backdrop: null,
       overview: '',
       rating: 0,
       genreIds: [],
-      services: hits.map(serviceById),
+      services: [...new Set(f.hits.map((h) => h.svc))].map(serviceById),
       note: note(ts),
       ts,
+      meta: f.meta,
     });
   }
   return rows.sort((a, b) => order(a.ts, b.ts)).slice(0, limit);

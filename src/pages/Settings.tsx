@@ -6,6 +6,7 @@ import { useInstall } from '../lib/install';
 import { platform } from '../lib/bifrost';
 import { isTv } from '../lib/tv';
 import { loadVerified } from '../lib/catalog';
+import { isFresh, loadRealmIndex } from '../lib/jw';
 import { COUNTRIES, countryName, serviceById, serviceCountry, type ServiceId } from '../lib/services';
 import { Dropdown } from '../components/Dropdown';
 import { DEFAULT_HALLS, type Hall, useHalls, useSettings, useWatchlist, type Language } from '../lib/store';
@@ -15,47 +16,50 @@ import { isActive, isChecked } from '../lib/verify';
 
 const day = (s: number) => new Date(s * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** How far the automatic second check has got, per service. Nothing to do here: it's for information. */
-function Checks({ services }: { services: ServiceId[] }) {
+/** When each realm's catalog was last read, and how far the second check has got. Nothing to do here: it's for information. */
+function Checks({ services, region }: { services: ServiceId[]; region: string }) {
+  const index = useAsync(loadRealmIndex, []).data;
   const verified = useAsync(loadVerified, []).data;
-  // Titles confirmed per service, counted in one pass (the file holds tens of thousands of titles).
+  // Titles confirmed per service by the second check, counted in one pass (the file holds tens of thousands).
   const found = useMemo(() => {
     const n: Partial<Record<ServiceId, number>> = {};
     for (const t of Object.values(verified?.titles ?? {})) for (const svc of Object.keys(t) as ServiceId[]) n[svc] = (n[svc] ?? 0) + 1;
     return n;
   }, [verified]);
-  if (!verified) return null;
+  if (index === undefined || !verified) return null;
   const active = isActive(verified);
+  const realm = (id: ServiceId) => index?.files[`${serviceCountry(serviceById(id), region)}-${id}`];
+  const allRead = services.every((id) => isFresh(realm(id)));
   return (
     <div className="check-status">
       <p className="muted small">
-        {active
-          ? 'Checked every night against a second source: a title shows in a realm only when the check found it there, and Bifrost goes straight to it.'
-          : verified.syncedAt
-            ? `The nightly second check last ran on ${day(verified.syncedAt)}. Until it runs again, titles come from JustWatch alone.`
-            : 'The nightly second check hasn’t run yet. Until it does, titles come from JustWatch alone.'}
+        {allRead
+          ? 'Every night Yggdrasil reads each realm’s whole catalog: a title shows in a realm only if it’s there now, and Bifrost goes straight to it.'
+          : 'Every night Yggdrasil reads each realm’s whole catalog. Realms not read in the last few days use TMDB’s listing until the next read.'}
+        {active ? ' A second source checks them too.' : ''}
       </p>
-      {active && (
-        <details className="check-details">
-          <summary>How far the second check has got</summary>
-          <ul className="check-list">
-            {services.map((id) => {
-              const s = verified.services[id];
-              const count = found[id] ?? 0;
-              return (
-                <li key={id}>
-                  <strong>{serviceById(id).name}</strong>{' '}
-                  <span className="muted small">
-                    {isChecked(verified, id)
-                      ? `whole catalog checked (${(s?.count ?? count).toLocaleString('en-GB')} titles), last finished ${day(s?.finished ?? s?.complete ?? 0)}`
-                      : `${count.toLocaleString('en-GB')} titles confirmed so far${s?.pass ? ', full check under way' : ''}`}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </details>
-      )}
+      <details className="check-details">
+        <summary>Last read</summary>
+        <ul className="check-list">
+          {services.map((id) => {
+            const r = realm(id);
+            const s = verified.services[id];
+            return (
+              <li key={id}>
+                <strong>{serviceById(id).name}</strong>{' '}
+                <span className="muted small">
+                  {r && isFresh(r) ? `${r.count.toLocaleString('en-GB')} titles, ${day(r.syncedAt)}` : r ? `last read ${day(r.syncedAt)}` : 'not read yet'}
+                  {active && serviceCountry(serviceById(id), region) === 'DE'
+                    ? isChecked(verified, id)
+                      ? `; second check: whole catalog (${(s?.count ?? found[id] ?? 0).toLocaleString('en-GB')} titles)`
+                      : `; second check: ${(found[id] ?? 0).toLocaleString('en-GB')} titles so far`
+                    : ''}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
     </div>
   );
 }
@@ -182,13 +186,7 @@ export function Settings() {
           />
         </div>
         <ServicePicker value={settings.services} country={settings.region} onChange={(services) => services.length && update({ services })} />
-        {settings.services.some((s) => serviceCountry(serviceById(s), settings.region) === 'DE') ? (
-          <Checks services={settings.services.filter((s) => serviceCountry(serviceById(s), settings.region) === 'DE')} />
-        ) : (
-          <p className="muted small check-status">
-            Titles come from JustWatch’s {countryName(settings.region)} catalog. The nightly second check covers Germany only.
-          </p>
-        )}
+        <Checks services={settings.services} region={settings.region} />
       </section>
 
       <section className="settings-section">

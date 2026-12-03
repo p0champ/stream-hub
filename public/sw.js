@@ -1,5 +1,5 @@
-// Minimal offline shell: cache app files, always fetch movie data fresh.
-const CACHE = 'yggdrasil-v8';
+// Minimal offline shell: cache app files, always fetch movie data and the nightly catalogs (/jw/) fresh.
+const CACHE = 'yggdrasil-v9';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
@@ -11,7 +11,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname === '/catalog.json' || url.pathname === '/verified.json') return;
+  if (event.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/jw/') || url.pathname === '/catalog.json' || url.pathname === '/verified.json') return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
