@@ -5,6 +5,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+/** MIT's own course images are illustrations with text baked in; a still of the lecturer matches the rest of the
+ * catalogue. Lecture number and still size checked by hand (older videos have no large still). */
+const MIT_ART = {
+  'mit-6-034': [1, 'maxresdefault'], 'mit-7-012': [1, 'hqdefault'], 'mit-6-0001': [3, 'maxresdefault'], 'mit-18-06': [1, 'sddefault'],
+  'mit-18-01': [1, 'hqdefault'], 'mit-18-650': [1, 'maxresdefault'], 'mit-9-13': [3, 'maxresdefault'],
+}
+function mitArt(id, lectures) {
+  const [n, size] = MIT_ART[id] || []
+  const yt = lectures.find((l) => l.n === n)?.yt
+  return yt ? `https://i.ytimg.com/vi/${yt}/${size}.jpg` : undefined
+}
+
 /** Typographer's quotes and apostrophes for titles. */
 const smart = (t) =>
   String(t)
@@ -185,7 +197,7 @@ for (const c of mit) {
     code: c.slug.split('-').slice(0, 2).join('.').toUpperCase(),
     term: c.term,
     description: c.description,
-    image: c.image || undefined,
+    image: mitArt(c.id, lectures) || c.image || undefined,
     source: `https://ocw.mit.edu/courses/${c.slug}/`,
     license: 'CC BY-NC-SA 4.0',
     lectures,

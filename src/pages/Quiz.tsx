@@ -197,7 +197,18 @@ export default function QuizPage() {
             else if (k === picked) cls += ' wrong'
           }
           return (
-            <button key={k} className={cls} disabled={answered} onClick={() => setPicks((p) => Object.assign([...p], { [i]: k }))}>
+            <button
+              key={k}
+              className={cls}
+              disabled={answered}
+              onClick={() => {
+                setPicks((p) => Object.assign([...p], { [i]: k }))
+                // Bring the explanation into view above the Next button.
+                setTimeout(() => document.querySelector('.explain')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60)
+              }}
+            >
+              {answered && k === q.answer && <Icon name="check" size={16} stroke={2.4} />}
+              {answered && k === picked && k !== q.answer && <Icon name="x" size={16} stroke={2.4} />}
               {o}
             </button>
           )

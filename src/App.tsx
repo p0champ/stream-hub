@@ -62,7 +62,7 @@ export default function App() {
         <nav className="tabbar" aria-label="Main">
           {isTV && (
             <div className="tv-brand" aria-hidden="true">
-              <Crest size={26} motto={false} />
+              <Crest size={34} motto={false} />
               DON'T TRY
             </div>
           )}

@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cover } from '../components/Cover'
 import { Icon } from '../components/Icon'
+import { CourseCard } from '../components/Cards'
+import { useStore } from '../lib/store'
 import { courseHours, fmtDuration, SUBJECTS, subjectSlug, useCatalog, ytThumb } from '../lib/catalog'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -9,6 +11,17 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 export default function Search() {
   const cat = useCatalog()
   const [q, setQ] = useState('')
+  const progress = useStore((s) => s.progress)
+  // Courses he's opened lately, newest first.
+  const recent = useMemo(() => {
+    if (!cat) return []
+    const last = new Map<string, number>()
+    for (const [k, p] of Object.entries(progress)) {
+      const id = k.slice(0, k.lastIndexOf('/'))
+      last.set(id, Math.max(last.get(id) || 0, p.at))
+    }
+    return [...last.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => cat.courses.find((c) => c.id === id)).filter(Boolean).slice(0, 8) as typeof cat.courses
+  }, [cat, progress])
   const results = useMemo(() => {
     const words = fold(q).split(/\s+/).filter(Boolean)
     if (!cat || !words.length) return null
@@ -38,6 +51,16 @@ export default function Search() {
       </label>
       {!results && (
         <>
+          {recent.length > 0 && (
+            <section className="section" style={{ paddingTop: 18 }}>
+              <h2 className="eyebrow" style={{ margin: '0 20px 12px' }}>Recently viewed</h2>
+              <div className="row">
+                {recent.map((c) => (
+                  <CourseCard key={c.id} course={c} poster />
+                ))}
+              </div>
+            </section>
+          )}
           <section className="section" style={{ paddingTop: 18 }}>
             <h2 className="eyebrow" style={{ margin: '0 20px 12px' }}>Try</h2>
             <div className="chips">

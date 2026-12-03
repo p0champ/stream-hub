@@ -81,13 +81,21 @@ function reveal(el: HTMLElement) {
     window.scrollTo(0, 0)
     return
   }
-  const block = el.closest<HTMLElement>('section, .tv-block') || el
-  const b = block.getBoundingClientRect()
-  const r = el.getBoundingClientRect()
   const vh = window.innerHeight
-  // Whole section fits: show it from its heading; otherwise keep the item itself in view.
-  const target = b.height < vh * 0.8 ? b.top - vh * 0.18 : r.top - vh * 0.3
-  if (r.top < vh * 0.12 || r.bottom > vh * 0.95 || b.top < 0 || b.bottom > vh) window.scrollBy(0, target)
+  const margin = 60 // keep focus well inside the picture (TVs crop the edges)
+  // Sticky bars (tabs, chapter headings) cover the top of the page: count them as edge.
+  const sticky = [...document.querySelectorAll<HTMLElement>('.tabs, .transcript .chap')].filter((x) => getComputedStyle(x).position === 'sticky' && x.getBoundingClientRect().top <= 1)
+  const top = margin + sticky.reduce((h, x) => Math.max(h, x.getBoundingClientRect().bottom), 0)
+  if (row) {
+    // A row of cards: show the whole section, its heading near the top.
+    const sec = row.closest<HTMLElement>('section') || row
+    const b = sec.getBoundingClientRect()
+    if (b.top < top - margin + 8 || b.bottom > vh - 8) window.scrollBy(0, b.top - (top - margin + 24))
+    return
+  }
+  const r = el.getBoundingClientRect()
+  if (r.top < top) window.scrollBy(0, r.top - top)
+  else if (r.bottom > vh - margin) window.scrollBy(0, Math.min(r.bottom - (vh - margin), r.top - top))
 }
 
 let started = false

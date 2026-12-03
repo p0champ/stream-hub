@@ -79,17 +79,12 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
             <Icon name="headphones" size={16} /> Listen
           </button>
         </div>
-        <div className="round-actions">
-          <button
-            className={`round ${prog?.done ? 'on' : ''}`}
-            aria-label={prog?.done ? 'Watched (tap to undo)' : 'Mark as watched'}
-            title={prog?.done ? 'Watched' : 'Mark as watched'}
-            onClick={() => markDone(key, !prog?.done)}
-          >
-            <Icon name="check" size={18} stroke={2.2} />
-          </button>
-          <DownloadButton course={course} lecture={lecture} />
-        </div>
+        <DownloadButton course={course} lecture={lecture} />
+      </div>
+      <div className="lecture-done">
+        <button className={`outline-btn dark ${prog?.done ? 'on' : ''}`} onClick={() => markDone(key, !prog?.done)}>
+          <Icon name="check" size={17} stroke={2.2} /> {prog?.done ? 'Watched' : 'Mark as watched'}
+        </button>
       </div>
       {(prev || next) && (
         <div className="lecture-nav">

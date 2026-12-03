@@ -42,7 +42,7 @@ export default function CoursePage() {
           <div className="btn-row">
             <Link className="solid-btn" to={`/course/${course.id}/${next.n}`}>
               <Icon name="play" size={18} />
-              {started ? `Lecture ${next.n}` : 'Begin'}
+              {started ? `Continue · Lecture ${next.n}` : 'Begin'}
             </Link>
             <button className="outline-btn" onClick={() => toggleSaved(course.id)} aria-pressed={saved}>
               <Icon name={saved ? 'check' : 'plus'} size={20} stroke={2} />

@@ -3,6 +3,7 @@ import { Icon } from './Icon'
 import { fileSource, lectureKey, type Course, type Lecture } from '../lib/catalog'
 import { cancelDownload, download, jobProgress, onJobs, removeDownload } from '../lib/downloads'
 import { useStore } from '../lib/store'
+import { isTV } from '../lib/tv'
 
 export function useJob(key: string) {
   const [p, set] = useState(jobProgress(key))
@@ -18,7 +19,9 @@ export function DownloadButton({ course, lecture, label }: { course: Course; lec
   const job = useJob(key)
   const [error, setError] = useState(false)
   const src = fileSource(lecture)
-  if (!src) return null
+  if (isTV) return null // nothing to download on a TV
+  // No file to download: keep the column so rows line up.
+  if (!src) return label ? null : <span className="icon-btn" aria-hidden="true" />
   const kind = lecture.video ? 'video' : 'audio'
   const run = async () => {
     setError(false)
