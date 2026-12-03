@@ -1,3 +1,4 @@
+import { isTV } from '../lib/tv'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Cover } from '../components/Cover'
@@ -39,14 +40,14 @@ export default function CoursePage() {
             {course.lectures.length} lectures · {courseHours(course)} · {course.institution}
             {done > 0 && ` · ${done} of ${course.lectures.length} done`}
           </div>
-          <div className="btn-row">
+          <div className={`btn-row ${started && !isTV ? 'wide' : ''}`}>
             <Link className="solid-btn" to={`/course/${course.id}/${next.n}`}>
               <Icon name="play" size={18} />
               {started ? `Continue · Lecture ${next.n}` : 'Begin'}
             </Link>
-            <button className="outline-btn" onClick={() => toggleSaved(course.id)} aria-pressed={saved}>
+            <button className="outline-btn" onClick={() => toggleSaved(course.id)} aria-pressed={saved} aria-label={saved ? 'Saved' : 'Save Course'} title={saved ? 'Saved' : 'Save Course'}>
               <Icon name={saved ? 'check' : 'plus'} size={20} stroke={2} />
-              {saved ? 'Saved' : 'Save Course'}
+              <span className="lbl">{saved ? 'Saved' : 'Save Course'}</span>
             </button>
           </div>
         </div>
@@ -110,7 +111,9 @@ function Lectures({ course }: { course: Course }) {
               </div>
               <DownloadButton course={course} lecture={l} />
             </div>
-            {l.overview && (
+            {l.overview && isTV ? (
+              <p className="clamp">{l.overview}</p>
+            ) : l.overview && (
               <p>
                 {long && !open[l.n] ? l.overview.slice(0, 170).replace(/\s+\S*$/, '') + ' … ' : l.overview + ' '}
                 {long && (

@@ -33,6 +33,14 @@ function move(dir: 'up' | 'down' | 'left' | 'right') {
     all[0]?.focus()
     return
   }
+  // An element can name where a press goes (the video: Down goes to the lecture's own controls, not the side column).
+  const named = cur.dataset?.[('tv' + dir[0].toUpperCase() + dir.slice(1)) as 'tvDown']
+  const target = named ? [...document.querySelectorAll<HTMLElement>(named)].find(visible) : null
+  if (target) {
+    target.focus({ preventScroll: true })
+    reveal(target)
+    return
+  }
   const a = cur.getBoundingClientRect()
   const ax = a.left + a.width / 2
   const ay = a.top + a.height / 2
@@ -77,9 +85,16 @@ function reveal(el: HTMLElement) {
     const rr = row.getBoundingClientRect()
     row.scrollLeft += r.left - rr.left - pad
   }
-  if (el.closest('.tabbar') || el.closest('.hero')) {
+  if (el.closest('.tabbar') || el.closest('.hero') || el.closest('.lecture-top')) {
     window.scrollTo(0, 0)
     return
+  }
+  // Below the video on a lecture page: never leave the video half on screen; move it fully away (it becomes
+  // the small player in the corner).
+  const top0 = document.querySelector<HTMLElement>('.lecture-top')
+  if (top0 && el.closest('.lecture-body')) {
+    const bottom = top0.getBoundingClientRect().bottom
+    if (bottom > 0) window.scrollBy(0, bottom)
   }
   const vh = window.innerHeight
   const margin = 60 // keep focus well inside the picture (TVs crop the edges)

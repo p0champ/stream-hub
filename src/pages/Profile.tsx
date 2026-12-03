@@ -37,7 +37,7 @@ export default function Profile() {
           </div>
           <div>
             <b>{st.lecturesDone}</b>
-            <span>Lectures watched</span>
+            <span>{st.lecturesDone === 1 ? 'Lecture watched' : 'Lectures watched'}</span>
           </div>
         </div>
       </div>

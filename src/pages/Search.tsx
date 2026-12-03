@@ -1,3 +1,4 @@
+import { isTV } from '../lib/tv'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cover } from '../components/Cover'
@@ -42,7 +43,7 @@ export default function Search() {
       </div>
       <label className="search-box">
         <Icon name="search" size={18} />
-        <input autoFocus type="search" placeholder="Courses, lectures, professors" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search" />
+        <input autoFocus type="search" placeholder={isTV ? 'Press OK to type: courses, lectures, professors' : 'Courses, lectures, professors'} value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search" />
         {q && (
           <button aria-label="Clear" onClick={() => setQ('')}>
             <Icon name="x" size={16} />

@@ -61,6 +61,8 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
       <div className="lecture-top">
         {effectiveMode === 'video' ? <VideoSlot /> : <ListenPanel course={course} lecture={lecture} />}
       </div>
+      <div className="lecture-body">
+      <div className="lecture-main">
       <div className="lecture-info">
         <h1>
           {lecture.n}. {lecture.title}
@@ -79,31 +81,22 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
             <Icon name="headphones" size={16} /> Listen
           </button>
         </div>
-        <DownloadButton course={course} lecture={lecture} />
-      </div>
-      <div className="lecture-done">
-        <button className={`outline-btn dark ${prog?.done ? 'on' : ''}`} onClick={() => markDone(key, !prog?.done)}>
-          <Icon name="check" size={17} stroke={2.2} /> {prog?.done ? 'Watched' : 'Mark as watched'}
-        </button>
-      </div>
-      {(prev || next) && (
-        <div className="lecture-nav">
-          {prev ? (
-            <Link className="outline-btn dark" to={`/course/${course.id}/${prev.n}`} replace>
-              <Icon name="left" size={16} /> Lecture {prev.n}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link className="outline-btn dark" to={`/course/${course.id}/${next.n}`} replace>
-              Lecture {next.n} <Icon name="right" size={16} />
-            </Link>
-          ) : (
-            <span />
-          )}
+        <div className="round-actions">
+          <button className="round" aria-label={prev ? `Lecture ${prev.n}` : 'No earlier lecture'} disabled={!prev} onClick={() => prev && nav(`/course/${course.id}/${prev.n}`, { replace: true })}>
+            <Icon name="left" size={18} />
+            <span className="lbl">Previous</span>
+          </button>
+          <button className={`round ${prog?.done ? 'on' : ''}`} aria-label={prog?.done ? 'Watched' : 'Mark as watched'} aria-pressed={!!prog?.done} onClick={() => markDone(key, !prog?.done)}>
+            <Icon name="check" size={18} stroke={2.2} />
+            <span className="lbl">{prog?.done ? 'Watched' : 'Mark watched'}</span>
+          </button>
+          <button className="round" aria-label={next ? `Lecture ${next.n}` : 'No later lecture'} disabled={!next} onClick={() => next && nav(`/course/${course.id}/${next.n}`, { replace: true })}>
+            <span className="lbl">Next</span>
+            <Icon name="right" size={18} />
+          </button>
+          <DownloadButton course={course} lecture={lecture} />
         </div>
-      )}
+      </div>
       <div className="tabs" role="tablist" style={{ top: 0 }}>
         {(lecture.transcript ? (['transcript', 'notes', 'lectures'] as const) : (['notes', 'lectures'] as const)).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
@@ -114,6 +107,9 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
       {tab === 'transcript' && <TranscriptView course={course} lecture={lecture} isCurrent={isCurrent} onJump={jump} />}
       {tab === 'notes' && <Notes noteKey={key} isCurrent={isCurrent} onJump={jump} />}
       {tab === 'lectures' && <OtherLectures course={course} current={lecture.n} />}
+      </div>
+      {isTV && <UpNext course={course} current={lecture.n} />}
+      </div>
     </main>
   )
 }
@@ -146,7 +142,7 @@ function VideoSlot() {
   return (
     <div className="video-slot" ref={ref}>
       {isTV && (
-        <button ref={focusRef} className="tv-video-focus" aria-label="Play or pause">
+        <button ref={focusRef} className="tv-video-focus" aria-label="Play or pause" data-tv-down=".lecture-main .mode-switch button.on, .lecture-main button">
           <span>OK play / pause · ◀ ▶ 10 seconds · ▼ more</span>
         </button>
       )}
@@ -311,6 +307,34 @@ function Notes({ noteKey, isCurrent, onJump }: { noteKey: string; isCurrent: boo
         </div>
       ))}
     </div>
+  )
+}
+
+/** TV only: the next few lectures, in the column under the playing video. */
+function UpNext({ course, current }: { course: Course; current: number }) {
+  const progress = useStore((s) => s.progress)
+  const next = course.lectures.filter((l) => l.n > current).slice(0, 4)
+  if (!next.length) return <aside className="up-next" />
+  return (
+    <aside className="up-next">
+      <h2 className="eyebrow">Up next</h2>
+      {next.map((l) => (
+        <Link key={l.n} to={`/course/${course.id}/${l.n}`} replace className="result">
+          <div className="thumb">
+            <Cover course={course} src={ytThumb(l.yt)} plain />
+          </div>
+          <div>
+            <b>
+              {l.n}. {l.title}
+            </b>
+            <span className="meta">
+              {progress[lectureKey(course.id, l.n)]?.done ? '✓ Watched · ' : ''}
+              {fmtDuration(l.seconds)}
+            </span>
+          </div>
+        </Link>
+      ))}
+    </aside>
   )
 }
 

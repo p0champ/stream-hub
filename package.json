@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "catalog": "node scripts/build-catalog.mjs",
     "test": "node --experimental-strip-types --no-warnings --test tests/*.test.mjs",
-    "e2e": "node tests/e2e-sync.cjs"
+    "e2e": "node tests/e2e-sync.cjs && node tests/tv-contrast.cjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.1.0",

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cover } from '../components/Cover'
 import { Icon } from '../components/Icon'
-import { lectureKey, useCatalog, ytThumb } from '../lib/catalog'
+import { fileSource, lectureKey, useCatalog, ytThumb } from '../lib/catalog'
 import { DownloadButton } from '../components/DownloadButton'
 import { fmtBytes, removeDownload } from '../lib/downloads'
 import { useStore } from '../lib/store'
@@ -17,41 +17,54 @@ export default function Downloads() {
   const items = Object.values(downloads).sort((a, b) => b.at - a.at)
   // The lecture he'd most likely want offline next: the one he's in the middle of, or the one after it.
   const progress = useStore((s) => s.progress)
+  // Suggestions while nothing is downloaded: the next unwatched lecture of each course in progress (latest
+  // first), then the ones after it, up to three, each with a download button.
   const nextUp = (() => {
-    if (!cat) return null
-    const last = Object.entries(progress).sort((a, b) => b[1].at - a[1].at)[0]
-    if (!last) return null
-    const id = last[0].slice(0, last[0].lastIndexOf('/'))
-    const c = cat.courses.find((x) => x.id === id)
-    if (!c) return null
-    const i = c.lectures.findIndex((l) => lectureKey(c.id, l.n) === last[0])
-    const l = last[1].done ? c.lectures[i + 1] : c.lectures[i]
-    return l ? { c, l } : null
+    if (!cat) return []
+    const byCourse = new Map<string, number>()
+    for (const [k, p] of Object.entries(progress)) {
+      const id = k.slice(0, k.lastIndexOf('/'))
+      byCourse.set(id, Math.max(byCourse.get(id) || 0, p.at || 0))
+    }
+    const lists = [...byCourse.entries()]
+      .sort((x, y) => y[1] - x[1])
+      .map(([id]) => cat.courses.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => !!c)
+      .map((c) => c.lectures.filter((l) => fileSource(l) && !progress[lectureKey(c.id, l.n)]?.done).map((l) => ({ c, l })))
+    const out: { c: (typeof lists)[0][0]['c']; l: (typeof lists)[0][0]['l'] }[] = []
+    for (let round = 0; out.length < 3 && lists.some((x) => x[round]); round++) for (const x of lists) if (x[round] && out.length < 3) out.push(x[round])
+    return out
   })()
   return (
     <main>
       <div className="page-head">
         <h1>Downloads</h1>
-        <p className="muted" style={{ margin: '6px 0 0' }}>
-          {items.length ? `${items.length} lecture${items.length > 1 ? 's' : ''} on this device` : 'Lectures you download play without a connection.'}
-          {space && space.quota > 0 && items.length > 0 && ` · ${fmtBytes(space.usage)} of ${fmtBytes(space.quota)} used`}
-        </p>
+        {items.length > 0 && (
+          <p className="muted" style={{ margin: '6px 0 0' }}>
+            {`${items.length} lecture${items.length > 1 ? 's' : ''} on this device`}
+            {space && space.quota > 0 && ` · ${fmtBytes(space.usage)} of ${fmtBytes(space.quota)} used`}
+          </p>
+        )}
       </div>
       {!items.length && (
         <div className="empty tall">
           <Icon name="cloud" size={48} />
           <div className="display" style={{ marginTop: 12 }}>Nothing downloaded yet</div>
           <p style={{ margin: '0 auto', maxWidth: 300 }}>Download a lecture to watch or listen without a connection. Nothing downloads unless you ask.</p>
-          {nextUp && (
+          {nextUp.length > 0 && (
             <div className="next-up">
               <div className="muted small">Next for you</div>
-              <Link to={`/course/${nextUp.c.id}/${nextUp.l.n}`}>
-                <b>{nextUp.c.title}</b>
-                <span>
-                  {nextUp.l.n}. {nextUp.l.title}
-                </span>
-              </Link>
-              <DownloadButton course={nextUp.c} lecture={nextUp.l} label />
+              {nextUp.map(({ c, l }) => (
+                <div className="next-item" key={lectureKey(c.id, l.n)}>
+                  <Link to={`/course/${c.id}/${l.n}`}>
+                    <b>{c.title}</b>
+                    <span>
+                      {l.n}. {l.title}
+                    </span>
+                  </Link>
+                  <DownloadButton course={c} lecture={l} />
+                </div>
+              ))}
             </div>
           )}
         </div>

@@ -176,7 +176,7 @@ export default function QuizPage() {
 
   return (
     <main className="quiz-page">
-      <div className="quiz-bar" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 'calc(var(--safe-t) + 10px) 12px 0' }}>
+      <div className="quiz-bar">
         <button className="icon-btn" aria-label="Close quiz" onClick={close}>
           <Icon name="x" />
         </button>
@@ -195,6 +195,7 @@ export default function QuizPage() {
           if (answered) {
             if (k === q.answer) cls += ' right'
             else if (k === picked) cls += ' wrong'
+            else cls += ' dim'
           }
           return (
             <button
@@ -204,7 +205,7 @@ export default function QuizPage() {
               onClick={() => {
                 setPicks((p) => Object.assign([...p], { [i]: k }))
                 // Bring the explanation into view above the Next button.
-                setTimeout(() => document.querySelector('.explain')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60)
+                setTimeout(() => document.querySelector('.explain')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60)
               }}
             >
               {answered && k === q.answer && <Icon name="check" size={16} stroke={2.4} />}
