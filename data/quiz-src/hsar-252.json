@@ -45,7 +45,7 @@
       "It was excavated in antiquity by Roman antiquarians who recorded every building"
      ],
      "answer": 0,
-     "explain": "Lecture 4 stresses that nothing changed from the time of the eruption except what treasure hunters removed.",
+     "explain": "The eruption of A.D. 79 sealed the town under ash, so every building there dates from before that year and survives largely as it stood, from early Samnite houses to work still under repair after the earthquake of 62. Apart from what treasure hunters and later excavators removed, it is a snapshot with a fixed end date, which no continuously inhabited city offers.",
      "lecture": 4
     },
     {
@@ -63,13 +63,13 @@
     {
      "q": "What does the mosaic in the House of the Faun depict?",
      "options": [
-      "Alexander's battle with the Persian king Darius at Issus, copied from a Greek painting",
+      "Alexander's battle with the Persian king Darius, probably Issus, after a Greek painting",
       "A gladiator contest in the Pompeii amphitheater, with the crowd watching from tiers",
       "The eruption of Vesuvius seen from the Bay of Naples, with fleeing citizens",
       "The founding of Rome by Romulus, shown with the she-wolf and the twins"
      ],
      "answer": 0,
-     "explain": "Lecture 5 says the famous floor mosaic copies an original Greek painting of the Battle of Issus.",
+     "explain": "The Alexander Mosaic (about 100 B.C.), made of over a million tiny tesserae, copies a lost Greek painting of about 300 B.C. It shows Alexander charging and Darius turning to flee in his chariot; the battle is usually identified as Issus (333 B.C.), though some argue for Gaugamela.",
      "lecture": 5
     },
     {
@@ -103,10 +103,10 @@
       "It abandons deep vistas for delicate, attenuated architecture and respect for the wall's flatness",
       "It adds still deeper illusionistic panoramas, with painted columns opening onto distant landscapes",
       "It returns to imitating masonry blocks in stucco relief, as in the earliest wall decoration",
-      "It abandons color for monochrome designs, replacing painted scenes with plain white walls"
+      "It replaces painting with real marble veneer, applied in thin slabs across the wall"
      ],
      "answer": 0,
-     "explain": "Lecture 7 characterizes the Third Style by flatness and delicate, attenuated architecture, with small framed scenes.",
+     "explain": "Where the Second Style pierced the wall with deep illusionistic vistas, the Third Style (Augustan period) closes it again: broad flat fields of colour, often black or red, with spindly, attenuated columns and candelabra framing small floating scenes, like pictures hung on a wall.",
      "lecture": 7
     },
     {
@@ -126,11 +126,11 @@
      "options": [
       "He found a city of brick and left one of marble, using the new quarries at Luna",
       "He found a city of wood and left one of concrete, using volcanic pozzolana from Pozzuoli",
-      "He moved the capital to Greece and rebuilt Athens in marble from Pentelicus",
-      "He left it unchanged, boasting only of restoring the old brick temples"
+      "He found a city of tufa and left one of travertine, quarried near Tivoli",
+      "He found a city of timber and left one of fired brick, from kilns on the Tiber"
      ],
      "answer": 0,
-     "explain": "Lecture 9 attributes the conversion to exploitation of Luna marble quarries on the northwest coast.",
+     "explain": "Suetonius reports Augustus' boast that he found Rome a city of brick and left it one of marble. It became possible because the quarries at Luna (modern Carrara) on the northwest coast were opened up in his time, supplying white marble in quantity for temples and forums.",
      "lecture": 9
     },
     {
@@ -151,22 +151,22 @@
       "To give the people back land Nero had taken, while distancing himself from Nero",
       "To honor Nero as a divine ruler by completing the lake and palace as his memorial",
       "Because the land was cheaper than the Palatine and already had solid foundations",
-      "To connect the Colosseum to the Claudianum by a grand processional bridge"
+      "To be next to the Circus Maximus, so that the two venues could share their crowds"
      ],
      "answer": 0,
-     "explain": "Lecture 12 explains that Vespasian razed the palace and filled in the artificial lake, building the amphitheater there.",
+     "explain": "Nero had turned a large part of central Rome, cleared by the fire of 64, into the Golden House with an artificial lake. Vespasian drained the lake and built a public amphitheatre there, a gesture that returned the land to the people and distanced the new Flavian dynasty from Nero.",
      "lecture": 12
     },
     {
-     "q": "What new type of vault appears on the second floor of the Colosseum?",
+     "q": "Which type of vault does Kleiner point out on the Colosseum's second storey, in contrast to the barrel-vaulted corridors below?",
      "options": [
-      "The groin or ribbed vault, formed by two intersecting barrel vaults",
+      "The groin vault, formed by two barrel vaults crossing at right angles",
       "The dome with an oculus, resting on a cylindrical drum of concrete",
       "The pointed arch, which spans openings wider than a round arch could",
       "The corbel vault, built from stones projecting inward course by course"
      ],
      "answer": 0,
-     "explain": "Lecture 12 says the first floor has annular vaulted corridors while the second introduces the groin vault.",
+     "explain": "The ground-floor corridors are annular (ring-shaped) barrel vaults. On the second level groin vaults appear: where two barrel vaults intersect, the load gathers at the four corners, so the sides can be opened up for light and circulation. Ribbed and pointed vaults are medieval, and corbelling predates true vaulting.",
      "lecture": 12
     }
    ]
@@ -199,7 +199,7 @@
      "options": [
       "The forum was built from the spoils of Trajan's Dacian wars to honor his victory",
       "Dacian captives were its architects, brought to Rome as engineers after the war",
-      "They were the forum's patron deities, worshipped in the temple at the far end",
+      "They honored Dacian allies who had fought for Rome against the Parthians",
       "They represented the Senate and the provinces that had voted for the war"
      ],
      "answer": 0,
@@ -215,7 +215,7 @@
       "The baths are built to the side of a street with the bathing block off to one side"
      ],
      "answer": 0,
-     "explain": "Lecture 14 contrasts the Baths of Titus with Pompeii's Stabian and Forum Baths, where the block was off to the side.",
+     "explain": "In the Imperial Bath type, first preserved at the Baths of Titus and enlarged in Trajan's baths, the main bathing rooms (cold, warm and hot) line up on a central axis, with matching suites mirrored on either side, the whole set inside a large enclosed precinct. Pompeii's Stabian and Forum Baths, by contrast, are irregular blocks set off to one side.",
      "lecture": 14
     },
     {
@@ -227,7 +227,7 @@
       "The Arch of Constantine beside the Colosseum"
      ],
      "answer": 0,
-     "explain": "Lecture 17's overview identifies the Arch of Septimius Severus as the earliest surviving triple-bayed arch in Rome.",
+     "explain": "Dedicated in A.D. 203 at the northwest end of the Forum, the Arch of Septimius Severus has a large central passage flanked by two smaller ones. The Arch of Titus and the Arch of Trajan at Benevento have a single bay, and the triple-bayed Arch of Constantine (315) copies the Severan scheme a century later.",
      "lecture": 17
     },
     {
@@ -251,7 +251,7 @@
       "Architecture built only in Rome and its immediate surroundings under the Flavian emperors"
      ],
      "answer": 0,
-     "explain": "Lecture 19 says baroque was foremost in the Greek East, where marble carvers made it popular.",
+     "explain": "Roman 'baroque' keeps the classical parts (columns, entablatures, pediments) but breaks, curves and projects them to create movement and contrasts of light and shadow, as at the Library of Celsus at Ephesus, the Khazneh at Petra and the round Temple of Venus at Baalbek. It flourished especially in the Greek East, where skilled marble carvers worked, and anticipates seventeenth-century Baroque.",
      "lecture": 19
     }
    ]
@@ -294,7 +294,7 @@
      "The furnace room that heated the water"
     ],
     "answer": 0,
-    "explain": "Lecture 4 describes the Stabian Baths' palaestra as the exercise courts.",
+    "explain": "The palaestra was a colonnaded open court for wrestling, ball games and exercise before bathing, taken over from the Greek gymnasium. At Pompeii's Stabian Baths it adjoins the bathing block of changing room, cold, warm and hot rooms heated by hypocausts.",
     "lecture": 4
    },
    {
@@ -306,7 +306,7 @@
      "It shows gladiators fighting in the arena between painted columns"
     ],
     "answer": 0,
-    "explain": "Lecture 6 says it transforms the wall into a panoramic window.",
+    "explain": "Instead of imitating solid masonry, as the First Style does, the painter dissolves the walls of this partly underground room: beyond a low fence an orchard of fruit trees, flowers and birds stretches into blue sky on all four sides, so the viewer seems to stand in a garden.",
     "lecture": 6
    },
    {
@@ -318,7 +318,7 @@
      "A severe, minimal style with no decoration, leaving plain white walls and undecorated floors"
     ],
     "answer": 0,
-    "explain": "Lecture 7 describes the Fourth Style this way.",
+    "explain": "The Fourth Style (from about A.D. 60 to the eruption) combines elements of all three earlier styles: imitation marble panels from the First, architectural vistas from the Second and framed mythological pictures from the Third, often in crowded, theatrical arrangements, as in the House of the Vettii.",
     "lecture": 7
    },
    {
@@ -330,7 +330,7 @@
      "Augustus' triumph after Actium, with captives and spoils carried in procession"
     ],
     "answer": 0,
-    "explain": "Lecture 8 mentions a painting of a specific event that led to the arena being shut down for ten years.",
+    "explain": "The fresco shows the brawl of A.D. 59 in and around Pompeii's amphitheatre between Pompeians and visitors from neighbouring Nuceria. Tacitus records that the Senate then banned games at Pompeii for ten years; the painting even shows the awnings over the arena.",
     "lecture": 8
    },
    {
@@ -342,7 +342,7 @@
      "By building a great mausoleum at the center of the forum"
     ],
     "answer": 0,
-    "explain": "Lecture 9 says Caesar attempted to link himself to Venus Genetrix.",
+    "explain": "The Julian family claimed descent from Venus through Aeneas' son Iulus, so Caesar's temple to Venus Genetrix ('the mother') at the head of his forum advertised his divine ancestry. Mars Ultor was Augustus' temple, vowed to avenge Caesar's murder.",
     "lecture": 9
    },
    {
@@ -366,7 +366,7 @@
      "They were baths without any vaulted rooms, covered with flat timber ceilings for economy"
     ],
     "answer": 0,
-    "explain": "Lecture 12 says the lessons of private architecture were applied to a public bath building.",
+    "explain": "The Baths of Titus (A.D. 80), built beside the Colosseum on land of Nero's Golden House, are the earliest preserved example of the symmetrical, axially planned Imperial Bath. They took the vaulted concrete spaces developed for Nero's private palace and applied them to a public building for the people.",
     "lecture": 12
    },
    {
@@ -390,19 +390,19 @@
      "Daily life in Rome, with markets, baths and scenes of the forum"
     ],
     "answer": 0,
-    "explain": "Lecture 14 states the column reaches 125 feet with a spiral frieze.",
+    "explain": "The column (about 125 feet high with its base) is wrapped by a continuous spiral relief about 200 m long recording Trajan's two Dacian wars (A.D. 101–102 and 105–106): marches, building camps, battles and the emperor addressing his troops. Trajan's ashes were later placed in its base.",
     "lecture": 14
    },
    {
     "q": "What distinguishes the Baths of Caracalla?",
     "options": [
-     "The largest imperial bath, with a program assimilating Caracalla to Hercules",
-     "Small, intimate baths for a few clients, hidden among the shops of the city",
-     "A Pompeian bath complex, noted for its off-axis plan and Second Style wall paintings",
+     "The largest baths built up to then, with a program linking Caracalla to Hercules",
+     "The first public baths in Rome to admit women, with a separate wing built for them",
+     "Private baths on the Palatine, reserved for the emperor's household and his guests",
      "Baths built by Trajan, the first to use groin vaults over their main halls"
     ],
     "answer": 0,
-    "explain": "Lecture 17 describes them as 'biggest is best' by a megalomaniac emperor.",
+    "explain": "Dedicated in A.D. 216, the Baths of Caracalla were the largest Rome had yet seen, a huge symmetrical bathing block inside an enclosed precinct of gardens, libraries and exercise areas; only the Baths of Diocletian (about 306) later surpassed them. Sculpture such as the Farnese Hercules, found there, associated the emperor with Hercules.",
     "lecture": 17
    },
    {
@@ -414,7 +414,7 @@
      "Gladiators who trained in the nearby arena before fighting in Rome"
     ],
     "answer": 0,
-    "explain": "Lecture 18 says it was built for such a group, with intimate vaulted spaces visible from the outside.",
+    "explain": "The Hunting Baths take their name from wall paintings of leopard hunts. They were probably built for a guild of entrepreneurs who captured wild animals in Africa for the games, and their concrete vaults and domes are expressed directly on the exterior instead of being hidden.",
     "lecture": 18
    },
    {

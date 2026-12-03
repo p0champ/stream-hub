@@ -45,6 +45,8 @@ for (const f of files) {
     const ids = new Set()
     let longest = 0
     let total = 0
+    // Two questions with the same right answer usually means one was overwritten by the other while editing.
+    const keys = new Map()
     for (const q of all) {
       if (!q.id || ids.has(q.id)) problems.push(`quiz id missing or repeated: ${q.id}`)
       ids.add(q.id)
@@ -57,6 +59,9 @@ for (const f of files) {
         const where = `${q.id} question ${k + 1}`
         if (!qq.q || qq.q.length < 12) problems.push(`${where}: question text missing`)
         if (seen.has(qq.q)) problems.push(`${where}: repeated question`)
+        const key = String(qq.options?.[qq.answer] ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+        if (key.length >= 12 && keys.has(key)) problems.push(`${where}: same right answer as ${keys.get(key)}; was it copied over by mistake?`)
+        else if (key.length >= 12) keys.set(key, where)
         seen.add(qq.q)
         if (!Array.isArray(qq.options) || qq.options.length !== 4) problems.push(`${where}: needs exactly 4 options`)
         else {

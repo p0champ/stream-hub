@@ -51,7 +51,7 @@
         {
           "q": "In the lecture's example of classical conditioning, a nausea-inducing drug is paired with violent scenes. What is the conditioned stimulus?",
           "options": [
-            "The violence",
+            "The violent scenes shown with the drug",
             "The drug that induces the nausea in the patient",
             "The nausea produced by the drug, felt before any film is shown",
             "The nausea felt at the sight of violence after the pairing has been learned"
@@ -199,7 +199,7 @@
           "options": [
             "People smile to communicate happiness: bowlers grinned at friends, not after the strike",
             "People smile automatically whenever they feel happy, even when alone",
-            "Smiles are unique to humans and are never seen in other primates",
+            "Bowlers smiled most right after a strike, before facing anyone",
             "Bowlers smile more when no one is watching, since they can then relax"
           ],
           "answer": 0,
@@ -304,15 +304,15 @@
           "lecture": 17
         },
         {
-          "q": "How do cognitive behavioral therapy (CBT) and interpersonal therapy for depression differ?",
+          "q": "How does cognitive behavioral therapy (CBT) treat depression, as described in Lecture 18?",
           "options": [
-            "CBT is structured, short-term and present-focused; interpersonal therapy is looser and about past relationships",
-            "CBT focuses on past relationships, while interpersonal therapy focuses on the present",
-            "CBT relies on drugs to change thinking patterns, while interpersonal therapy uses talk alone",
-            "They are identical in structure and focus, and differ only in the name of the school"
+            "It teaches patients to spot and challenge their negative thoughts, in a short, structured course",
+            "It explores childhood conflicts through free association, over several years of sessions",
+            "It relies on antidepressant drugs to correct the negative thinking patterns of the patient",
+            "It has patients relive early traumas under hypnosis, so that buried feelings are released"
           ],
           "answer": 0,
-          "explain": "Lecture 18 describes CBT as structured, focused and present-oriented, and interpersonal therapy as less structured and focused on the past roots of negative self-views.",
+          "explain": "Lecture 18 describes CBT as structured, focused on the present and time-limited: the therapist helps the patient notice automatic negative thoughts, test them against the evidence and change behaviour, rather than digging into the past (as psychodynamic therapy does) or relying on drugs.",
           "lecture": 18
         },
         {
@@ -467,15 +467,15 @@
         "lecture": 12
       },
       {
-        "q": "On what features did experts in a survey agree that intelligence centrally involves?",
+        "q": "In a survey of about 1,000 experts, which features did nearly all agree are central to intelligence?",
         "options": [
           "Abstract reasoning, problem solving and the capacity to acquire knowledge",
-          "Physical strength, speed and coordination, which show how well the brain works",
-          "Emotional warmth, politeness and tact in dealing with other people",
-          "Social popularity, wealth and success in a career, as seen by others"
+          "Creativity, wisdom and practical common sense in everyday life",
+          "Emotional sensitivity, social skill and tact with other people",
+          "Musical ability, motor coordination and quick physical reflexes"
         ],
         "answer": 0,
-        "explain": "Lecture 13 says that in a survey of 1,000 experts, nearly all said intelligence involves abstract reasoning, problem solving and the capacity to acquire knowledge.",
+        "explain": "Lecture 13: in Snyderman and Rothman's survey nearly all experts (96 to 99%) named abstract reasoning, problem solving and the capacity to acquire knowledge; traits such as creativity or common sense drew much weaker agreement.",
         "lecture": 13
       },
       {
@@ -493,13 +493,13 @@
       {
         "q": "What was the main finding of Milgram's obedience studies?",
         "options": [
-          "Most people delivered what they thought were fatal shocks to a stranger on order",
+          "Most people gave what they believed were dangerous shocks to a stranger on order",
           "Almost all people refused to continue after the learner's first protest was heard",
           "Only people with sadistic personalities went on to the highest voltage levels",
           "People obeyed only when the learner was a friend whom they could not see or hear"
         ],
         "answer": 0,
-        "explain": "Lecture 15 describes the finding that most subjects obeyed the instructions and delivered fatal shocks to a person they had never met.",
+        "explain": "Lecture 15: about two-thirds of Milgram's subjects kept obeying the experimenter up to the 450-volt switch marked 'XXX', delivering what they believed were dangerous, possibly lethal shocks to a man they had just met.",
         "lecture": 15
       },
       {

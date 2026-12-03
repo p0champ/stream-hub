@@ -2,614 +2,79 @@
   "course": "hist-202",
   "quizzes": [
     {
-      "id": "q1",
-      "title": "Absolutism, Exceptions and the Enlightenment",
-      "lectures": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "id": "q1", "title": "Absolutism, Exceptions and the Enlightenment", "lectures": [1, 2, 3, 4, 5],
       "questions": [
-        {
-          "q": "According to the lecture on absolutism, why were European nobles and landowners increasingly willing to accept the authority of a single powerful monarch?",
-          "options": [
-            "Religious wars such as the Thirty Years' War left them insecure and ready to trade independence for protection",
-            "Rising grain prices after poor harvests made them dependent on royal granaries to feed their tenants and servants",
-            "Enlightenment writers had persuaded them that a single ruler embodied the general will of the nation",
-            "The growth of towns left them too poor to support private armies, so they sold them to the king"
-          ],
-          "answer": 0,
-          "explain": "Merriman presents absolutism as a reaction to the brutality and disorder of the religious wars, with elites surrendering independence to a monarch in return for guaranteed protection.",
-          "lecture": 2
-        },
-        {
-          "q": "Which of the following is characteristic of absolute rule as described in the lecture on absolutism and the state?",
-          "options": [
-            "The king need not call representative bodies like the Estates General, which France did not convene between the early 1600s and 1789",
-            "The king shares legislative power with a permanent parliament that meets every year to approve taxes and review all royal decrees before they take effect",
-            "Towns gain new municipal privileges and self-government in exchange for helping to finance the royal armies and fortresses",
-            "The monarch relies on small, temporary armies raised only for the duration of each war, and disbands them in peacetime"
-          ],
-          "answer": 0,
-          "explain": "Merriman notes that diets and parliaments might exist, but under absolutism the king did not have to call them; the French Estates General was not called again until 1789.",
-          "lecture": 2
-        },
-        {
-          "q": "Why did England/Britain and the Netherlands not follow the path of Louis XIV's France into absolutism?",
-          "options": [
-            "A strong urban middle class defended its independence, and anti-absolutism was tied to national identity and anti-Catholicism",
-            "Their monarchs were too weak militarily to raise taxes of any kind from their subjects, so no standing army could ever be paid for or kept in the field",
-            "Both were so thinly urbanized that no social group had an interest in royal government or in defending local liberties",
-            "They were ruled by Catholic dynasties who preferred negotiated settlements with their nobles to any show of royal power"
-          ],
-          "answer": 0,
-          "explain": "Lecture 3 stresses the large urban middle class with a stake in resisting centralization and national traditions of resistance, linked to anti-Catholicism.",
-          "lecture": 3
-        },
-        {
-          "q": "What does the lecture say about how the Dutch sustained their population and economy in the seventeenth century?",
-          "options": [
-            "They reclaimed land from the sea and developed a commercialized agricultural revolution alongside sea trade",
-            "They imported nearly all of their food from the Baltic through a state grain monopoly that fixed prices for the cities",
-            "They relied on a large standing army to seize farmland from neighbouring states and settle it with Dutch farmers",
-            "They gave up agriculture altogether in favour of urban manufacturing for the royal court"
-          ],
-          "answer": 0,
-          "explain": "Merriman describes Dutch land reclamation (36,000 acres between 1590 and 1615) as underpinning an agricultural revolution and commercial economy.",
-          "lecture": 3
-        },
-        {
-          "q": "What was Peter the Great's most lasting effect on Russian absolutism and culture, according to the lecture?",
-          "options": [
-            "He broke with a wholly religious official culture by bringing in secular Western ideas, science and European-style administration",
-            "He restored the power of the boyars by making them the only advisers permitted to the czar, ending his reliance on men of low birth promoted for ability",
-            "He sealed Russia off from Western influence in order to protect Orthodox tradition, closing the ports he had opened",
-            "He gave Russian towns the self-governing privileges enjoyed by the Dutch Republic, creating a strong merchant class"
-          ],
-          "answer": 0,
-          "explain": "Peter introduced secular, Western customs, science and ministries, producing the long-running struggle between Westernizers and Slavophiles.",
-          "lecture": 4
-        },
-        {
-          "q": "How did the lesser pamphleteers, libellists and 'Grub Street hacks' of the eighteenth century contribute to the coming of the French Revolution?",
-          "options": [
-            "Their scandalous writings helped desacralize the monarchy in the eyes of a growing literate public",
-            "They produced the philosophical works that defined the high Enlightenment after 1778, such as the great encyclopedias",
-            "They organized the Masonic lodges that secretly planned the overthrow of Louis XVI and the Bourbon dynasty",
-            "They defended royal authority in print and thereby slowed the spread of radical ideas among the reading public"
-          ],
-          "answer": 0,
-          "explain": "Though of little literary merit, their scandal sheets and libels robbed the monarchy of its claim to sacred authority and fed the critique of despotism.",
-          "lecture": 5
-        }
+        {"q": "According to the lecture on absolutism, why were European nobles and landowners increasingly willing to accept the authority of a single powerful monarch?", "options": ["Religious wars such as the Thirty Years' War left them insecure and ready to trade independence for protection", "Rising grain prices after poor harvests made them dependent on royal granaries to feed their tenants and servants", "Enlightenment writers had persuaded them that a single ruler embodied the general will of the nation", "The growth of towns left them too poor to support private armies, so they sold them to the king"], "answer": 0, "explain": "Merriman presents absolutism as a reaction to the brutality and disorder of the religious wars, with elites surrendering independence to a monarch in return for guaranteed protection.", "lecture": 2},
+        {"q": "Which of the following is characteristic of absolute rule as described in the lecture on absolutism and the state?", "options": ["The king need not call representative bodies; France's Estates General did not meet from 1614 to 1789", "The king shares lawmaking with a permanent parliament that meets every year to approve taxes", "Towns gain new municipal privileges and self-government in exchange for helping to finance the royal armies and fortresses", "The monarch relies on small, temporary armies raised only for the duration of each war, and disbands them in peacetime"], "answer": 0, "explain": "Merriman notes that diets and parliaments might exist, but under absolutism the king did not have to call them; the French Estates General was not called again until 1789.", "lecture": 2},
+        {"q": "Why did England/Britain and the Netherlands not follow the path of Louis XIV's France into absolutism?", "options": ["A strong urban middle class defended its independence, and anti-absolutism was tied to national identity and anti-Catholicism", "Their monarchs were too weak to raise any taxes at all, so no standing army could be paid", "Both were so thinly urbanized that no social group had an interest in royal government or in defending local liberties", "They were ruled by Catholic dynasties who preferred negotiated settlements with their nobles to any show of royal power"], "answer": 0, "explain": "Lecture 3 stresses the large urban middle class with a stake in resisting centralization and national traditions of resistance, linked to anti-Catholicism.", "lecture": 3},
+        {"q": "What does the lecture say about how the Dutch sustained their population and economy in the seventeenth century?", "options": ["They reclaimed land from the sea and developed a commercialized agricultural revolution alongside sea trade", "They relied on a royal grain monopoly that fixed bread prices for the cities", "They relied on a large standing army to seize farmland from neighbouring states and settle it with Dutch farmers", "They gave up agriculture altogether in favour of urban manufacturing for the royal court"], "answer": 0, "explain": "Merriman describes Dutch land reclamation (36,000 acres between 1590 and 1615) underpinning a commercialized, specialized agriculture that, together with sea trade, supported dense cities. The Republic had no royal court or monarchy to monopolize grain.", "lecture": 3},
+        {"q": "What was Peter the Great's most lasting effect on Russian absolutism and culture, according to the lecture?", "options": ["He broke with a wholly religious official culture by bringing in secular Western ideas, science and European-style administration", "He restored the boyars as the czar's only advisers and stopped promoting men of low birth", "He sealed Russia off from Western influence in order to protect Orthodox tradition, closing the ports he had opened", "He gave Russian towns the self-governing privileges enjoyed by the Dutch Republic, creating a strong merchant class"], "answer": 0, "explain": "Peter brought in secular Western customs, science, a reformed administration and a new capital at St Petersburg, breaking with a wholly religious official culture; this opened the long-running struggle between Westernizers and Slavophiles. He promoted by service (the Table of Ranks), not by birth.", "lecture": 4},
+        {"q": "How did the lesser pamphleteers, libellists and 'Grub Street hacks' of the eighteenth century contribute to the coming of the French Revolution?", "options": ["Their scandalous writings helped desacralize the monarchy in the eyes of a growing literate public", "They produced the philosophical works that defined the high Enlightenment after 1778, such as the great encyclopedias", "They organized the Masonic lodges that secretly planned the overthrow of Louis XVI and the Bourbon dynasty", "They defended royal authority in print and thereby slowed the spread of radical ideas among the reading public"], "answer": 0, "explain": "Though of little literary merit, their scandal sheets and libels robbed the monarchy of its claim to sacred authority and fed the critique of despotism.", "lecture": 5}
       ]
     },
     {
-      "id": "q2",
-      "title": "Revolution, Napoleon and Industrial Society",
-      "lectures": [
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
+      "id": "q2", "title": "Revolution, Napoleon and Industrial Society", "lectures": [6, 7, 8, 9, 10],
       "questions": [
-        {
-          "q": "How does Merriman explain why some regions of France rose against the Revolution while others supported it?",
-          "options": [
-            "Religious commitment was the major factor, with more strongly religious regions tending to resist",
-            "Regions closer to Paris rose against the Revolution because they paid higher taxes than distant provinces",
-            "Wealthy landowners in every region led resistance, while all peasants supported the Revolution",
-            "Regions with the largest towns were the strongest supporters of the king and of the old regime"
-          ],
-          "answer": 0,
-          "explain": "Lecture 6 links resistance such as the western counter-revolution to religious commitment, and support for the Revolution to dechristianized regions.",
-          "lecture": 6
-        },
-        {
-          "q": "What position on the price of bread did most Jacobins hold, in contrast to those who followed the free-trade ideas of Turgot?",
-          "options": [
-            "They supported a legal maximum on the price of bread so that everyone had enough to eat",
-            "They wanted the market alone to set the price of bread, as the free-trade economists urged",
-            "They wanted the state to ban the sale of bread outside Paris so the capital would never go hungry",
-            "They opposed any official concern with bread prices as a distraction from politics"
-          ],
-          "answer": 0,
-          "explain": "Most Jacobins believed in 'the maximum', continuing the tradition that the price of bread should be kept at a reasonable level.",
-          "lecture": 6
-        },
-        {
-          "q": "Which argument supports the view that the Revolutionary and Napoleonic wars anticipated 'total war'?",
-          "options": [
-            "The line between civilians and combatants began to blur and states mobilized resources on a large scale",
-            "These wars were more devastating to the European population than the Thirty Years' War had been in Germany",
-            "Aerial bombardment of cities became a regular feature of campaigns on the Continent",
-            "Armies were small professional forces kept entirely separate from society and from civilian life"
-          ],
-          "answer": 0,
-          "explain": "Merriman says the violence may not exceed that of the Thirty Years' War, but blurred civilian/combatant distinctions and mass mobilization look forward to modern total war.",
-          "lecture": 7
-        },
-        {
-          "q": "Which of Napoleon's creations does Merriman say survives as the basis of much of the French legal system, even though Napoleon viewed women merely as bearers of children?",
-          "options": [
-            "The Napoleonic Code",
-            "The Estates General",
-            "The Committee of Public Safety",
-            "The Charter of 1814"
-          ],
-          "answer": 0,
-          "explain": "Merriman calls the Napoleonic Code an Enlightenment enterprise 'gone right' that remains the basis of French law despite Napoleon's views on women.",
-          "lecture": 7
-        },
-        {
-          "q": "How have historians' views of the Industrial Revolution changed since the 1950s and 1960s?",
-          "options": [
-            "They now stress a gradual process in which artisanal production persisted alongside mechanization, not a sudden break",
-            "They now argue that steam-powered factories replaced all handicraft work within a single generation of the first mills",
-            "They now treat the Agricultural Revolution as unrelated to industrialization and to urban growth",
-            "They now agree that France industrialized faster than England because of its state-sponsored workshops"
-          ],
-          "answer": 0,
-          "explain": "The older story of genius inventors and a sudden move into factories gave way to attention to gradual change and persistence of older forms of production.",
-          "lecture": 8
-        },
-        {
-          "q": "Why does Merriman say it is more accurate to speak of the 'middle classes' in the plural than of a single bourgeoisie in the nineteenth century?",
-          "options": [
-            "It spanned financiers, industrialists, lawyers, doctors and teachers, united mainly by seeking power based on property, not birth",
-            "Each middle-class family belonged to a different religion and so the group shared no common interests, goals or sense of class identity",
-            "Only the wealthiest bankers can properly be called bourgeois, and the rest belonged to the working classes of the towns",
-            "Middle-class identity was fixed by law and could not change with wealth, so each rank formed a separate legal order"
-          ],
-          "answer": 0,
-          "explain": "Lecture 9 stresses the diversity within the middle classes, who nonetheless shared a claim to power rooted in property, not hereditary privilege.",
-          "lecture": 9
-        }
+        {"q": "How does Merriman explain why some regions of France rose against the Revolution while others supported it?", "options": ["Religious commitment was the major factor, with more strongly religious regions tending to resist", "Regions closer to Paris rose against the Revolution because they paid higher taxes than distant provinces", "Wealthy landowners in every region led resistance, while all peasants supported the Revolution", "Regions with the largest towns were the strongest supporters of the king and of the old regime"], "answer": 0, "explain": "Lecture 6 links resistance such as the western counter-revolution to religious commitment, and support for the Revolution to dechristianized regions.", "lecture": 6},
+        {"q": "What position on the price of bread did most Jacobins hold, in contrast to those who followed the free-trade ideas of Turgot?", "options": ["They supported a legal maximum on the price of bread so that everyone had enough to eat", "They wanted the market alone to set the price of bread, as the free-trade economists urged", "They wanted the state to ban the sale of bread outside Paris so the capital would never go hungry", "They opposed any official concern with bread prices as a distraction from politics"], "answer": 0, "explain": "Most Jacobins believed in 'the maximum', continuing the tradition that the price of bread should be kept at a reasonable level.", "lecture": 6},
+        {"q": "Which argument supports the view that the Revolutionary and Napoleonic wars anticipated 'total war'?", "options": ["The line between civilians and combatants began to blur and states mobilized resources on a large scale", "These wars were more devastating to the European population than the Thirty Years' War had been in Germany", "Mass conscript armies were abolished in favour of hired mercenaries", "Armies were small professional forces kept entirely separate from society and from civilian life"], "answer": 0, "explain": "Merriman says the killing may not have exceeded the Thirty Years' War, but the levée en masse, mobilization of whole economies and the blurring of civilian and combatant point toward modern total war.", "lecture": 7},
+        {"q": "Which of Napoleon's creations does Merriman say survives as the basis of much of the French legal system, even though Napoleon viewed women merely as bearers of children?", "options": ["The Napoleonic Code", "The Estates General", "The Committee of Public Safety", "The Charter of 1814"], "answer": 0, "explain": "Merriman calls the Napoleonic Code an Enlightenment enterprise 'gone right' that remains the basis of French law despite Napoleon's views on women.", "lecture": 7},
+        {"q": "How have historians' views of the Industrial Revolution changed since the 1950s and 1960s?", "options": ["They now stress a gradual process in which artisanal production persisted alongside mechanization, not a sudden break", "They now argue that steam-powered factories replaced all handicraft work within a single generation of the first mills", "They now treat the Agricultural Revolution as unrelated to industrialization and to urban growth", "They now agree that France industrialized faster than England because of its state-sponsored workshops"], "answer": 0, "explain": "The older story of genius inventors and a sudden move into factories gave way to attention to gradual change and persistence of older forms of production.", "lecture": 8},
+        {"q": "Why does Merriman say it is more accurate to speak of the 'middle classes' in the plural than of a single bourgeoisie in the nineteenth century?", "options": ["It spanned financiers, industrialists, lawyers, doctors and teachers, united mainly by seeking power based on property, not birth", "Each middle-class family held a different faith, so the group shared no interests or identity", "Only the wealthiest bankers can properly be called bourgeois, and the rest belonged to the working classes of the towns", "Middle-class identity was fixed by law and could not change with wealth, so each rank formed a separate legal order"], "answer": 0, "explain": "Lecture 9 stresses the diversity within the middle classes, who nonetheless shared a claim to power rooted in property, not hereditary privilege.", "lecture": 9}
       ]
     },
     {
-      "id": "q3",
-      "title": "Protest, Nation and Empire in the Nineteenth Century",
-      "lectures": [
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
+      "id": "q3", "title": "Protest, Nation and Empire in the Nineteenth Century", "lectures": [11, 12, 13, 14, 15],
       "questions": [
-        {
-          "q": "How did the British Chartists pursue their demand for political rights in the 1830s and 1840s?",
-          "options": [
-            "With huge petitions bearing millions of signatures, brought to Parliament in two big waves",
-            "With armed uprisings modelled on the barricades of Paris in 1830, led by former soldiers in the northern towns",
-            "With a campaign of burning threshing machines across the countryside, as the Swing rioters had done",
-            "With a boycott of the House of Commons by working-class electors, who refused to vote in any election"
-          ],
-          "answer": 0,
-          "explain": "Chartism was a non-violent movement of mass petitions to Parliament, one of the reasons Britain had no revolution in 1848.",
-          "lecture": 11
-        },
-        {
-          "q": "What was Napoleon III's reason for rebuilding Paris with very wide boulevards, as described in the lecture on nineteenth-century cities?",
-          "options": [
-            "To make it harder to build barricades across the streets",
-            "To house the immigrants who had come to the city from the provinces",
-            "To reduce the density of the periphery where the middle classes lived",
-            "To preserve the medieval street plan around Notre Dame"
-          ],
-          "answer": 0,
-          "explain": "Merriman quotes Napoleon III's wish to build boulevards so wide that barricades could not be thrown across them, part of Haussmann's rebuilding of Paris.",
-          "lecture": 12
-        },
-        {
-          "q": "What does Benedict Anderson's phrase 'imagined communities' capture about nationalism?",
-          "options": [
-            "Members of a nation feel linked to many people they will never meet",
-            "National identity is an essential, unchanging characteristic of peoples",
-            "Nations are made up only of people who share a single language",
-            "Nationalism arose spontaneously and was unconnected to states or economic change"
-          ],
-          "answer": 0,
-          "explain": "Merriman uses Anderson to show that to call oneself a member of a nation is to accept links with strangers, an identity built by states and economic change.",
-          "lecture": 13
-        },
-        {
-          "q": "What distinguished the French anarchist Émile Henry from earlier anarchist bombers such as Ravachol and Vaillant?",
-          "options": [
-            "He was an intellectual who deliberately targeted ordinary civilians, an early modern terrorist",
-            "He was a reformist socialist who believed in changing the state by voting and gradual legislation",
-            "He aimed only at the prosecuting attorneys and officials who had condemned fellow anarchists",
-            "He was a syndicalist who organized strikes rather than attacks, and rejected individual violence"
-          ],
-          "answer": 0,
-          "explain": "Lecture 14 presents Henry as among the first militants to attack civilian rather than official targets, deliberately going out to kill.",
-          "lecture": 14
-        },
-        {
-          "q": "In the lecture on the New Imperialism, which factor is ranked as the most important driving European expansion after the 1880s?",
-          "options": [
-            "Inter-imperial political and strategic rivalry among the European powers",
-            "Religious proselytizing by missionaries seeking to convert colonized peoples to Christianity",
-            "The profits expected from colonial trade and from investment in plantations and mines",
-            "Demands from colonized peoples for European protection against their local enemies"
-          ],
-          "answer": 0,
-          "explain": "The lecture names religion, profit and inter-imperial strategy in ascending order of importance, so strategic rivalry mattered most, helping set the stage for World War I.",
-          "lecture": 15
-        },
-        {
-          "q": "Where did Baden-Powell find the model for the Boy Scouts' uniform and outlook?",
-          "options": [
-            "In an imagined American frontier, with cowboy hat, flannel shirt and neckerchief",
-            "In the dress uniforms of the Prussian army, which he had admired during a visit to Berlin",
-            "In the clothing of the Dutch merchant class, whose plain dress he thought suited boys",
-            "In the habits of medieval religious orders, with their cowls, simple robes and rope belts"
-          ],
-          "answer": 0,
-          "explain": "Merriman explains that Baden-Powell borrowed the uniform from frontier dress as he imagined it in America, reflecting the frontier ideology that fed imperial culture.",
-          "lecture": 15
-        }
+        {"q": "How did the British Chartists pursue their demand for political rights in the 1830s and 1840s?", "options": ["With huge petitions to Parliament bearing millions of signatures", "By running their own candidates, who won dozens of seats in the Commons", "With a campaign of burning threshing machines across the countryside, as the Swing rioters had done", "With a boycott of the House of Commons by working-class electors, who refused to vote in any election"], "answer": 0, "explain": "The Chartists' six points (including manhood suffrage and the secret ballot) were pressed mainly through mass petitions in 1839, 1842 and 1848, each rejected by Parliament. This largely peaceful mass politics is one reason Merriman gives for Britain having no revolution in 1848.", "lecture": 11},
+        {"q": "What was Napoleon III's reason for rebuilding Paris with very wide boulevards, as described in the lecture on nineteenth-century cities?", "options": ["To make it harder to build barricades across the streets", "To house the immigrants who had come to the city from the provinces", "To reduce the density of the periphery where the middle classes lived", "To preserve the medieval street plan around Notre Dame"], "answer": 0, "explain": "Merriman quotes Napoleon III's wish for boulevards too wide to be barricaded, and easy for troops to move along; Haussmann's rebuilding also pushed many workers out of the centre to the periphery, rather than housing newcomers there.", "lecture": 12},
+        {"q": "What does Benedict Anderson's phrase 'imagined communities' capture about nationalism?", "options": ["Members of a nation feel linked to many people they will never meet", "National identity is an essential, unchanging characteristic of peoples", "Nations are made up only of people who share a single language", "Nationalism arose spontaneously and was unconnected to states or economic change"], "answer": 0, "explain": "Merriman uses Anderson to show that to call oneself a member of a nation is to accept links with strangers, an identity built by states and economic change.", "lecture": 13},
+        {"q": "What distinguished the French anarchist Émile Henry from earlier anarchist bombers such as Ravachol and Vaillant?", "options": ["He was an intellectual who deliberately targeted ordinary civilians, an early modern terrorist", "He was a reformist socialist who believed in changing the state by voting and gradual legislation", "He aimed only at the prosecuting attorneys and officials who had condemned fellow anarchists", "He was a syndicalist who organized strikes rather than attacks, and rejected individual violence"], "answer": 0, "explain": "Earlier bombers such as Ravachol and Vaillant targeted judges, prosecutors or the Chamber of Deputies. Henry, an educated young man, bombed the Café Terminus in 1894 to kill ordinary bourgeois patrons, which Merriman presents as the start of modern terrorism against civilians.", "lecture": 14},
+        {"q": "In the lecture on the New Imperialism, which factor is ranked as the most important driving European expansion after the 1880s?", "options": ["Inter-imperial political and strategic rivalry among the European powers", "Religious proselytizing by missionaries seeking to convert colonized peoples to Christianity", "The profits expected from colonial trade and from investment in plantations and mines", "Demands from colonized peoples for European protection against their local enemies"], "answer": 0, "explain": "The lecture names religion, profit and inter-imperial strategy in ascending order of importance, so strategic rivalry mattered most, helping set the stage for World War I.", "lecture": 15},
+        {"q": "Where did Baden-Powell find the model for the Boy Scouts' uniform and outlook?", "options": ["In an imagined American frontier, with cowboy hat, flannel shirt and neckerchief", "In the dress uniforms of the Prussian army, which he had admired during a visit to Berlin", "In the clothing of the Dutch merchant class, whose plain dress he thought suited boys", "In the habits of medieval religious orders, with their cowls, simple robes and rope belts"], "answer": 0, "explain": "Merriman explains that Baden-Powell borrowed the uniform from frontier dress as he imagined it in America, reflecting the frontier ideology that fed imperial culture.", "lecture": 15}
       ]
     },
     {
-      "id": "q4",
-      "title": "The Great War and Its Aftermath",
-      "lectures": [
-        16,
-        17,
-        18,
-        19,
-        20
-      ],
+      "id": "q4", "title": "The Great War and Its Aftermath", "lectures": [16, 17, 18, 19, 20],
       "questions": [
-        {
-          "q": "Why did Britain, which was on bad terms with both France and Russia, eventually move toward the Entente?",
-          "options": [
-            "The Boer War showed Britain it had no friends, and that an ally was better in a dangerous world",
-            "Britain had decided to abandon naval power and rely on continental armies, which required allies on the mainland",
-            "The Great Game in Afghanistan had been settled in Britain's favour, ending its rivalry with Russia",
-            "Germany had promised Britain control of Alsace-Lorraine in return for an alliance"
-          ],
-          "answer": 0,
-          "explain": "Lecture 16 says Britain preferred to go it alone, but isolation during the Boer War taught it the value of allies.",
-          "lecture": 16
-        },
-        {
-          "q": "What was the importance of Germany's invasion of Belgium under the Schlieffen Plan?",
-          "options": [
-            "It brought Britain into the war, though Germany had counted on Britain being slow to raise an army",
-            "It secured a quick German victory over France at the Marne, as the plan had promised",
-            "It led Italy to join the war on the German side, as Italy had promised in the Triple Alliance",
-            "It persuaded Russia to make a separate peace with Germany, freeing the German armies for the western front"
-          ],
-          "answer": 0,
-          "explain": "Merriman notes that the plan failed and that invading Belgium brought in Britain and its Expeditionary Force.",
-          "lecture": 17
-        },
-        {
-          "q": "What motivated the French army mutinies of 1917, as seen in Paths of Glory and discussed in lecture?",
-          "options": [
-            "The sheer horror of repeated pointless attacks, not defeatism or ideology",
-            "A Bolshevik plan to bring revolution to the French army",
-            "Demands for a negotiated peace with Germany after the Ludendorff offensive",
-            "Anger at being sent to fight outside France"
-          ],
-          "answer": 0,
-          "explain": "The mutinies arose from men being ordered into hopeless offensives, like sheep sent to slaughter, rather than from defeatism or ideology.",
-          "lecture": 17
-        },
-        {
-          "q": "Why did the First World War produce such a vogue for war memorials, according to Jay Winter?",
-          "options": [
-            "The huge number of missing created a need for a substitute tomb where people could mourn",
-            "Governments wanted to glorify the generals and mark rank in a hierarchical manner on every monument",
-            "Churches insisted on explicitly Christian monuments to the dead, and paid for most of them",
-            "Veterans' groups wished to forget the war as quickly as possible and avoided public remembrance"
-          ],
-          "answer": 0,
-          "explain": "Winter explains that the first commemorative challenge was the missing, and memorials such as the empty Cenotaph served as substitute places of mourning.",
-          "lecture": 18
-        },
-        {
-          "q": "How did Nicholas II picture the Russian people, and how did that belief turn out?",
-          "options": [
-            "He saw them as devoted, childlike peasants who would rescue their father-czar, a delusion",
-            "He saw them as rebels who needed to be persuaded by the Duma, a view that proved correct",
-            "He saw them as industrial workers whose soviets he could manipulate to restore him",
-            "He saw them as a nation that had been spoiled by Peter the Great's reforms and should be left alone"
-          ],
-          "answer": 0,
-          "explain": "Nicholas imagined the people as childishly loving the czar and was convinced they would save him, an illusion shattered after February 1917.",
-          "lecture": 19
-        },
-        {
-          "q": "Why did the 'revisionist' powers of interwar Europe resent the Versailles settlement?",
-          "options": [
-            "They were mostly on the losing side, and the settlement seemed to violate national self-determination",
-            "They were not invited to the peace conference at all, and had no chance to state any claims",
-            "They considered the reparations far too lenient, since Germany had been left able to rebuild its industry",
-            "They believed the treaties were too lenient to defeat communism, and wanted harsher terms on Russia"
-          ],
-          "answer": 0,
-          "explain": "Merriman notes that the revisionist powers, such as Hungary and Germany, were largely losers who felt punished contrary to the principles espoused at Versailles.",
-          "lecture": 20
-        }
+        {"q": "Why did Britain, which was on bad terms with both France and Russia, eventually move toward the Entente?", "options": ["The Boer War showed Britain it had no friends, and that an ally was better in a dangerous world", "Britain had decided to abandon naval power and rely on continental armies, which required allies on the mainland", "Russia had beaten Japan in 1905, which made it look like a valuable partner", "Germany had promised Britain control of Alsace-Lorraine in return for an alliance"], "answer": 0, "explain": "Lecture 16: Britain had preferred 'splendid isolation', but the Boer War showed it had no friends in Europe. It then settled colonial disputes with France (1904) and Russia (1907), the latter after Russia's defeat by Japan had made it less threatening.", "lecture": 16},
+        {"q": "What was the importance of Germany's invasion of Belgium under the Schlieffen Plan?", "options": ["It brought Britain into the war, though Germany had counted on Britain being slow to raise an army", "It secured a quick German victory over France at the Marne, as the plan had promised", "It led Italy to join the war on the German side, as Italy had promised in the Triple Alliance", "It persuaded Russia to make a separate peace with Germany, freeing the German armies for the western front"], "answer": 0, "explain": "Merriman notes that the plan failed and that invading Belgium brought in Britain and its Expeditionary Force.", "lecture": 17},
+        {"q": "What motivated the French army mutinies of 1917, as seen in Paths of Glory and discussed in lecture?", "options": ["The sheer horror of repeated pointless attacks, not defeatism or ideology", "A Bolshevik plan to bring revolution to the French army", "Demands for a negotiated peace with Germany after the Ludendorff offensive", "Anger at being sent to fight far from France, at Gallipoli and Salonika"], "answer": 0, "explain": "After the failed Nivelle offensive of spring 1917, units refused to attack again while still agreeing to hold the line: the men were protesting being sent like sheep to slaughter in hopeless offensives, not demanding peace or revolution.", "lecture": 17},
+        {"q": "Why did the First World War produce such a vogue for war memorials, according to Jay Winter?", "options": ["The huge number of missing created a need for a substitute tomb where people could mourn", "Governments wanted to glorify the generals and mark rank in a hierarchical manner on every monument", "Churches insisted on explicitly Christian monuments to the dead, and paid for most of them", "Veterans' groups wished to forget the war as quickly as possible and avoided public remembrance"], "answer": 0, "explain": "Winter explains that the first commemorative challenge was the missing, and memorials such as the empty Cenotaph served as substitute places of mourning.", "lecture": 18},
+        {"q": "How did Nicholas II picture the Russian people, and how did that belief turn out?", "options": ["He saw them as devoted, childlike peasants who would rescue their father-czar, a delusion", "He saw them as rebels who needed to be persuaded by the Duma, a view that proved correct", "He saw them as industrial workers whose soviets he could manipulate to restore him", "He saw them as a nation that had been spoiled by Peter the Great's reforms and should be left alone"], "answer": 0, "explain": "Nicholas imagined the people as childishly loving the czar and was convinced they would save him, an illusion shattered after February 1917.", "lecture": 19},
+        {"q": "Why did the 'revisionist' powers of interwar Europe resent the Versailles settlement?", "options": ["They were mostly on the losing side, and the settlement seemed to violate national self-determination", "They thought the League of Nations gave them too much power over the victors", "They considered the reparations far too lenient, since Germany had been left able to rebuild its industry", "They believed the treaties were too lenient to defeat communism, and wanted harsher terms on Russia"], "answer": 0, "explain": "The revisionist powers, such as Germany and Hungary, were mostly on the losing side; they lost territory and populations to new or enlarged states in ways that seemed to contradict the principle of national self-determination proclaimed by Wilson at Versailles.", "lecture": 20}
       ]
     },
     {
-      "id": "q5",
-      "title": "Stalinism, Fascism and Collapse",
-      "lectures": [
-        21,
-        22,
-        23,
-        24
-      ],
+      "id": "q5", "title": "Stalinism, Fascism and Collapse", "lectures": [21, 22, 23, 24],
       "questions": [
-        {
-          "q": "Why did Lenin introduce the New Economic Policy?",
-          "options": [
-            "A country in virtual collapse had to be fed, so communist principles gave way to a temporary free market",
-            "He wanted to complete the abolition of private property more quickly than war communism had done, by seizing all remaining shops and workshops",
-            "He wished to strengthen the left opposition led by Trotsky against the party's moderate wing",
-            "He intended to centralize farming under state control by forced collectivization of the villages"
-          ],
-          "answer": 0,
-          "explain": "War communism had failed, and peasants hoarding produce had to be encouraged to supply food, so Lenin accepted market elements.",
-          "lecture": 21
-        },
-        {
-          "q": "What does archival evidence opened after the Soviet collapse suggest about the origins of Stalinist abuses?",
-          "options": [
-            "Persecution of supposed exploiters and ethnic groups was already present in the Revolution's early years",
-            "Stalinist repression arose entirely from Stalin's personal paranoia after 1930, with no precedent before",
-            "Soviet Russia had protected national minorities until Stalin came to power, and then reversed policy",
-            "The Soviet state never kept records of its deportations, so the scale of repression cannot be estimated"
-          ],
-          "answer": 0,
-          "explain": "Drawing on historians such as Holquist, the lecture says the abuses were partly present from the start, not only an invention of Stalin.",
-          "lecture": 21
-        },
-        {
-          "q": "In explaining the rise of Nazism, which group does the lecture say supported National Socialism early, driven by economic crisis and postwar resentment?",
-          "options": [
-            "The middle classes",
-            "The industrial working class of Berlin",
-            "Aristocratic landowners of East Prussia",
-            "The clergy of the Catholic Church"
-          ],
-          "answer": 0,
-          "explain": "Merriman's overview says Germany's economic crisis led the middle classes to back the Nazis well before any other group.",
-          "lecture": 22
-        },
-        {
-          "q": "Which myth about the Second World War in France does Merriman challenge when discussing de Gaulle and memory?",
-          "options": [
-            "That resistance was widespread, when collaboration was in fact widespread and not just an elite affair",
-            "That the Vichy regime was imposed on France by the Germans against the wishes of every French official",
-            "That the Allies had ignored the French resistance, which received no supplies or support from outside",
-            "That the Communist Party played no part in resistance, since it supported the Nazi-Soviet pact throughout"
-          ],
-          "answer": 0,
-          "explain": "De Gaulle promoted a myth of widespread resistance, but Merriman stresses that collaboration was widespread and sometimes eager.",
-          "lecture": 23
-        },
-        {
-          "q": "Who ran transit camps such as Drancy in France, Malines in Belgium and Westerbork in the Netherlands?",
-          "options": [
-            "French, Belgian and Dutch authorities respectively, not the Nazis themselves",
-            "The SS exclusively, with no local participation of any kind in the running of the camps",
-            "The International Red Cross under German supervision, which provided guards and food",
-            "The Wehrmacht's military police, who ran every transit camp directly across western Europe"
-          ],
-          "answer": 0,
-          "explain": "Merriman stresses that local collaborators, including French police who arrested Jews, ran these camps; the Nazis would have done so but did not need to.",
-          "lecture": 23
-        },
-        {
-          "q": "Why did the Solidarity movement begin in the Gdansk shipyards in 1980?",
-          "options": [
-            "A deepening economic crisis with food shortages led workers to unionize and press their claims",
-            "The Soviet Union had announced it would withdraw its troops from Poland, emboldening workers",
-            "Workers had been inspired by the Velvet Revolution in Czechoslovakia, which had just succeeded",
-            "The Catholic Church had banned the state trade unions and urged believers to form their own"
-          ],
-          "answer": 0,
-          "explain": "Lecture 24 cites the acceleration of economic crisis as the third factor in communism's fall; Solidarity arose because there was not enough to eat.",
-          "lecture": 24
-        }
+        {"q": "Why did Lenin introduce the New Economic Policy?", "options": ["A country in virtual collapse had to be fed, so communist principles gave way to a temporary free market", "He wanted to finish abolishing private property faster than war communism had done", "He wished to strengthen the left opposition led by Trotsky against the party's moderate wing", "He intended to centralize farming under state control by forced collectivization of the villages"], "answer": 0, "explain": "War communism's grain requisitioning had failed and provoked revolts such as Kronstadt (1921); to get peasants to supply food, Lenin let them sell surplus and allowed small private trade, a temporary retreat from communist principles.", "lecture": 21},
+        {"q": "What does archival evidence opened after the Soviet collapse suggest about the origins of Stalinist abuses?", "options": ["Persecution of supposed exploiters and ethnic groups was already present in the Revolution's early years", "Stalinist repression arose entirely from Stalin's personal paranoia after 1930, with no precedent before", "Soviet Russia had protected national minorities until Stalin came to power, and then reversed policy", "The Soviet state never kept records of its deportations, so the scale of repression cannot be estimated"], "answer": 0, "explain": "Drawing on historians such as Holquist, the lecture says the abuses were partly present from the start, not only an invention of Stalin.", "lecture": 21},
+        {"q": "In explaining the rise of Nazism, which group does the lecture say supported National Socialism early, driven by economic crisis and postwar resentment?", "options": ["The middle classes", "The industrial working class of Berlin", "Members of the Communist-led trade unions", "The clergy of the Catholic Church"], "answer": 0, "explain": "Merriman stresses that economic catastrophe (inflation in 1923, then the Depression) and resentment of the postwar settlement drove the middle classes, who feared losing status and savings, toward the Nazis. Industrial workers stayed largely with the Social Democrats or Communists, and Catholics with the Centre Party.", "lecture": 22},
+        {"q": "Which myth about the Second World War in France does Merriman challenge when discussing de Gaulle and memory?", "options": ["That resistance was widespread, when collaboration was in fact widespread and not just an elite affair", "That the Vichy regime was imposed on France by the Germans against the wishes of every French official", "That the Allies had ignored the French resistance, which received no supplies or support from outside", "That the Communist Party played no part in resistance, since it supported the Nazi-Soviet pact throughout"], "answer": 0, "explain": "De Gaulle promoted a myth of widespread resistance, but Merriman stresses that collaboration was widespread and sometimes eager.", "lecture": 23},
+        {"q": "Who ran the Drancy transit camp outside Paris until the SS took direct control in mid-1943?", "options": ["The French police and administration", "The Wehrmacht's military police", "The International Red Cross, under German supervision", "The SS alone, from the day it opened"], "answer": 0, "explain": "Merriman stresses that French police arrested Jews and French authorities ran Drancy, from which most deportees from France left for Auschwitz; the Germans would have done the job but did not need to. Only in July 1943 did Alois Brunner's SS take over.", "lecture": 23},
+        {"q": "Why did the Solidarity movement begin in the Gdansk shipyards in 1980?", "options": ["A deepening economic crisis with food shortages led workers to unionize and press their claims", "The Soviet Union had announced it would withdraw its troops from Poland, emboldening workers", "Workers had been inspired by the Velvet Revolution in Czechoslovakia, which had just succeeded", "The Catholic Church had banned the state trade unions and urged believers to form their own"], "answer": 0, "explain": "Lecture 24 cites the acceleration of economic crisis as the third factor in communism's fall; Solidarity arose because there was not enough to eat.", "lecture": 24}
       ]
     }
   ],
   "final": {
-    "id": "final",
-    "title": "Final Exam",
-    "questions": [
-      {
-        "q": "Which of the following does Merriman list among the elements in the long growth of the modern state, beginning with the territorial monarchies?",
-        "options": [
-          "Large standing armies, frontier forts and bureaucrats who extracted resources from ordinary people",
-          "Universal suffrage, welfare insurance and an independent press that checked the monarch's power",
-          "Free trade in grain, and reliance on private armies raised by the great nobles",
-          "Autonomous towns with their own courts and militias, which grew stronger under the monarchy"
-        ],
-        "answer": 0,
-        "explain": "Lecture 1 traces state-making to consolidated monarchies, standing armies, forts and bureaucrats extracting resources, not simply to the twentieth-century welfare state.",
-        "lecture": 1
-      },
-      {
-        "q": "Why did Louis XIV's monarchy knock down the walls of Nîmes?",
-        "options": [
-          "Nîmes was largely Protestant, and without walls its people could not defend themselves against the Catholic king",
-          "The walls blocked the boulevards needed for the royal army's movements and for royal ceremonies in the city",
-          "The city had refused to pay for the construction of Vauban's fortifications along the frontier, so the king punished it",
-          "The Fronde had begun in Nîmes and the king wished to punish the city for its leadership of the rebellion"
-        ],
-        "answer": 0,
-        "explain": "Merriman uses Nîmes to show the erosion of municipal privileges under absolutism, aimed at a largely Protestant town.",
-        "lecture": 2
-      },
-      {
-        "q": "What tension did Peter the Great's reforms create that Merriman says continues in Russia to the present day?",
-        "options": [
-          "The struggle between Westernizers and Slavophiles who resist foreign influence",
-          "The struggle between the boyars and the Orthodox church over land and the control of the czar",
-          "The struggle between the army and the navy over the budget and the direction of the empire",
-          "The struggle between Moscow and Warsaw over language and the rights of the Polish nobility"
-        ],
-        "answer": 0,
-        "explain": "Peter's introduction of secular Western ideas created a lasting division between Westernizers and Slavophiles.",
-        "lecture": 4
-      },
-      {
-        "q": "In what way did the Napoleonic Code contribute to the state Napoleon left behind, according to Merriman?",
-        "options": [
-          "It outlasted his rule and remains the basis of much of French law, an Enlightenment achievement",
-          "It was abolished at once by the Bourbon restoration, which went back to the law of the old regime",
-          "It gave women equal rights with men in property and marriage, a break with older law",
-          "It created the federal structure of the French departments, giving each its own legislature"
-        ],
-        "answer": 0,
-        "explain": "Despite Napoleon's own view of women, the Code survives as the basis of much of the French legal system.",
-        "lecture": 7
-      },
-      {
-        "q": "Why did silk owners in Lyons begin in the 1850s to put work back out into the countryside?",
-        "options": [
-          "Rural workers, women and men alike, would work for less than people in the city",
-          "Rural workers were better trained in the silk trade than city workers, thanks to older guild traditions",
-          "The state banned factory production within the city, to limit smoke and the risk of fire",
-          "Machines could not be used in the city because of the steep hills that rise above the river"
-        ],
-        "answer": 0,
-        "explain": "Merriman's Lyons example shows that industrialization did not simply concentrate work in factories: lower rural wages drove work back out of the city.",
-        "lecture": 8
-      },
-      {
-        "q": "What did the participants in grain riots mean by selling grain at 'the just price'?",
-        "options": [
-          "They thought it morally wrong for forces beyond their control to deprive them of food, and sold at a fair price",
-          "They sold grain at the highest price the market would bear to raise money for the protest and to pay the fines imposed on rioters",
-          "They fixed the price in line with international markets, following the advice of the free-trade economists",
-          "They gave the grain away to the church as an offering and then bought it back at cost"
-        ],
-        "answer": 0,
-        "explain": "The 'just price' expressed a moral economy in which people believed they had a right to food at a fair price.",
-        "lecture": 10
-      },
-      {
-        "q": "How did Britain's sense of 'respectability' help prevent a British revolution in 1848?",
-        "options": [
-          "British self-identity was built on respectability, in contrast to Ireland as the cultural Other",
-          "Respectability required all citizens to vote in elections, so no group was excluded from politics",
-          "It encouraged Chartists to abandon petitions in favour of strikes, which the employers accepted",
-          "It made the Irish a model for working-class behaviour, as they were seen as thrifty and sober"
-        ],
-        "answer": 0,
-        "explain": "Lecture 11 attributes the lack of revolution partly to reform and Chartism, and partly to a self-identity of respectability defined against the Irish.",
-        "lecture": 11
-      },
-      {
-        "q": "Why does Merriman treat Belgium and Switzerland as important cases for understanding national identity?",
-        "options": [
-          "They show that a nation can include several linguistic and cultural groups, so no single factor decides identity",
-          "They show that every nation must have a single language, which the state then enforces in schools",
-          "They show that nations cannot survive without a monarch to unify the different regions of the country",
-          "They show that small states always unify around a single religion, as both did after their wars of religion in the sixteenth century"
-        ],
-        "answer": 0,
-        "explain": "Lecture 13 uses them to show that language, religion or ethnicity do not by themselves determine national identification.",
-        "lecture": 13
-      },
-      {
-        "q": "What is the chief point of Merriman's account of Haussmann's rebuilding of Paris under the Second Empire?",
-        "options": [
-          "It shows urban development, capitalism and state power intertwined, with the aim of preventing barricades",
-          "It shows the independence of the city's planners from the state, working only for private investors and the owners of the old medieval buildings",
-          "It shows how Paris had shrunk in population by the 1860s, so that the streets needed to be widened",
-          "It shows a deliberate effort to keep the poor in the city centre, close to the palaces and shops"
-        ],
-        "answer": 0,
-        "explain": "The overview of lecture 12 calls Haussmann's work a classic case of the intertwining of urban development, capitalism and state power.",
-        "lecture": 12
-      },
-      {
-        "q": "What did Baden-Powell's Boy Scouts show about the culture of imperialism?",
-        "options": [
-          "Empire needed a cultural programme to build popular support at home, here drawing on an imagined American frontier",
-          "Colonial powers wished to keep all knowledge of the empire from children, to protect them from violence",
-          "Scouting was designed to prepare boys for careers in the church and the colonial missionary service",
-          "The movement was a protest against the Boer War, organized by pacifists and the officers who had led it, to turn boys away from the army"
-        ],
-        "answer": 0,
-        "explain": "The Boy Scouts exemplify how imperialism involved a cultural programme to strengthen domestic support, drawing on frontier mythology.",
-        "lecture": 15
-      },
-      {
-        "q": "Which long-standing hatred persisted before 1914 even when Anglo-French relations were at their worst?",
-        "options": [
-          "The hostility between France and the united Germany over the loss of Alsace and much of Lorraine",
-          "The hostility between Britain and Germany over the naval race and German colonial claims in Africa",
-          "The hostility between Italy and Austria over the Tyrol and the Adriatic coast, where Italians lived under Habsburg rule",
-          "The hostility between Russia and Britain over Afghanistan and the approaches to India"
-        ],
-        "answer": 0,
-        "explain": "Merriman says France and Germany were bound by an old hatred rooted in Alsace-Lorraine, which Germany took after 1871.",
-        "lecture": 16
-      },
-      {
-        "q": "What does the practice of listing names on war memorials alphabetically, or by date of death, rather than by rank reveal?",
-        "options": [
-          "A 'democracy of death and commemoration' in highly unequal societies, since loss was so general",
-          "That officers were deliberately excluded from commemoration, since the memorials were meant for the ranks alone",
-          "That governments lacked the records needed to list rank, because many files were destroyed",
-          "That memorials were designed by the Church of England, which preferred alphabetical lists"
-        ],
-        "answer": 0,
-        "explain": "Winter notes that about 95% of war memorials list names alphabetically or by date, not rank, expressing a democracy of death.",
-        "lecture": 18
-      },
-      {
-        "q": "What does the wide sale and translation of Mein Kampf indicate, in Merriman's account of Hitler?",
-        "options": [
-          "Hitler's aims and hatreds were available from the start and consistent throughout",
-          "Hitler concealed his plans until he took power in 1933, when he first revealed his intentions",
-          "The book was banned outside Germany, so that its ideas remained secret from foreign governments",
-          "Its ideas were taken seriously only by German intellectuals, who studied it as political theory"
-        ],
-        "answer": 0,
-        "explain": "Merriman notes that Mein Kampf was sold everywhere and that the consistency of Hitler's message was there all the way through.",
-        "lecture": 22
-      },
-      {
-        "q": "What does the lecture say about collaboration in occupied Europe, contrary to the myth of reluctant collaborators?",
-        "options": [
-          "Many people in France, Belgium, Hungary, Poland and the Netherlands collaborated, some enthusiastically",
-          "Collaborators acted only to prevent worse atrocities against their own people, and shared none of the Nazi aims",
-          "Only a small elite collaborated, and only at the start of the war, before the resistance began",
-          "Collaboration occurred only in countries without resistance movements, such as Denmark and Norway"
-        ],
-        "answer": 0,
-        "explain": "Lecture 23 says collaboration was widespread and often voluntary, driven in part by anti-Semitism and xenophobia.",
-        "lecture": 23
-      },
-      {
-        "q": "Despite ethnic tensions across Eastern Europe in 1989, how did the end of communism there compare with what followed in Yugoslavia?",
-        "options": [
-          "Most transitions, such as the Velvet Revolution in Czechoslovakia, avoided the bloodshed and ethnic cleansing of Yugoslavia",
-          "Yugoslavia changed peacefully, while the rest of Eastern Europe fell into civil war and ethnic cleansing",
-          "All Eastern European countries experienced the same violence as Yugoslavia, including civil wars between ethnic groups",
-          "Ethnic tension was absent everywhere in Eastern Europe in 1989, so no region faced any risk of conflict"
-        ],
-        "answer": 0,
-        "explain": "Merriman contrasts Czechoslovakia's Velvet Revolution and other transitions with the mass murder and ethnic cleansing of the wars in ex-Yugoslavia.",
-        "lecture": 24
-      }
-    ]
-  }
+      "id": "final", "title": "Final Exam",
+      "questions": [
+        {"q": "Which of the following does Merriman list among the elements in the long growth of the modern state, beginning with the territorial monarchies?", "options": ["Large standing armies, frontier forts and bureaucrats who extracted resources from ordinary people", "Universal suffrage, welfare insurance and an independent press that checked the monarch's power", "Free trade in grain, and reliance on private armies raised by the great nobles", "Autonomous towns with their own courts and militias, which grew stronger under the monarchy"], "answer": 0, "explain": "Lecture 1 traces state-making to consolidated monarchies, standing armies, forts and bureaucrats extracting resources, not simply to the twentieth-century welfare state.", "lecture": 1},
+        {"q": "Why did the French absolute monarchy knock down the walls of Nîmes?", "options": ["Nîmes was largely Protestant, and without walls its people could not defend themselves against the Catholic king", "The walls blocked the roads needed for royal troops and ceremonies in the city", "The city had refused to pay for Vauban's frontier fortresses, and the king punished it", "The Fronde had begun in Nîmes and the king wished to punish the city for its leadership of the rebellion"], "answer": 0, "explain": "Merriman uses Nîmes to show the erosion of municipal privileges under absolutism: walls were a town's guarantee of autonomy, and for a largely Protestant town they meant it could resist a Catholic king. The Fronde began in Paris, not Nîmes.", "lecture": 2},
+        {"q": "What tension did Peter the Great's reforms create that Merriman says continues in Russia to the present day?", "options": ["The struggle between Westernizers and Slavophiles who resist foreign influence", "The struggle between the boyars and the Orthodox church over land and the control of the czar", "The struggle between the army and the navy over the budget and the direction of the empire", "The struggle between Moscow and Warsaw over language and the rights of the Polish nobility"], "answer": 0, "explain": "Peter's introduction of secular Western ideas created a lasting division between Westernizers and Slavophiles.", "lecture": 4},
+        {"q": "In what way did the Napoleonic Code contribute to the state Napoleon left behind, according to Merriman?", "options": ["It outlasted his rule and remains the basis of much of French law, an Enlightenment achievement", "It was abolished at once by the Bourbon restoration, which went back to the law of the old regime", "It gave women equal rights with men in property and marriage, a break with older law", "It created the federal structure of the French departments, giving each its own legislature"], "answer": 0, "explain": "Despite Napoleon's own view of women, the Code survives as the basis of much of the French legal system.", "lecture": 7},
+        {"q": "Why did silk owners in Lyons begin in the 1850s to put work back out into the countryside?", "options": ["Rural workers, women and men alike, would work for less than people in the city", "Rural workers were better trained in the silk trade than city workers, thanks to older guild traditions", "The state banned factory production within the city, to limit smoke and the risk of fire", "Machines could not be used in the city because of the steep hills that rise above the river"], "answer": 0, "explain": "Merriman's Lyons example shows that industrialization did not simply concentrate work in factories: lower rural wages drove work back out of the city.", "lecture": 8},
+        {"q": "What did the participants in grain riots mean by selling grain at 'the just price'?", "options": ["That food should be sold at a fair, customary price, whatever the market demanded", "That grain should go at the highest price the market would bear, to pay the rioters' fines", "They fixed the price in line with international markets, following the advice of the free-trade economists", "They gave the grain away to the church as an offering and then bought it back at cost"], "answer": 0, "explain": "The 'just price' expressed a moral economy: people believed it wrong for distant markets and merchants to deprive them of bread, so crowds seized grain and sold it at the customary price, often paying the owner.", "lecture": 10},
+        {"q": "How did Britain's sense of 'respectability' help prevent a British revolution in 1848?", "options": ["British self-identity was built on respectability, in contrast to Ireland as the cultural Other", "Respectability required all citizens to vote in elections, so no group was excluded from politics", "It encouraged Chartists to abandon petitions in favour of strikes, which the employers accepted", "It made the Irish a model for working-class behaviour, as they were seen as thrifty and sober"], "answer": 0, "explain": "Lecture 11 attributes the lack of revolution partly to reform and Chartism, and partly to a self-identity of respectability defined against the Irish.", "lecture": 11},
+        {"q": "Why does Merriman treat Belgium and Switzerland as important cases for understanding national identity?", "options": ["They show that a nation can include several linguistic and cultural groups, so no single factor decides identity", "They show that every nation must have a single language, which the state then enforces in schools", "They show that nations cannot survive without a monarch to unify the different regions of the country", "They show that small states always unify around a single religion after religious wars"], "answer": 0, "explain": "Lecture 13 uses them to show that language, religion or ethnicity do not by themselves determine national identification.", "lecture": 13},
+        {"q": "What is the chief point of Merriman's account of Haussmann's rebuilding of Paris under the Second Empire?", "options": ["It shows urban development, capitalism and state power intertwined, with the aim of preventing barricades", "It shows city planners working for private investors, independent of the state", "It shows how Paris had shrunk in population by the 1860s, so that the streets needed to be widened", "It shows a deliberate effort to keep the poor in the city centre, close to the palaces and shops"], "answer": 0, "explain": "The overview of lecture 12 calls Haussmann's work a classic case of the intertwining of urban development, capitalism and state power.", "lecture": 12},
+        {"q": "What did Baden-Powell's Boy Scouts show about the culture of imperialism?", "options": ["Empire needed a cultural programme to build popular support at home, here drawing on an imagined American frontier", "Colonial powers wished to keep all knowledge of the empire from children, to protect them from violence", "Scouting was designed to prepare boys for careers in the church and the colonial missionary service", "The movement was a pacifist protest against the Boer War, meant to turn boys from the army"], "answer": 0, "explain": "The Boy Scouts exemplify how imperialism involved a cultural programme to strengthen domestic support, drawing on frontier mythology.", "lecture": 15},
+        {"q": "What old hatred, rooted in the war of 1870-71, shaped French foreign policy before 1914?", "options": ["France's hostility to Germany over the loss of Alsace and much of Lorraine", "France's hostility to Britain over the Fashoda crisis on the upper Nile", "France's hostility to Russia, its old enemy from the Crimean War", "France's hostility to Austria over the loss of Savoy and Nice"], "answer": 0, "explain": "Merriman says France and Germany were bound by a hatred rooted in Germany's annexation of Alsace and much of Lorraine in 1871. Fashoda was an 1898 Anglo-French crisis, France allied with Russia in 1894, and France gained Savoy and Nice in 1860.", "lecture": 16},
+        {"q": "What does the practice of listing names on war memorials alphabetically, or by date of death, rather than by rank reveal?", "options": ["A 'democracy of death and commemoration' in highly unequal societies, since loss was so general", "That officers were deliberately excluded from commemoration, since the memorials were meant for the ranks alone", "That governments lacked the records needed to list rank, because many files were destroyed", "That memorials were designed by the Church of England, which preferred alphabetical lists"], "answer": 0, "explain": "Winter notes that about 95% of war memorials list names alphabetically or by date, not rank, expressing a democracy of death.", "lecture": 18},
+        {"q": "What does the wide sale and translation of Mein Kampf indicate, in Merriman's account of Hitler?", "options": ["Hitler's aims and hatreds were available from the start and consistent throughout", "Hitler concealed his plans until he took power in 1933, when he first revealed his intentions", "The book was banned outside Germany, so that its ideas remained secret from foreign governments", "Its ideas were taken seriously only by German intellectuals, who studied it as political theory"], "answer": 0, "explain": "Merriman notes that Mein Kampf was sold everywhere and that the consistency of Hitler's message was there all the way through.", "lecture": 22},
+        {"q": "What does the lecture say about collaboration in occupied Europe, contrary to the myth of reluctant collaborators?", "options": ["Many people in France, Belgium, Hungary, Poland and the Netherlands collaborated, some enthusiastically", "Collaborators acted only to prevent worse atrocities against their own people, and shared none of the Nazi aims", "Only a small elite collaborated, and only at the start of the war, before the resistance began", "Collaboration occurred only in countries without resistance movements, such as Denmark and Norway"], "answer": 0, "explain": "Lecture 23 says collaboration was widespread and often voluntary, driven in part by anti-Semitism and xenophobia.", "lecture": 23},
+        {"q": "Despite ethnic tensions across Eastern Europe in 1989, how did the end of communism there compare with what followed in Yugoslavia?", "options": ["Most transitions, such as the Velvet Revolution in Czechoslovakia, avoided the bloodshed and ethnic cleansing of Yugoslavia", "Yugoslavia changed peacefully, while the rest of Eastern Europe fell into civil war and ethnic cleansing", "All Eastern European countries experienced the same violence as Yugoslavia, including civil wars between ethnic groups", "Ethnic tension was absent everywhere in Eastern Europe in 1989, so no region faced any risk of conflict"], "answer": 0, "explain": "Merriman contrasts Czechoslovakia's Velvet Revolution and other transitions with the mass murder and ethnic cleansing of the wars in ex-Yugoslavia.", "lecture": 24}
+      ]
+    }
 }

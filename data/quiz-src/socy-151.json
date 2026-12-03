@@ -53,7 +53,7 @@
           "options": [
             "To protect their property, which is the role of public authority",
             "To gain wealth from the sovereign's treasury, which is shared among loyal subjects",
-            "To avoid having to give consent to any government, by placing themselves under a king",
+            "To secure equal shares of land, which the government redistributes as needed",
             "To fulfil a divine duty to obey the monarch, who rules by God's appointment"
           ],
           "answer": 0,
@@ -66,10 +66,10 @@
             "United in one person, there is no liberty: one who makes tyrannical rules would execute them tyrannically",
             "Legislatures are always more reliable than executives, so they should rule alone and unchecked",
             "Judges should make all the laws, since they know best how laws work in practice and in court",
-            "The climate requires several rulers, since one ruler could not govern a large country alone"
+            "Separate powers make government faster, since each branch acts without waiting"
           ],
           "answer": 0,
-          "explain": "Montesquieu's separation of powers (executive, legislative, judicial) is the model the United States Constitution follows.",
+          "explain": "Montesquieu warns that if the same person or body both makes and executes the laws, it may enact tyrannical laws and execute them tyrannically; liberty needs each power to check the other, the model the United States Constitution follows.",
           "lecture": 4
         },
         {
@@ -115,10 +115,10 @@
             "Amour de soi is natural self-love; amour propre is self-love relative to others",
             "Amour de soi is love of one's country, while amour propre is love of oneself",
             "Both are forms of pity for the unhappy, differing only in how strongly they are felt",
-            "Amour de soi belongs to citizens, while amour propre belongs to bourgeois individuals"
+            "Amour de soi arises only in society, while amour propre belongs to the state of nature"
           ],
           "answer": 0,
-          "explain": "Rousseau distinguishes bourgeois individuals who have amour de soi from citizens who exemplify amour propre, as Lecture 6 explains.",
+          "explain": "Amour de soi is the natural, healthy love of self and concern for one's own preservation; amour propre arises in society and measures oneself against others, breeding vanity and envy, which Rousseau ties to the bourgeois.",
           "lecture": 6
         },
         {
@@ -127,7 +127,7 @@
             "As social beings, it is in our self-interest to show benevolence and sympathy",
             "Smith simply changed his mind, and rejected the views of his first book",
             "The Wealth of Nations denies that self-interest matters, and rests on sympathy alone",
-            "The Theory of Moral Sentiments was written by someone else, under Smith's name"
+            "Smith wrote the Wealth of Nations first and recanted it in the Moral Sentiments"
           ],
           "answer": 0,
           "explain": "One reading is that Smith's theory of sympathy and his economics of self-interest fit together because we seek others' sympathy and good reputation.",
@@ -149,7 +149,7 @@
           "q": "Why does Marx single out the proletariat in his 1844 writings?",
           "options": [
             "It is the ultimate case of alienation, so it has an interest in overcoming it",
-            "It is the wealthiest class, and so best placed to lead the change",
+            "It is the largest class, and numbers alone decide who rules",
             "It already controls the state, and so can act as the whole society's agent",
             "It is the class of civil servants, who alone can see the interest of all"
           ],
@@ -210,7 +210,7 @@
           "q": "Why does Marx say the worker sells labor power rather than labor?",
           "options": [
             "With labor power the capitalist pays market price yet gets surplus value: exploited, not cheated",
-            "Workers do not actually do any work, as machines do it all in modern factories and mills",
+            "Labor is a service, not a commodity, so it cannot be bought or sold at all",
             "Labor power cannot be measured in wages, since it has no market value in a capitalist economy",
             "Capitalists pay workers less than the market price, which is how all profit and surplus arises"
           ],
@@ -227,7 +227,7 @@
             "History is determined by climate and environment, not by ideas, classes or institutions"
           ],
           "answer": 0,
-          "explain": "The overview says they agree that we must subject consciousness to critical scrutiny and that modern society also has repressive elements.",
+          "explain": "Szelényi presents the three as a bridge to the twentieth century: each insists that consciousness and our assumptions be critically scrutinized, and each sees modern society as repressive as well as liberating and rationalizing.",
           "lecture": 14
         },
         {
@@ -272,7 +272,7 @@
           "options": [
             "As a sign from God they were on the right path to heaven, given predestination",
             "To buy their way into heaven, by giving the profits of their work to the church",
-            "To please the pope, who had promised blessings for thrift",
+            "To prove their worth to the congregation, which chose its elders by wealth",
             "To avoid paying taxes, by turning income into goods and tools that were not taxed"
           ],
           "answer": 0,
@@ -283,9 +283,9 @@
           "q": "What does Weber's 'iron cage' mean?",
           "options": [
             "Modern capitalism forces people to work hard though the religious motive is gone",
-            "A prison system for workers, who are locked in factories after hours",
-            "The rule of the monarch over the church, which limits religious freedom",
-            "The cage of rules in the family, which binds children to their parents"
+            "Capitalism's tendency to crisis, which traps workers in cycles of unemployment",
+            "Calvinist predestination, which locks each soul into a fate fixed before birth",
+            "The law's hold on private life, which leaves no sphere free of state rules"
           ],
           "answer": 0,
           "explain": "The Protestant ethic is gone in modern capitalism, but modernity forces us to work very hard.",
@@ -440,7 +440,7 @@
           "The right action follows God's law, as revealed in scripture and in the church's teaching"
         ],
         "answer": 0,
-        "explain": "Lecture 1 describes Bentham's idea that utility explains behavior.",
+        "explain": "Bentham held that pain and pleasure are our 'sovereign masters', so the right act is the one producing the greatest happiness of the greatest number; utility explains behavior and grounds morality.",
         "lecture": 1
       },
       {
@@ -449,10 +449,10 @@
           "There is a general inclination to seek power, not evil but necessary for survival",
           "Seeking power is always a sin, which the sovereign must punish in every one of his subjects",
           "Only rulers desire power, while ordinary people want only security",
-          "Power is found only in nature, and not in human relations"
+          "The desire for power vanishes once a sovereign is set up over everyone"
         ],
         "answer": 0,
-        "explain": "Szelényi notes this foreshadows Nietzsche and Weber.",
+        "explain": "Hobbes speaks of 'a perpetual and restless desire of power after power, that ceaseth only in death', not from wickedness but because one cannot secure the means to live well without acquiring more; Szelényi notes this foreshadows Nietzsche and Weber.",
         "lecture": 2
       },
       {
@@ -461,7 +461,7 @@
           "Executive, legislative and federative",
           "Executive, legislative and judicial",
           "Monarchic, aristocratic and democratic",
-          "Federal, state and local"
+          "Legislative, judicial and ecclesiastical"
         ],
         "answer": 0,
         "explain": "Unlike Hobbes's unitary sovereign, Locke separates powers; Montesquieu's version is executive, legislative and judicial.",
@@ -470,25 +470,25 @@
       {
         "q": "What is notable about Montesquieu's attention to environment?",
         "options": [
-          "He was perhaps the first major thinker to consider how climate shapes societies",
+          "He made climate and geography a systematic cause of laws and customs",
           "He rejected law in favor of climate, as the one real cause of political life",
           "He thought the environment had no effect on society, whatever the climate",
           "He applied environment only to economics, as a cause of trade and wealth"
         ],
         "answer": 0,
-        "explain": "The overview credits him despite many of his specific ideas seeming silly now.",
+        "explain": "In The Spirit of the Laws he argued that climate, soil and geography shape temperament, laws and government. The idea had precursors such as Hippocrates and Bodin, but Szelényi credits him as perhaps the first to take environment seriously as a social cause, though many specifics now seem silly.",
         "lecture": 4
       },
       {
-        "q": "How did Rousseau's proposal for legislature differ from Montesquieu's?",
+        "q": "How did Rousseau's view of legislative power differ from Montesquieu's?",
         "options": [
-          "Rousseau wanted one popularly elected body; Montesquieu wanted two chambers",
-          "Rousseau wanted two chambers, one aristocratic and one popular; Montesquieu wanted one",
-          "Both wanted a monarch alone to make the laws, with no assembly at all in the state",
-          "Neither wanted a legislature, as both favored rule by judges trained in the law"
+          "Rousseau held sovereignty indivisible in the people; Montesquieu divided and balanced powers",
+          "Rousseau wanted two chambers checked by a king; Montesquieu wanted a single assembly",
+          "Both entrusted lawmaking to a hereditary monarch, with no assembly in the state",
+          "Rousseau left lawmaking to trained judges, while Montesquieu gave it to the king"
         ],
         "answer": 0,
-        "explain": "Rousseau advocated popular sovereignty and abolishing the Third Estate in favor of one popularly elected body.",
+        "explain": "Montesquieu split legislative, executive and judicial power and favored a two-chamber legislature of nobles and commons; Rousseau held that sovereignty, the general will, belongs to the people as a whole and can be neither divided nor represented, hence his single popular legislature.",
         "lecture": 5
       },
       {
@@ -497,7 +497,7 @@
           "Teaching students how to think, not what to think",
           "Punishing students for their mistakes, so that they learn to avoid them",
           "Teaching students to avoid nature, which is full of danger and error",
-          "Training students in a trade, so that they can earn their living"
+          "Memorizing classical texts early, so that good models shape the child"
         ],
         "answer": 0,
         "explain": "Rousseau holds individuals are born good but corrupted by society, so education should avoid implanting errors.",
@@ -512,7 +512,7 @@
           "Law defines what is just, and liberty is only what the law allows"
         ],
         "answer": 0,
-        "explain": "Mill also distinguishes legality from justice, with justice a higher principle.",
+        "explain": "Mill holds that liberty may be restricted only to prevent harm to others, never merely because restricting it would be convenient; Szelényi notes how this has been debated in the United States since 9/11.",
         "lecture": 8
       },
       {
@@ -521,10 +521,10 @@
           "Labor is external, forced and not self-affirming, so life begins after work",
           "Workers own the products of their labor, and sell them in the market",
           "Work is always voluntary, since the worker can choose to quit",
-          "Workers are paid too much, and so lose interest in the work itself"
+          "Machines do the work, so workers have no part in what is produced"
         ],
         "answer": 0,
-        "explain": "Szelényi's cashier example illustrates the worker who can hardly wait for work to end.",
+        "explain": "In the 1844 Manuscripts the worker feels at home only outside work: labor is coerced, a mere means to satisfy needs outside it, and belongs to another. Szelényi's cashier who can hardly wait for the shift to end illustrates this.",
         "lecture": 9
       },
       {
@@ -536,7 +536,7 @@
           "Philosophy should avoid politics, which distorts its search for truth"
         ],
         "answer": 0,
-        "explain": "Lecture 10 highlights this as the most famous thesis.",
+        "explain": "The eleventh thesis reads: 'The philosophers have only interpreted the world in various ways; the point is to change it', Marx's call for praxis over contemplation.",
         "lecture": 10
       },
       {
@@ -545,7 +545,7 @@
           "We must work hard in capitalism though the Protestant ethic is gone",
           "The state imprisons dissenters, who are held without trial in a harsh and closed system",
           "Bureaucrats can never be dismissed, whatever the quality of their performance in office",
-          "Factories lock workers in, so that they cannot leave before the shift ends"
+          "Religion keeps believers locked in fear of damnation, whatever their work"
         ],
         "answer": 0,
         "explain": "Weber, a 'liberal in despair', saw the disenchantment and horrors of modernity while holding that capitalism had no alternative.",
@@ -592,23 +592,23 @@
         "options": [
           "Education integrated them into their religious community",
           "They had no education, and so no desire to depart from tradition",
-          "They had the same consciousness as Protestants, and so the same rate",
-          "They were not part of any society, and so were immune to its pressures"
+          "Their religion forbids suicide more strictly than any other faith does",
+          "Their education was secular, which loosened their ties to the community"
         ],
         "answer": 0,
-        "explain": "The lecture says Protestants' education led to individual consciousness whereas Jewish education integrated people into the community.",
+        "explain": "Durkheim argues that Jews, as a persecuted minority, sought learning to compete better, not to replace collective tradition, so education went with strong integration; Protestant education reflected free inquiry and weaker integration.",
         "lecture": 24
       },
       {
         "q": "According to the lecture, why is statistical correlation not enough for Durkheim in establishing causality?",
         "options": [
           "One must find the causal mechanism relating the correlated phenomena",
-          "Correlation proves causality, so no further evidence is needed",
+          "The suicide correlations he found were too weak to be statistically significant",
           "Statistics cannot be used in sociology, which studies meaning",
-          "Only experiments can reveal facts, so sociology can prove nothing"
+          "Only individual case histories reveal causes, so rates must be set aside"
         ],
         "answer": 0,
-        "explain": "The stork and fertility example shows correlation need not show one causes the other.",
+        "explain": "For Durkheim a correlation counts only once the mechanism linking cause and effect is shown: storks and births may rise together in a region without either causing the other.",
         "lecture": 25
       }
     ]

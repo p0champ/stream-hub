@@ -1,615 +1,615 @@
 {
-  "course": "span-300",
-  "quizzes": [
+ "course": "span-300",
+ "quizzes": [
+  {
+   "id": "q1",
+   "title": "Invention of the Novel",
+   "lectures": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "questions": [
     {
-      "id": "q1",
-      "title": "Invention of the Novel",
-      "lectures": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "questions": [
-        {
-          "q": "According to the lecture, why can Don Quixote be called the first novel?",
-          "options": [
-            "It portrays a clash between its protagonist and his surrounding setting",
-            "It was the first long narrative composed entirely in Spanish prose, not in verse",
-            "It was the first book to describe a hero driven mad by his reading of romances",
-            "It was the first narrative work to be printed and sold widely across Europe"
-          ],
-          "answer": 0,
-          "explain": "Lecture 2 distinguishes novel from romance: the Quixote is the first novel because it stages the clash between the protagonist and his setting.",
-          "lecture": 2
-        },
-        {
-          "q": "Cervantes says he writes his book against the romances of chivalry. What does he mean to achieve?",
-          "options": [
-            "To make fun of them so that people would stop reading them",
-            "To prove that Amadís of Gaul was a better book than any of its rivals",
-            "To revive the chivalric ideal among the Spanish aristocracy of his day",
-            "To have them banned by the councils of the crown, as harmful to readers"
-          ],
-          "answer": 0,
-          "explain": "Lecture 2 explains that Amadís had detractors who saw such books as a threat to morals, and Cervantes enters the debate by mocking them so that people no longer read them.",
-          "lecture": 2
-        },
-        {
-          "q": "What makes Don Quixote's creation of himself, at about fifty, so innovative compared with earlier literature?",
-          "options": [
-            "He invents himself beyond family and need, unlike the pícaro, whose past fixes his life",
-            "He is born into poverty and rises through service to masters, like the typical pícaro",
-            "He is born miraculously into a royal family, like the heroes of chivalric romances",
-            "He gets his identity from a prophecy that is told to him in the first chapter"
-          ],
-          "answer": 0,
-          "explain": "Lecture 3 contrasts his self-invention with romances (miraculous births) and the picaresque (family background and poverty determine the protagonist's life).",
-          "lecture": 3
-        },
-        {
-          "q": "Why does the lecturer compare Cervantes with Velázquez in Las Meninas?",
-          "options": [
-            "Both show several incomplete perspectives, revealing the limits of knowledge",
-            "Both place kings and queens at the center of their works, as their main subject",
-            "Both avoid showing how a work is made, so that the viewer sees only the result",
-            "Both give the viewer or reader one complete view of reality from a single place"
-          ],
-          "answer": 0,
-          "explain": "In Lecture 4 both Cervantes and Velázquez present multiple partial perspectives on the same work and include the author and the viewer, showing the limits of knowledge.",
-          "lecture": 4
-        },
-        {
-          "q": "Who or what was the Holy Brotherhood (Santa Hermandad), which Sancho fears after the fight with the Basque?",
-          "options": [
-            "A vigilante police force created by Ferdinand and Isabella",
-            "A religious order that ran the Inquisition in Toledo and arrested heretics",
-            "A military order of knights founded in the Middle Ages to fight the Moors",
-            "A band of highway robbers who lived in the Sierra Morena and preyed on travellers"
-          ],
-          "answer": 0,
-          "explain": "Lecture 4 describes it as a vigilante police force created by the Catholic Kings as part of their effort to unify and control Spain.",
-          "lecture": 4
-        },
-        {
-          "q": "What does Juan Palomeque's inn represent in the novel, according to the lecture?",
-          "options": [
-            "An internal emblem of the book's improvised, deliberately careless structure",
-            "A true home where Don Quixote finds peace at the end of his road",
-            "A perfectly ordered building that mirrors the structure of the Divine Comedy",
-            "A sacred place that completes Don Quixote's knighthood with a blessing"
-          ],
-          "answer": 0,
-          "explain": "Lecture 5 presents the dilapidated inn, a mere way station, as an emblem of the novel's improvised genesis and structure.",
-          "lecture": 5
-        }
-      ]
+     "q": "According to the lecture, why can Don Quixote be called the first novel?",
+     "options": [
+      "It portrays a clash between its protagonist and his surrounding setting",
+      "It was the first long narrative composed entirely in Spanish prose, not in verse",
+      "It was the first book to describe a hero driven mad by his reading of romances",
+      "It was the first narrative work to be printed and sold widely across Europe"
+     ],
+     "answer": 0,
+     "explain": "In romance the world bends to the hero's quest; the Quixote becomes a novel because a man shaped by books collides with a recognisably ordinary, resistant world of inns, muleteers and officers of the law (Lecture 2). Long Spanish prose fiction (Amadís, Celestina) existed well before it.",
+     "lecture": 2
     },
     {
-      "id": "q2",
-      "title": "Authors, Stories and Desire",
-      "lectures": [
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "questions": [
-        {
-          "q": "What does Ginés de Pasamonte, the galley slave who writes his own life, represent in the lecture's reading?",
-          "options": [
-            "A new author who breaks with imitating the classics and draws on experience",
-            "A traditional humanist who follows the classics in every detail of his work",
-            "A parody of the chivalric knight, who writes romances in verse about his deeds",
-            "A moralizing narrator who condemns the picaresque genre in the name of virtue"
-          ],
-          "answer": 0,
-          "explain": "Lecture 6 sees Ginés as a low-class author-figure of the new generation who leaves Renaissance mimesis behind; his lowly status goes with greater inventiveness.",
-          "lecture": 6
-        },
-        {
-          "q": "What does Ginés's cross-eyedness suggest, according to Lecture 7?",
-          "options": [
-            "A congenital internal perspectivism: seeing two ways at once, with no center",
-            "A physical defect inherited from his family of criminals, which marks his guilt",
-            "A sign that he is sincere and honest in his account of his own life",
-            "A symbol of the symmetry that Renaissance art prized above all else"
-          ],
-          "answer": 0,
-          "explain": "The lecturer calls it a metaphor for internal perspectivism: Ginés is Janus-like, seeing two things at once, so there is no stable center to him.",
-          "lecture": 7
-        },
-        {
-          "q": "What do the interpolated stories of the Sierra Morena have in common with the main plot?",
-          "options": [
-            "Offences born of passion, honor and property, calling for restitution",
-            "A shared setting at Juan Palomeque's inn, where every one of them begins",
-            "A single narrator who tells each of them from memory to Don Quixote",
-            "A plot about knights who defeat giants and rescue princesses from enchanters"
-          ],
-          "answer": 0,
-          "explain": "Lecture 7 says all the tales involve offences due to passion, honor, body and property, followed by restitution or revenge, with marriage the most fitting reparation and closure.",
-          "lecture": 7
-        },
-        {
-          "q": "In the Micomicona story, why does the lecturer stress the rhyme of Pandafilando with Fernando?",
-          "options": [
-            "Dorotea's invented tale distorts her own predicament with Fernando",
-            "It proves that Don Fernando is a real giant, as Don Quixote believes",
-            "It shows that Cervantes was copying a story from Ariosto's poem",
-            "It shows that Sancho invented the whole story himself, to cheer his master"
-          ],
-          "answer": 0,
-          "explain": "In Lecture 8 the made-up tale of Pandafilando is a dream-like version of Dorotea's real conflict, with the rhyme linking the giant to Fernando.",
-          "lecture": 8
-        },
-        {
-          "q": "How does René Girard's theory explain Anselmo's behavior in the Novel of the Curious Impertinent?",
-          "options": [
-            "His love for Camila is mediated: he cannot love her until Lotario does",
-            "He loves Camila only because she resembles his dead mother in her looks",
-            "He tests Camila because he believes in the chivalric ideal of fidelity",
-            "He envies Lotario's wealth, and so he wants the wife that Lotario courts"
-          ],
-          "answer": 0,
-          "explain": "Lecture 9 uses Girard's idea that desire is mediated by a third party; Anselmo's twisted desire needs Lotario to love Camila first.",
-          "lecture": 9
-        },
-        {
-          "q": "What is distinctive about Don Quixote as a protagonist, according to Lecture 10?",
-          "options": [
-            "The first important protagonist drawn from the legal archives, a fugitive from justice",
-            "The first hero in Western literature to be born poor, and to stay poor to the end",
-            "The first knight in fiction who never commits any offence against others",
-            "A perfect lawyer who defends the poor in the courts of La Mancha"
-          ],
-          "answer": 0,
-          "explain": "Lecture 10 calls him the first hero-fugitive from justice, an insane hidalgo who commits crimes while acting out chivalric fantasies.",
-          "lecture": 10
-        }
-      ]
+     "q": "Cervantes says he writes his book against the romances of chivalry. What does he mean to achieve?",
+     "options": [
+      "To make fun of them so that people would stop reading them",
+      "To prove that Amadís of Gaul was a better book than any of its rivals",
+      "To revive the chivalric ideal among the Spanish aristocracy of his day",
+      "To have them banned by the councils of the crown, as harmful to readers"
+     ],
+     "answer": 0,
+     "explain": "Lecture 2 explains that Amadís had detractors who saw such books as a threat to morals, and Cervantes enters the debate by mocking them so that people no longer read them.",
+     "lecture": 2
     },
     {
-      "id": "q3",
-      "title": "From Part I to Part II",
-      "lectures": [
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
-      "questions": [
-        {
-          "q": "Why does the lecturer say we should not take the Canon of Toledo's literary theory as Cervantes's own poetics?",
-          "options": [
-            "The canon is a slightly ridiculous figure who himself tried to write a romance",
-            "The canon is later shown to be the Avellaneda who wrote the false sequel",
-            "Cervantes never wrote about literary theory anywhere else in his works",
-            "The canon rejects Aristotle's Poetics entirely, in favor of the romances"
-          ],
-          "answer": 0,
-          "explain": "Lecture 11 says Cervantes puts theory in dialogue, and the canon, the comic 'idle reader', cannot be treated as an authority since he tried to write a romance himself.",
-          "lecture": 11
-        },
-        {
-          "q": "How did the Avellaneda sequel affect the writing of Part II?",
-          "options": [
-            "Its appearance in 1614 pushed Cervantes to finish his Part II in a hurry",
-            "It convinced Cervantes to give up the plan of a second part altogether",
-            "It was written by Cervantes himself under a pseudonym, to promote his book",
-            "It forced him to rewrite Part I, so as to set it apart from the false one"
-          ],
-          "answer": 0,
-          "explain": "Lecture 12 explains that Part II was finished hurriedly largely because of the spurious second part published in 1614.",
-          "lecture": 12
-        },
-        {
-          "q": "What does the 'quixotization of Sancho and sanchification of Don Quixote' illustrate?",
-          "options": [
-            "Characters are relational, not static: they change through dialogue",
-            "Sancho and Don Quixote eventually switch social classes, as master and servant",
-            "Don Quixote's madness is cured by Sancho's practical common sense",
-            "The two characters stand for fixed allegories of the body and the soul"
-          ],
-          "answer": 0,
-          "explain": "Lecture 12 gives this theme (from Madariaga) as evidence that in the Quixote characters are relational and develop through the dialogue between them.",
-          "lecture": 12
-        },
-        {
-          "q": "How is Part I used in Part II, according to Lecture 13?",
-          "options": [
-            "Characters have read Part I, and it plays the role romances played before",
-            "It is rewritten by Cide Hamete Benengeli as an apocryphal text",
-            "It is treated as an out-of-date source that no character has ever read",
-            "It serves only as a prologue that sums up the plot for new readers"
-          ],
-          "answer": 0,
-          "explain": "Lecture 13 says that in Part II, Part I becomes a model for characters like Sansón Carrasco, adding a new mirror to the play of mirrors.",
-          "lecture": 13
-        },
-        {
-          "q": "How does the lecturer characterize the Baroque concept of desengaño?",
-          "options": [
-            "A positive condition reached once the scales fall from one's eyes and deceit is seen",
-            "A bitter disappointment that leads on to despair and even suicide among the Baroque heroes",
-            "A return to the Renaissance faith in perfect harmony between the world and words",
-            "A form of madness that is caused by reading too many books of any kind"
-          ],
-          "answer": 0,
-          "explain": "Lecture 15 warns that 'disillusionment' is too negative: Baroque desengaño is a positive state, at worst resignation, reached after discovering the deceitfulness of appearances.",
-          "lecture": 15
-        },
-        {
-          "q": "Why is Don Diego de Miranda, the gentleman in the Green Riding-coat, an important figure in Part II?",
-          "options": [
-            "He is an inverted double of Don Quixote: the hidalgo he would have been",
-            "He is a disguised duke who plays tricks on Don Quixote on his travels through Aragon",
-            "He is the author of the false sequel to Part I, who has put on a disguise",
-            "He is a knight who defeats Don Quixote in a single combat near Barcelona"
-          ],
-          "answer": 0,
-          "explain": "Lecture 15 describes him as a mirror-image double: a well-off, honest, devout hidalgo, the honnête homme Quixote could have been.",
-          "lecture": 15
-        }
-      ]
+     "q": "What makes Don Quixote's creation of himself, at about fifty, so innovative compared with earlier literature?",
+     "options": [
+      "He invents himself beyond family and need, unlike the pícaro, whose past fixes his life",
+      "He is born into poverty and rises through service to masters, like the typical pícaro",
+      "He is born miraculously into a royal family, like the heroes of chivalric romances",
+      "He gets his identity from a prophecy that is told to him in the first chapter"
+     ],
+     "answer": 0,
+     "explain": "Lecture 3 contrasts his self-invention with romances (miraculous births) and the picaresque (family background and poverty determine the protagonist's life).",
+     "lecture": 3
     },
     {
-      "id": "q4",
-      "title": "Baroque Art and Illusion",
-      "lectures": [
-        16,
-        17,
-        18,
-        19,
-        20
-      ],
-      "questions": [
-        {
-          "q": "What theme does the episode of Camacho's wedding state, according to the lecture?",
-          "options": [
-            "Art corrects nature: Basilio's craftiness leads to a good result",
-            "Nature always prevails over human artifice, and Basilio's tricks fail",
-            "Wealth always wins against love, as Camacho's marriage shows",
-            "Marriage is merely a legal contract with no deeper meaning in the story"
-          ],
-          "answer": 0,
-          "explain": "In Lecture 16, Basilio's contrived trick overcomes the economic and social forces, showing that Part II is an apology for art helping nature reach good ends.",
-          "lecture": 16
-        },
-        {
-          "q": "What does the lecture emphasize about Don Quixote's descent into the cave of Montesinos?",
-          "options": [
-            "It weakens his illusions and he acts saner afterward; time in the cave is flexible",
-            "It destroys his belief in chivalry and ends his madness at once and for good",
-            "Sancho and the scholar prove it lasted three days, as the knight claims it did",
-            "It confirms the reality of all the romances of chivalry that he has read"
-          ],
-          "answer": 0,
-          "explain": "Lecture 17 says the descent is a harsh look at himself that weakens but does not destroy his beliefs; he says three days, the others say an hour, like dream time.",
-          "lecture": 17
-        },
-        {
-          "q": "Who is Master Peter, the puppeteer, and what is his puppet show?",
-          "options": [
-            "Ginés de Pasamonte in disguise, whose show tests mimesis",
-            "The Duke's steward, who stages a prank on Don Quixote in the forest",
-            "Sansón Carrasco, who disguises himself in order to bring Don Quixote home",
-            "Avellaneda, who attacks Cervantes from inside his own book"
-          ],
-          "answer": 0,
-          "explain": "Lecture 17 identifies Master Peter as the former galley slave Ginés, the author-figure; his puppet show is a laboratory of mimesis that also criticizes Lope de Vega.",
-          "lecture": 17
-        },
-        {
-          "q": "What does the boat episode show, according to Lecture 18?",
-          "options": [
-            "Don Quixote's Ptolemaic geography against the new Copernican infinite universe",
-            "The first meeting of Don Quixote and the duke, on the banks of the Ebro",
-            "A satire of the Church and its ecclesiastics, who sit at the duke's table",
-            "The pageant of a transvestite Dulcinea, who is carried down the river"
-          ],
-          "answer": 0,
-          "explain": "Lecture 18 uses the boat episode to set Quixote's obsolete Ptolemaic notions against the new Copernican conception of the universe.",
-          "lecture": 18
-        },
-        {
-          "q": "What is the Baroque 'monster', as in the figure of Trifaldín with his black robe and white beard?",
-          "options": [
-            "A figure built on a clash of opposites, contrary to Renaissance harmony",
-            "A repulsive creature in the style of Frankenstein, meant to horrify the reader",
-            "A harmonious ideal of beauty and proportion, drawn from classical art",
-            "A figure borrowed directly from the romances of chivalry, like a giant"
-          ],
-          "answer": 0,
-          "explain": "Lecture 19 says the monster is a clash of opposites, the reverse of Renaissance harmony, and not the Romantic Frankenstein.",
-          "lecture": 19
-        },
-        {
-          "q": "Where does the idea of making Sancho governor of Barataria come from, according to Lecture 20?",
-          "options": [
-            "The carnival practice of making someone king for a day, inverting roles",
-            "Plato's account of the ideal ruler in the Republic, who is a philosopher",
-            "The legal custom of letting squires inherit islands won by their masters",
-            "Machiavelli's description of the perfect ruler, who combines force and craft"
-          ],
-          "answer": 0,
-          "explain": "The lecturer traces the steward's invention to the carnival and saturnalia custom of crowning someone king for a day, which inverts roles.",
-          "lecture": 20
-        }
-      ]
+     "q": "Why does the lecturer compare Cervantes with Velázquez in Las Meninas?",
+     "options": [
+      "Both show several incomplete perspectives, revealing the limits of knowledge",
+      "Both place kings and queens at the center of their works, as their main subject",
+      "Both avoid showing how a work is made, so that the viewer sees only the result",
+      "Both give the viewer or reader one complete view of reality from a single place"
+     ],
+     "answer": 0,
+     "explain": "In Lecture 4 both Cervantes and Velázquez present multiple partial perspectives on the same work and include the author and the viewer, showing the limits of knowledge.",
+     "lecture": 4
     },
     {
-      "id": "q5",
-      "title": "Endings and Legacy",
-      "lectures": [
-        21,
-        22,
-        23,
-        24
-      ],
-      "questions": [
-        {
-          "q": "What does the story of Ricote contribute to the novel, according to Lecture 21?",
-          "options": [
-            "Cervantes ties fiction to the expulsion of the moriscos and its effect on ordinary people",
-            "A tale of Byzantine romance, which is set in the far north among the Arctic ice",
-            "A story of an English Hispanist who criticizes the novel from outside Spain",
-            "A portrait of a bandit who lives by his own laws in the hills of Catalonia"
-          ],
-          "answer": 0,
-          "explain": "Lecture 21 presents Ricote as a morisco novel in a nutshell that shows the consequences of political decisions on common people.",
-          "lecture": 21
-        },
-        {
-          "q": "How does the lecture describe Roque Guinart, the Catalan bandit?",
-          "options": [
-            "A Robin Hood leading a counter-society with strict laws",
-            "A treacherous villain with no redeeming features, who robs Don Quixote",
-            "A courtier of the viceroy of Barcelona, who spies on the bandits",
-            "A disguised Knight of the White Moon, who tricks Don Quixote"
-          ],
-          "answer": 0,
-          "explain": "Lecture 21 compares him to Robin Hood and to Monipodio: an outlaw society with its own strict laws, in keeping with Cervantes's sympathy for criminal types.",
-          "lecture": 21
-        },
-        {
-          "q": "What is the 'talking head' prank in Barcelona, according to Lecture 22?",
-          "options": [
-            "A prank that makes literal the rhetorical figure of prosopopeia",
-            "A trick that reveals the identity of the Knight of the White Moon",
-            "A parody of Avellaneda's prologue, read aloud to the guests",
-            "A pageant that imitates Dante's Purgatorio, with figures in torment"
-          ],
-          "answer": 0,
-          "explain": "The lecture says the whole prank centers on making a rhetorical figure, prosopopeia (a speaking object), literal.",
-          "lecture": 22
-        },
-        {
-          "q": "How does Cervantes respond to Avellaneda's false Quixote, according to Lecture 22?",
-          "options": [
-            "With restraint and self-mockery, throwing a 'net of irony' over him",
-            "With violent insults, which fill the whole of Part II from beginning to end",
-            "By ignoring him entirely, and never mentioning his book anywhere in Part II",
-            "By rewriting Part I to match the characters that Avellaneda had drawn in his book"
-          ],
-          "answer": 0,
-          "explain": "Lecture 22 cites Gilman's phrase: Cervantes uses irony to capture Avellaneda, incorporating his book into the Quixote rather than being virulent.",
-          "lecture": 22
-        },
-        {
-          "q": "What does Don Quixote's defeat by the Knight of the White Moon mean in Lecture 23?",
-          "options": [
-            "By accepting defeat gracefully he conquers himself; the knight mirrors him",
-            "He loses his honor, and is exiled from Spain forever by order of the viceroy",
-            "He is cured of his madness by Sancho's lie, which was told to calm him down",
-            "He proves that his enemies were real giants, who fled when they saw him"
-          ],
-          "answer": 0,
-          "explain": "Lecture 23 reads his acceptance of defeat as his greatest triumph: he has conquered himself, defeated by his own projection.",
-          "lecture": 23
-        },
-        {
-          "q": "How does Cervantes structure 'The Deceitful Marriage' (Lecture 24)?",
-          "options": [
-            "It begins with the usual end of a story, a marriage, and works back",
-            "It tells the life story of a talking dog, who serves several masters in turn",
-            "It follows a captive through the markets of Algiers, until he is ransomed",
-            "It is a tale of shepherds who take pastoral names and sing of their love"
-          ],
-          "answer": 0,
-          "explain": "Lecture 24 explains that the story starts with a marriage, normally the ending, and works backward to deconstruct marriage as an institution and narrative device.",
-          "lecture": 24
-        }
-      ]
+     "q": "Who or what was the Holy Brotherhood (Santa Hermandad), which Sancho fears after the fight with the Basque?",
+     "options": [
+      "A vigilante police force created by Ferdinand and Isabella",
+      "A religious order that ran the Inquisition in Toledo and arrested heretics",
+      "A military order of knights founded in the Middle Ages to fight the Moors",
+      "A band of highway robbers who lived in the Sierra Morena and preyed on travellers"
+     ],
+     "answer": 0,
+     "explain": "Lecture 4 describes it as a vigilante police force created by the Catholic Kings as part of their effort to unify and control Spain.",
+     "lecture": 4
+    },
+    {
+     "q": "What does Juan Palomeque's inn represent in the novel, according to the lecture?",
+     "options": [
+      "An internal emblem of the book's improvised, deliberately careless structure",
+      "A true home where Don Quixote finds peace at the end of his road",
+      "A perfectly ordered building that mirrors the structure of the Divine Comedy",
+      "A sacred place that completes Don Quixote's knighthood with a blessing"
+     ],
+     "answer": 0,
+     "explain": "Lecture 5 presents the dilapidated inn, a mere way station, as an emblem of the novel's improvised genesis and structure.",
+     "lecture": 5
     }
-  ],
-  "final": {
-    "id": "final",
-    "title": "Final Exam",
-    "questions": [
-      {
-        "q": "In what sense is the Quixote called the first political novel in Lecture 1?",
-        "options": [
-          "It reflects political controversies of its day, such as the crown's erosion of the aristocracy",
-          "It was written to praise Philip III and his government, which had patronized Cervantes",
-          "It follows the program of a political party through its characters",
-          "It proposes a new constitution for Spain, set out in the speech to the goatherds"
-        ],
-        "answer": 0,
-        "explain": "Lecture 1 says the book reflects the political controversies of its age, including depopulation and social mobility caused by a centralizing crown eroding aristocratic power.",
-        "lecture": 1
-      },
-      {
-        "q": "What is the function of Don Quixote's knighting at the inn?",
-        "options": [
-          "It completes and legitimizes his self-invention despite the parody",
-          "It proves that he is a genuine nobleman by birth, as the innkeeper confirms",
-          "It is a purely comic scene with no sacred overtones of any kind",
-          "It frees him from the law and from the pursuit of the Holy Brotherhood"
-        ],
-        "answer": 0,
-        "explain": "Lecture 3 describes the ceremony as a parody but with an aura of sacredness that completes the self-invention begun in chapter I.",
-        "lecture": 3
-      },
-      {
-        "q": "The Quixote has two overarching plots. What are they?",
-        "options": [
-          "The story of the mad hidalgo and squire, and the story of the novel's writing",
-          "The story of Don Quixote's sallies, and the story of Dulcinea's enchantment",
-          "The history of Spain, and the history of chivalry in Europe",
-          "The story of Sancho's government, and the story of the duke and duchess"
-        ],
-        "answer": 0,
-        "explain": "Lecture 4 opens by stating the two overarching plots: the adventures of the mad hidalgo and the story about how the novel is written.",
-        "lecture": 4
-      },
-      {
-        "q": "Why does the lecturer say it matters that the Quixote is written in prose rather than verse?",
-        "options": [
-          "Prose is the language of everyday life, lacking the order and rhythm of poetry",
-          "Verse could not express Don Quixote's madness, which needs the freedom of prose",
-          "Prose was the only form that the crown allowed for printed fiction at the time",
-          "Cervantes could not write poetry, and so he had to write in prose"
-        ],
-        "answer": 0,
-        "explain": "In Lecture 5 the prose is the prose of the world; unlike Dante or Virgil, whose works are highly structured, the novel depicts prosaic life.",
-        "lecture": 5
-      },
-      {
-        "q": "What does the lecture say about authorship in the picaresque, as seen in Ginés de Pasamonte?",
-        "options": [
-          "Author and protagonist are conflated, so that book and author become one",
-          "The author always remains a noble and learned observer, who stands above the rogue",
-          "The protagonist is only a mouthpiece for the classics, which he quotes at length",
-          "The author hides behind a series of translators, who vouch for his account"
-        ],
-        "answer": 0,
-        "explain": "Lecture 6 says that in the picaresque the author and protagonist merge, with Ginés as the extreme case.",
-        "lecture": 6
-      },
-      {
-        "q": "What drives the tellers in the Sierra Morena stories to reveal other stories behind the ones they tell?",
-        "options": [
-          "Traumatic interruptions that jostle memory and make them disclose inner thoughts",
-          "The priest's questions during a formal trial, which force them to speak",
-          "The need to impress Don Quixote with their knowledge of chivalry",
-          "Instructions in a handout from Cide Hamete Benengeli, who edits their tales"
-        ],
-        "answer": 0,
-        "explain": "Lecture 8 says the stories are linked by cuts and interruptions that stir memory, which structures the self and reveals stories not told.",
-        "lecture": 8
-      },
-      {
-        "q": "Which work is the most obvious source of the Novel of the Curious Impertinent?",
-        "options": [
-          "A fragment of Ariosto's Orlando furioso",
-          "Castiglione's Book of the Courtier, in an early Spanish translation",
-          "Dante's Divine Comedy, in its tale of Paolo and Francesca",
-          "Lazarillo de Tormes, the founding text of the picaresque"
-        ],
-        "answer": 0,
-        "explain": "Lecture 9 states that the most obvious source is a fragment of Ariosto's mock-epic poem, which Cervantes admired.",
-        "lecture": 9
-      },
-      {
-        "q": "In the speech on arms and letters, which ideal does the lecture say emerges as the result of the debate?",
-        "options": [
-          "Don Quixote's ideal of a reflective man of action",
-          "The pure scholar, who rejects all warfare and lives for study",
-          "The saint, who withdraws from the world to a life of prayer",
-          "The courtier, whose only task is to please and serve the king"
-        ],
-        "answer": 0,
-        "explain": "Lecture 10 says the debate's result is Don Quixote's own ideal, a reflective man of action, later personified by the captive.",
-        "lecture": 10
-      },
-      {
-        "q": "In Spitzer's historical scheme as presented in Lecture 15, how does the Baroque differ from the Renaissance?",
-        "options": [
-          "The Renaissance is a world of words leading to words; the Baroque, a phantasmagoria revealing deceit",
-          "The Renaissance trusts that words correspond to things, and the Baroque restores that",
-          "The Middle Ages see words as dreams, while the Baroque sees them as scripture",
-          "The Renaissance destroys books, while the Baroque writes new ones in their place"
-        ],
-        "answer": 0,
-        "explain": "Lecture 15 gives the scheme: Middle Ages, word corresponds to thing; Renaissance, world of words; Baroque, phantasmagoria of words that reveals the deceit of the world.",
-        "lecture": 15
-      },
-      {
-        "q": "What does perspectivism mean in the lecture's example of the ecclesiastic at the duke's table?",
-        "options": [
-          "No one has the whole truth, which may be spoken by unlikely people",
-          "Only Don Quixote sees reality as it truly is, and everyone else is deceived",
-          "All characters are equally wrong about everything that happens in the story",
-          "The truth always belongs to the highest social class, who rule the others"
-        ],
-        "answer": 0,
-        "explain": "In Lecture 18 the unpleasant ecclesiastic is right about some things; perspectivism means the truth is made up of many points of view.",
-        "lecture": 18
-      },
-      {
-        "q": "In Lecture 19, how does Don Quixote's task compare with Aeneas's?",
-        "options": [
-          "Somewhat equivalent, but he seeks not to found Rome but to conquer himself",
-          "It is exactly the same, since he too wants to found a new city for his people",
-          "It is the opposite, as he abandons his quest for Dulcinea at once",
-          "It is unrelated, since Virgil does not appear anywhere in Part II"
-        ],
-        "answer": 0,
-        "explain": "Lecture 19 notes the growing presence of Virgil and the Aeneid, but says Don Quixote's goal is self-conquest rather than founding a city.",
-        "lecture": 19
-      },
-      {
-        "q": "What does Sancho's good government of Barataria show, according to Lecture 20?",
-        "options": [
-          "His natural reason suffices for government, a sign of the common man as ruler",
-          "Peasants are incapable of ruling without a steward to guide them in every decision",
-          "Don Quixote's advice was worthless, and Sancho ruled in spite of it",
-          "The island was a real colony in the Caribbean, which Sancho was sent to govern"
-        ],
-        "answer": 0,
-        "explain": "Lecture 20 says Sancho's wisdom is not inferior to Don Quixote's, and that his success reflects a crumbling society and the common man's potential to rule.",
-        "lecture": 20
-      },
-      {
-        "q": "What does the prank that allows Dueña Rodríguez's daughter to marry illustrate in Lecture 21?",
-        "options": [
-          "Fiction affects reality and can improve it",
-          "Pranks always end in disaster for the weak, who cannot defend themselves",
-          "Marriage laws were not enforced in Spain, so such pranks were needed",
-          "Don Quixote is cured by the duke's court, which shows him his folly"
-        ],
-        "answer": 0,
-        "explain": "Lecture 21 says the duke and duchess's prank makes the marriage possible, suggesting that fiction improves reality.",
-        "lecture": 21
-      },
-      {
-        "q": "According to Lecture 23, in what three ways does the Quixote close?",
-        "options": [
-          "Don Quixote is defeated, regains his sanity, and dies",
-          "He marries Dulcinea, is made a governor, and retires",
-          "He is caged, freed, and then exiled from Spain",
-          "He is crowned, defeated, and forgiven by the duke"
-        ],
-        "answer": 0,
-        "explain": "Lecture 23 describes a three-part closure matching three worlds in which he lives: defeat, recovery of sanity and death.",
-        "lecture": 23
-      },
-      {
-        "q": "Why, according to Lecture 24, does Cervantes often paint sympathetic portraits of criminal types?",
-        "options": [
-          "They represent original ways of life different from the mainstream, of more interest to literature",
-          "He was himself a notorious bandit in the hills of Andalusia, and so wrote of what he knew",
-          "He wanted to defend the legal system, by showing the harm that criminals do",
-          "Criminals were the main audience for his books, so he wrote to please them"
-        ],
-        "answer": 0,
-        "explain": "The lecturer says that, like Don Quixote, such figures offer original ways of life, and that goodness alone is not interesting to literature.",
-        "lecture": 24
-      }
-    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Authors, Stories and Desire",
+   "lectures": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "questions": [
+    {
+     "q": "What does Ginés de Pasamonte, the galley slave who writes his own life, represent in the lecture's reading?",
+     "options": [
+      "A new author who breaks with imitating the classics and draws on experience",
+      "A traditional humanist who follows the classics in every detail of his work",
+      "A parody of the chivalric knight, who writes romances in verse about his deeds",
+      "A moralizing narrator who condemns the picaresque genre in the name of virtue"
+     ],
+     "answer": 0,
+     "explain": "Lecture 6 sees Ginés as a low-class author-figure of the new generation who leaves Renaissance mimesis behind; his lowly status goes with greater inventiveness.",
+     "lecture": 6
+    },
+    {
+     "q": "What does Ginés's cross-eyedness suggest, according to Lecture 7?",
+     "options": [
+      "A congenital internal perspectivism: seeing two ways at once, with no center",
+      "A physical defect inherited from his family of criminals, which marks his guilt",
+      "A sign that he is sincere and honest in his account of his own life",
+      "A symbol of the symmetry that Renaissance art prized above all else"
+     ],
+     "answer": 0,
+     "explain": "The lecturer calls it a metaphor for internal perspectivism: Ginés is Janus-like, seeing two things at once, so there is no stable center to him.",
+     "lecture": 7
+    },
+    {
+     "q": "What do the interpolated stories of the Sierra Morena have in common with the main plot?",
+     "options": [
+      "Offences born of passion, honor and property, calling for restitution",
+      "A shared setting in Toledo, where each of the lovers was born and brought up",
+      "A single narrator who tells each of them from memory to Don Quixote",
+      "A plot about knights who defeat giants and rescue princesses from enchanters"
+     ],
+     "answer": 0,
+     "explain": "Cardenio's, Dorotea's and Luscinda's stories all turn on wrongs done through passion, broken promises of marriage, damaged honour and property, which demand restitution or revenge; marriage at the inn repairs them, just as the main plot is driven by Don Quixote's urge to right wrongs (Lecture 7).",
+     "lecture": 7
+    },
+    {
+     "q": "In the Micomicona story, why does the lecturer stress the rhyme of Pandafilando with Fernando?",
+     "options": [
+      "Dorotea's invented tale distorts her own predicament with Fernando",
+      "It proves that Don Fernando is a real giant, as Don Quixote believes",
+      "It shows that Cervantes was copying a story from Ariosto's poem",
+      "It shows that Sancho invented the whole story himself, to cheer his master"
+     ],
+     "answer": 0,
+     "explain": "In Lecture 8 the made-up tale of Pandafilando is a dream-like version of Dorotea's real conflict, with the rhyme linking the giant to Fernando.",
+     "lecture": 8
+    },
+    {
+     "q": "How does René Girard's theory explain Anselmo's behavior in the Novel of the Curious Impertinent?",
+     "options": [
+      "His love for Camila is mediated: he cannot love her until Lotario does",
+      "He loves Camila only because she resembles his dead mother in her looks",
+      "He tests Camila because he believes in the chivalric ideal of fidelity",
+      "He envies Lotario's wealth, and so he wants the wife that Lotario courts"
+     ],
+     "answer": 0,
+     "explain": "Lecture 9 uses Girard's idea that desire is mediated by a third party; Anselmo's twisted desire needs Lotario to love Camila first.",
+     "lecture": 9
+    },
+    {
+     "q": "What is distinctive about Don Quixote as a protagonist, according to Lecture 10?",
+     "options": [
+      "The first important protagonist drawn from the legal archives, a fugitive from justice",
+      "The first hero in Western literature to be born poor, and to stay poor to the end",
+      "The first knight in fiction who never commits any offence against others",
+      "A perfect lawyer who defends the poor in the courts of La Mancha"
+     ],
+     "answer": 0,
+     "explain": "Lecture 10 calls him the first hero-fugitive from justice, an insane hidalgo who commits crimes while acting out chivalric fantasies.",
+     "lecture": 10
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "From Part I to Part II",
+   "lectures": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "questions": [
+    {
+     "q": "Why does the lecturer say we should not take the Canon of Toledo's literary theory as Cervantes's own poetics?",
+     "options": [
+      "The canon is a slightly ridiculous figure who himself tried to write a romance",
+      "The canon is later shown to be the Avellaneda who wrote the false sequel",
+      "Cervantes never wrote about literary theory anywhere else in his works",
+      "The canon rejects Aristotle's Poetics entirely, in favor of the romances"
+     ],
+     "answer": 0,
+     "explain": "Lecture 11 says Cervantes puts theory in dialogue, and the canon, the comic 'idle reader', cannot be treated as an authority since he tried to write a romance himself.",
+     "lecture": 11
+    },
+    {
+     "q": "How did the Avellaneda sequel affect the writing of Part II?",
+     "options": [
+      "Its appearance in 1614 pushed Cervantes to finish his Part II in a hurry",
+      "It convinced Cervantes to give up the plan of a second part altogether",
+      "It was written by Cervantes himself under a pseudonym, to promote his book",
+      "It forced him to rewrite Part I, so as to set it apart from the false one"
+     ],
+     "answer": 0,
+     "explain": "Lecture 12 explains that Part II was finished hurriedly largely because of the spurious second part published in 1614.",
+     "lecture": 12
+    },
+    {
+     "q": "What does the 'quixotization of Sancho and sanchification of Don Quixote' illustrate?",
+     "options": [
+      "Characters are relational, not static: they change through dialogue",
+      "Sancho and Don Quixote eventually switch social classes, as master and servant",
+      "Don Quixote's madness is cured by Sancho's practical common sense",
+      "The two characters stand for fixed allegories of the body and the soul"
+     ],
+     "answer": 0,
+     "explain": "Lecture 12 gives this theme (from Madariaga) as evidence that in the Quixote characters are relational and develop through the dialogue between them.",
+     "lecture": 12
+    },
+    {
+     "q": "How is Part I used in Part II, according to Lecture 13?",
+     "options": [
+      "Characters have read Part I, and it plays the role romances played before",
+      "It is rewritten by Cide Hamete Benengeli as an apocryphal text",
+      "It is treated as an out-of-date source that no character has ever read",
+      "It serves only as a prologue that sums up the plot for new readers"
+     ],
+     "answer": 0,
+     "explain": "Lecture 13 says that in Part II, Part I becomes a model for characters like Sansón Carrasco, adding a new mirror to the play of mirrors.",
+     "lecture": 13
+    },
+    {
+     "q": "How does the lecturer characterize the Baroque concept of desengaño?",
+     "options": [
+      "A positive condition reached once the scales fall from one's eyes and deceit is seen",
+      "A bitter disappointment that leads on to despair and even suicide among the Baroque heroes",
+      "A return to the Renaissance faith in perfect harmony between the world and words",
+      "A form of madness that is caused by reading too many books of any kind"
+     ],
+     "answer": 0,
+     "explain": "Lecture 15 warns that 'disillusionment' is too negative: Baroque desengaño is a positive state, at worst resignation, reached after discovering the deceitfulness of appearances.",
+     "lecture": 15
+    },
+    {
+     "q": "Why is Don Diego de Miranda, the gentleman in the Green Riding-coat, an important figure in Part II?",
+     "options": [
+      "He is an inverted double of Don Quixote: the hidalgo he would have been",
+      "He is a disguised duke who plays tricks on Don Quixote on his travels through Aragon",
+      "He is the author of the false sequel to Part I, who has put on a disguise",
+      "He is a knight who defeats Don Quixote in a single combat near Barcelona"
+     ],
+     "answer": 0,
+     "explain": "Lecture 15 describes him as a mirror-image double: a well-off, honest, devout hidalgo, the honnête homme Quixote could have been.",
+     "lecture": 15
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Baroque Art and Illusion",
+   "lectures": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "questions": [
+    {
+     "q": "What theme does the episode of Camacho's wedding state, according to the lecture?",
+     "options": [
+      "Art corrects nature: Basilio's craftiness leads to a good result",
+      "Nature always prevails over human artifice, and Basilio's tricks fail",
+      "Wealth always wins against love, as Camacho's marriage shows",
+      "Marriage is merely a legal contract with no deeper meaning in the story"
+     ],
+     "answer": 0,
+     "explain": "In Lecture 16, Basilio's contrived trick overcomes the economic and social forces, showing that Part II is an apology for art helping nature reach good ends.",
+     "lecture": 16
+    },
+    {
+     "q": "What does the lecture emphasize about Don Quixote's descent into the cave of Montesinos?",
+     "options": [
+      "It weakens his illusions and he acts saner afterward; time in the cave is flexible",
+      "It destroys his belief in chivalry and ends his madness at once and for good",
+      "Sancho and the scholar prove it lasted three days, as the knight claims it did",
+      "It confirms the reality of all the romances of chivalry that he has read"
+     ],
+     "answer": 0,
+     "explain": "Lecture 17 says the descent is a harsh look at himself that weakens but does not destroy his beliefs; he says three days, the others say an hour, like dream time.",
+     "lecture": 17
+    },
+    {
+     "q": "Who is Master Peter, the puppeteer, and what is his puppet show?",
+     "options": [
+      "Ginés de Pasamonte in disguise, whose show tests mimesis",
+      "The Duke's steward, who stages a prank on Don Quixote in the forest",
+      "Sansón Carrasco, who disguises himself in order to bring Don Quixote home",
+      "Avellaneda, who attacks Cervantes from inside his own book"
+     ],
+     "answer": 0,
+     "explain": "Lecture 17 identifies Master Peter as the former galley slave Ginés, the author-figure; his puppet show is a laboratory of mimesis that also criticizes Lope de Vega.",
+     "lecture": 17
+    },
+    {
+     "q": "What does the boat episode show, according to Lecture 18?",
+     "options": [
+      "Don Quixote's Ptolemaic geography against the new Copernican infinite universe",
+      "Sancho's fear of water, which keeps him from following his master onto the river",
+      "A satire of the Church and its ecclesiastics, who sit at the duke's table",
+      "The pageant of a transvestite Dulcinea, who is carried down the river"
+     ],
+     "answer": 0,
+     "explain": "Afloat on the Ebro, Don Quixote talks of crossing the equinoctial line and checks for lice as a sign, reasoning with obsolete Ptolemaic cosmography, which the lecture sets against the new Copernican, infinite universe of Cervantes's time (Lecture 18).",
+     "lecture": 18
+    },
+    {
+     "q": "What is the Baroque 'monster', as in the figure of Trifaldín with his black robe and white beard?",
+     "options": [
+      "A figure built on a clash of opposites, contrary to Renaissance harmony",
+      "A repulsive creature in the style of Frankenstein, meant to horrify the reader",
+      "A harmonious ideal of beauty and proportion, drawn from classical art",
+      "A figure borrowed directly from the romances of chivalry, like a giant"
+     ],
+     "answer": 0,
+     "explain": "Lecture 19 says the monster is a clash of opposites, the reverse of Renaissance harmony, and not the Romantic Frankenstein.",
+     "lecture": 19
+    },
+    {
+     "q": "Where does the idea of making Sancho governor of Barataria come from, according to Lecture 20?",
+     "options": [
+      "The carnival practice of making someone king for a day, inverting roles",
+      "Plato's account of the ideal ruler in the Republic, who is a philosopher",
+      "The legal custom of letting squires inherit islands won by their masters",
+      "Machiavelli's description of the perfect ruler, who combines force and craft"
+     ],
+     "answer": 0,
+     "explain": "The lecturer traces the steward's invention to the carnival and saturnalia custom of crowning someone king for a day, which inverts roles.",
+     "lecture": 20
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Endings and Legacy",
+   "lectures": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "questions": [
+    {
+     "q": "What does the story of Ricote contribute to the novel, according to Lecture 21?",
+     "options": [
+      "Cervantes ties fiction to the expulsion of the moriscos and its effect on ordinary people",
+      "A tale of Byzantine romance, which is set in the far north among the Arctic ice",
+      "A story of an English Hispanist who criticizes the novel from outside Spain",
+      "A portrait of a bandit who lives by his own laws in the hills of Catalonia"
+     ],
+     "answer": 0,
+     "explain": "Lecture 21 presents Ricote as a morisco novel in a nutshell that shows the consequences of political decisions on common people.",
+     "lecture": 21
+    },
+    {
+     "q": "How does the lecture describe Roque Guinart, the Catalan bandit?",
+     "options": [
+      "A Robin Hood leading a counter-society with strict laws",
+      "A treacherous villain with no redeeming features, who robs Don Quixote",
+      "A courtier of the viceroy of Barcelona, who spies on the bandits",
+      "A disguised Knight of the White Moon, who tricks Don Quixote"
+     ],
+     "answer": 0,
+     "explain": "Lecture 21 compares him to Robin Hood and to Monipodio: an outlaw society with its own strict laws, in keeping with Cervantes's sympathy for criminal types.",
+     "lecture": 21
+    },
+    {
+     "q": "What is the 'talking head' prank in Barcelona, according to Lecture 22?",
+     "options": [
+      "A prank that makes literal the rhetorical figure of prosopopeia",
+      "A trick that reveals the identity of the Knight of the White Moon",
+      "A parody of Avellaneda's prologue, read aloud to the guests",
+      "A pageant that imitates Dante's Purgatorio, with figures in torment"
+     ],
+     "answer": 0,
+     "explain": "The lecture says the whole prank centers on making a rhetorical figure, prosopopeia (a speaking object), literal.",
+     "lecture": 22
+    },
+    {
+     "q": "How does Cervantes respond to Avellaneda's false Quixote, according to Lecture 22?",
+     "options": [
+      "With restraint and self-mockery, throwing a 'net of irony' over him",
+      "With violent insults, which fill the whole of Part II from beginning to end",
+      "By ignoring him entirely, and never mentioning his book anywhere in Part II",
+      "By rewriting Part I to match the characters that Avellaneda had drawn in his book"
+     ],
+     "answer": 0,
+     "explain": "Lecture 22 cites Gilman's phrase: Cervantes uses irony to capture Avellaneda, incorporating his book into the Quixote rather than being virulent.",
+     "lecture": 22
+    },
+    {
+     "q": "What does Don Quixote's defeat by the Knight of the White Moon mean in Lecture 23?",
+     "options": [
+      "By accepting defeat gracefully he conquers himself; the knight mirrors him",
+      "He loses his honor, and is exiled from Spain forever by order of the viceroy",
+      "He is cured of his madness by Sancho's lie, which was told to calm him down",
+      "He proves that his enemies were real giants, who fled when they saw him"
+     ],
+     "answer": 0,
+     "explain": "Lecture 23 reads his acceptance of defeat as his greatest triumph: he has conquered himself, defeated by his own projection.",
+     "lecture": 23
+    },
+    {
+     "q": "How does Cervantes structure 'The Deceitful Marriage' (Lecture 24)?",
+     "options": [
+      "It begins with the usual end of a story, a marriage, and works back",
+      "It follows a noble girl raised as a gypsy, until her true birth is revealed",
+      "It follows a captive through the markets of Algiers, until he is ransomed",
+      "It is a tale of shepherds who take pastoral names and sing of their love"
+     ],
+     "answer": 0,
+     "explain": "The Deceitful Marriage opens with Ensign Campuzano's wedding, the point where most stories end, and then shows how bride and groom deceived each other, undoing marriage both as an institution and as a narrative closure (Lecture 24). The girl raised among gypsies is La gitanilla.",
+     "lecture": 24
+    }
+   ]
   }
+ ],
+ "final": {
+  "id": "final",
+  "title": "Final Exam",
+  "questions": [
+   {
+    "q": "In what sense is the Quixote called the first political novel in Lecture 1?",
+    "options": [
+     "It reflects political controversies of its day, such as the crown's erosion of the aristocracy",
+     "It was written to praise Philip III and his government, which had patronized Cervantes",
+     "It follows the program of a political party through its characters",
+     "It proposes a new constitution for Spain, set out in the speech to the goatherds"
+    ],
+    "answer": 0,
+    "explain": "Lecture 1 says the book reflects the political controversies of its age, including depopulation and social mobility caused by a centralizing crown eroding aristocratic power.",
+    "lecture": 1
+   },
+   {
+    "q": "What is the function of Don Quixote's knighting at the inn?",
+    "options": [
+     "It completes and legitimizes his self-invention despite the parody",
+     "It proves that he is a genuine nobleman by birth, as the innkeeper confirms",
+     "It is a purely comic scene with no sacred overtones of any kind",
+     "It is performed by a priest, who blesses his arms in the chapel of the inn"
+    ],
+    "answer": 0,
+    "explain": "The innkeeper dubs him using his account book as a missal, which is plainly parody, yet the ritual keeps an aura of the sacred and gives formal standing to the identity Don Quixote invented for himself in chapter I (Lecture 3).",
+    "lecture": 3
+   },
+   {
+    "q": "The Quixote has two overarching plots. What are they?",
+    "options": [
+     "The story of the mad hidalgo and squire, and the story of the novel's writing",
+     "The story of Don Quixote's sallies, and the story of Dulcinea's enchantment",
+     "The history of Spain, and the history of chivalry in Europe",
+     "The story of Sancho's government, and the story of the duke and duchess"
+    ],
+    "answer": 0,
+    "explain": "Lecture 4 opens by stating the two overarching plots: the adventures of the mad hidalgo and the story about how the novel is written.",
+    "lecture": 4
+   },
+   {
+    "q": "Why does the lecturer say it matters that the Quixote is written in prose rather than verse?",
+    "options": [
+     "Prose is the language of everyday life, lacking the order and rhythm of poetry",
+     "Verse could not express Don Quixote's madness, which needs the freedom of prose",
+     "Prose was the only form that the crown allowed for printed fiction at the time",
+     "Prose let Cervantes slip past the censors, who examined only works in verse"
+    ],
+    "answer": 0,
+    "explain": "Verse epics such as Virgil's and Dante's impose order and rhythm on their worlds; prose is the medium of ordinary speech and everyday life, so the novel can render the shapeless 'prose of the world' (Lecture 5).",
+    "lecture": 5
+   },
+   {
+    "q": "What does the lecture say about authorship in the picaresque, as seen in Ginés de Pasamonte?",
+    "options": [
+     "Author and protagonist are conflated, so that book and author become one",
+     "The author always remains a noble and learned observer, who stands above the rogue",
+     "The protagonist is only a mouthpiece for the classics, which he quotes at length",
+     "The author hides behind a series of translators, who vouch for his account"
+    ],
+    "answer": 0,
+    "explain": "Lecture 6 says that in the picaresque the author and protagonist merge, with Ginés as the extreme case.",
+    "lecture": 6
+   },
+   {
+    "q": "What drives the tellers in the Sierra Morena stories to reveal other stories behind the ones they tell?",
+    "options": [
+     "Traumatic interruptions that jostle memory and make them disclose inner thoughts",
+     "The priest's questions during a formal trial, which force them to speak",
+     "The need to impress Don Quixote with their knowledge of chivalry",
+     "The rules of a storytelling game the priest proposes, as in Boccaccio"
+    ],
+    "answer": 0,
+    "explain": "Cardenio's tale is broken off by his fit of madness, Dorotea is surprised washing her feet in a stream, and such shocks stir memory and push the tellers to reveal what lies behind their first accounts; there is no Boccaccio-style frame of agreed turns (Lecture 8).",
+    "lecture": 8
+   },
+   {
+    "q": "Which work is the most obvious source of the Novel of the Curious Impertinent?",
+    "options": [
+     "A fragment of Ariosto's Orlando furioso",
+     "Castiglione's Book of the Courtier, in an early Spanish translation",
+     "Dante's Divine Comedy, in its tale of Paolo and Francesca",
+     "Lazarillo de Tormes, the founding text of the picaresque"
+    ],
+    "answer": 0,
+    "explain": "Lecture 9 states that the most obvious source is a fragment of Ariosto's mock-epic poem, which Cervantes admired.",
+    "lecture": 9
+   },
+   {
+    "q": "In the speech on arms and letters, which ideal does the lecture say emerges as the result of the debate?",
+    "options": [
+     "Don Quixote's ideal of a reflective man of action",
+     "The pure scholar, who rejects all warfare and lives for study",
+     "The saint, who withdraws from the world to a life of prayer",
+     "The courtier, whose only task is to please and serve the king"
+    ],
+    "answer": 0,
+    "explain": "Lecture 10 says the debate's result is Don Quixote's own ideal, a reflective man of action, later personified by the captive.",
+    "lecture": 10
+   },
+   {
+    "q": "In Spitzer's historical scheme as presented in Lecture 15, how does the Baroque differ from the Renaissance?",
+    "options": [
+     "The Renaissance is a world of words leading to words; the Baroque, a phantasmagoria revealing deceit",
+     "The Renaissance trusts that words correspond to things, and the Baroque restores that",
+     "The Middle Ages see words as dreams, while the Baroque sees them as scripture",
+     "The Renaissance destroys books, while the Baroque writes new ones in their place"
+    ],
+    "answer": 0,
+    "explain": "Lecture 15 gives the scheme: Middle Ages, word corresponds to thing; Renaissance, world of words; Baroque, phantasmagoria of words that reveals the deceit of the world.",
+    "lecture": 15
+   },
+   {
+    "q": "What does perspectivism mean in the lecture's example of the ecclesiastic at the duke's table?",
+    "options": [
+     "No one has the whole truth, which may be spoken by unlikely people",
+     "Only Don Quixote sees reality as it truly is, and everyone else is deceived",
+     "All characters are equally wrong about everything that happens in the story",
+     "The truth always belongs to the highest social class, who rule the others"
+    ],
+    "answer": 0,
+    "explain": "In Lecture 18 the unpleasant ecclesiastic is right about some things; perspectivism means the truth is made up of many points of view.",
+    "lecture": 18
+   },
+   {
+    "q": "In Lecture 19, how does Don Quixote's task compare with Aeneas's?",
+    "options": [
+     "Somewhat equivalent, but he seeks not to found Rome but to conquer himself",
+     "It is exactly the same, since he too wants to found a new city for his people",
+     "It is the opposite, as he abandons his quest for Dulcinea at once",
+     "It is unrelated, since Virgil does not appear anywhere in Part II"
+    ],
+    "answer": 0,
+    "explain": "Lecture 19 notes the growing presence of Virgil and the Aeneid, but says Don Quixote's goal is self-conquest rather than founding a city.",
+    "lecture": 19
+   },
+   {
+    "q": "What does Sancho's good government of Barataria show, according to Lecture 20?",
+    "options": [
+     "His natural reason suffices for government, a sign of the common man as ruler",
+     "Peasants are incapable of ruling without a steward to guide them in every decision",
+     "Don Quixote's advice was worthless, and Sancho ruled in spite of it",
+     "He succeeded only by following the duke's steward, who decided each case for him"
+    ],
+    "answer": 0,
+    "explain": "Although the duke's household set up the governorship as a prank and the steward stages the cases to trap him, Sancho judges them shrewdly with plain natural reason, showing that a common man could rule well in a crumbling hierarchical society (Lecture 20).",
+    "lecture": 20
+   },
+   {
+    "q": "In the duel staged at the duke's castle, why does the lackey Tosilos refuse to fight Don Quixote?",
+    "options": [
+     "He has taken a liking to Doña Rodríguez's daughter and would rather marry her",
+     "He recognises Don Quixote from Part I and will not raise his lance against him",
+     "His horse will not move off the mark, so the duke has to call off the contest",
+     "The duchess orders him to lose, so that the old knight's honour can be preserved"
+    ],
+    "answer": 0,
+    "explain": "Sent to fight in place of the absent seducer, Tosilos sees the girl and decides he would rather marry her, so the duke's mock trial by combat turns for a moment into a real betrothal, an instance of fiction acting on reality (Lecture 21); later Tosilos tells Sancho the duke had him punished and the girl entered a convent.",
+    "lecture": 21
+   },
+   {
+    "q": "According to Lecture 23, in what three ways does the Quixote close?",
+    "options": [
+     "Don Quixote is defeated, regains his sanity, and dies",
+     "He marries Dulcinea, is made a governor, and retires",
+     "He is caged, freed, and then exiled from Spain",
+     "He is crowned, defeated, and forgiven by the duke"
+    ],
+    "answer": 0,
+    "explain": "Lecture 23 describes a three-part closure matching three worlds in which he lives: defeat, recovery of sanity and death.",
+    "lecture": 23
+   },
+   {
+    "q": "Why, according to Lecture 24, does Cervantes often paint sympathetic portraits of criminal types?",
+    "options": [
+     "They represent original ways of life different from the mainstream, of more interest to literature",
+     "He was himself a notorious bandit in the hills of Andalusia, and so wrote of what he knew",
+     "He wanted to defend the legal system, by showing the harm that criminals do",
+     "Spanish law forbade printed fiction to portray criminals as villains"
+    ],
+    "answer": 0,
+    "explain": "Like Don Quixote himself, rogues such as Ginés, Monipodio and Roque Guinart live by their own rules outside settled society; for Cervantes such original ways of life are more interesting to literature than plain goodness (Lecture 24).",
+    "lecture": 24
+   }
+  ]
+ }
 }

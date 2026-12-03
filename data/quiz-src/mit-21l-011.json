@@ -1,80 +1,614 @@
 {
-  "course": "mit-21l-011",
-  "quizzes": [
+ "course": "mit-21l-011",
+ "quizzes": [
+  {
+   "id": "q1",
+   "title": "Early Film, Silent Comedy and Montage",
+   "lectures": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "questions": [
     {
-      "id": "q1", "title": "Early Film, Silent Comedy and Montage", "lectures": [1,2,3,4,5],
-      "questions": [
-        {"q":"What does Thorburn find 'shocking and important' about the way movies were made?","options":["They were made on an assembly line, with specialized labor, like toasters or automobiles","They were made by individual artists working alone, as paintings are, with each film in one person's hands","They were made without any division of labor, since studios wanted to keep costs as low as possible","They were produced in small family workshops, with each company making only a few films a year"],"answer":0,"explain":"Lecture 1 stresses that mass production depends on specialization of labor and rationalizing production, and that film was produced this way and still depends on those principles.","lecture":1},
-        {"q":"What is the 'Fred Ott principle' in Lecture 2?","options":["Film's quick move from a novelty to an embedded social form of growing complexity","The idea that early film was at its best when it was simplest, before complexity set in","The idea that technology alone determined how film developed, regardless of audiences","The rule that comedy must precede drama in the history of any new narrative medium"],"answer":0,"explain":"Lecture 2 calls it shorthand for the astonishing process in which film went from novelty to an embedded social formation, and warns against the myth that technology alone solves everything.","lecture":2},
-        {"q":"What did D.W. Griffith discover with the principle of parallel action, as in A Beast at Bay?","options":["Cutting between two lines of action shows simultaneity, and audiences grasp it","A single long take is the most realistic way to film a rescue, so cutting should be avoided","Close-ups should be avoided in chase scenes, since they slow the sense of pursuit","Intertitles can replace the editing of action sequences, explaining what happens off screen"],"answer":0,"explain":"Lecture 2 describes the rescue climax in which Griffith cuts between the threatened woman and the race to save her, and audiences read the cuts as events happening at the same time.","lecture":2},
-        {"q":"What did Chaplin's rapid rise in pay (from 150 dollars a week to 1,250 dollars a week and then to a million dollars a year) bring him, according to Lecture 3?","options":["Greater creative freedom and autonomy, which let him refine his art","A smaller role in the production of his films, as managers took over the creative side","The right to make longer films only, which ended his work on short comedies","A shift from comedy to drama, as his new wealth made him want serious roles"],"answer":0,"explain":"Lecture 3 says each move gave him more autonomy, as the sophisticated Mutual shorts such as Easy Street and The Immigrant show.","lecture":3},
-        {"q":"What is the joke about speech in Chaplin's Modern Times?","options":["The Tramp sings as a waiter at the very end, the only on-screen voice in the film","The Tramp speaks throughout the film in a heavy accent that makes his lines hard to follow","The Tramp never makes any sound in the film at all, so the joke is that no one speaks","The Tramp speaks in the opening scene and then falls silent for the rest of the film"],"answer":0,"explain":"Lecture 4 explains that dialogue elsewhere comes from radios or screens, but the Tramp sings a song near the end, 'The Tramp speaks', a great and serious joke.","lecture":4},
-        {"q":"What distinguishes a 'montage' director from a 'mise en scène' director?","options":["A montage director's effects come mainly from editing, a mise en scène director's from what is in the frame","A montage director works only in silent film, while a mise en scène director works only in sound film and never cuts","A mise en scène director never edits, leaving all decisions to be made during shooting on set","A montage director avoids using actors, building every scene from objects and images alone"],"answer":0,"explain":"Lecture 5 says the distinction is a simplification, since montage exists in every film, but it signals where the director's effects chiefly come from.","lecture":5}
-      ]
+     "q": "What does Thorburn find 'shocking and important' about the way movies were made?",
+     "options": [
+      "They were made on an assembly line, with specialized labor, like toasters or automobiles",
+      "They were made by individual artists working alone, as paintings are, with each film in one person's hands",
+      "They were made without any division of labor, since studios wanted to keep costs as low as possible",
+      "They were produced in small family workshops, with each company making only a few films a year"
+     ],
+     "answer": 0,
+     "explain": "Lecture 1 stresses that mass production depends on specialization of labor and rationalizing production, and that film was produced this way and still depends on those principles.",
+     "lecture": 1
     },
     {
-      "id": "q2", "title": "German Cinema, the Studio Era and Hitchcock", "lectures": [6,7,8,9,10],
-      "questions": [
-        {"q":"What does Thorburn praise about Murnau's use of the camera, compared with the earlier expressionist films?","options":["He frees the camera, where earlier films like Caligari kept it static and stressed set design","He keeps the camera perfectly still to emphasize the sets, as in Caligari and its imitators","He uses no lighting effects at all, relying on flat daylight to make scenes look natural","He films only in studios, painted to look like real places, to keep full control of the image"],"answer":0,"explain":"Lecture 6 notes the stability of the camera in Caligari and says Murnau's moving camera was liberating, with the camera mounted on a bicycle in a famous shot.","lecture":6},
-        {"q":"What does Thorburn say about the role of the familiar in Hollywood films?","options":["Audiences love the familiar, genre conventions form a shared literacy, and pure originality is a romantic fallacy","Hollywood films succeed only by constantly surprising audiences, since any familiar pattern quickly bores them","Genre conventions are too limiting for any real art, so the best films avoid them and invent their own forms","Audiences prefer films with no connection to earlier ones, which is why studios hide their sources"],"answer":0,"explain":"Lecture 7 argues that each western is in conversation with earlier westerns and that even a text that rejects its ancestors needs them.","lecture":7},
-        {"q":"How does Thorburn characterize screwball comedy?","options":["A distinctive American hybrid of Broadway farce and silent slapstick, often with a female lead who dominates","A European import based on classical drama, with witty exchanges set in aristocratic drawing rooms and country houses","A comedy of manners about royalty, set in European courts and led by stately male stars","A purely physical comedy with no dialogue, descended directly from the silent chase film"],"answer":0,"explain":"Lecture 7 says it derives from 1920s Broadway farces and slapstick, and the actress is often the dominant figure.","lecture":7},
-        {"q":"What does Thorburn mean by 'consensus narrative'?","options":["A form of storytelling at the center of a society that expresses its presumed consensus of values, though not everyone buys in","A story agreed upon by a committee of studio executives, which is why studio films resemble one another","A story that all members of a society accept as literally true, so that no one disagrees with its values","A narrative form limited to documentary film, where the filmmaker and subjects agree on the facts"],"answer":0,"explain":"Lecture 8 describes the studio-era Hollywood film as a consensus narrative, a central story form that, unlike HBO today, belongs to the society's shared system.","lecture":8},
-        {"q":"According to Lecture 9, what is a recurring effect in Hitchcock's films?","options":["A seemingly benign world can suddenly turn menacing, the ordinary erupting into terror","The villain always turns out to be a police officer or other figure of authority","Danger comes only from distant, exotic places, never from the ordinary world around the hero","The story always ends with the death of the hero, which leaves the audience unsettled"],"answer":0,"explain":"Lecture 9 says behind any door or window in Hitchcock may lurk some monstrosity, and that confinement and authority are key themes.","lecture":9},
-        {"q":"What is the effect of the subplot in Shadow of a Doubt in which two men trade murder stories?","options":["It reminds the audience that it is enjoying stories about murder, just as it is watching Hitchcock's film","It provides comic relief and has no thematic importance, since the two men are just passing the time over supper","It shows that Uncle Charlie is innocent, since he laughs along with the murder stories","It reveals that Young Charlie is the murderer, since she knows so many of the details"],"answer":0,"explain":"Lecture 10 reads the subplot as subversive: the two men are equivalents of the audience, who treat murder stories as diversion.","lecture":10}
-      ]
+     "q": "What is the 'Fred Ott principle' in Lecture 2?",
+     "options": [
+      "Film's quick move from a novelty to an embedded social form of growing complexity",
+      "The idea that early film was at its best when it was simplest, before complexity set in",
+      "The idea that technology alone determined how film developed, regardless of audiences",
+      "The rule that comedy must precede drama in the history of any new narrative medium"
+     ],
+     "answer": 0,
+     "explain": "Lecture 2 calls it shorthand for the astonishing process in which film went from novelty to an embedded social formation, and warns against the myth that technology alone solves everything.",
+     "lecture": 2
     },
     {
-      "id": "q3", "title": "The Musical and the Western", "lectures": [11,12,13,14],
-      "questions": [
-        {"q":"What kind of themes do musicals often carry, according to Lecture 11?","options":["Community, social class versus individual talent, and restraint versus spontaneity, giving them an implicit political subject","Warfare and the founding of nations, with heroic soldiers, giving them an implicit subject of patriotism and national sacrifice","Crime and the corruption of institutions, giving them an implicit subject of urban decay and distrust","The conflict between science and religion, giving them an implicit subject of faith and modern doubt"],"answer":0,"explain":"Lecture 11 lists creating community, putting on the show, class versus merit, and restraint versus spontaneity, and says musicals are often about democracy.","lecture":11},
-        {"q":"What was distinctive about Busby Berkeley's production numbers?","options":["They were filmed from far above, so bodies became patterns, and the numbers were more lavish than their stories","They were filmed in one long take at eye level, so the dancers' footwork could be followed without a single cut","They were improvised by the dancers on set, and the cameras simply recorded whatever happened","They always advanced the plot of the film, so no number could be cut without losing the story"],"answer":0,"explain":"Lecture 11 says Berkeley severed music-driven spectacle from story, which anticipated MTV, though his films were less coherent as wholes.","lecture":11},
-        {"q":"What is the point of juxtaposing Singin' in the Rain with Cabaret?","options":["One is a culminating studio-era musical, the other comes after television and the breakup of the studio system","Both are examples of the early silent musical, made before synchronized sound arrived in Hollywood","Both were produced at the same studio in the same year, which lets us compare two directors' styles","Neither is considered a true musical, so together they mark the limits of the genre's definition"],"answer":0,"explain":"Lecture 12 explains the plan of pairing a classic studio-era musical with one made after the audience's migration to television and the breakup of the studios.","lecture":12},
-        {"q":"Why does Thorburn say the Western is, for the United States, like the Iliad and the Odyssey for the Greeks?","options":["Every Western is implicitly a founding story of a community, told again and again","Westerns retell the same specific stories as the epics, with cowboys in the roles of the Greek heroes","Westerns, like the epics, were first told orally and only later written down in books","Westerns are the only American genre, just as the epics were the only Greek literature"],"answer":0,"explain":"Lecture 13 says the Western tells and retells a founding story, as the Greeks had Homer and Tudor England had Shakespeare's history plays.","lecture":13},
-        {"q":"What does the repeated filming of the gunfight at the O.K. Corral show about the Western?","options":["The genre is a conversation reflecting changing values: early versions blame the Clantons, later ones the Earps","The story was well documented, so every version had to repeat the same facts in the same way","Audiences wanted the same version each time, so studios changed only the stars and the sets","Directors had no interest in the story's meaning, and chose it only because the sets were cheap"],"answer":0,"explain":"Lecture 14 says the story was told at least six times in feature films and that revisionist versions change the moral picture.","lecture":14},
-        {"q":"Why were Westerns so often used as B-movies in the 1930s?","options":["Stock footage, props, towns, horses and costumes were interchangeable and could be reused to make them quickly","They were more expensive than other films, so studios used them to fill the top of the bill","They were popular only in foreign markets, so studios made them cheaply for export to cinemas overseas","They required elaborate sets, which studios built once and then used for every genre"],"answer":0,"explain":"Lecture 14 notes that double features included a second, lower-budget feature, often a Western, because of the interchangeability of its elements.","lecture":14}
-      ]
+     "q": "What did D.W. Griffith discover with the principle of parallel action, as in A Beast at Bay?",
+     "options": [
+      "Cutting between two lines of action shows simultaneity, and audiences grasp it",
+      "A single long take is the most realistic way to film a rescue, so cutting should be avoided",
+      "Close-ups should be avoided in chase scenes, since they slow the sense of pursuit",
+      "Intertitles can replace the editing of action sequences, explaining what happens off screen"
+     ],
+     "answer": 0,
+     "explain": "Lecture 2 describes the rescue climax in which Griffith cuts between the threatened woman and the race to save her, and audiences read the cuts as events happening at the same time.",
+     "lecture": 2
     },
     {
-      "id": "q4", "title": "1970s America and French Poetic Realism", "lectures": [15,16,17,18],
-      "questions": [
-        {"q":"Which change helps explain the transformation of American film in the late 1960s and early 1970s?","options":["Television replaced film as the central medium of consensus narrative as the studio system declined","Silent film made a comeback, as audiences tired of dialogue and returned to pure image","The government began to control film production, setting strict limits on what could be shown","Foreign films were banned from American screens, which left domestic studios without competition"],"answer":0,"explain":"Lecture 15 links the dramatic changes in American film to the period's social turmoil and to TV taking over the role of consensus narrative.","lecture":15},
-        {"q":"What is the 'anti-genre' quality of Altman's The Long Goodbye?","options":["It uses a traditional genre's trappings but turns them askew, undercutting even the hero's moral rectitude","It follows the detective genre exactly, giving the hero a rigid moral code that never wavers from page to page","It parodies silent film, imitating its exaggerated gestures and its intertitles throughout","It avoids having a hero at all, telling the story through a series of unrelated characters"],"answer":0,"explain":"Lecture 15 describes the film as making the audience nervous by departing from the genre's moral assumptions, especially in its ending.","lecture":15},
-        {"q":"How does McCabe & Mrs. Miller treat the conventions of the traditional Western?","options":["It keeps them, the founder-hero, the town and the woman from the East, but inverts them ironically","It abandons them entirely, with no founder, no town and no woman, so nothing remains of the genre","It follows them without irony, celebrating the founder-hero and the arrival of civilization","It shows only the Native American perspective, telling the story of the frontier from the other side"],"answer":0,"explain":"Lecture 16 says the conventional structures remain but are turned weird: McCabe is the town's founder, a gambler and an ironic entrepreneur.","lecture":16},
-        {"q":"What principle about mise en scène does Thorburn draw from Bazin's account of Renoir?","options":["The action is not bounded by the screen but merely passes through it; what is hidden still exists","The camera should always stay still, so that the action unfolds entirely within a fixed frame","Everything important must be shown in the center of the frame, where the viewer's eye rests","All scenes should be shot in a studio, where light and space can be controlled exactly"],"answer":0,"explain":"Lecture 17 reads Bazin: a person entering the field of vision comes from other areas of the action, not from an imaginary backstage.","lecture":17},
-        {"q":"Which Renoir film is called a forerunner of Italian neorealism?","options":["Toni (1935), with its non-professional actors and working-class, immigrant subjects","Grand Illusion, with its prisoner-of-war camp and its study of class across enemy lines","The Rules of the Game, with its country-house comedy and its cross-section of French society","Boudu Saved From Drowning, with its tramp rescued from the river by a bookseller"],"answer":0,"explain":"Lecture 17 describes Toni as an experimental film about French quarry workers with non-professional actors.","lecture":17},
-        {"q":"How does Grand Illusion treat Von Stroheim's established persona as 'the man you love to hate'?","options":["It complicates and humanizes it, making the villain a victim of history like the rest","It simply repeats the persona without any change, using his stern look for the same menace","It makes him the hero of the film, the officer who finally helps the prisoners escape","It reveals that he is not really a soldier, but an impostor in a borrowed uniform"],"answer":0,"explain":"Lecture 18 says Renoir and Von Stroheim undercut the inherited persona, creating a greater resonance for the character.","lecture":18}
-      ]
+     "q": "What did Chaplin's rapid rise in pay (from 150 dollars a week to 1,250 dollars a week and then to a million dollars a year) bring him, according to Lecture 3?",
+     "options": [
+      "Greater creative freedom and autonomy, which let him refine his art",
+      "A smaller role in the production of his films, as managers took over the creative side",
+      "The right to make longer films only, which ended his work on short comedies",
+      "A shift from comedy to drama, as his new wealth made him want serious roles"
+     ],
+     "answer": 0,
+     "explain": "Lecture 3 says each move gave him more autonomy, as the sophisticated Mutual shorts such as Easy Street and The Immigrant show.",
+     "lecture": 3
     },
     {
-      "id": "q5", "title": "Neorealism, the New Wave and Summary Themes", "lectures": [19,20,21,22,23],
-      "questions": [
-        {"q":"How does Italian neorealism relate to poetic realism?","options":["It extends it, with a more explicit political and social orientation and respect for character over plot","It rejects all of its practices, turning from location shooting back to studio-built sets","It is concerned mainly with fantasy, using dream sequences and stylized sets in place of real places","It is purely a Hollywood invention, made by studio producers to compete with European imports"],"answer":0,"explain":"Lecture 19 says the practices of poetic realism carry over, but neorealism has a more political and social ambition, and its plots unfold naturally from social realities and character.","lecture":19},
-        {"q":"Why is the bicycle a resonant symbol in Bicycle Thieves?","options":["It is both incredibly precious and incredibly common in that world","It is a symbol of wealth and privilege that the family can never hope to own","It represents the modern machine age, which the film celebrates as progress","It is rare and exotic, a luxury that only a few in the city have ever seen"],"answer":0,"explain":"Lecture 20 notes that from the first scene we understand bicycles are precious yet common, so its theft is not surprising but profound.","lecture":20},
-        {"q":"What was subversive about the writing of the Cahiers du Cinéma critics?","options":["They treated American studio directors as artists years before Americans did","They attacked all popular cinema, praising only films that no studio had financed","They ignored American film, writing only about the French directors of the older generation","They argued that films should not be directed, leaving every choice to the actors on set"],"answer":0,"explain":"Lecture 21 describes the irony that the French recognized the artistic value of American movies before Americans did, as with Truffaut on Hitchcock.","lecture":21},
-        {"q":"Why does The 400 Blows linger on the faces of the schoolchildren?","options":["The camera and filmmaker become preoccupied by the variety and individuality of their faces","The faces are important to the plot later in the film, when a classmate betrays the hero to the headmaster","The director wanted to show that all the children look alike, as in a uniform crowd","It is a comic gag that the director repeats whenever the teacher leaves the room"],"answer":0,"explain":"Lecture 21 says the scene seems a digression, never returned to, because Truffaut was fascinated by the faces.","lecture":21},
-        {"q":"What does Thorburn say about film in the 1950s, with Kurosawa, Bergman and Fellini?","options":["The movies began to assert themselves as a modernist art, with complexity, nuance and skepticism","Film turned away from serious subjects, toward light entertainment for the new television age","Film became purely commercial, as the studios lost interest in anything but box-office returns and star vehicles","Film stopped being international, as each country closed its borders to foreign productions"],"answer":0,"explain":"Lecture 22 says that, partly through films such as Rashomon, movies came to embody principles of modernism.","lecture":22},
-        {"q":"Why does Thorburn call film, the novel, Shakespeare's theater and Homeric oral narrative 'consensus forms'?","options":["Each occupied a central place in its culture and expressed its presumed consensus, so such forms can carry prejudice too","Each was invented by a government to unify its people, and each was controlled by state censors","Each was free of any prejudices, so such forms deserve to be studied only in celebration","Each was read or watched only by elites, so none of them ever expressed a popular consensus"],"answer":0,"explain":"Lecture 23 says these forms express the imagined consensus, which not everyone shares, and that they can carry racism and misogyny.","lecture":23}
-      ]
+     "q": "What is the joke about speech in Chaplin's Modern Times?",
+     "options": [
+      "The Tramp sings a gibberish song near the end; other voices come only through machines",
+      "The Tramp speaks throughout the film in a heavy accent that makes his lines hard to follow",
+      "The Tramp never makes any sound in the film at all, so the joke is that no one speaks",
+      "The Tramp speaks in the opening scene and then falls silent for the rest of the film"
+     ],
+     "answer": 0,
+     "explain": "In Modern Times speech is heard only through machines (the boss on a screen, a radio, a phonograph sales pitch). When the Tramp finally 'speaks', as a singing waiter who has lost his lyrics, he sings nonsense words: Chaplin's serious joke about sound coming to film (Lecture 4).",
+     "lecture": 4
+    },
+    {
+     "q": "What distinguishes a 'montage' director from a 'mise en scène' director?",
+     "options": [
+      "A montage director's effects come mainly from editing, a mise en scène director's from what is in the frame",
+      "A montage director works only in silent film, while a mise en scène director works only in sound film and never cuts",
+      "A mise en scène director never edits, leaving all decisions to be made during shooting on set",
+      "A montage director avoids using actors, building every scene from objects and images alone"
+     ],
+     "answer": 0,
+     "explain": "Lecture 5 says the distinction is a simplification, since montage exists in every film, but it signals where the director's effects chiefly come from.",
+     "lecture": 5
     }
-  ],
-  "final": {
-    "id": "final", "title": "Final Exam",
-    "questions": [
-      {"q":"Why did film develop so rapidly in its early years, according to Lecture 1?","options":["Large immigrant audiences in cities supplied money that supported rapid experimentation","The government funded it as a public service, to teach new arrivals about their country","Wealthy theater owners paid for it, hoping to replace stage plays with a cheaper entertainment","Film was first an expensive art for elites, and only later reached the mass audience"],"answer":0,"explain":"Lecture 1 says movies would not have developed as they did without large immigrant populations in cities like Chicago, New York and Los Angeles.","lecture":1},
-      {"q":"What does The Lonedale Operator (1911) illustrate about early film?","options":["A leap in complexity: it has 98 shots in about 17 minutes, when most films of the time had no more than 24","That early films had no editing, since each story was filmed in one take from a fixed position by a single cameraman","That films became shorter, as audiences lost patience with anything longer than a single reel","That intertitles were not used, since the action was clear from the images alone"],"answer":0,"explain":"Lecture 2 gives these figures as a measure of the Fred Ott principle's increasing complexity in less than ten years.","lecture":2},
-      {"q":"What is Keaton's train crash into the canyon in The General notable for, in Lecture 4?","options":["A magnificent visual moment that comically thwarts the generals' expectations, fitting the mock-heroic theme","It is a purely random special effect, added late to give the film a big finish and boost its appeal with the public","It has no connection to the story, and was filmed only to show off how much Keaton could spend","It is a sad scene meant to end the film on a tragic note, with the hero's hopes defeated"],"answer":0,"explain":"Lecture 4 says the moment shows technical and thematic mastery, being consistent with the mock-heroic concerns of the whole film.","lecture":4},
-      {"q":"Why was De Sica especially good at directing non-professional actors, according to Lecture 20?","options":["As an experienced actor himself, he knew how to draw a performance from the untrained","He gave actors a detailed script, with every line written out and rehearsed in advance","He insisted on long rehearsals, so that untrained performers could memorize their parts","He cast only children, who cannot act and therefore needed no direction at all"],"answer":0,"explain":"Lecture 20 notes that he made over 40 films as an actor between 1932 and 1942, which may explain this skill.","lecture":20},
-      {"q":"How was film production organized in the Soviet Union, in contrast to the United States?","options":["Top-down, with government control and financing, and genres serving rhetorical purposes","By many independent companies, each financed by private investors and competing for audiences","By free market competition, with studios rising or failing according to box-office returns","By small cooperatives of directors, who pooled their money and chose their own projects"],"answer":0,"explain":"Lecture 5 reports that Lenin valued movies and that the government controlled filmmaking, with genres such as the revolution story.","lecture":5},
-      {"q":"What limitation did early European art films have, according to Lecture 5?","options":["Artistically serious but often visually dull, since they deferred to inherited ideas of art","They were too short, rarely lasting more than a few minutes, to develop any story","They were too popular with mass audiences, so critics dismissed them as cheap amusement","They were made without any budget, using amateurs and borrowed sets that looked poor on screen"],"answer":0,"explain":"Lecture 5 notes that the prestige gave filmmakers dignity but also made them slow to explore the medium's unique properties.","lecture":5},
-      {"q":"What characterized German Expressionism as an artistic movement?","options":["An interest in the irrational and the hidden, the night side of personality, across the arts","A commitment to documentary realism, filming ordinary people in real places with natural light","A focus on political propaganda, with films made to serve the state and its ruling party","A love of cheerful, familiar stories, with happy endings and clear moral lessons for audiences"],"answer":0,"explain":"Lecture 6 describes expressionist painters, poets, musicians and dramatists, and the chiaroscuro style carried into film noir.","lecture":6},
-      {"q":"Why does Thorburn say that no work can be wholly original?","options":["Even a text that rejects its ancestors needs them, since art relies on familiar conventions","Because all art is copied from nature, so the artist can only imitate what already exists","Because artists cannot invent anything, as the human imagination only recombines sensations","Because audiences refuse new ideas, so any truly original work is ignored by its public"],"answer":0,"explain":"Lecture 7 says that even antagonism to ancestors presupposes them and that total originality is a modernist and romantic fallacy.","lecture":7},
-      {"q":"How did the major studios operate in the studio era?","options":["Like gigantic factories, small cities with contract writers, directors, stars and technicians","As small workshops run by directors, who hired their own crews and stars for each new film","As nonprofit cooperatives, owned jointly by the writers, directors and actors who worked there","As loose networks of independent producers, who rented studio space and hired crews by the day"],"answer":0,"explain":"Lecture 8 describes the five major studios and others as small factory cities for the manufacture of movies.","lecture":8},
-      {"q":"What did Hitchcock's attitude toward his own films, as described in Lecture 9 and Lecture 21, suggest?","options":["He saw himself as making genre entertainment, while critics such as Truffaut argued for his artistry","He insisted he was an avant-garde artist, and resented critics who called him an entertainer","He refused to work in the studio system, financing his films himself to avoid producers and studio executives","He believed films should avoid suspense and rely only on dialogue and character study"],"answer":0,"explain":"Lecture 21 describes Truffaut trying to make Hitchcock a great director while Hitchcock says he makes genre movies to entertain, though Lecture 9 notes he got little respect in his lifetime.","lecture":9},
-      {"q":"What is left unacknowledged at the end of Shadow of a Doubt?","options":["That evil like Uncle Charlie's nihilism could lie at the heart of an American family; Charlie stays silent","That Uncle Charlie was innocent all along, and the town was wrong to suspect him of any of the murders in the case","That Uncle Charlie had a partner in his crimes who escaped to another city and was never named or caught by police","That the family plans to move away from Santa Rosa once the funeral is over, leaving the town and the whole case behind"],"answer":0,"explain":"Lecture 10 says Charlie's silence suppresses the meaning of Uncle Charlie's life, though the audience takes the disturbing knowledge away.","lecture":10},
-      {"q":"How does Singin' in the Rain show what Thorburn calls multiplicity?","options":["It reaches back to older forms, such as slapstick, swashbucklers and the Berkeley tradition, and incorporates them","It uses only one musical style, which it repeats and develops in every number from start to finish","It avoids references to any older forms, presenting every number as something entirely new to audiences","It is set entirely in a single theater, so that all the numbers are staged on the same stage"],"answer":0,"explain":"Lecture 12 lists the film's allusions to older forms of performance incorporated into its own structure.","lecture":12},
-      {"q":"Why does a stable genre like the Western work as a mirror of a society?","options":["Because it continues over decades, the same conventions let us see changing values reflected","Because it never changes, so every new film shows exactly the same values and assumptions as the first one","Because it is produced by the government, which decides what values the films reflect","Because it shows only real events, so audiences see an accurate record of each period"],"answer":0,"explain":"Lecture 13 says genre forms go on forever as an ongoing conversation, and in a central form like movies they reflect the culture's changes.","lecture":13},
-      {"q":"What are key features of the poetic realist style that Thorburn lists for Renoir and related films?","options":["Eye-level camera, no distorting angles, location filming in natural light, and true light and sound","Distorted angles and painted sets, with deep shadows and sudden shifts that create dreamlike menace","Studio-built sets and artificial lighting, with every shot composed in advance and nothing left to chance","Rapid montage editing, with short shots joined to build ideas rather than record place"],"answer":0,"explain":"Lecture 17 contrasts this realism with expressionist or surreal representation and stresses filming on location.","lecture":17},
-      {"q":"What is notable about Kurosawa's Rashomon in terms of its use of dialogue?","options":["Many sequences are extended and wordless, truly cinematic, such as the opening in the forest","The film is told entirely through dialogue, with the camera rarely moving away from the speakers' faces","It has no images in the forest, since the story there is told only through spoken accounts","It uses narration over all scenes, with a single voice explaining each character's motives"],"answer":0,"explain":"Lecture 22 notes that one of the most remarkable things about the film is how many sequences are without dialogue.","lecture":22}
-    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "German Cinema, the Studio Era and Hitchcock",
+   "lectures": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "questions": [
+    {
+     "q": "What does Thorburn praise about Murnau's use of the camera, compared with the earlier expressionist films?",
+     "options": [
+      "He frees the camera, where earlier films like Caligari kept it static and stressed set design",
+      "He keeps the camera perfectly still to emphasize the sets, as in Caligari and its imitators",
+      "He uses no lighting effects at all, relying on flat daylight to make scenes look natural",
+      "He films only in studios, painted to look like real places, to keep full control of the image"
+     ],
+     "answer": 0,
+     "explain": "Lecture 6 notes the stability of the camera in Caligari and says Murnau's moving camera was liberating, with the camera mounted on a bicycle in a famous shot.",
+     "lecture": 6
+    },
+    {
+     "q": "What does Thorburn say about the role of the familiar in Hollywood films?",
+     "options": [
+      "Audiences love the familiar, genre conventions form a shared literacy, and pure originality is a romantic fallacy",
+      "Hollywood films succeed only by constantly surprising audiences, since any familiar pattern quickly bores them",
+      "Genre conventions are too limiting for any real art, so the best films avoid them and invent their own forms",
+      "Audiences prefer films with no connection to earlier ones, which is why studios hide their sources"
+     ],
+     "answer": 0,
+     "explain": "Lecture 7 argues that each western is in conversation with earlier westerns and that even a text that rejects its ancestors needs them.",
+     "lecture": 7
+    },
+    {
+     "q": "How does Thorburn characterize screwball comedy?",
+     "options": [
+      "A distinctive American hybrid of Broadway farce and silent slapstick, often with a female lead who dominates",
+      "A European import based on classical drama, with witty exchanges set in aristocratic drawing rooms and country houses",
+      "A comedy of manners about royalty, set in European courts and led by stately male stars",
+      "A purely physical comedy with no dialogue, descended directly from the silent chase film"
+     ],
+     "answer": 0,
+     "explain": "Lecture 7 says it derives from 1920s Broadway farces and slapstick, and the actress is often the dominant figure.",
+     "lecture": 7
+    },
+    {
+     "q": "What does Thorburn mean by 'consensus narrative'?",
+     "options": [
+      "A form of storytelling at the center of a society that expresses its presumed consensus of values, though not everyone buys in",
+      "A story agreed upon by a committee of studio executives, which is why studio films resemble one another",
+      "A story that all members of a society accept as literally true, so that no one disagrees with its values",
+      "A narrative form limited to documentary film, where the filmmaker and subjects agree on the facts"
+     ],
+     "answer": 0,
+     "explain": "For Thorburn a consensus narrative is the dominant storytelling system of its time (Homeric epic, Shakespeare's theatre, the Victorian novel, studio-era movies, then network television) that speaks to and for the whole society's presumed values, even though not everyone actually shares them (Lecture 8).",
+     "lecture": 8
+    },
+    {
+     "q": "According to Lecture 9, what is a recurring effect in Hitchcock's films?",
+     "options": [
+      "A seemingly benign world can suddenly turn menacing, the ordinary erupting into terror",
+      "The villain always turns out to be a police officer or other figure of authority",
+      "Danger comes only from distant, exotic places, never from the ordinary world around the hero",
+      "The story always ends with the death of the hero, which leaves the audience unsettled"
+     ],
+     "answer": 0,
+     "explain": "Lecture 9 says behind any door or window in Hitchcock may lurk some monstrosity, and that confinement and authority are key themes.",
+     "lecture": 9
+    },
+    {
+     "q": "What is the effect of the subplot in Shadow of a Doubt in which two men trade murder stories?",
+     "options": [
+      "It reminds the audience that it is enjoying stories about murder, just as it is watching Hitchcock's film",
+      "It provides comic relief and has no thematic importance, since the two men are just passing the time over supper",
+      "It shows that Uncle Charlie is innocent, since he laughs along with the murder stories",
+      "It gives Young Charlie her first clue to her uncle's guilt, when Herb names the Merry Widow killer"
+     ],
+     "answer": 0,
+     "explain": "Herb and Joe cheerfully plot imaginary murders over dinner while a real murderer sits at the table; they mirror the audience, who are also enjoying a murder story as entertainment, which makes the device quietly subversive (Lecture 10).",
+     "lecture": 10
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "The Musical and the Western",
+   "lectures": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "questions": [
+    {
+     "q": "What kind of themes do musicals often carry, according to Lecture 11?",
+     "options": [
+      "Community, social class versus individual talent, and restraint versus spontaneity, giving them an implicit political subject",
+      "Warfare and the founding of nations, with heroic soldiers, giving them an implicit subject of patriotism and national sacrifice",
+      "Crime and the corruption of institutions, giving them an implicit subject of urban decay and distrust",
+      "The conflict between science and religion, giving them an implicit subject of faith and modern doubt"
+     ],
+     "answer": 0,
+     "explain": "Lecture 11 lists creating community, putting on the show, class versus merit, and restraint versus spontaneity, and says musicals are often about democracy.",
+     "lecture": 11
+    },
+    {
+     "q": "What was distinctive about Busby Berkeley's production numbers?",
+     "options": [
+      "They were filmed from far above, so bodies became patterns, and the numbers were more lavish than their stories",
+      "They were filmed in one long take at eye level, so the dancers' footwork could be followed without a single cut",
+      "They were improvised by the dancers on set, and the cameras simply recorded whatever happened",
+      "They always advanced the plot of the film, so no number could be cut without losing the story"
+     ],
+     "answer": 0,
+     "explain": "Lecture 11 says Berkeley severed music-driven spectacle from story, which anticipated MTV, though his films were less coherent as wholes.",
+     "lecture": 11
+    },
+    {
+     "q": "What is the point of juxtaposing Singin' in the Rain with Cabaret?",
+     "options": [
+      "One is a culminating studio-era musical, the other comes after television and the breakup of the studio system",
+      "Both are examples of the early silent musical, made before synchronized sound arrived in Hollywood",
+      "Both were produced at the same studio in the same year, which lets us compare two directors' styles",
+      "Neither is considered a true musical, so together they mark the limits of the genre's definition"
+     ],
+     "answer": 0,
+     "explain": "Lecture 12 explains the plan of pairing a classic studio-era musical with one made after the audience's migration to television and the breakup of the studios.",
+     "lecture": 12
+    },
+    {
+     "q": "Why does Thorburn say the Western is, for the United States, like the Iliad and the Odyssey for the Greeks?",
+     "options": [
+      "Every Western is implicitly a founding story of a community, told again and again",
+      "Westerns retell the same specific stories as the epics, with cowboys in the roles of the Greek heroes",
+      "Westerns, like the epics, were first told orally and only later written down in books",
+      "Westerns are the only American genre, just as the epics were the only Greek literature"
+     ],
+     "answer": 0,
+     "explain": "Lecture 13 says the Western tells and retells a founding story, as the Greeks had Homer and Tudor England had Shakespeare's history plays.",
+     "lecture": 13
+    },
+    {
+     "q": "What does the repeated filming of the gunfight at the O.K. Corral show about the Western?",
+     "options": [
+      "The genre is a conversation reflecting changing values: early versions blame the Clantons, later ones the Earps",
+      "The story was well documented, so every version had to repeat the same facts in the same way",
+      "Audiences wanted the same version each time, so studios changed only the stars and the sets",
+      "Later versions grew more heroic, as each restored the Earps' reputation after earlier doubts"
+     ],
+     "answer": 0,
+     "explain": "Because the O.K. Corral story was filmed again and again, from heroic versions such as My Darling Clementine to revisionist ones such as Doc, the changing verdict on the Earps shows the genre as a conversation tracking changing American values (Lecture 14).",
+     "lecture": 14
+    },
+    {
+     "q": "Why were Westerns so often used as B-movies in the 1930s?",
+     "options": [
+      "Stock footage, props, towns, horses and costumes were interchangeable and could be reused to make them quickly",
+      "They were more expensive than other films, so studios used them to fill the top of the bill",
+      "They were popular only in foreign markets, so studios made them cheaply for export to cinemas overseas",
+      "They required elaborate sets, which studios built once and then used for every genre"
+     ],
+     "answer": 0,
+     "explain": "Lecture 14 notes that double features included a second, lower-budget feature, often a Western, because of the interchangeability of its elements.",
+     "lecture": 14
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "1970s America and French Poetic Realism",
+   "lectures": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "questions": [
+    {
+     "q": "Which change helps explain the transformation of American film in the late 1960s and early 1970s?",
+     "options": [
+      "Television replaced film as the central medium of consensus narrative as the studio system declined",
+      "The studios regained control of theatre chains, which let them dictate what audiences could see",
+      "The Production Code was strengthened, keeping explicit sex and violence off American screens",
+      "Hollywood stopped hiring young directors, relying instead on veterans of the studio era"
+     ],
+     "answer": 0,
+     "explain": "Once television took over the job of telling the society's central, consensus stories and the studios lost their theatres and contract system, film could address narrower, younger audiences; with the Code abandoned in 1968, a generation of new directors made darker, more skeptical films (Lecture 15).",
+     "lecture": 15
+    },
+    {
+     "q": "What is the 'anti-genre' quality of Altman's The Long Goodbye?",
+     "options": [
+      "It uses a traditional genre's trappings but turns them askew, undercutting even the hero's moral rectitude",
+      "It follows the detective genre exactly, giving Marlowe a firm moral code that holds to the very end",
+      "It parodies silent film, imitating its exaggerated gestures and its intertitles throughout",
+      "It avoids having a hero at all, telling the story through a series of unrelated characters"
+     ],
+     "answer": 0,
+     "explain": "Altman keeps the private-eye trappings but makes Marlowe a drifting anachronism and ends with him shooting his friend Terry Lennox, an act that undercuts the genre's assumption of the detective's moral rectitude and unsettles the audience (Lecture 15).",
+     "lecture": 15
+    },
+    {
+     "q": "How does McCabe & Mrs. Miller treat the conventions of the traditional Western?",
+     "options": [
+      "It keeps them, the founder-hero, the town and the woman from the East, but inverts them ironically",
+      "It abandons them entirely, with no founder, no town and no woman, so nothing remains of the genre",
+      "It follows them without irony, celebrating the founder-hero and the arrival of civilization",
+      "It shows only the Native American perspective, telling the story of the frontier from the other side"
+     ],
+     "answer": 0,
+     "explain": "Lecture 16 says the conventional structures remain but are turned weird: McCabe is the town's founder, a gambler and an ironic entrepreneur.",
+     "lecture": 16
+    },
+    {
+     "q": "What principle about mise en scène does Thorburn draw from Bazin's account of Renoir?",
+     "options": [
+      "The action is not bounded by the screen but merely passes through it; what is hidden still exists",
+      "The camera should always stay still, so that the action unfolds entirely within a fixed frame",
+      "Everything important must be shown in the center of the frame, where the viewer's eye rests",
+      "All scenes should be shot in a studio, where light and space can be controlled exactly"
+     ],
+     "answer": 0,
+     "explain": "Lecture 17 reads Bazin: a person entering the field of vision comes from other areas of the action, not from an imaginary backstage.",
+     "lecture": 17
+    },
+    {
+     "q": "Which Renoir film is called a forerunner of Italian neorealism?",
+     "options": [
+      "Toni (1935), with its non-professional actors and working-class, immigrant subjects",
+      "Grand Illusion, with its prisoner-of-war camp and its study of class across enemy lines",
+      "The Rules of the Game, with its country-house comedy and its cross-section of French society",
+      "Boudu Saved From Drowning, with its tramp rescued from the river by a bookseller"
+     ],
+     "answer": 0,
+     "explain": "Lecture 17 describes Toni as an experimental film about French quarry workers with non-professional actors.",
+     "lecture": 17
+    },
+    {
+     "q": "How does Grand Illusion treat Von Stroheim's established persona as 'the man you love to hate'?",
+     "options": [
+      "It complicates and humanizes it, making the villain a victim of history like the rest",
+      "It simply repeats the persona without any change, using his stern look for the same menace",
+      "It makes him the hero of the film, the officer who finally helps the prisoners escape",
+      "It turns him into a comic buffoon, mocking the stiff Prussian officer purely for laughs"
+     ],
+     "answer": 0,
+     "explain": "Rauffenstein keeps Von Stroheim's monocle and rigid bearing, but Renoir shows him as a lonely, wounded aristocrat whose class is dying, a victim of history like the prisoners, so the inherited villain persona gains pathos (Lecture 18).",
+     "lecture": 18
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Neorealism, the New Wave and Summary Themes",
+   "lectures": [
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "questions": [
+    {
+     "q": "How does Italian neorealism relate to poetic realism?",
+     "options": [
+      "It extends it, with a more explicit political and social orientation and respect for character over plot",
+      "It rejects all of its practices, turning from location shooting back to studio-built sets",
+      "It is concerned mainly with fantasy, using dream sequences and stylized sets in place of real places",
+      "It returns to German expressionism, using shadowed sets to show characters' inner lives"
+     ],
+     "answer": 0,
+     "explain": "Neorealism keeps poetic realism's location shooting, natural light and attention to ordinary people, but adds an explicit social and political purpose after the war, letting plots grow out of social conditions and character rather than contrivance (Lecture 19).",
+     "lecture": 19
+    },
+    {
+     "q": "Why is the bicycle a resonant symbol in Bicycle Thieves?",
+     "options": [
+      "It is both incredibly precious and incredibly common in that world",
+      "It is a symbol of wealth and privilege that the family can never hope to own",
+      "It represents the modern machine age, which the film celebrates as progress",
+      "It is rare and exotic, a luxury that only a few in the city have ever seen"
+     ],
+     "answer": 0,
+     "explain": "Lecture 20 notes that from the first scene we understand bicycles are precious yet common, so its theft is not surprising but profound.",
+     "lecture": 20
+    },
+    {
+     "q": "What was subversive about the writing of the Cahiers du Cinéma critics?",
+     "options": [
+      "They treated American studio directors as artists years before Americans did",
+      "They attacked all popular cinema, praising only films that no studio had financed",
+      "They ignored American film, writing only about the French directors of the older generation",
+      "They argued that films should not be directed, leaving every choice to the actors on set"
+     ],
+     "answer": 0,
+     "explain": "Lecture 21 describes the irony that the French recognized the artistic value of American movies before Americans did, as with Truffaut on Hitchcock.",
+     "lecture": 21
+    },
+    {
+     "q": "Why does The 400 Blows linger on the faces of the schoolchildren?",
+     "options": [
+      "The camera and filmmaker become preoccupied by the variety and individuality of their faces",
+      "The faces are important to the plot later in the film, when a classmate betrays the hero to the headmaster",
+      "The director wanted to show that all the children look alike, as in a uniform crowd",
+      "It is a comic gag that the director repeats whenever the teacher leaves the room"
+     ],
+     "answer": 0,
+     "explain": "Lecture 21 says the scene seems a digression, never returned to, because Truffaut was fascinated by the faces.",
+     "lecture": 21
+    },
+    {
+     "q": "What does Thorburn say about film in the 1950s, with Kurosawa, Bergman and Fellini?",
+     "options": [
+      "The movies began to assert themselves as a modernist art, with complexity, nuance and skepticism",
+      "Film turned away from serious subjects, toward light entertainment for the new television age",
+      "Film became purely commercial, as the studios lost interest in anything but box-office returns and star vehicles",
+      "Film stopped being international, as each country closed its borders to foreign productions"
+     ],
+     "answer": 0,
+     "explain": "Lecture 22 says that, partly through films such as Rashomon, movies came to embody principles of modernism.",
+     "lecture": 22
+    },
+    {
+     "q": "Why does Thorburn call film, the novel, Shakespeare's theater and Homeric oral narrative 'consensus forms'?",
+     "options": [
+      "Each occupied a central place in its culture and expressed its presumed consensus, so such forms can carry prejudice too",
+      "Each was invented by a government to unify its people, and each was controlled by state censors",
+      "Each was free of any prejudices, so such forms deserve to be studied only in celebration",
+      "Each was read or watched only by elites, so none of them ever expressed a popular consensus"
+     ],
+     "answer": 0,
+     "explain": "Lecture 23 says these forms express the imagined consensus, which not everyone shares, and that they can carry racism and misogyny.",
+     "lecture": 23
+    }
+   ]
   }
+ ],
+ "final": {
+  "id": "final",
+  "title": "Final Exam",
+  "questions": [
+   {
+    "q": "Why did film develop so rapidly in its early years, according to Lecture 1?",
+    "options": [
+     "Large immigrant audiences in cities supplied money that supported rapid experimentation",
+     "The government funded it as a public service, to teach new arrivals about their country",
+     "Wealthy theater owners paid for it, hoping to replace stage plays with a cheaper entertainment",
+     "Film was first an expensive art for elites, and only later reached the mass audience"
+    ],
+    "answer": 0,
+    "explain": "Lecture 1 says movies would not have developed as they did without large immigrant populations in cities like Chicago, New York and Los Angeles.",
+    "lecture": 1
+   },
+   {
+    "q": "What does The Lonedale Operator (1911) illustrate about early film?",
+    "options": [
+     "A leap in complexity: it has 98 shots in about 17 minutes, when most films of the time had no more than 24",
+     "That early films had no editing, since each story was filmed in one take from a fixed position by a single cameraman",
+     "That films became shorter, as audiences lost patience with anything longer than a single reel",
+     "That intertitles were not used, since the action was clear from the images alone"
+    ],
+    "answer": 0,
+    "explain": "Lecture 2 gives these figures as a measure of the Fred Ott principle's increasing complexity in less than ten years.",
+    "lecture": 2
+   },
+   {
+    "q": "What makes the shot of the train plunging through the burning bridge into the river in Keaton's The General notable?",
+    "options": [
+     "A magnificent visual moment that comically thwarts the generals' expectations, fitting the mock-heroic theme",
+     "It is a purely random special effect, added late to give the film a big finish and boost its appeal with the public",
+     "It has no connection to the story, and was filmed only to show off how much Keaton could spend",
+     "It is a sad scene meant to end the film on a tragic note, with the hero's hopes defeated"
+    ],
+    "answer": 0,
+    "explain": "The single, enormously expensive shot is spectacular, but it is also a joke: the Union general confidently orders the train across and it collapses into the river, fitting the film's mock-heroic view of war and its generals, so technique and theme work together (Thorburn, Lectures 2 and 4).",
+    "lecture": 4
+   },
+   {
+    "q": "Why was De Sica especially good at directing non-professional actors, according to Lecture 20?",
+    "options": [
+     "As an experienced actor himself, he knew how to draw a performance from the untrained",
+     "He gave actors a detailed script, with every line written out and rehearsed in advance",
+     "He insisted on long rehearsals, so that untrained performers could memorize their parts",
+     "He hired acting coaches from Rome's theatres to train each untrained actor for months"
+    ],
+    "answer": 0,
+    "explain": "De Sica had been a popular screen actor in the 1930s, appearing in dozens of films, so he knew from the inside how to coax natural performances from people who had never acted, such as the factory worker who played Antonio in Bicycle Thieves (Lecture 20).",
+    "lecture": 20
+   },
+   {
+    "q": "How was film production organized in the Soviet Union, in contrast to the United States?",
+    "options": [
+     "Top-down, with government control and financing, and genres serving rhetorical purposes",
+     "By many independent companies, each financed by private investors and competing for audiences",
+     "By free market competition, with studios rising or failing according to box-office returns",
+     "By small cooperatives of directors, who pooled their money and chose their own projects"
+    ],
+    "answer": 0,
+    "explain": "Lecture 5 reports that Lenin valued movies and that the government controlled filmmaking, with genres such as the revolution story.",
+    "lecture": 5
+   },
+   {
+    "q": "What limitation did early European art films have, according to Lecture 5?",
+    "options": [
+     "Artistically serious but often visually dull, since they deferred to inherited ideas of art",
+     "They were too short, rarely lasting more than a few minutes, to develop any story",
+     "They were too popular with mass audiences, so critics dismissed them as cheap amusement",
+     "They were made without any budget, using amateurs and borrowed sets that looked poor on screen"
+    ],
+    "answer": 0,
+    "explain": "Lecture 5 notes that the prestige gave filmmakers dignity but also made them slow to explore the medium's unique properties.",
+    "lecture": 5
+   },
+   {
+    "q": "What characterized German Expressionism as an artistic movement?",
+    "options": [
+     "An interest in the irrational and the hidden, the night side of personality, across the arts",
+     "A commitment to documentary realism, filming ordinary people in real places with natural light",
+     "A focus on political propaganda, with films made to serve the state and its ruling party",
+     "A love of cheerful, familiar stories, with happy endings and clear moral lessons for audiences"
+    ],
+    "answer": 0,
+    "explain": "Lecture 6 describes expressionist painters, poets, musicians and dramatists, and the chiaroscuro style carried into film noir.",
+    "lecture": 6
+   },
+   {
+    "q": "Why does Thorburn say that no work can be wholly original?",
+    "options": [
+     "Even a text that rejects its ancestors needs them, since art relies on familiar conventions",
+     "Because all art is copied from nature, so the artist can only imitate what already exists",
+     "Because artists cannot invent anything, as the human imagination only recombines sensations",
+     "Because audiences refuse new ideas, so any truly original work is ignored by its public"
+    ],
+    "answer": 0,
+    "explain": "Lecture 7 says that even antagonism to ancestors presupposes them and that total originality is a modernist and romantic fallacy.",
+    "lecture": 7
+   },
+   {
+    "q": "How did the major studios operate in the studio era?",
+    "options": [
+     "Like gigantic factories, small cities with contract writers, directors, stars and technicians",
+     "As small workshops run by directors, who hired their own crews and stars for each new film",
+     "As nonprofit cooperatives, owned jointly by the writers, directors and actors who worked there",
+     "As loose networks of independent producers, who rented studio space and hired crews by the day"
+    ],
+    "answer": 0,
+    "explain": "Lecture 8 describes the five major studios and others as small factory cities for the manufacture of movies.",
+    "lecture": 8
+   },
+   {
+    "q": "What did Hitchcock's attitude toward his own films, as described in Lecture 9 and Lecture 21, suggest?",
+    "options": [
+     "He saw himself as making genre entertainment, while critics such as Truffaut argued for his artistry",
+     "He insisted he was an avant-garde artist, and resented critics who called him an entertainer",
+     "He refused to work in the studio system, financing his films himself to avoid producers and studio executives",
+     "He believed films should avoid suspense and rely only on dialogue and character study"
+    ],
+    "answer": 0,
+    "explain": "Lecture 21 describes Truffaut trying to make Hitchcock a great director while Hitchcock says he makes genre movies to entertain, though Lecture 9 notes he got little respect in his lifetime.",
+    "lecture": 9
+   },
+   {
+    "q": "What is left unacknowledged at the end of Shadow of a Doubt?",
+    "options": [
+     "That evil like Uncle Charlie's nihilism could lie at the heart of an American family; Charlie stays silent",
+     "That Uncle Charlie was innocent all along, and the town was wrong to suspect him of any of the murders in the case",
+     "That Uncle Charlie had a partner in his crimes who escaped to another city and was never named or caught by police",
+     "That the family plans to move away from Santa Rosa once the funeral is over, leaving the town and the whole case behind"
+    ],
+    "answer": 0,
+    "explain": "Lecture 10 says Charlie's silence suppresses the meaning of Uncle Charlie's life, though the audience takes the disturbing knowledge away.",
+    "lecture": 10
+   },
+   {
+    "q": "How does Singin' in the Rain show what Thorburn calls multiplicity?",
+    "options": [
+     "It reaches back to older forms, such as slapstick, swashbucklers and the Berkeley tradition, and incorporates them",
+     "It uses only one musical style, which it repeats and develops in every number from start to finish",
+     "It avoids references to any older forms, presenting every number as something entirely new to audiences",
+     "It is set entirely in a single theater, so that all the numbers are staged on the same stage"
+    ],
+    "answer": 0,
+    "explain": "Lecture 12 lists the film's allusions to older forms of performance incorporated into its own structure.",
+    "lecture": 12
+   },
+   {
+    "q": "Why does a stable genre like the Western work as a mirror of a society?",
+    "options": [
+     "Because it continues over decades, the same conventions let us see changing values reflected",
+     "Because it never changes, so every new film shows exactly the same values and assumptions as the first one",
+     "Because it is produced by the government, which decides what values the films reflect",
+     "Because it shows only real events, so audiences see an accurate record of each period"
+    ],
+    "answer": 0,
+    "explain": "Lecture 13 says genre forms go on forever as an ongoing conversation, and in a central form like movies they reflect the culture's changes.",
+    "lecture": 13
+   },
+   {
+    "q": "What are key features of the poetic realist style that Thorburn lists for Renoir and related films?",
+    "options": [
+     "Eye-level camera, no distorting angles, location filming in natural light, and true light and sound",
+     "Distorted angles and painted sets, with deep shadows and sudden shifts that create dreamlike menace",
+     "Studio-built sets and artificial lighting, with every shot composed in advance and nothing left to chance",
+     "Rapid montage editing, with short shots joined to build ideas rather than record place"
+    ],
+    "answer": 0,
+    "explain": "Lecture 17 contrasts this realism with expressionist or surreal representation and stresses filming on location.",
+    "lecture": 17
+   },
+   {
+    "q": "What is notable about Kurosawa's Rashomon in terms of its use of dialogue?",
+    "options": [
+     "Many sequences are extended and wordless, truly cinematic, such as the opening in the forest",
+     "The film is told entirely through dialogue, with the camera rarely moving away from the speakers' faces",
+     "It was the first Japanese sound film, so its dialogue is famously sparse",
+     "It uses narration over all scenes, with a single voice explaining each character's motives"
+    ],
+    "answer": 0,
+    "explain": "Although the film is built from spoken testimonies, long passages such as the woodcutter's walk into the forest have no dialogue at all and work through camera movement, light and music, which is why Thorburn calls them truly cinematic (Lecture 22).",
+    "lecture": 22
+   }
+  ]
+ }
 }

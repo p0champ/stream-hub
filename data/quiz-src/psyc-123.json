@@ -18,7 +18,7 @@
             "Lawsuits that were filed against it over the trans fat in its menu items",
             "A voluntary decision by the company, made well before any public pressure had built up",
             "A request from its customers in Asia, who asked for healthier cooking oils",
-            "A new discovery that foods fried in other oils tasted better than those with trans fat"
+            "A federal ban on trans fat in restaurant food, passed by Congress in 2003"
           ],
           "answer": 0,
           "explain": "Brownell notes that Yum Brands was slow off the mark and only made the change after lawsuits were filed, illustrating the political and business history of food environment change.",
@@ -52,12 +52,12 @@
           "q": "Why is it so hard to estimate how much people eat, in terms of portions?",
           "options": [
             "Portions vary, and the food industry has reset what seems acceptable at one sitting",
-            "Portions are the same everywhere, so people record them carelessly or leave them out",
+            "People overstate how much they eat, so that they will seem to have healthy appetites",
             "Food labels always give accurate portions, so people need only read them and record them correctly",
-            "Nobody eats in restaurants, so there is no portion data to compare against"
+            "Most food is eaten as snacks, which nutrition surveys never ask about at all"
           ],
           "answer": 0,
-          "explain": "Brownell says serving sizes vary and our notions of portions have been thrown off by the industry, so even dieticians struggle with accuracy.",
+          "explain": "Serving sizes vary widely and the food industry has steadily enlarged what looks like a normal portion, so people (even dieticians) misjudge amounts; in practice people tend to under-report what they eat.",
           "lecture": 3
         },
         {
@@ -102,15 +102,15 @@
           "options": [
             "A loss of control over food intake, like loss of control over drug use",
             "Eating more than three meals in a day, whatever the size of the meals",
-            "Eating only sweet foods, in amounts the person would call excessive",
-            "Eating quickly in public, to avoid being noticed by other people"
+            "Eating sweet foods only, in amounts the person would call excessive",
+            "Eating a large amount quickly but without any sense of losing control"
           ],
           "answer": 0,
-          "explain": "She links binge eating to substance dependence, which involves loss of control over moderate consumption.",
+          "explain": "Gearhardt links binge eating to substance dependence: the defining feature is loss of control over intake, just as addiction involves loss of control over moderate drug use. Eating a lot without that loss of control is not a binge in this sense.",
           "lecture": 6
         },
         {
-          "q": "What does Brownell say about French and American attitudes to food?",
+          "q": "What does Brownell report from Rozin's comparison of French and American attitudes to food (Lecture 6)?",
           "options": [
             "The French think they eat more healthily and do; they are at peace with food",
             "Americans eat more healthily than the French, though they worry far less about food and diet",
@@ -118,19 +118,19 @@
             "The French believe they eat unhealthily and feel guilty about food more than Americans"
           ],
           "answer": 0,
-          "explain": "Lecture 6 reports that French people claim a healthier diet and actually have one, and ties this to a different psychological relationship with food.",
+          "explain": "In Rozin's data more French than American subjects said they ate a healthy diet, and they in fact did; Brownell ties this to the relationship with food: Americans are 'at war' with their food, the French 'at peace' with it.",
           "lecture": 6
         },
         {
-          "q": "Which factors does Brownell cite among the geopolitical drivers of world hunger?",
+          "q": "Beyond weather and climate, which factors does Brownell stress as drivers of world hunger (Lecture 7)?",
           "options": [
-            "Trade policies, subsidies, poverty, war and refugees",
-            "Only a lack of farmland, which limits how much food can be grown",
-            "Only population growth, which outpaces food supply in the poorest countries",
-            "Only the weather, which causes harvests to fail in some years"
+            "Trade policies and subsidies, along with poverty, war and refugees",
+            "A global shortage of food, with too little grown to feed everyone alive",
+            "The refusal of poor countries' governments to accept any foreign food aid",
+            "Diets built on rice, which cannot supply enough calories to an adult"
           ],
           "answer": 0,
-          "explain": "Lecture 7 stresses that trade policies and subsidies affect world food systems, and that poverty, climate, war and refugees all matter.",
+          "explain": "Lecture 7 says the world grows enough food; hunger comes from geopolitics: trade policies and rich-country subsidies shape world food systems, while poverty, war and refugee crises cut people off from food that exists.",
           "lecture": 7
         },
         {
@@ -160,13 +160,13 @@
         {
           "q": "Which animal product is the most energy inefficient to produce, in terms of grain required per kilogram?",
           "options": [
-            "Beef, which needs the most grain per kilogram",
-            "Chicken, which needs the most grain per kilogram",
-            "Pork, which needs the most grain per kilogram",
-            "They are all about equal"
+            "Beef",
+            "Chicken",
+            "Pork",
+            "Eggs"
           ],
           "answer": 0,
-          "explain": "Lecture 10 shows that going from chicken to pork roughly doubles the grain needed, and going from chicken to beef more than triples it.",
+          "explain": "Lecture 10 shows that going from chicken to pork roughly doubles the grain needed per kilogram, and going from chicken to beef more than triples it, because cattle convert feed to meat far less efficiently.",
           "lecture": 10
         }
       ]
@@ -272,7 +272,7 @@
             "It is a social impediment: if I can resist, others should too, so why act?",
             "It makes people support strict regulation, to protect the weaker people around them",
             "It has no effect on policy, since people do not think about advertising at all",
-            "It makes people ignore advertising, so marketers have no reason to regulate it"
+            "It makes people demand bans on all advertising, healthy foods included"
           ],
           "answer": 0,
           "explain": "Brownell notes that people who think they are strong blame others for falling victim, which weakens support for restricting marketing.",
@@ -294,24 +294,24 @@
           "q": "Why have many public health advocates turned to the courts, according to Kersh?",
           "options": [
             "Interest groups block change in elected branches, but a court ruling can produce outcomes",
-            "Courts are faster than any other institution in every case that is brought before them",
-            "Elected officials always support public health, so courts are used only to make a point",
+            "Courts move faster than legislatures in every kind of case brought to them",
+            "Judges can write new statutes, which legislatures are then bound to adopt",
             "Courts have more funding than agencies, so they can enforce what legislators have passed"
           ],
           "answer": 0,
-          "explain": "Frustrated with the usual channels, advocates turn to class action and litigation strategies.",
+          "explain": "Industry and other interest groups can block change in legislatures and agencies, but a court ruling or settlement can produce an outcome directly, so frustrated advocates turn to class actions and litigation, as was done with tobacco.",
           "lecture": 17
         },
         {
           "q": "What does the fundamental attribution error say?",
           "options": [
-            "We blame our bad outcomes on conditions, but others' on something wrong with them",
-            "We blame others for everything that goes wrong, our own outcomes included",
+            "We put others' failings down to their character, underrating their situation",
+            "We put others' failings down to their situation, underrating their character",
             "We blame ourselves for everything that goes wrong, and credit others for good",
-            "We blame conditions for others' behavior, but ourselves for our own"
+            "We blame others for everything that goes wrong, our own outcomes included"
           ],
           "answer": 0,
-          "explain": "Brownell applies it to the framing of food problems as personal responsibility.",
+          "explain": "The fundamental attribution error is the tendency to explain other people's behavior by their character while underrating the situation (while we readily excuse our own lapses by circumstances). Brownell applies it to obesity: heavy people are blamed for weak will, which feeds the 'personal responsibility' frame.",
           "lecture": 18
         },
         {
@@ -366,7 +366,7 @@
           "q": "What federal law has Senator Tom Harkin championed, according to Schwartz?",
           "options": [
             "A law requiring every school district to write a School Wellness Policy",
-            "A law banning school lunches, so that families would pack their own",
+            "A law setting calorie limits for meals sold in restaurants near schools",
             "A law requiring daily physical education only, without any food rules",
             "A law taxing soft drinks, with the revenue going to school meals"
           ],
@@ -389,13 +389,13 @@
         {
           "q": "What is an externality, in the example of subsidized corn and the hamburger?",
           "options": [
-            "A real cost the buyer does not pay, because the government pays part of it",
+            "A real cost of the burger that the buyer does not pay, borne by others",
             "A tax placed on hamburgers, which the buyer pays at the till",
-            "A food import, which a country buys from abroad to supply its restaurants and shops",
+            "The profit a restaurant earns on each burger above its costs",
             "A cost paid by the buyer alone, with no cost passed on to others"
           ],
           "answer": 0,
-          "explain": "The speaker explains that subsidizing corn makes a hamburger cheaper, so you are not paying its real cost.",
+          "explain": "The price of a hamburger leaves out real costs: taxpayers fund the corn subsidies that cheapen feed, and others bear environmental and health costs. Costs that fall outside the transaction on third parties are externalities, so the buyer does not pay the burger's real cost.",
           "lecture": 22
         },
         {
@@ -404,7 +404,7 @@
             "It accepted WIC coupons and piloted EBT, the electronic version of food stamps",
             "It gave away all of its produce, funded by donations from shoppers",
             "It limited sales to wealthy customers, who paid more to subsidize the rest",
-            "It stopped taking cash, so that all sales went through the market's card system"
+            "It sold only day-old produce, at half the price charged in the morning"
           ],
           "answer": 0,
           "explain": "CitySeed took WIC coupons from the start and, with state help, piloted EBT in 2005.",
@@ -469,16 +469,16 @@
         "q": "Why is a family study a weak way to isolate the genetic contribution to body weight?",
         "options": [
           "Family members share environments as well as genes",
-          "Families never share genes, only meals and habits",
-          "Weight has no relation to the weight of family members",
+          "Body weight is fixed at birth, so later family life cannot change it",
+          "Adopted children resemble their adoptive parents, so genes do not matter",
           "Families are too small to give reliable results"
         ],
         "answer": 0,
-        "explain": "Lecture 5 says clustering in families is easy to measure but has weaknesses because families share more than genes.",
+        "explain": "Weight clusters in families, but relatives share meals, habits and neighborhoods as well as genes, so a family study cannot separate the two; twin and adoption studies are needed for that.",
         "lecture": 5
       },
       {
-        "q": "How does the author discussed in Lecture 6 frame the problem of world hunger?",
+        "q": "How does Margaret Mead, in the reading discussed in Lecture 6, frame the problem of world hunger?",
         "options": [
           "As a political issue, not one of supply, as the world could feed itself",
           "As a problem only of bad weather, which destroys harvests in poor regions",
@@ -486,7 +486,7 @@
           "As an unsolvable problem, since the world's population is outgrowing its land"
         ],
         "answer": 0,
-        "explain": "Brownell cites a writer who sees hunger as political, with food treated as a commodity, and says there is no reason we cannot feed the world.",
+        "explain": "Brownell quotes Mead's essay: food must be treated first as a substance necessary to feed people and only second as a commodity; hunger is a political issue, not one of supply, and there is no reason the world cannot feed itself.",
         "lecture": 6
       },
       {
@@ -518,7 +518,7 @@
         "options": [
           "A single company owns much of the supply chain, from seed to table",
           "Many small farms compete with each other for sales to the same buyers",
-          "Companies grow crops in tall buildings, to save on land in cities",
+          "Farmers join cooperatives that share machinery and sell their crops together",
           "Government owns all farms and sets the prices at which crops are sold"
         ],
         "answer": 0,
@@ -526,23 +526,23 @@
         "lecture": 10
       },
       {
-        "q": "How did the investigator in the public health history identify the source of the disease?",
+        "q": "How did John Snow identify the source of the 1854 London cholera outbreak, as told in Lecture 12?",
         "options": [
           "By mapping cases and finding clusters around the Broad Street pump",
           "By interviewing doctors, who all agreed that the cause was bad air",
           "By testing every patient's blood for signs of the disease",
-          "By ignoring the geographic pattern, and looking only at the patients' ages"
+          "By examining the water under a microscope and spotting the cholera bacterium"
         ],
         "answer": 0,
-        "explain": "Lecture 12's story shows epidemiology tracking disease: cases clustered near a particular pump, suggesting a water-borne source.",
+        "explain": "Snow mapped cholera deaths and found them clustered around the Broad Street pump, pointing to contaminated water rather than bad air; removing the pump handle became a founding story of public health epidemiology.",
         "lecture": 12
       },
       {
         "q": "What did Dr. Walsh say about physical recovery from anorexia nervosa?",
         "options": [
           "Complete recovery is possible, though lost bone density may not come back",
-          "Recovery is never possible, and the body stays damaged for life",
-          "All damage is permanent, even when the person eats normally again",
+          "Recovery is complete in every respect, including the bones",
+          "The heart is permanently weakened, though bones recover fully",
           "Only psychological recovery is possible, and the body stays damaged for good"
         ],
         "answer": 0,
@@ -567,7 +567,7 @@
           "They are not mutually exclusive; one can pursue them all at once",
           "Only one of them may be used at a time, since they conflict in practice",
           "Litigation replaces legislation, once the courts have ruled on the matter",
-          "Regulation is illegal, unless a law has authorized it in advance"
+          "Litigation is allowed only after legislation has failed to pass"
         ],
         "answer": 0,
         "explain": "Teret says you should think through the different tools, and that you could pursue legislation, regulation and litigation simultaneously.",
@@ -579,7 +579,7 @@
           "Behavior changes such as eating better and not smoking, more than new medicine",
           "New medical advances alone, since they cure the diseases that now kill people",
           "Genetic engineering, which will remove the causes of heart disease and cancer",
-          "Longer working hours, which leave people less time for risky habits"
+          "Cleaner city air, since pollution now causes most early deaths"
         ],
         "answer": 0,
         "explain": "He doubts medicine will take life expectancy from 76 to 106 and points to behavior.",
@@ -601,9 +601,9 @@
         "q": "What challenges do local food change efforts face, according to the concluding lecture?",
         "options": [
           "Precarious funding and understaffing, relying on volunteers",
-          "Too much funding, which brings pressure to show results at once",
-          "Too many staff, who then fight over the direction of the work",
-          "No volunteers, since people do not care about local food"
+          "Federal rules that forbid them from selling food directly",
+          "Farmers' refusal to sell at local markets or to schools",
+          "Low demand, since poor families do not want fresh produce"
         ],
         "answer": 0,
         "explain": "Brownell says these efforts need more reliable funding, and committed volunteers can make a big difference.",

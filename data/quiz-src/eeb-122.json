@@ -13,7 +13,7 @@
    ],
    "questions": [
     {
-     "q": "Under what condition does genetic drift occur, rather than natural selection?",
+     "q": "In the lecture's definition, when does a trait change by genetic drift rather than by natural selection?",
      "options": [
       "When reproductive success shows no correlation with variation in a trait",
       "When a population is so large that new mutations are always swamped by recombination",
@@ -21,7 +21,7 @@
       "When organisms reproduce only asexually, so that no genetic variation can be passed on"
      ],
      "answer": 0,
-     "explain": "Lecture 1: natural selection is the correlation between traits and reproductive success; drift happens whenever that correlation is absent.",
+     "explain": "Lecture 1: selection is the correlation between variation in a trait and reproductive success. Where that correlation is absent, gene frequencies still change through the chance sampling of who reproduces, which is drift.",
      "lecture": 1
     },
     {
@@ -40,24 +40,24 @@
      "q": "Why did the coelacanth change so little over hundreds of millions of years?",
      "options": [
       "Stabilizing selection in a habitat where looking like a coelacanth was always best",
-      "Coelacanths have a genome that is physically unable to mutate, so no new variants arise",
+      "Coelacanths reproduce asexually, so no new gene combinations ever arise",
       "Living in the deep sea isolated coelacanths from natural selection altogether over time",
       "Genetic drift acts much more strongly in coelacanths than in other fishes, fixing one form"
      ],
      "answer": 0,
-     "explain": "Lecture 3: selection removed individuals that were larger, smaller or differently shaped, so the lineage stayed the same.",
+     "explain": "Lecture 3: stabilizing selection removes individuals that depart from the optimum (larger, smaller or differently shaped), so where the best form stays the same, the lineage changes little despite ongoing mutation.",
      "lecture": 3
     },
     {
      "q": "Why can neutral genetic differences be used as a molecular clock?",
      "options": [
       "Neutral changes accumulate by drift at a regular rate, so sequence differences show time since common ancestry",
-      "Neutral genes mutate faster than genes under selection, so they mark recent divergence times much more sharply",
+      "Neutral changes spread only when the climate shifts, so they record dated past environments",
       "Neutral genes control the timing of development, so their differences record how old a lineage is in years",
       "Neutral genes change in response to the environment at a constant rate, tracking climate over time"
      ],
      "answer": 0,
-     "explain": "Lecture 4: drift makes neutral changes accumulate in a regular pattern, giving information on timing and relationships in the tree of life.",
+     "explain": "Lecture 4: neutral changes are invisible to selection, so they are fixed by drift at a roughly steady rate (set by the mutation rate); the number of differences between two sequences therefore tracks time since they shared an ancestor.",
      "lecture": 4
     },
     {
@@ -66,22 +66,22 @@
       "It is rare and mates mostly with dominant forms, so it sits in heterozygotes where selection cannot see it",
       "Recessive mutations are always less fit than dominant ones when they first arise, so selection removes them",
       "Recessive mutations cannot be inherited by offspring until they appear in a homozygote",
-      "Selection does not act on diploid organisms, only on haploid ones, so the allele drifts at first"
+      "Recessive alleles are passed on at meiosis less often than their dominant partners"
      ],
      "answer": 0,
-     "explain": "Lecture 5: the new allele mates only with dominant forms, so all its babies are heterozygotes, hiding it from selection until it becomes common.",
+     "explain": "Lecture 5: a rare recessive allele almost always pairs with the dominant one, so nearly every copy sits in heterozygotes, whose phenotype is the dominant one; selection cannot favour it until it is common enough to appear in homozygotes. Meiosis itself is fair to both alleles.",
      "lecture": 5
     },
     {
      "q": "How did the guppies from high-predation streams differ from those from low-predation streams?",
      "options": [
-      "They matured earlier, had more smaller offspring, lived shorter lives, and the males were less colourful",
-      "They matured later, had fewer larger offspring, lived longer lives, and the males were less colourful",
-      "They lived longer and the males were more colourful, and they matured later with fewer large offspring",
-      "They did not differ in life history, only in male colour, which was much brighter under high predation"
+      "They matured earlier and smaller, had more and smaller offspring, and the males were less colourful",
+      "They matured later and larger, had fewer and larger offspring, and the males were less colourful",
+      "They matured later and larger, had fewer and larger offspring, and the males were more colourful",
+      "They matured at the same age with the same brood size; only the males were more colourful"
      ],
      "answer": 0,
-     "explain": "Lecture 3: high predation favours early maturation and more, smaller offspring with shorter life, as in the guppy studies.",
+     "explain": "Lecture 3: heavy predation on adults favours reproducing early and putting more into many small offspring, while conspicuous colour is costly where predators hunt by sight, so high-predation males are drabber.",
      "lecture": 3
     }
    ]
@@ -98,7 +98,7 @@
    ],
    "questions": [
     {
-     "q": "A harmful mutation arises at a rate of one in a million per generation, and selection against it has a selection coefficient of 0.01. At mutation-selection equilibrium, what is its frequency?",
+     "q": "A harmful mutation that lowers fitness even in heterozygotes arises at a rate of one in a million per generation, and selection against it has a coefficient of 0.01. At mutation-selection equilibrium, roughly what is its frequency?",
      "options": [
       "0.0001 (one in 10,000)",
       "0.000001 (one in a million)",
@@ -106,7 +106,7 @@
       "0.001 (one in 1,000)"
      ],
      "answer": 0,
-     "explain": "Lecture 6: the equilibrium frequency is the mutation rate divided by the selection coefficient: 0.000001 / 0.01 = 0.0001.",
+     "explain": "Lecture 6: when the allele is exposed to selection in carriers, the equilibrium frequency is about the mutation rate divided by the selection coefficient: 0.000001 / 0.01 = 0.0001. (For a fully recessive allele it would be the square root of that ratio, 0.01, because selection sees it only in homozygotes.)",
      "lecture": 6
     },
     {
@@ -114,11 +114,11 @@
      "options": [
       "It is arranged in blocks of SNPs shared by people of similar history",
       "Nearly all human variation is found only between continents, with none within them",
-      "Each person has a unique genome in which no variation is shared with anyone else",
+      "Variation is spread evenly along each chromosome, with no correlation between nearby SNPs",
       "The non-coding regions of the genome carry no variation, unlike the coding regions"
      ],
      "answer": 0,
-     "explain": "Lecture 6: HapMap found our genome is arranged in blocks and described SNPs shared by people who share history since leaving Africa.",
+     "explain": "Lecture 6: because recombination breaks chromosomes at only a few places per generation, nearby SNPs are inherited together in blocks (haplotypes); HapMap mapped these blocks and found which are shared by people with a common history since leaving Africa.",
      "lecture": 6
     },
     {
@@ -142,7 +142,7 @@
       "Phenotype in Daphnia is fixed entirely by the genes, with the environment having no effect on form or size"
      ],
      "answer": 0,
-     "explain": "Lecture 8: a reaction norm is the set of phenotypes a single genotype produces across environments.",
+     "explain": "Lecture 8: clones of one Daphnia genotype grow helmets and spines when cues of predators (and summer conditions) are present and not otherwise, so the difference is plasticity of one genotype, its reaction norm, not genetic change.",
      "lecture": 8
     },
     {
@@ -224,17 +224,17 @@
       "Offspring get a more diverse immune system and so resist disease better",
       "Different MHC alleles make offspring grow larger and so win more competition",
       "MHC alleles directly determine the colour of a male's visual signals to females",
-      "MHC differences prevent inbreeding depression in every trait, not just immunity"
+      "It makes the offspring homozygous at MHC, giving them one strong immune type"
      ],
      "answer": 0,
-     "explain": "Lecture 13: the immune system resists infectious disease by generating diversity, and mice at least respond to scent information about MHC.",
+     "explain": "Lecture 13: MHC molecules present pathogen fragments to the immune system, so offspring heterozygous for different MHC alleles recognise a wider range of pathogens; mice, at least, can detect MHC type by scent and prefer dissimilar mates.",
      "lecture": 13
     },
     {
      "q": "What happens when two populations are split in allopatry and selected strongly in different directions?",
      "options": [
       "Reproductive isolation can evolve within a couple of hundred generations, but not if both are selected the same way",
-      "No reproductive isolation ever evolves in allopatry, because gene flow alone causes speciation",
+      "No reproductive isolation evolves in allopatry; it needs the populations to stay in contact",
       "Reproductive isolation evolves whichever direction selection acts, same or different on the two",
       "Reproductive isolation evolves only after millions of years of separation, never within a few hundred generations of divergence"
      ],
@@ -297,10 +297,10 @@
       "It protects a cooperating chemical group from invasion by mutants",
       "It raised the temperature inside the compartment, speeding up the replication reactions",
       "It made the system independent of any external energy source, so it could run unaided",
-      "It let the molecules exchange information by a primitive language between compartments"
+      "It let the molecules copy themselves without any errors, so no mutants could arise"
      ],
      "answer": 0,
-     "explain": "Lecture 17: one way out of the problem of invasion by mutants is to put the reaction system into compartments, a local group.",
+     "explain": "Lecture 17: in an open mixture, a mutant molecule that takes help without giving any (a parasite) spreads and wrecks the cooperating system; enclosing the system in compartments ties each molecule's success to that of its own group, so cheating groups fail.",
      "lecture": 17
     },
     {
@@ -308,7 +308,7 @@
      "options": [
       "Their metabolic reactions leave metal deposits, such as the manganese nodules on the Pacific floor",
       "Their activity triggers volcanic eruptions at spreading centres, building new crust quickly",
-      "They regulate the speed of tectonic drift by lubricating the plate boundaries",
+      "Their shells pile up at the spreading centres and form most of the new ocean crust",
       "They cause mass extinctions by spreading disease through the oceans and marine animals"
      ],
      "answer": 0,
@@ -380,15 +380,15 @@
      "options": [
       "When the lower-level units are born and die much faster than the groups",
       "When groups are much larger than individuals and contain many more members",
-      "When groups have no variation among them for selection to act on at all",
+      "When groups split and go extinct far faster than the individuals in them reproduce",
       "When individuals do not compete with each other for resources inside groups"
      ],
      "answer": 0,
-     "explain": "Lecture 22: if the small units do things rapidly and the groups slowly, selection is biased toward the individual.",
+     "explain": "Lecture 22: selection is most effective at the level whose units turn over fastest. If individuals are born and die many times within the life of one group, selection among individuals acts far more often and outruns selection among groups.",
      "lecture": 22
     },
     {
-     "q": "According to Popper, what distinguishes science from mathematics?",
+     "q": "In the lecture's Popperian account, how does a scientific claim differ from a mathematical theorem?",
      "options": [
       "We cannot prove an observation true for all times and places, but we can show things to be false",
       "Science proves its theorems from axioms, while mathematics tests hypotheses against data",
@@ -396,7 +396,7 @@
       "Mathematical statements can be falsified by observation, while scientific ones cannot"
      ],
      "answer": 0,
-     "explain": "Lecture 23: proof means true at all times and places; one can prove a theorem but not an observation, so falsifiability matters.",
+     "explain": "Lecture 23: a theorem can be proved from its axioms, true everywhere and always, but no number of observations can prove a general empirical claim; a single counter-observation can refute it, so science advances by trying to falsify hypotheses.",
      "lecture": 23
     },
     {
@@ -438,13 +438,13 @@
     {
      "q": "What distinguishes endotherms from ectotherms?",
      "options": [
-      "Endotherms keep a constant internal temperature, while ectotherms let it fluctuate",
+      "Endotherms produce most of their body heat metabolically; ectotherms rely on outside heat",
       "Endotherms live only on land and ectotherms live only in water, hence the difference",
       "Endotherms are cold-blooded and ectotherms are warm-blooded, depending on the habitat",
       "Ectotherms generate their own heat metabolically, whereas endotherms do not"
      ],
      "answer": 0,
-     "explain": "Lecture 25: in a rough contrast, endotherms maintain constant internal temperature and ectotherms let it fluctuate, though lizards can control it behaviourally.",
+     "explain": "Lecture 25: the distinction is the source of body heat. Endotherms (birds, mammals) generate it metabolically and usually hold a steady temperature, while ectotherms take heat from their surroundings and let body temperature vary, though lizards regulate it by behaviour.",
      "lecture": 25
     },
     {
@@ -452,7 +452,7 @@
      "options": [
       "Biological evolution cannot change the distribution of temperature on the planet, so it is simply imposed",
       "Temperature changes too quickly for any organism to respond to it by evolving, so no coevolutionary response can occur",
-      "Organisms never interact with temperature, since they are unaffected by their surroundings",
+      "Temperature has no effect on fitness, so selection never links organisms to it",
       "Physical variables do coevolve with organisms, but too slowly for us to detect"
      ],
      "answer": 0,
@@ -535,7 +535,7 @@
      "q": "What is the rescue effect in a city's measles epidemic, as described in lecture?",
      "options": [
       "The pathogen is rescued from extinction by newborn susceptible babies, a new habitat to colonise",
-      "Doctors rescue infected patients, which reduces the number of cases in the city",
+      "Vaccinated adults lose their immunity and become a reservoir that keeps the virus going",
       "Immune people block the spread of the pathogen, which saves other city residents from catching the infection",
       "Pathogens survive by moving to rural areas, which act as refuges outside the city"
      ],
@@ -564,7 +564,7 @@
       "Native vegetation lowers pollinator numbers, so diversity is lower in natural areas"
      ],
      "answer": 0,
-     "explain": "Lecture 31: this is an example of the ecological perspective, showing why diversity matters for ecosystem function and services.",
+     "explain": "Lecture 31: different pollinator species respond differently to weather and from year to year, so when one does badly another often compensates; a richer community therefore gives steadier pollination, an example of diversity supporting an ecosystem service.",
      "lecture": 31
     },
     {
@@ -636,7 +636,7 @@
       "They produce only one offspring in a lifetime, so both parents must care for it"
      ],
      "answer": 0,
-     "explain": "Lecture 34: seahorses form lifelong pairs and have internal fertilisation but male parental care.",
+     "explain": "Lecture 34: with internal fertilisation the male can usually leave and the female cares, but in seahorses the eggs are fertilised and brooded in the male's pouch, so the faithful male is the one that cares.",
      "lecture": 34
     },
     {
@@ -695,15 +695,15 @@
     "lecture": 1
    },
    {
-    "q": "Why are the guppies' life histories an example of adaptive evolution?",
+    "q": "How did the guppy studies show that the life-history differences between streams were evolved, not just a response to conditions?",
     "options": [
-     "Guppies from high-predation streams mature earlier and have more, smaller offspring, a response to predation",
-     "Guppies change their colours by learning from the predators they meet in each stream, which is a fitted life history",
-     "Guppies in different streams are separate species that were never connected to each other",
-     "Guppies' life histories are unrelated to predation and depend only on food supply"
+     "Differences persisted in lab-raised fish, and transplanted guppies evolved toward the new regime",
+     "Differences vanished in lab-raised fish, so they were set by food and predators in each stream",
+     "Fish from different streams could not interbreed, showing that they were separate species",
+     "Guppies moved to new streams kept their old traits unchanged for all later generations"
     ],
     "answer": 0,
-    "explain": "Lecture 3: the pattern linked predation regime to age at maturity, offspring number, lifespan and male colour.",
+    "explain": "Lecture 3: guppies from high- and low-predation streams kept their differences when raised in a common laboratory environment, so the differences are genetic; and fish moved into low-predation streams evolved later maturity within a few years, showing selection by predation.",
     "lecture": 3
    },
    {
@@ -719,15 +719,15 @@
     "lecture": 4
    },
    {
-    "q": "What does the example that every tetrapod digit count stays five despite changes in density show?",
+    "q": "Some traits, such as the number of digits on a hand, hardly change whatever the conditions of development. What does this show?",
     "options": [
      "Some traits are almost insensitive to the environment, so an organism is a mosaic of sensitivities",
      "All traits have dramatic reaction norms and change greatly with density",
      "Genes have no effect on traits, which are set by the environment of development",
-     "The environment determines every trait, with the genotype playing only a minor part in how the animal develops"
+     "Digit number cannot change because tetrapods have no genetic variation for it at all"
     ],
     "answer": 0,
-    "explain": "Lecture 8: some traits have flat reaction norms, others are very sensitive.",
+    "explain": "Lecture 8: such traits have nearly flat reaction norms, while others (size, age at maturity) shift greatly with conditions; one organism is thus a mosaic of more and less environmentally sensitive traits.",
     "lecture": 8
    },
    {
@@ -787,7 +787,7 @@
      "The number of living species and the number of fossils found in each lineage"
     ],
     "answer": 0,
-    "explain": "Lecture 15: the Tree of Life must be discovered, and many methods combine these two themes.",
+    "explain": "Lecture 15: parsimony prefers the tree that needs the fewest evolutionary changes, and maximum likelihood prefers the tree under which the observed characters are most probable given a model of change; many methods combine the two ideas.",
     "lecture": 15
    },
    {
@@ -805,13 +805,13 @@
    {
     "q": "What pattern does the fossil record show for the major animal body plans?",
     "options": [
-     "They appeared in a burst about 550 million years ago, and no new animal body plans appeared afterwards",
+     "They appeared in a burst about 540 million years ago, with few if any new plans afterwards",
      "New body plans have appeared steadily throughout the last 500 million years",
      "They all appeared together in the Triassic, in the radiations that followed the end-Permian mass extinction event",
      "They appeared only after the dinosaurs went extinct, in the age of mammals"
     ],
     "answer": 0,
-    "explain": "Lecture 19: it is as if there was one burst, after which the major body plans were frozen, a puzzling and unsolved problem.",
+    "explain": "Lecture 19: nearly all animal phyla appear in the Cambrian radiation, after which body plans seem frozen: later evolution varied existing plans rather than inventing new ones, a puzzle that is still unsolved.",
     "lecture": 19
    },
    {

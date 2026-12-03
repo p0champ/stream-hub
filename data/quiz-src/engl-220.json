@@ -24,15 +24,15 @@
      "lecture": 1
     },
     {
-     "q": "How does Milton's blindness figure in the opening invocation of Paradise Lost that Lecture 1 discusses?",
+     "q": "How does Milton's blindness figure in the invocation to Light at the start of Book III of Paradise Lost, which Lecture 1 discusses?",
      "options": [
-      "Lost sight shuts out the visible world and, with the Heavenly Muse's help, lets him tell of things invisible to mortals",
+      "Lost sight shuts out the visible world, so he asks celestial Light to help him see things invisible to mortal sight",
       "It forces him to give up the idea of writing an epic and to compose short lyrics dictated to his daughters instead",
       "It proves that God has abandoned him as a punishment, so he asks the Muse to forgive his earlier political pamphlets",
       "It makes him dependent on a human scribe who supplies the subject of the poem, which he then merely polishes into verse"
      ],
      "answer": 0,
-     "explain": "Lecture 1 reads 'wisdom at one entrance quite shut out' as blindness that closes off the visible world and so helps him explore the invisible world of divine truth.",
+     "explain": "In Book III ('Hail holy Light') Milton says 'wisdom at one entrance quite shut out': blindness closes off the visible world, and he asks the celestial Light to 'shine inward' so he may 'see and tell of things invisible to mortal sight'. Rogers reads this as an assertion of poetic power.",
      "lecture": 1
     },
     {
@@ -48,7 +48,7 @@
      "lecture": 2
     },
     {
-     "q": "What is notable about the subject of Milton's first English poem, 'At a Vacation Exercise'?",
+     "q": "What is notable about the subject of 'At a Vacation Exercise', one of Milton's earliest original English poems?",
      "options": [
       "Instead of love or death, it addresses the English language and maps out his own future literary career",
       "It is a love poem addressed to a mistress, in which the young poet promises her lasting fame in verse",
@@ -149,10 +149,10 @@
       "God infuses soul through the whole body, so matter and spirit form a continuum and bodily acts are sanctioned",
       "The soul is entirely separate from the body, which is evil and must be left behind at death",
       "The body is created by the devil and the soul by God, so a person is a battleground of two creators",
-      "Angels have souls but human beings have none, so human life ends when the body dies and the body decays"
+      "The soul exists before the body and is sent into it at birth from a store of souls in heaven"
      ],
      "answer": 0,
-     "explain": "Lecture 9 quotes Christian Doctrine: God 'moulded it in each individual and infused it throughout', so that even the sexual act has divine approval.",
+     "explain": "In Christian Doctrine Milton says God 'moulded' the soul in each individual and 'infused it throughout': body and soul are one substance on a continuum, not two separate things, so even the sexual act has divine approval.",
      "lecture": 9
     },
     {
@@ -185,7 +185,7 @@
       "It evokes someone trying to get a proper perspective on a huge, overwhelming figure, as readers do with Satan",
       "It shows that Satan is weak and ridiculous, since his shield is no bigger than a small and distant moon seen through a glass",
       "It proves that Satan is the hero of the poem, since the narrator compares him to the great Galileo himself",
-      "It shows that the narrator has never seen the moon and is repeating a comparison from Homer's description"
+      "It shows that the shield is a mirror, which reflects the light of heaven onto the fallen angels"
      ],
      "answer": 0,
      "explain": "Lecture 11 reads the simile as an attempt to get a fix on Satan's shield, an image of readers' struggle to understand Satan, who overwhelms the imagination in Books I and II.",
@@ -269,10 +269,10 @@
       "Everything God creates is filled with his goodness, so every natural thing must be naturally good",
       "It proves that matter is evil, so the divine must remain wholly apart from the physical world he made",
       "God is separate from his creation, so the evil in it is the fault of matter and not of its Creator",
-      "It shows that angels do not eat, so spiritual beings need no part of the material world to be fed"
+      "It shows that God made the world from nothing, so matter owes nothing to his own substance"
      ],
      "answer": 0,
-     "explain": "Lecture 16 says this inseminating step in the Creation goes to the heart of Milton's theodicy: whatever God creates is necessarily good.",
+     "explain": "Milton rejects creation from nothing: the Spirit infuses 'vital virtue' into the matter of Chaos, so creation is filled with God's own goodness. That goes to the heart of his theodicy: whatever God creates is necessarily good, so evil cannot be blamed on matter.",
      "lecture": 16
     },
     {
@@ -327,7 +327,7 @@
      "q": "How does Milton's political outlook change over his career, as outlined in Lecture 19?",
      "options": [
       "From confidence in 'the people' during the 1640s to a final scheme of rule by a junta of Puritan saints",
-      "From monarchist in his youth to republican in later life, as the king's actions turned him against the crown",
+      "From early republicanism to a late acceptance of monarchy, which he praised after the Restoration",
       "From support for Parliament to support for Charles II, whom he welcomed home at the Restoration in 1660",
       "He never held a settled political view and left politics entirely to others in his later poems"
      ],
@@ -442,10 +442,10 @@
    {
     "q": "How do the final stanzas of the Nativity Ode treat the pagan world?",
     "options": [
-     "They reject it, a theme that recurs throughout Milton's work",
-     "They welcome the pagan gods as allies of Christ and invite them to join the celebration at the manger",
-     "They ignore the pagan world entirely and focus only on the shepherds and the angelic song",
-     "They present it as equal to Christianity, treating both as true accounts of the divine"
+     "They banish the pagan gods, whose oracles fall silent and whose shrines stand deserted",
+     "They welcome the pagan gods as allies of Christ and invite them to join the celebration",
+     "They ignore the pagan world entirely and dwell only on the shepherds and the angels' song",
+     "They present paganism as equal to Christianity, treating both as true accounts of the divine"
     ],
     "answer": 0,
     "explain": "Lecture 2 underscores the rejection of the pagan world in the final stanzas as an issue recurring throughout the corpus, reflecting Milton's tension between classical learning and Puritan discipline.",
@@ -457,7 +457,7 @@
      "At twenty-three he has produced nothing to show a poetic future, and he reads his problem through parables like the talents",
      "He has written so many poems that he cannot choose which to publish, and fears he will be remembered for lesser works",
      "He wants to enter the ministry but is rejected by the church authorities, which wastes his years of learning",
-     "He fears he is too wealthy to be a true poet and gives his money away, as the parables urge"
+     "He fears his early fame will fade, since his first published book is already forgotten"
     ],
     "answer": 0,
     "explain": "Lecture 3 shows Milton using the two parables, the talents and the vineyard workers, to understand his vocation.",
@@ -467,7 +467,7 @@
     "q": "Why was Milton's celebration of marriage in verse not an obvious choice in his time?",
     "options": [
      "Popular ideas about marriage and celibacy were still tied to Roman Catholic doctrine, which prized celibacy",
-     "Marriage was illegal for poets who held church posts, so a married poet could not publish his verse",
+     "Puritan censors had banned love poetry, so any verse about marriage risked suppression",
      "Spenser had already written the definitive treatment of married love, which left no scope for another poet",
      "Marriage was considered unimportant in Protestant England, which left no reason to write verse about it"
     ],
@@ -480,7 +480,7 @@
     "options": [
      "Milton feels he is still maturing as a poet, forced by bitter constraint to write before he is ready",
      "The seasons have not yet changed, so the plants are not in bloom and cannot yet be gathered for a wreath",
-     "Edward King's death is unimportant to him, so he does not trouble to mourn him with ripe fruit",
+     "He is mocking older poets, whose fame, like fruit left too long on the bough, has spoiled",
      "He wishes to abandon poetry altogether, and he calls the laurels unripe to show he will never pluck them"
     ],
     "answer": 0,
@@ -500,7 +500,7 @@
     "lecture": 8
    },
    {
-    "q": "What was most shocking to the first readers of Paradise Lost?",
+    "q": "What was most shocking to the first readers of Paradise Lost, according to Lecture 9?",
     "options": [
      "Its style, the unrhymed blank verse, rather than its content",
      "Its sympathetic portrait of Satan, which many first readers took for an endorsement of rebellion against God",
@@ -520,7 +520,7 @@
      "It makes the Son seem less powerful, since he can only offer to redeem a fall he could not prevent"
     ],
     "answer": 0,
-    "explain": "Lecture 11 describes the menacing quality of providence in the Fall, stirring feelings of injustice.",
+    "explain": "If God foreknew that Adam and Eve would eat the fruit, placing the tree in the garden can look like a trap; Lecture 11 describes this menacing quality of providence, which stirs a sense of injustice that the poem's theodicy has to answer.",
     "lecture": 11
    },
    {
@@ -575,7 +575,7 @@
     "q": "What is typology, as in Milton's treatment of Joshua in Book XII?",
     "options": [
      "An Old Testament figure (type) whose full meaning is revealed by a New Testament fulfillment (anti-type), as Joshua prefigures Jesus",
-     "The study of printing types, which shows how Milton's poem was set and how its printers' errors came into the text of Book XII",
+     "A way of sorting Old Testament figures into heroes and villains according to their moral types",
      "A reading of scripture that ignores the New Testament, treating the Old Testament as complete without Christ",
      "A method of dividing the Bible into books and chapters so that each may be taught separately and in order"
     ],
@@ -589,7 +589,7 @@
      "It is a secular world in which all Satan and the Son can do is read the text and try to figure out what it means",
      "It abandons religious subjects altogether and tells a story about ordinary people in a modern city",
      "It is written in free verse that breaks with the blank verse tradition, in the manner of twentieth century poets",
-     "It is told from Satan's point of view, which makes the Son an enigmatic figure whom he cannot read"
+     "It has no narrator at all, so the whole poem is presented as a play script of dialogue"
     ],
     "answer": 0,
     "explain": "Lecture 21 describes a skeptical, uncertain universe of interpretation, as uncertain as such a pious poem can be.",
@@ -599,7 +599,7 @@
     "q": "Why does Samson seem an unlikely hero for Milton?",
     "options": [
      "His story ends in suicide and revenge, which are morally repugnant by Milton's own ethical standards",
-     "He is a Roman hero, whose violent pagan ideals have no place in a poem written by a Christian poet",
+     "He is a minor figure who appears in only a single verse of the Book of Judges",
      "He rejects religion and serves the Philistines willingly, which is far from Milton's view of the godly man",
      "His story had never been told before, so Milton could draw on no tradition or source to shape it"
     ],

@@ -18,7 +18,7 @@
       "The ad tells readers they need strength, not a critic's knowledge; Nabokov wants detached artistic judgment, not identification",
       "Both say readers must first study the critics before they can understand the book, which is why the ad quotes reviewers",
       "The ad demands detached judgment from readers, while Nabokov urges them to identify warmly with the characters",
-      "Both argue that only trained English majors can read modernist novels, so the ad targets graduate students"
+      "Both ask readers to identify with the characters, though Nabokov also prizes style"
      ],
      "answer": 0,
      "explain": "Lecture 1 sets the ad's dismissal of the fussing critic and appeal to emotion against Nabokov's 'Don't identify. It's not about you.'",
@@ -28,7 +28,7 @@
      "q": "What does Wright's revision of 'white faces' to 'white bags' in Black Boy suggest, according to Lecture 2?",
      "options": [
       "He moved from a racial symbol toward a more personal, maternal figure, linked to the image of the breast",
-      "He softened the book to satisfy the Book-of-the-Month Club, whose editors found the original image too offensive for readers",
+      "He wanted the image to recall the cotton sacks his family carried in the fields",
       "He wanted to make the racial menace of the scene more literal, so that readers would not miss its meaning",
       "He was correcting a factual error about his childhood that his mother and relatives had pointed out to him"
      ],
@@ -42,7 +42,7 @@
       "Haze's longing for Jesus can be mistaken for longing for home, and his Bible matters because it comes from home",
       "Haze rejects both home and religion with complete indifference, and the novel treats both as childish things to outgrow",
       "Haze finds a home only after he has abandoned religion, and the novel presents his faith as an obstacle to it",
-      "Religion in the novel is shown to be a mere substitute for city life, which Haze wants once he arrives"
+      "Haze's longing for home turns into a longing for the army, which gave his life order"
      ],
      "answer": 0,
      "explain": "In Lecture 3 the Bible is the religious book for Haze's culture and also what reminds him of home, so the two longings are conflated.",
@@ -77,8 +77,8 @@
      "options": [
       "A chess problem: how to make readers identify with a pedophile using the rhetoric of love stories",
       "A straightforward case study written to warn parents of the dangers that threaten girls like Lolita",
-      "A satire of psychiatrists who write about crime, aimed at the doctors who judged Nabokov's own family",
-      "A realistic account of a real crime, based on a case that Nabokov read about in a newspaper"
+      "A political allegory of old Europe corrupting young America, meant to be decoded",
+      "A confession of Nabokov's own past, thinly disguised as a stranger's memoir"
      ],
      "answer": 0,
      "explain": "Lecture 5 says Nabokov sets himself the problem of making us enter into Humbert's ecstasy by means of the shapes and rhetoric of love stories.",
@@ -186,7 +186,7 @@
      "options": [
       "His desire to know why Helen loves him becomes stronger than his desire to love",
       "His constant infidelity during the long years of the war, which Helen cannot forgive when he returns to her",
-      "His inability to speak, since the gods have struck him dumb, so that he cannot tell Helen how he feels",
+      "His failure to bring Helen back from Troy, which shames him before the other kings",
       "His jealousy of Paris, which grows until he can no longer bear to look at Helen or to be near her"
      ],
      "answer": 0,
@@ -211,7 +211,7 @@
       "He has her feed poisoned food to a dog and tells her its death is a sign from God",
       "He shows her a mirror in which her eyes look blue, and tells her that the prayer has been answered",
       "He prays with her at the church and tells her that the congregation shared in granting her wish",
-      "He gives her blue contact lenses and tells her that they are the answer to the prayer she made"
+      "He tells her to look into a pool at dawn, where she will see that her eyes are blue"
      ],
      "answer": 0,
      "explain": "Lecture 13 describes him tricking Pecola into thinking that what happens to the dog will signify an answer, and it pushes her over the edge.",
@@ -233,7 +233,7 @@
      "q": "What is the 'Identity Plot' in Hungerford's thesis?",
      "options": [
       "The twentieth-century counterpart of the Marriage Plot, built on tension between individual and collective identities",
-      "A plot in which characters hide their identity from the police and are pursued across the country by detectives",
+      "A plot in which a hero learns of a hidden family origin, as in Victorian foundling tales",
       "A plot in which characters trade identities in disguise, so that mistaken identity drives the whole story forward",
       "A plot found only in novels by immigrant writers, who describe their arrival and their wish to be assimilated"
      ],
@@ -365,9 +365,9 @@
      "q": "How have market forces become a form of censorship, according to Lecture 20?",
      "options": [
       "Chain bookstores and publishers' paid placement penalize unusual, less profitable books",
-      "Governments now ban all unusual books, which they judge to be harmful to the national culture",
-      "Booksellers refuse to carry any novels at all, preferring to stock only memoirs and cookbooks",
-      "Authors may not publish without a license, which the state grants only to those who follow its guidelines"
+      "Postal obscenity rules still let officials seize novels mailed to readers",
+      "Libraries may stock only titles cleared by a national review board",
+      "Book clubs may legally demand cuts before any novel is printed"
      ],
      "answer": 0,
      "explain": "Lecture 20 describes consolidation in book selling, where publishers buy space, as a constraint that disadvantages unusual and less profitable books.",
@@ -389,7 +389,7 @@
      "q": "What does the long verbless sentence about Faunia show about Roth's language?",
      "options": [
       "Its repeated noun phrases embody desire by excess, reaching toward her without completing",
-      "It is a simple error in grammar that Roth's editors failed to catch before the book was printed",
+      "It imitates Faunia's own halting speech, the way she would describe herself",
       "It lists her faults in neutral terms, in the cool manner of an official report about her conduct",
       "It reflects Nathan's lack of interest in her, since he cannot shape his thoughts about her into a sentence"
      ],
@@ -403,7 +403,7 @@
       "It is omniscient like theirs, but offers little God-like consolation",
       "It is limited to one character's point of view, unlike the all-knowing narrators of the earlier novels",
       "It is unreliable and openly lies to readers, which the nineteenth-century narrators never did in their tales",
-      "It tells the story in the first person, as one of the characters, which no earlier narrator had done"
+      "It is told in the first person by Moses, the overseer, looking back on events"
      ],
      "answer": 0,
      "explain": "Lecture 22 says Jones revives the omniscient narrator of the nineteenth-century novel but without the consolation such narrators offered.",
@@ -437,9 +437,9 @@
      "q": "Why does Jones model his narrative on durable arts like Augustus's carving and Alice's weaving?",
      "options": [
       "Writing seems fragile, open to being destroyed, misread or lost, and he feels the shadow of his mother's illiteracy",
-      "Because he is a trained carver and weaver, whose craft in these arts gave him the form of his novel",
+      "He distrusted his own prose, so the carvings and weavings replace long descriptions",
       "Because he rejects all written texts as false, and wants a record that readers can touch and hold",
-      "Because the arts of carving and weaving are easier to master than writing, so they teach him the craft"
+      "Carving and weaving were the only arts the law allowed enslaved people to practice"
      ],
      "answer": 0,
      "explain": "Lecture 23 describes the fragile power of text and Jones's complex relation to literacy as the son of an illiterate mother.",
@@ -518,10 +518,10 @@
      "Outside forces, such as the Book-of-the-Month Club's editorial demands, shape the form of a personal account",
      "Wright wrote the book with no editorial input, and the club accepted the manuscript in its original form",
      "Fisher wanted the book to be more critical of America, and urged him to expand the account of racism",
-     "Wright invented the correspondence for publicity, since the club needed a story to promote the new book"
+     "Fisher persuaded Wright to add the Chicago section, which the first edition printed in full"
     ],
     "answer": 0,
-    "explain": "Lecture 2 uses the Fisher-Wright letters to show author against audience and the stakes of Wright's uncompromising portrait of America.",
+    "explain": "Lecture 2 uses the Fisher-Wright letters to show the Book-of-the-Month Club shaping the book: the Chicago section was cut and the ending reworked, so audience and market pressures entered a personal account.",
     "lecture": 2
    },
    {
@@ -542,7 +542,7 @@
      "The ossified remains of a radiant Russian life, like the mother's jewels, a kind of dead childhood",
      "A symbol of Humbert's wealth, which he flaunts when he persuades Lolita that he can give her all she wants",
      "A symbol of Lolita's eyes, whose color Humbert describes at the start in his longing for her",
-     "A gift from John Ray, Jr., which he sends to Humbert in the hope of winning his confidence"
+     "A gift from Clare Quilty, who sends it to Lolita to win her away from Humbert"
     ],
     "answer": 0,
     "explain": "Lecture 7 connects the jewel to Nabokov's family jewels carried out of Russia, and to the threat that writing turns living things to stone.",
@@ -553,7 +553,7 @@
     "options": [
      "Freedom of the open road coexists with a desire for idealized middle-class domestic comfort",
      "Sal and Dean are always starving, since they spend their money on gasoline and drink, not on meals",
-     "The novel is a travel guide to American diners, and its descriptions are meant to be used by readers",
+     "Pie stands for Dean's appetite, which Sal admires as the source of his energy and genius",
      "The characters despise American consumerism, and eat pie only as a joke at the expense of the middle class"
     ],
     "answer": 0,
@@ -577,7 +577,7 @@
     "options": [
      "Its small enclosed rooms and heightened dialogue make acting a religious practice for the novel itself",
      "It is written in the form of a stage play, with the speeches and directions set out for a cast",
-     "It is set entirely in theatres, where Franny and Zooey perform the plays that their parents once acted in",
+     "It began as a radio play, and its chapters keep the scene breaks of the broadcast",
      "It rejects performance as false, and sets the Glass family against actors who pretend to feel what they do not"
     ],
     "answer": 0,
@@ -614,7 +614,7 @@
      "The idea of a stable, grounded identity; Morrison still commits to it, while later writers and theory undermine it",
      "The idea that identity is only a performance; Morrison rejects it, as she believes in a fixed self",
      "The idea that history cannot be known; Morrison supports it, since she doubts that the past can be told",
-     "The idea that novels should be plotless; Morrison embraces it, as in her loose and wandering narratives"
+     "The idea that an author's intent fixes meaning; Morrison rejects it, as theory does"
     ],
     "answer": 0,
     "explain": "Lecture 14 says that critique of identity (Butler) made essentialism negative, but Morrison retains the idea that one can be African American in a stable, grounded way.",
@@ -662,10 +662,10 @@
      "It took Joyce's project seriously, saying his frankness followed from his loyalty to showing what characters think",
      "It argued that the book had no literary value but was harmless, so that the ban could not be justified",
      "It argued that the book should be banned for minors only, and left adults free to read it at home",
-     "It argued that Joyce was a popular entertainer, whose jokes would not harm the common reader"
+     "It judged the book by its most explicit passages, each read apart from the whole"
     ],
     "answer": 0,
-    "explain": "Lecture 20 quotes Woolsey praising Joyce's loyalty to his technique and his honest attempt to tell what his characters think.",
+    "explain": "Lecture 20 quotes Woolsey judging the book as a whole and praising Joyce's loyalty to his technique and honest attempt to tell what his characters think, rather than condemning isolated passages.",
     "lecture": 20
    },
    {
@@ -686,7 +686,7 @@
      "It is representative of the Identity Plot and late modernist traits, but does not innovate formally",
      "It is the most formally innovative novel on the syllabus, and breaks the conventions of every earlier work",
      "It is a failed imitation with no resemblance to other works, which cannot be placed in any tradition",
-     "It is not related to the Holocaust, and its themes are those of love and loss in the modern family"
+     "It is a purely postmodern game, with no interest in emotion or in history"
     ],
     "answer": 0,
     "explain": "Lecture 25 says the novel is a version of the Identity Plot and shows late modernist features, while she sees nothing formally new in it.",

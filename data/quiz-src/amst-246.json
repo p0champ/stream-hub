@@ -65,7 +65,7 @@
      "options": [
       "They first appear together on a couch in a visual field that carries noise",
       "They both fall in love with Nick during the same summer on Long Island and compete for him",
-      "They both come from the same Midwestern town as Gatsby and were friends there as girls",
+      "They are sisters-in-law through Tom, who brought Jordan into the house",
       "They are both introduced to Nick by Gatsby at one of his parties, in the first chapter"
      ],
      "answer": 0,
@@ -77,7 +77,7 @@
      "options": [
       "Her gold, meaning her wealth, which makes for her goldenness",
       "Her family's military reputation, which carried a prestige he as a young officer wanted for himself",
-      "Her talent as a singer, whose voice at the piano first drew him to the house in Louisville",
+      "Her family's social connections in Chicago, which promised him a start in business",
       "Her resemblance to his lost mother, which made him feel at home in the house for the first time"
      ],
      "answer": 0,
@@ -198,7 +198,7 @@
       "Plainly a have not, he becomes a have through another person, such as Marie, who values him",
       "He becomes a have by selling his boat to a wealthy buyer and so acquiring a stake in business",
       "He is a have because he supports the Cuban revolution, which gives him a political cause to hold",
-      "He is a have because the novel is narrated in the third person, which mediates his poverty"
+      "He is a have because rum-running pays him well, as long as the Coast Guard stays away"
      ],
      "answer": 0,
      "explain": "Harry lacks money and political conviction but, through Marie's eyes and the transformation he works on her, he possesses something vital.",
@@ -217,15 +217,15 @@
      "lecture": 12
     },
     {
-     "q": "What happens to Anson, the Yale Club type, in Dimock's reading of 'The Rich Boy'?",
+     "q": "In Dimock's reading of 'The Rich Boy', what is ironic about Anson's relation to his type, the Yale Club man?",
      "options": [
-      "Excessive conformity to the type may itself lead to deviation",
-      "He escapes his type by moving abroad and taking up a career quite unlike his family's",
-      "He loses his wealth and his status when the family fortune collapses after his father's death",
-      "He renounces his club and its values after a crisis and joins a very different social set"
+      "His very excess of conformity to the type becomes a form of deviation from it",
+      "He never fits the type at all, and the club's members treat him as an outsider",
+      "He moves freely between types, so that no single social identity holds him",
+      "He outgrows the type after a crisis and takes on the values of another class"
      ],
      "answer": 0,
-     "explain": "Anson is devoted to the Yale Club, but Dimock suggests that being too much of a type could produce deviation.",
+     "explain": "Anson is devoted to the Yale Club and embodies its type, but Dimock suggests that being too much of a type can itself produce deviation: conformity pushed to an extreme turns into something abnormal.",
      "lecture": 12
     },
     {
@@ -234,7 +234,7 @@
       "Dewey Dell's pregnancy and Jewel's illegitimate birth",
       "Anse's debts and Cash's injury, which the family hides from the neighbors along the road",
       "Darl's madness and Vardaman's theft, which Addie's coffin journey gradually brings to light",
-      "Addie's will and Cora's chickens, which are the open secrets of the Tull household"
+      "Addie's own illegitimate birth and a secret marriage of Cash's"
      ],
      "answer": 0,
      "explain": "Using Kermode's idea of narrative secrecy, Dimock shows the two illegitimacies revealed through the multiple narrators.",
@@ -244,7 +244,7 @@
      "q": "Why does Dimock bring in Bakhtin's notion of social dialects when reading As I Lay Dying?",
      "options": [
       "The narrators' language marks them as a Southern type, the poor whites",
-      "Bakhtin proves that Faulkner copied older texts and that each monologue is a quotation",
+      "Bakhtin shows that every narrator is really speaking in Faulkner's single voice",
       "The novel uses dialect only for the black characters, who are set apart by speech",
       "Dialects hide the novel's secrets completely, so Bakhtin's idea shows what the book conceals"
      ],
@@ -270,7 +270,7 @@
       "The blurring of human and non-human boundaries and the resurrection of the dead",
       "The invocation of the muse at the opening and the catalogue of ships in the middle chapters",
       "Verse narration and the organization of the whole story around a single hero",
-      "Divine intervention in the action and a journey into the underworld to consult the dead"
+      "Divine intervention in the action and the hero's boast before single combat"
      ],
      "answer": 0,
      "explain": "Lecture 14 traces the epic's cross-species imagination, as with the Cyclops and his sheep, and the resurrection of the dead.",
@@ -325,15 +325,15 @@
      "lecture": 16
     },
     {
-     "q": "What are the two 'distant homes' that Dimock says Robert Jordan has?",
+     "q": "Besides spatially distant homes such as Paris, what does Dimock call Robert Jordan's temporally distant home?",
      "options": [
-      "The Paris of the evening papers and the American Civil War, inherited through his grandfather",
-      "Madrid and the Spanish countryside, where he has lived and taught for many years",
-      "Missouri and Montana, the family's farm and the university where he taught Spanish",
-      "A Spanish village and the guerilla camp, which become his adopted home during the mission"
+      "The American Civil War, in which his grandfather fought",
+      "The Paris Commune of 1871, which his Communist comrades revere",
+      "The Russian Revolution, which Karkov's circle in Madrid looks back to",
+      "The age of the conquistadors, whose Spain he read about as a boy"
      ],
      "answer": 0,
-     "explain": "Lecture 17 calls these impossible homes: Paris, and the Civil War as a spiritual home through his grandfather.",
+     "explain": "Lecture 17 sets Jordan's spatially distant homes, Paris and Missouri, against the rooted community of the guerillas, then reads the American Civil War, his grandfather's war, as a temporally distant home he tries to recover in Spain.",
      "lecture": 17
     }
    ]
@@ -485,7 +485,7 @@
      "options": [
       "It is pinned on a person by others and does not come from inside them or any congenital trait",
       "It reflects Joe Christmas's own genetic heritage, which the novel reveals through his family",
-      "It is used only by people who dislike Joe, and so says more about the speakers' hatred",
+      "It is a legal category recorded in Joe's papers, which the town later discovers",
       "It has a single meaning for everyone who uses it, the same in each speaker's mouth"
      ],
      "answer": 0,
@@ -577,7 +577,7 @@
      "He gets a brief heroic moment retaking Queenie, though he remains a monster",
      "He is fully redeemed in the end and becomes kind to Luster, Ben and the servants",
      "He leaves Jefferson for good, after the theft is discovered, and is never seen again",
-     "He is punished for his theft of Caddy's money, which Quentin's section had foretold"
+     "He reconciles with Miss Quentin, who comes home and returns the stolen money"
     ],
     "answer": 0,
     "explain": "Faulkner makes Jason a hero of sorts for one brief moment, though he still hits Luster and breaks Ben's flower.",
@@ -600,7 +600,7 @@
     "options": [
      "Both the have and have not and the short-story types treat people as classifiable social categories",
      "Fitzgerald wrote his stories after Hemingway's novel and borrowed its dualism of rich and poor",
-     "Both works are set in Cuba, where the social types of the island supply the characters",
+     "Both were written for the same magazine, whose readers expected stock rich and poor figures",
      "Fitzgerald borrowed his titles from Hemingway, so the stories answer To Have and Have Not"
     ],
     "answer": 0,
@@ -635,7 +635,7 @@
     "q": "Why does Dimock say the Spanish guerillas become 'aliens' in their own country?",
     "options": [
      "Their print and technological illiteracies leave them out of an increasingly technological modernity",
-     "They are all foreign-born, from the mountain provinces and from outside of Spain",
+     "They have been sent to fight far from home, in a province they do not know",
      "They refuse to speak Spanish, and use a local dialect that the Republic cannot understand",
      "They are exiled by the Republic, which has driven them out of their own villages"
     ],
@@ -648,7 +648,7 @@
     "options": [
      "Rootedness also means old feuds and dark episodes are reactivated and visited upon the young",
      "Rootedness always protects people from violence, since neighbors who know one another do not fight",
-     "Rooted people never fight, because the community's old ties hold the young in check",
+     "Rootedness frees the young from the past, since only the old remember the feuds",
      "Rooted people are always strangers to each other, as the village has lost all its old customs"
     ],
     "answer": 0,
@@ -660,7 +660,7 @@
     "options": [
      "Robert's loss is almost equal to Darl's, so both authors share a bleak vision of human possibilities",
      "Robert triumphs just as Darl does, and both books end with a sense of hard-won victory",
-     "Both books end with a marriage, which restores the communities the stories had threatened",
+     "Both end with the hero's escape, which leaves the reader with a measure of hope",
      "Neither book ends with a loss, since the survivors in each go on to a better life"
     ],
     "answer": 0,

@@ -124,13 +124,13 @@
         {
           "q": "Why can the city, on Aristotle's account, never be a universal state?",
           "options": [
-            "Taking part in the city's life is needed for human excellence, our telos",
+            "Only a small, self-governing polis allows the trust and self-perfection of citizens",
             "A universal state would be too weak to wage wars or to keep order among its many peoples",
             "Very large states cannot collect taxes, so they cannot pay for the offices of government",
             "Aristotle opposed every form of monarchy, and a universal state would have to be one"
           ],
           "answer": 0,
-          "explain": "Lecture 7 says the polis always exists alongside other cities, so even the best city needs a foreign policy; a cosmopolis would not allow self-perfection.",
+          "explain": "Lecture 7: an empire can only be ruled despotically, with no relations of trust; a cosmopolis or world state would not allow the self-perfection a small self-governing city does, so the city always exists among other cities and needs a foreign policy.",
           "lecture": 7
         },
         {
@@ -209,13 +209,13 @@
         {
           "q": "What two features did the Treaty of Westphalia ratify, according to Lecture 12?",
           "options": [
-            "A prince must use power ruthlessly if innocent citizens are to be safe",
+            "Each state as the highest authority, with its ruler deciding its religion",
             "A universal church and a single European empire, which would keep the peace",
             "Religious freedom for every individual and a league of states to settle disputes",
             "The Pope's authority over kings, joined with equal standing for all the states"
           ],
           "answer": 0,
-          "explain": "Lecture 12 says Westphalia ended the universalist claims of empire and church, making each sovereign state supreme and its head the arbiter of religion.",
+          "explain": "Lecture 12: Westphalia (1648) made the individual sovereign state the highest authority, ending the Holy Roman Empire's universal claims, and gave each head of state the right to set its religion, ending the claims of a single universal church; Hobbes put both into theory.",
           "lecture": 12
         },
         {
@@ -318,7 +318,7 @@
         {
           "q": "How does Rousseau describe amour-propre in Lecture 19?",
           "options": [
-            "A conjectural history of what must have happened for humans to reach their present state",
+            "A relative, artificial self-love born in society, craving the esteem of others",
             "A natural instinct for self-preservation, found in the state of nature among isolated creatures",
             "Compassion for the suffering of others, which restrains self-love in the natural man",
             "A rational concern for one's own long-term interest, worked out by calculation"
@@ -414,13 +414,13 @@
         {
           "q": "What does Schmitt hold about the political in Lecture 24?",
           "options": [
-            "Great thinkers gave advice: Plato counseled Dionysius in Sicily, and Aristotle tutored Alexander",
+            "Politics rests on the distinction between friend and enemy, so conflict never ends",
             "A social contract can permanently end war, once every state has joined it",
             "Politics can be replaced by international courts that settle disputes by law",
             "All humans are cosmopolitan by nature, so conflict arises only from bad institutions"
           ],
           "answer": 0,
-          "explain": "Lecture 24 says Schmitt drew on Hobbes but denied that a sovereign state could end conflict; groups stand in a continual state of potential war.",
+          "explain": "Lecture 24: Schmitt drew on Hobbes but denied that a social contract could create a state that ends war; groups stand in a virtually continual state of potential conflict, and the basic political fact is the friend-enemy distinction.",
           "lecture": 24
         }
       ]
@@ -433,13 +433,13 @@
       {
         "q": "Why does Smith insist that political philosophy is a practical discipline?",
         "options": [
-          "His turn from nature to moral virtue and justice after the oracle's reply",
+          "Its great thinkers advised rulers: Plato in Sicily, Aristotle as Alexander's tutor",
           "Its aim is only to describe existing governments, never to say how they should act",
           "Its thinkers were scholars in cloisters who stayed clear of the rulers of their day",
           "It is mainly a branch of economics, concerned with how states produce wealth"
         ],
         "answer": 0,
-        "explain": "Lecture 1 offers Plato, Aristotle, Machiavelli and Hobbes as examples of thinkers engaged with rulers rather than detached.",
+        "explain": "Lecture 1: the great thinkers were not detached intellectuals. Plato made three voyages to Sicily to advise Dionysius, Aristotle tutored Alexander the Great, Machiavelli served Florence's foreign service, and Hobbes tutored in a royal household and followed it into exile.",
         "lecture": 1
       },
       {
@@ -451,8 +451,8 @@
           "His exile from Athens, which he chose over the sentence of death"
         ],
         "answer": 0,
-        "explain": "Lecture 2/3 says the oracle's reply to Chaerephon led Socrates to turn from natural phenomena to the study of virtue and justice, which he took as a divine command.",
-        "lecture": 3
+        "explain": "Lecture 2: the oracle's reply to Chaerephon, that no one was wiser than Socrates, led him to turn from investigating natural phenomena to the human and political things, virtue and justice, which he took as a divine mission; Sicily was Plato's voyage, not his.",
+        "lecture": 2
       },
       {
         "q": "In Plato's Republic, what is the first order of business for founding the just city?",
@@ -481,7 +481,7 @@
       {
         "q": "Why does Aristotle defend democracy in Politics Book III?",
         "options": [
-          "Armed prophets who can force obedience win, unarmed ones fail, yet he tries to change beliefs",
+          "The many, pooling their judgement, can together judge better than a few of the best",
           "Democracy best protects the rights of the individual against the claims of the state",
           "The poor are by nature more virtuous than the rich, and so fit to rule",
           "Democracy puts an end to faction, since everyone has an equal share in rule"
@@ -505,19 +505,19 @@
       {
         "q": "What does Machiavelli mean by contrasting armed and unarmed prophets?",
         "options": [
-          "He rejects it and blames it for stirring civil conflict through the wish for self-rule",
+          "Armed prophets win and unarmed ones fail, though Machiavelli is himself an unarmed one",
           "Armed prophets are always beaten in the end by unarmed prophets, who win hearts",
           "Prophets should never rule, since they cannot manage the practical tasks of power",
           "Only religious leaders can found states, since only faith can bind a people together"
         ],
         "answer": 0,
-        "explain": "Lecture 10 says armed prophets win, but Machiavelli himself is an unarmed prophet seeking to transform our understanding of good and evil.",
+        "explain": "Lecture 10: Moses, Cyrus, Romulus and Theseus could force obedience when belief faded, while the unarmed Savonarola fell; yet Machiavelli, with no army, sets out to transform our understanding of good and evil.",
         "lecture": 10
       },
       {
         "q": "How does Hobbes view Aristotle's claim that man is a political animal?",
         "options": [
-          "For the ancients liberty belonged to the regime, a self-governing republic, not the individual",
+          "He rejects it and blames it for stirring civil conflict through the wish for self-rule",
           "He accepts it and builds his own account of the commonwealth on its foundation",
           "He thinks it applies to rulers only, while ordinary subjects are not political",
           "He treats it as proof that sovereignty comes from God and not from agreement"
@@ -541,13 +541,13 @@
       {
         "q": "How does Hobbes's conception of liberty differ from the ancients', per Lecture 14?",
         "options": [
-          "Tame Hobbes's harsh absolutism into a more liberal, constitutional theory",
+          "Hobbes puts liberty in the individual, while the ancients gave it to the self-governing city",
           "The ancients thought liberty meant being free to do whatever one chose",
           "Hobbes said liberty means living in a republic and taking part in its rule",
           "Hobbes denied that anyone is ever free, whether subject or sovereign"
         ],
         "answer": 0,
-        "explain": "Lecture 14 notes that in the ancient view the Athenians and Romans were free commonwealths, whereas Hobbes shifts to the liberty of the individual.",
+        "explain": "Lecture 14: for the ancients, Athens and Rome were free commonwealths, liberty belonging to the self-governing regime; Hobbes locates liberty in the individual, in the silence of the law, whatever the form of government.",
         "lecture": 14
       },
       {
@@ -568,7 +568,7 @@
           "Without moral limits, a majority could rule as despotically as a king",
           "Nobody can ever truly consent to a government, since consent must be unanimous",
           "Consent can only be given by property owners, so most people are left out",
-          "Consent requires a unanimous vote, which no real society could ever reach"
+          "Consent makes rulers too weak to act quickly in an emergency"
         ],
         "answer": 0,
         "explain": "Lecture 16 raises Lincoln's question: what prevents a majority from acting arbitrarily unless consent has moral limits?",

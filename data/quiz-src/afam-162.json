@@ -25,7 +25,7 @@
      "lecture": 1
     },
     {
-     "q": "What was the unintended effect of the Conscription Acts of March 1863, which let a man avoid service by paying $300?",
+     "q": "What was the unintended effect of the Conscription Act of March 1863, which let a drafted man avoid service by paying 300 dollars?",
      "options": [
       "It sharpened Union class tensions and fed resentment that exploded in the New York draft riots",
       "It persuaded wealthy Northerners to enlist in large numbers in order to prove their loyalty to Lincoln",
@@ -33,7 +33,7 @@
       "It ended Northern opposition to the war by raising enough money to pay every soldier's bounty"
      ],
      "answer": 0,
-     "explain": "Only the wealthy could pay the $300, so poorer men felt the war was being fought over black emancipation at their expense, which exacerbated class tension and led to the draft riots.",
+     "explain": "Only the well-off could pay the 300-dollar commutation fee, so poorer white men felt they were being made to fight a war for black emancipation at their own expense; the resentment sharpened class tension and exploded in the New York draft riots of July 1863.",
      "lecture": 2
     },
     {
@@ -65,8 +65,8 @@
      "options": [
       "As a manly act to avenge rape and protect white womanhood, casting lynchers as the civilized",
       "As lawful punishment carried out after fair trials in federal courts, with the accused given counsel",
-      "As a response to black men serving as sheriff in nearly every Southern town during the 1890s",
-      "As an act of rebellion against Northern military occupation under President Grant in the 1870s"
+      "As the regrettable work of a few outlaws, which Southern newspapers firmly condemned",
+      "As a stopgap needed only until federal courts were set up across the defeated South"
      ],
      "answer": 0,
      "explain": "Lecture 4 stresses the language of manliness and civilization: black 'brutes' were said to show their savagery while lynch mobs claimed to defend civilized behavior.",
@@ -115,7 +115,7 @@
       "The majority said any badge of inferiority was only in black minds; Harlan called it a badge of servitude",
       "The majority held segregation unconstitutional; Harlan argued in dissent that it was acceptable",
       "The majority said Plessy was not a citizen of the United States; Harlan said that he was one",
-      "Both agreed segregation was a badge of servitude but disagreed over the price of the railway ticket"
+      "The majority said separate cars broke the Thirteenth Amendment; Harlan said they did not"
      ],
      "answer": 0,
      "explain": "Holloway explains that the majority treated the badge of inferiority as a mental construction, while Harlan said the opposite: forced separation in public accommodations was a badge of servitude.",
@@ -138,11 +138,11 @@
      "options": [
       "Because of the blood shed in racial violence that broke out in some twenty-five cities",
       "Because of widespread fear that communist revolutionaries were behind the riots in the cities",
-      "Because the riots broke out only in the Midwest, during the red harvest season",
-      "Because the Klan wore red robes during its large marches across Southern cities that year"
+      "Because of a record heat wave that drove crowds onto the hot city streets that summer",
+      "Because of the red-lined maps that barred black families from white neighborhoods"
      ],
      "answer": 0,
-     "explain": "Holloway says the name referred to bloodshed, not communism; violence erupted in twenty-five cities in six months, the worst being Chicago.",
+     "explain": "The name, coined by James Weldon Johnson, referred to bloodshed, not communism: racial violence erupted in about twenty-five cities in six months, the worst in Chicago. Redlining maps came only in the 1930s.",
      "lecture": 8
     },
     {
@@ -166,7 +166,7 @@
       "He wanted to preserve the vocational ideals of Hampton Institute in black art and literature"
      ],
      "answer": 0,
-     "explain": "Lecture 10 says Locke, in The New Negro (1926), was explicit that culture was a political battleground and the Renaissance was a fight for recognition.",
+     "explain": "Lecture 10 says Locke, editor of the 1925 Survey Graphic special issue and The New Negro (1925), was explicit that culture was a political battleground: art would win recognition of black humanity and citizenship.",
      "lecture": 10
     }
    ]
@@ -233,13 +233,13 @@
     {
      "q": "What does Holloway say is commonly left out of the story of the integration of Little Rock's Central High School?",
      "options": [
-      "The governor closed Little Rock's public schools the next year, so the victory lasted only a year",
+      "The governor closed Little Rock's public high schools the next year, so the gain was short-lived",
       "The nine students were never actually admitted, and the school remained all white until 1970",
       "The federal government refused to become involved and left the matter to the state authorities",
       "The school integrated permanently the following year without any further resistance from the state"
      ],
      "answer": 0,
-     "explain": "Holloway notes that the governor, upset by the public relations disaster, shut down the public schools the following year, a part of the history rarely told.",
+     "explain": "Governor Faubus, smarting from the public-relations disaster, closed Little Rock's high schools for the 1958-59 school year (the 'Lost Year') rather than continue integration, a part of the story that is rarely told.",
      "lecture": 14
     },
     {
@@ -312,7 +312,7 @@
       "The passage of the Voting Rights Act of 1965, which convinced him the struggle had been won"
      ],
      "answer": 0,
-     "explain": "Holloway describes Carmichael snapping that trying to do things through the system only got people shot, saying 'We need Black Power', after whites had been removed from SNCC.",
+     "explain": "During the March Against Fear after Meredith was shot in June 1966, Carmichael snapped that trying to work through the system only got people shot without retribution: 'We need Black Power.' SNCC under his leadership was moving to push whites out, which it formally did that December.",
      "lecture": 18
     },
     {
@@ -331,12 +331,12 @@
      "q": "What themes did black cultural producers such as Marvin Gaye address in the early 1970s?",
      "options": [
       "Vietnam, economic despair, ecological despair, poverty and urban decay",
-      "Only the celebration of black pride, with songs that deliberately avoided political topics",
-      "The achievements of the Black Cabinet and the New Deal, recalled with nostalgia for the 1930s",
-      "Support for Nixon's invasion of Cambodia, which they saw as protecting black soldiers"
+      "Mainly the space race and the moon landings, as symbols of national pride",
+      "The success of integration, celebrating the end of poverty in the cities",
+      "Mostly dance and romance, with lyrics that steered clear of public issues"
      ],
      "answer": 0,
-     "explain": "Lecture 20 says Gaye's What's Going On? and Stevie Wonder's songs wrestled with war, poverty, ecological despair and urban decay.",
+     "explain": "Lecture 20 says Gaye's What's Going On (1971) and Stevie Wonder's songs wrestled with the war, poverty, ecological despair and urban decay, carrying the period's political mood into popular music.",
      "lecture": 20
     }
    ]
@@ -365,7 +365,7 @@
      "lecture": 21
     },
     {
-     "q": "What was Johnnie Tillman's argument in 'Welfare is a Woman's Issue'?",
+     "q": "What was Johnnie Tillmon's argument in 'Welfare Is a Women's Issue'?",
      "options": [
       "Society needs women on welfare as warning examples of what happens if a woman goes it alone",
       "Welfare should be abolished so women are forced to find better jobs and gain independence",
@@ -494,13 +494,13 @@
    {
     "q": "Which example does Holloway use to show tension within the Harlem Renaissance's celebration of blackness?",
     "options": [
-     "Madam C.J. Walker's fortune from hair-straightening and skin-lightening products idealizing white beauty",
-     "Alain Locke's anthology The New Negro, which collected the new generation's poems and essays",
-     "Countee Cullen's poem 'Heritage', which asked what Africa could mean to him as a poet",
-     "Charlotte Mason's retainers to artists, who were bound to produce work to her taste"
+     "Madam C.J. Walker's fortune from beauty products that, he says, idealized white looks",
+     "Alain Locke's anthology The New Negro, which gathered the new generation's poems and essays",
+     "James Weldon Johnson's Book of American Negro Spirituals, which honored the old songs",
+     "Aaron Douglas's murals, which drew on African forms to depict black history and labor"
     ],
     "answer": 0,
-    "explain": "While the era celebrated African forms, the most powerful black businesswoman sold products that idealized white beauty.",
+    "explain": "While the era celebrated African forms and black beauty, Holloway notes that the most powerful black businesswoman grew rich selling hair-straightening and, he says, skin-lightening products that held up white beauty as the ideal.",
     "lecture": 10
    },
    {
@@ -521,10 +521,10 @@
      "The Women's Political Council",
      "The Southern Christian Leadership Conference, led by Martin Luther King Jr.",
      "The Student Nonviolent Coordinating Committee, through its campus sit-in networks",
-     "The Congress on Racial Equality, through its freedom rides across the South"
+     "The Congress of Racial Equality, through its freedom rides across the South"
     ],
     "answer": 0,
-    "explain": "The overview of Lecture 14 notes that the Women's Political Council was the original driving force, a fact left out of the Rosa Parks narrative.",
+    "explain": "Holloway credits the Women's Political Council, college-educated black women led by Jo Ann Gibson Robinson, who had already organized and quickly launched the boycott; SCLC (1957), SNCC (1960) and the Freedom Rides (1961) all came later.",
     "lecture": 14
    },
    {
@@ -545,7 +545,7 @@
      "Revolutions are bloody, but America could have a bloodless one by giving black people what is due",
      "A nonviolent revolution is the only kind that has ever happened and the only kind that lasts",
      "Integration is the goal of every revolution, whether in America, Africa or Asia",
-     "Revolutions occur only in Hollywood, where white audiences cheer for them in film"
+     "Revolution must wait until black Americans hold a majority of the seats in Congress"
     ],
     "answer": 0,
     "explain": "He says revolutions overturn systems and are bloody, but America alone could avoid blood by granting the black man all that is due.",
@@ -557,7 +557,7 @@
      "He called the federal government the problem and favored states' rights, speaking of race without naming it",
      "He openly attacked civil rights laws as unconstitutional and called for repealing them",
      "He appointed record numbers of black ambassadors and cabinet members to show his sincerity",
-     "He enthusiastically supported the Voting Rights Act and urged Southern states to comply"
+     "He campaigned mainly on civil rights, promising a large new federal anti-poverty program"
     ],
     "answer": 0,
     "explain": "Lecture 22 says as public race baiting fell out of favor, conservatives like Reagan spoke about race without naming it, implicitly aiding segregationists.",
@@ -578,17 +578,17 @@
    {
     "q": "What standard did Shaw v. Reno set for considering race in drawing public policy such as voting districts?",
     "options": [
-     "Race may be considered but not as the predominant factor, and a compelling interest is needed",
+     "Districts drawn mainly on the basis of race face strict scrutiny and need a compelling interest",
      "Race can never be considered in any circumstances when drawing district lines",
      "Race may be used freely to create quotas, so long as the quotas favor minority voters",
      "Only state legislatures, and never federal courts, may consider race in drawing districts"
     ],
     "answer": 0,
-    "explain": "Holloway says race is a suspect category and must have a compelling government interest, which chipped away at part of the Voting Rights Act.",
+    "explain": "Shaw v. Reno (1993) treated race as a suspect category: a district so oddly shaped that it can only be explained by race must survive strict scrutiny and serve a compelling government interest, which chipped away at race-conscious districting under the Voting Rights Act.",
     "lecture": 24
    },
    {
-    "q": "Why did Wisconsin alter a photo of a smiling black student, as Holloway describes?",
+    "q": "Why did the University of Wisconsin digitally insert a smiling black student into a brochure photo of a football crowd, as Holloway describes?",
     "options": [
      "To suggest a commitment to diversity, using race as an image of welcome",
      "To hide the student's identity at his own request after he complained to the university",

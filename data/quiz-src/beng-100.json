@@ -27,12 +27,12 @@
      "q": "In Saltzman's view, what are the two parts of biomedical engineering?",
      "options": [
       "Understanding how human physiology works, and developing ways to replace function in people who are sick",
-      "Studying the history of engineering, and designing the bridges and buildings that make up hospitals",
+      "Applying physics to build hospital machines, and repairing them when they break down",
       "Treating patients directly in a clinic, and teaching the next generation of medical students",
       "Manufacturing drugs at industrial scale, and then marketing them to doctors and hospitals"
      ],
      "answer": 0,
-     "explain": "He summarised the field as better understanding of how humans work plus new approaches for replacing function when people are ill (dialysis is an example).",
+     "explain": "Saltzman framed the field as two linked tasks: using engineering, science and mathematics to understand how the human body works, and using that understanding to replace lost function, as dialysis does for failed kidneys. Building or servicing equipment, or making and selling drugs, are narrower activities, not his definition.",
      "lecture": 2
     },
     {
@@ -50,13 +50,13 @@
     {
      "q": "Why does the genetic code use three-base codons?",
      "options": [
-      "Each triplet specifies an amino acid, since four bases alone cannot specify twenty or more",
+      "Each triplet specifies an amino acid; pairs of bases give only 16 combinations",
       "Each triplet specifies a whole protein, so a gene is simply a string of codons for proteins",
       "Three bases are needed to start DNA replication, as the polymerase binds to a triplet at the origin",
       "Each triplet marks a site where RNA splicing occurs, so the introns can be removed in threes"
      ],
      "answer": 0,
-     "explain": "Messenger RNA is read in three-base units; each codon describes an amino acid, which allows more combinations than the four bases could by themselves.",
+     "explain": "With four bases, a one-base code gives 4 words and a two-base code 4² = 16, fewer than the 20 amino acids. A three-base code gives 4³ = 64, enough for every amino acid plus stop signals, with several codons for most amino acids.",
      "lecture": 3
     },
     {
@@ -68,7 +68,7 @@
       "The inserted gene makes the colonies grow faster, so the bacteria with it are picked by size"
      ],
      "answer": 0,
-     "explain": "Plasmids that reseal without an insert restore resistance, while an insert breaks the resistance gene; this negative selection identifies the wanted bacteria.",
+     "explain": "The plasmid carries a second resistance gene. Selecting on that antibiotic keeps only bacteria that took up a plasmid; replica-plating onto the first antibiotic then shows which colonies have lost that resistance because the insert broke the gene. Plasmids that resealed without an insert keep both resistances.",
      "lecture": 4
     },
     {
@@ -80,7 +80,7 @@
       "A method that adds a promoter to a plasmid, so the inserted gene is switched on in the host cell"
      ],
      "answer": 0,
-     "explain": "Saltzman described it as a mechanism cells evolved to degrade unwanted RNA sequences, which can be used to limit gene expression.",
+     "explain": "Double-stranded RNA, typical of viruses, is cut into short pieces about 21 bases long that guide a protein complex (RISC) to matching messenger RNA, which is destroyed. Researchers exploit it by adding short interfering RNA to silence a chosen gene. The other options describe PCR, restriction enzymes and expression vectors.",
      "lecture": 4
     }
    ]
@@ -128,7 +128,7 @@
       "It increases the production of estrogen in the ovaries, so that the tumour cells burn out"
      ],
      "answer": 0,
-     "explain": "Antagonists occupy the receptor or keep the natural ligand away without creating the right biochemical events; Tamoxifen blocks estrogen signalling in breast cancer.",
+     "explain": "An antagonist occupies the receptor and keeps the natural ligand off without triggering the normal response. Many breast cancers grow in response to estrogen; Tamoxifen binds the estrogen receptor in breast tissue and blocks that growth signal (in some other tissues, such as the uterus, it acts partly as an agonist).",
      "lecture": 7
     },
     {
@@ -149,10 +149,10 @@
       "When an action potential reaches the end of the axon and vesicles fuse with the membrane",
       "Continuously, at a fixed rate, so the postsynaptic cell is always receiving the same signal",
       "Only when the postsynaptic cell sends a signal back across the gap to say that it is ready",
-      "When the neuron's cell body divides, which pushes stored vesicles out through the axon terminal"
+      "When a hormone in the blood reaches the dendrites, whether or not an impulse has arrived"
      ],
      "answer": 0,
-     "explain": "Vesicles dump neurotransmitter into the synaptic cleft only when electrical activity arrives at the axon terminal, and receptors on the post-synaptic cell then respond.",
+     "explain": "Arrival of the action potential at the axon terminal opens calcium channels; the calcium influx makes vesicles fuse with the membrane and release neurotransmitter into the synaptic cleft, where it binds receptors on the postsynaptic cell. Without that electrical trigger, release is minimal.",
      "lecture": 8
     },
     {
@@ -182,13 +182,13 @@
     {
      "q": "What did Edward Jenner use to develop the first systematically studied vaccine against smallpox?",
      "options": [
-      "Material from cow lesions caused by vaccinia, a virus related to the smallpox virus variola",
+      "Material from cowpox sores, caused by a virus related to the smallpox virus variola",
       "Dried smallpox scabs blown into the nose, a method of the sort used for centuries in Asia",
       "A synthetic protein made from the variola virus coat, grown in the laboratory and injected",
       "Antibodies taken from the blood of survivors, which were given to those exposed to smallpox"
      ],
      "answer": 0,
-     "explain": "Vaccinia causes a serious disease in cows but only a mild one in people, and immunity to it protects against variola.",
+     "explain": "In 1796 Jenner inoculated James Phipps with matter from cowpox sores on a milkmaid's hand and showed that the boy then resisted smallpox. Cowpox causes only a mild illness in people, and immunity to it protects against variola. (The later vaccine strain, vaccinia, is a related poxvirus.) Blowing dried scabs into the nose was variolation, the older Asian practice.",
      "lecture": 9
     },
     {
@@ -224,7 +224,7 @@
       "Seventy percent is always enough to eradicate any disease, whatever its rate of spread"
      ],
      "answer": 0,
-     "explain": "Disease spreads person to person, so blocking one person stops the chain of transmission; vaccines need not be perfect in each person.",
+     "explain": "Each infection normally leads to several more. If enough people are immune that each case infects fewer than one other on average, chains of transmission die out. With an R₀ of 2 that threshold is 50% immune, so a 70%-effective vaccine given to three-quarters of people (0.75 × 0.7 ≈ 0.53) is enough; no single person needs perfect protection.",
      "lecture": 10
     },
     {
@@ -248,7 +248,7 @@
       "Implants avoid the need for any chemotherapy, since the tumour is removed by the implant itself"
      ],
      "answer": 0,
-     "explain": "Capillaries in the brain do not allow molecules to cross; releasing drug at the site bypasses the barrier.",
+     "explain": "Brain capillaries have tight junctions and efflux pumps that keep most drug molecules out of brain tissue, so pills and injections deliver little drug to a brain tumour. A drug-releasing polymer wafer placed in the cavity after surgery (for example the Gliadel wafer, which releases the drug carmustine) releases the drug directly into the brain behind the barrier.",
      "lecture": 12
     }
    ]
@@ -303,13 +303,13 @@
     {
      "q": "What happens at the AV node in the cardiac conduction system?",
      "options": [
-      "It receives the signal from the SA node, pauses briefly, then fires to send it down the bundle of His and Purkinje fibres",
+      "It takes the SA node's signal, delays it briefly, then passes it to the bundle of His",
       "It starts every heartbeat on its own, and the SA node only adjusts its rate according to demand",
       "It blocks the signal so that the ventricles contract on their own schedule, independent of the atria",
       "It transmits the signal instantly with no delay, so atria and ventricles contract at the same time"
      ],
      "answer": 0,
-     "explain": "The septum stops the atrial wave, so the AV node passes the signal on after a brief hesitation to the specialised fast pathways of the ventricles.",
+     "explain": "A fibrous ring insulates the atria electrically from the ventricles, so the atrial wave can reach the ventricles only through the AV node. The node delays it about a tenth of a second, letting the atria finish filling the ventricles, then the bundle of His and Purkinje fibres spread it rapidly through the ventricles.",
      "lecture": 15
     },
     {
@@ -357,7 +357,7 @@
       "The area under the curve, which gives the energy stored in the stretched material"
      ],
      "answer": 0,
-     "explain": "Stress is force per area and strain is the deformation; Young's modulus is the slope relating them.",
+     "explain": "Stress is force per area and strain is fractional change in length; in the linear elastic region stress = E × strain, so Young's modulus E is the slope of that part of the curve. A stiff material such as bone has a steep slope. The area under the curve is the energy absorbed per volume, a different quantity.",
      "lecture": 18
     },
     {
@@ -388,24 +388,24 @@
      "q": "Why does the heart appear white on a chest X-ray even though it is less dense than bone?",
      "options": [
       "It is a thick, water-filled object, so more X-rays are absorbed on the way through",
-      "It contains more calcium than bone, which absorbs the X-rays more strongly than the skeleton",
+      "Its blood is rich in iron, which absorbs X-rays as strongly as the calcium in bone",
       "X-rays are reflected from its surface, so it shows up as a bright outline on the film",
-      "The heart emits its own radiation, which adds to the exposure of the film behind the chest"
+      "It moves during the exposure, which blurs its outline into a bright patch on the film"
      ],
      "answer": 0,
-     "explain": "An X-ray image is a shadow of absorption; the thicker the region, the more X-rays are absorbed.",
+     "explain": "An X-ray image is a shadow: the film darkens where X-rays get through. The lungs around the heart are mostly air and absorb little, so they look dark, while the heart is roughly 12 cm of water-like tissue and blood, and that thickness absorbs enough X-rays to look light even though each centimetre absorbs less than bone.",
      "lecture": 20
     },
     {
      "q": "Why do most MRI images depend on hydrogen nuclei (protons)?",
      "options": [
       "Hydrogen is far more abundant in the body than other atoms, so it gives a strong signal",
-      "Hydrogen is the only atom that has a nucleus, so all other atoms are invisible to the magnet",
+      "Hydrogen is the only nucleus with a magnetic moment, so no other element gives any signal",
       "Hydrogen nuclei emit X-rays when they relax, and these are collected by the surrounding coils",
-      "Other atoms are damaged by magnetic fields, so only hydrogen can be safely studied in the body"
+      "Hydrogen nuclei are the heaviest in the body, so they align most strongly with the field"
      ],
      "answer": 0,
-     "explain": "Nuclei are excited by radio frequency in a strong magnetic field and the relaxation back to alignment is measured; hydrogen gives the best signal.",
+     "explain": "MRI excites nuclei in a strong magnetic field with radio waves and records the signal as they relax. Water and fat make roughly 60% of the body's atoms hydrogen, and the proton has a large magnetic moment, so it gives by far the strongest signal; other nuclei such as phosphorus-31 can be imaged but only weakly.",
      "lecture": 21
     },
     {
@@ -435,25 +435,25 @@
     {
      "q": "Why might a tissue engineer want a gentler healing response than the one humans have evolved?",
      "options": [
-      "Our ancestors' dangerous lives favoured an aggressive healing response, which now leaves scars a gentler one might avoid",
-      "Healing is always too slow, so engineers want to speed up each stage of repair as much as possible",
-      "Aggressive healing prevents infection, and so it should be removed in order to improve tissue repair",
-      "Scars are never a problem, but a gentler response would let tissue grow back faster than it does"
+      "Evolution favoured fast, aggressive healing for survival, and it leaves scars a gentler one might avoid",
+      "Human healing is too slow, so engineers mainly want to speed up each stage of repair as much as they can",
+      "Inflammation is the main cause of wound infection, so engineers want to remove it entirely from repair",
+      "A gentler response always heals faster, so engineers want it mainly to shorten the time patients spend in bed"
      ],
      "answer": 0,
-     "explain": "Saltzman noted that vigorous healing helped ancestors survive attacks, but today it can cause scarring that tissue engineering might avoid.",
+     "explain": "Saltzman noted that for ancestors who were often wounded, quickly closing a wound with dense scar tissue aided survival even if function was lost. Today that same vigorous response leaves scars that can impair organs, so a gentler, regenerative response might restore the original tissue instead. Inflammation also helps fight infection, so removing it entirely would not help.",
      "lecture": 22
     },
     {
      "q": "What is the purpose of a porous synthetic polymer scaffold in tissue engineering?",
      "options": [
       "It provides a three-dimensional structure with spaces where cells can cling and grow",
-      "It kills the surrounding cells so that the new tissue can grow in the cleared space",
-      "It prevents any cells from attaching, so that the new tissue grows only on its outside surface",
+      "It acts as a filter, letting nutrients reach implanted cells but keeping all host cells out",
+      "It provides a smooth, flat surface on which cells grow as a single sheet, one cell thick",
       "It replaces the extracellular matrix permanently, and remains in the tissue for the patient's life"
      ],
      "answer": 0,
-     "explain": "The fibre or sponge-like scaffold gives the cells a framework, forming a neo-tissue that can become a tissue after implantation.",
+     "explain": "Tissues are three-dimensional, so cells need a 3D framework. A porous scaffold of a biodegradable polymer such as PLGA has interconnected pores where cells attach, migrate and receive nutrients; as they lay down their own matrix the polymer degrades, leaving new tissue rather than a permanent implant.",
      "lecture": 23
     },
     {
@@ -477,7 +477,7 @@
       "The drugs are made of radioactive material, which damages hair follicles and bone marrow directly"
      ],
      "answer": 0,
-     "explain": "Chemotherapy targets cell growth, so it also harms normal tissues with controlled cell growth.",
+     "explain": "Most chemotherapy drugs kill dividing cells by damaging DNA or blocking cell division. They cannot tell cancer cells from normal fast-dividing cells, so they also hit bone marrow (anaemia, infections), hair follicles (hair loss) and the gut lining (nausea, diarrhoea).",
      "lecture": 24
     },
     {
@@ -515,12 +515,12 @@
     "q": "Which of these describes biomedical engineering as Saltzman sees it?",
     "options": [
      "Using science and mathematics to understand human physiology and to replace function in sick people",
-     "Designing imaging machines only, such as scanners, for use in hospitals and in clinics",
-     "Studying chemistry apart from medicine, in order to make new materials for industry",
-     "Making medicine without the need for engineering, by testing compounds on patients"
+     "Building devices for hospitals, while leaving the study of physiology to biologists",
+     "Screening chemicals for new drugs, and then running the clinical trials that test them",
+     "Training doctors to use technology, so they can treat their patients more efficiently"
     ],
     "answer": 0,
-    "explain": "He described two parts: better understanding of how humans work and new approaches to replace function.",
+    "explain": "Saltzman's two parts are understanding how the body works and replacing function when it fails. Dialysis illustrates both: understanding how the kidney filters blood made it possible to build an artificial kidney.",
     "lecture": 2
    },
    {
@@ -529,10 +529,10 @@
      "A with T and G with C",
      "A with G and T with C",
      "A with C and G with T",
-     "A with A and G with G"
+     "A with U and G with C"
     ],
     "answer": 0,
-    "explain": "Watson and Crick showed complementary pairing of adenine with thymine and guanine with cytosine.",
+    "explain": "Adenine pairs with thymine (two hydrogen bonds) and guanine with cytosine (three). Each pair joins a larger purine to a smaller pyrimidine, keeping the helix a constant width. Uracil replaces thymine only in RNA.",
     "lecture": 3
    },
    {
@@ -540,11 +540,11 @@
     "options": [
      "The insert disrupts an antibiotic-resistance gene, so those bacteria lose their resistance",
      "They become resistant to every antibiotic, as the inserted gene carries a general resistance",
-     "They grow in a different colour, as the plasmid makes a pigment that shows up on the plate",
+     "They grow faster, so the colonies carrying the insert are picked out by their size",
      "They are the only bacteria that survive without a plasmid, so they are picked out by exclusion"
     ],
     "answer": 0,
-    "explain": "Saltzman described negative selection using an interrupted resistance gene.",
+    "explain": "Inserting the gene inside a resistance gene breaks it (insertional inactivation). Bacteria are first selected for a second resistance gene on the plasmid; colonies that then fail to grow on the first antibiotic are the ones that carry the insert.",
     "lecture": 4
    },
    {
@@ -568,31 +568,31 @@
      "It acts as a second messenger, relaying the signal from the receptor to the nucleus"
     ],
     "answer": 0,
-    "explain": "Tamoxifen binds estrogen receptors and blocks estrogen signalling.",
+    "explain": "Tamoxifen sits in the estrogen receptor of breast cells but does not switch it on as estrogen does, so estrogen-driven tumour growth is blocked. An agonist would activate the receptor; blocking receptor synthesis or acting as a second messenger are different mechanisms.",
     "lecture": 7
    },
    {
     "q": "What was the basis of Jenner's vaccine?",
     "options": [
-     "Vaccinia from cows, related to the smallpox virus, causing mild disease in people but giving protection",
+     "Cowpox, from a virus related to smallpox that causes only mild disease in people",
      "A killed form of the smallpox virus made in the laboratory and injected into the arm",
      "A purified smallpox protein produced in bacteria and given with an adjuvant to boost the response",
      "A DNA vaccine, which carries the gene for a smallpox protein into the cells of the patient"
     ],
     "answer": 0,
-    "explain": "Inoculating with vaccinia engaged the immune system so that it responded to variola.",
+    "explain": "Jenner (1796) inoculated with matter from cowpox sores. Cowpox gives a mild illness, and the immune response it provokes cross-protects against the related variola virus that causes smallpox. Killed, protein and DNA vaccines belong to much later technology.",
     "lecture": 9
    },
    {
     "q": "Why does a vaccine not have to be 100% effective to prevent spread in a community?",
     "options": [
      "Protecting one person also stops the people they would have infected",
-     "Unvaccinated people are never infected, because the pathogen cannot pass from one person to another",
-     "Vaccines kill all the pathogens in the environment, so that no one else could become infected",
+     "Most infections are mild anyway, so leaving 30% unprotected does not matter much",
+     "Pathogens mutate less in vaccinated communities, so they soon die out on their own",
      "Vaccinated people cannot be reinfected, which makes a high level of protection unnecessary"
     ],
     "answer": 0,
-    "explain": "Disease spreads from person to person, so each blocked infection stops a chain of transmission.",
+    "explain": "If enough people are immune that each case infects fewer than one other on average, transmission chains die out and even unprotected people are shielded. The threshold depends on how contagious the disease is (1 − 1/R₀), not on perfect protection in each person.",
     "lecture": 10
    },
    {
@@ -608,15 +608,15 @@
     "lecture": 11
    },
    {
-    "q": "If a vessel's radius is halved, by what factor does its resistance to flow change (R = 8μL/πr⁴)?",
+    "q": "By Poiseuille's law (R = 8μL/πr⁴), if an artery narrows to half its radius and the pressure difference stays the same, what happens to the blood flow?",
     "options": [
-     "It increases 16-fold",
-     "It increases 2-fold",
-     "It increases 4-fold",
-     "It decreases by half"
+     "It falls to one-sixteenth",
+     "It falls to one-half",
+     "It falls to one-quarter",
+     "It stays the same"
     ],
     "answer": 0,
-    "explain": "Resistance depends on 1/r⁴, so 2⁴ = 16.",
+    "explain": "Flow Q = ΔP/R, and R is proportional to 1/r⁴, so Q is proportional to r⁴. Halving r gives (1/2)⁴ = 1/16 of the flow. This steep dependence is why small changes in arteriole diameter control where blood goes.",
     "lecture": 13
    },
    {
@@ -668,15 +668,15 @@
     "lecture": 21
    },
    {
-    "q": "What is the first step of the drug development process in the lecture on cancer, called lead discovery?",
+    "q": "In the drug development pipeline described in the lecture on cancer, what happens at the lead discovery stage?",
     "options": [
-     "Finding a promising compound that works in vitro, before optimising it in animals",
-     "Testing the drug in thousands of patients, in order to measure its effectiveness",
-     "Filing a patent for the drug after it has been approved by the regulators",
-     "Selling the drug to the public through a pharmacy after the final approval"
+     "Compounds are screened in vitro to find one that acts on the target",
+     "The chosen compound is refined and tested in animals for safety and dose",
+     "The compound is given to a small group of healthy volunteers for safety",
+     "The drug is tested in thousands of patients to measure its effectiveness"
     ],
     "answer": 0,
-    "explain": "The in vitro step is lead discovery and the animal testing is lead optimisation, which can take about four years.",
+    "explain": "Lead discovery finds a promising compound in cell-free or cell-culture (in vitro) tests. Lead optimisation then refines it and tests it in animals; only after that come the clinical phases, from small safety trials in volunteers (Phase I) to large efficacy trials in patients (Phase III).",
     "lecture": 24
    },
    {
@@ -688,7 +688,7 @@
      "It attracts stem cells to the surface, so that the implant can be covered by new tissue"
     ],
     "answer": 0,
-    "explain": "This clotting is a threat to implanted artificial organs and devices.",
+    "explain": "Contact with the foreign surface activates a clotting factor, which sets off a chain of protease activations ending in thrombin; thrombin converts soluble fibrinogen into fibrin, which is then cross-linked into a gel. Such clots are a major threat to artificial organs and devices that touch blood.",
     "lecture": 25
    }
   ]

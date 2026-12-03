@@ -26,3 +26,16 @@ test('the right answer is not usually the longest option', () => {
   const longest = all.filter((q) => q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length)).length
   assert.ok(longest / all.length <= 0.35, `${Math.round((100 * longest) / all.length)}% longest`)
 })
+
+test('no two questions in a course share a right answer (a sign one was copied over another)', () => {
+  for (const f of fs.readdirSync(dir)) {
+    const d = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))
+    const seen = new Map()
+    for (const q of [...d.quizzes.flatMap((x) => x.questions), ...d.final.questions]) {
+      const key = q.options[q.answer].toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      if (key.length < 12) continue
+      assert.ok(!seen.has(key), `${f}: "${q.q}" and "${seen.get(key)}" have the same right answer`)
+      seen.set(key, q.q)
+    }
+  }
+})

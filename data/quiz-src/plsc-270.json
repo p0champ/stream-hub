@@ -33,7 +33,7 @@
             "Technological change will end diminishing returns in agriculture and so lift all incomes"
           ],
           "answer": 0,
-          "explain": "Malthus, the 'dismal science' economist, argued that poverty (an iron law of wages with diminishing returns) is inevitable; Rae notes 'thank God he was wrong'.",
+          "explain": "Malthus held that population tends to outrun the food supply, so diminishing returns push incomes back toward subsistence and mass poverty is inevitable; Rae adds 'thank God he was wrong'.",
           "lecture": 2
         },
         {
@@ -113,9 +113,9 @@
           "q": "Why do shareholders only rarely oust a corporation's management, even though they own the firm?",
           "options": [
             "The law forbids shareholders from voting on who manages the firm",
-            "Most shareholders prefer to leave decisions to management, so they never challenge it",
+            "Managers own a majority of the voting shares in most large firms",
             "The transaction costs of organizing so many scattered shareholders are very high",
-            "Boards are appointed by government regulators, not by the firm's owners"
+            "Boards are appointed by government regulators, not by the shareholders who own the firm"
           ],
           "answer": 2,
           "explain": "Lecture 6 says the ownership role is strongly attenuated in a corporation; revolts do happen but are rare because organizing shareholders takes so much time and effort.",
@@ -127,7 +127,7 @@
             "A relentless focus on science at the expense of market research and product development",
             "Refusing to keep investing in research once the SX-70 had succeeded commercially",
             "Selling its cameras only through mass-market retailers, which cut it off from serious photographers",
-            "Relying heavily on outside suppliers for its instant film, which it could not control"
+            "Pricing its cameras too high for the mass market, so sales never took off"
           ],
           "answer": 0,
           "explain": "Lecture 8 argues Polaroid was unable to keep up with changes like one-hour photo processing and digital photography because it favored science over market research.",
@@ -149,7 +149,7 @@
           "q": "How, according to Jim Alexander in Lecture 9, did Enron deal with accounting regulations?",
           "options": [
             "It followed them strictly in order to win the trust of investors",
-            "It lobbied hard to have the rules repealed, and it won some of those fights",
+            "It kept every partnership on its balance sheet, just as the rules required",
             "It found loopholes that made its transactions as opaque as possible",
             "It left all of its reporting to outside auditors and kept out of the process"
           ],
@@ -223,7 +223,7 @@
           "options": [
             "The loans were packaged and passed on to later buyers down the chain",
             "Government insurance repaid every defaulted loan in full, so no lender lost money",
-            "The borrowers were legally barred from defaulting once they had signed",
+            "Its loans were fully guaranteed by Fannie Mae, whatever their quality",
             "Appraisers took over each loan after default and bore the loss themselves"
           ],
           "answer": 0,
@@ -270,7 +270,7 @@
         {
           "q": "In de Soto's framework, what is 'dead capital'?",
           "options": [
-            "Machinery that is no longer in use, since idle machines produce no goods",
+            "Machinery that is no longer in use, since idle machines produce no goods at all",
             "Assets that cannot become capital because they lack formal property rights",
             "Capital owned by governments rather than firms, used for political ends",
             "Savings held as cash rather than invested in production or in new firms"
@@ -318,9 +318,9 @@
         {
           "q": "What problem does Rae raise about GDP as a measure of social well-being?",
           "options": [
-            "It counts only goods that are exported, so domestic output is left out",
+            "It leaves out services, counting only the physical goods produced",
             "It adds incomes together without regard to how they are distributed",
-            "It covers only the richest quarter of the population in its figures",
+            "It counts transfers such as pensions twice, inflating national income",
             "It cannot be calculated for developing countries, which lack the data"
           ],
           "answer": 1,
@@ -367,7 +367,7 @@
           "q": "What does the Enel-Endesa takeover battle show, according to Lecture 22?",
           "options": [
             "Cross-border deals can avoid political involvement if they are well structured",
-            "Spanish utilities are too small and weak to ever be acquired by a foreign buyer",
+            "EU competition law settled the matter quickly, keeping governments out",
             "Politics and free-market operations are linked, with several governments and companies involved",
             "Utilities cannot be managed by foreign owners, so such takeovers always fail"
           ],
@@ -380,11 +380,11 @@
           "options": [
             "GE has tech for stricter European standards and wants to move past its PCB record",
             "GE earns more money from the fines that tougher rules put on its competitors",
-            "GE is legally forbidden to sell polluting equipment, so tougher rules cost it nothing",
+            "GE had left the power equipment business, so the rules could not touch it",
             "GE sells only to government customers, who would then have to buy its products"
           ],
           "answer": 0,
-          "explain": "Lecture 23 says GE's Eco Imagination addresses its history of PCBs in the Hudson and uses technology built for tighter European regulation, so raising the bar is a corporate strategy play.",
+          "explain": "Lecture 23 says GE's 'ecomagination' campaign addresses its history of PCBs in the Hudson and uses technology built for tighter European rules, so raising the US bar would favor GE over rivals: a corporate strategy play.",
           "lecture": 23
         },
         {
@@ -392,7 +392,7 @@
           "options": [
             "It makes management easier, since all the parts are run by one chain of command",
             "It gives a firm great autonomy from outsiders who seek to intervene in its operations",
-            "It does away with suppliers, so no outside firm can hold up production",
+            "It lowers costs, since each stage is run by specialists in that trade",
             "It guarantees economies of scale, since every stage is run at full volume"
           ],
           "answer": 1,
@@ -495,7 +495,7 @@
         "options": [
           "They can raise very large sums of money despite principal-agent problems",
           "They remove the separation of ownership and management by giving owners direct control",
-          "They give owners direct control over managers, which lets them finance bigger projects",
+          "They are backed by government guarantees, so lenders bear no risk",
           "They avoid the need for professional managers, since owners run each project"
         ],
         "answer": 0,
@@ -507,8 +507,8 @@
         "options": [
           "Pictures never matched those of a conventional 35mm SLR camera",
           "The camera was too heavy for ordinary buyers to carry around on trips",
-          "Film could not be produced quickly enough to keep up with demand",
-          "It was unreliable in cold weather, so sales stayed highly seasonal"
+          "Its film cost less than ordinary film, so Polaroid made no profit on it",
+          "It could take only black-and-white pictures, never color ones"
         ],
         "answer": 0,
         "explain": "Lecture 8 says the SX-70 gained ground but retained a deficit on quality against conventional 35mm SLRs.",
@@ -520,7 +520,7 @@
           "Rational economic man",
           "Stakeholder capitalism, with its duty to employees and communities",
           "Corporate social responsibility, written into the company's code",
-          "Team loyalty, which kept the staff from speaking up"
+          "Long-term planning, which put stable growth ahead of quarterly results"
         ],
         "answer": 0,
         "explain": "Lecture 9 emphasizes the predominance of 'rational economic man' over ethics at Enron.",
@@ -543,8 +543,8 @@
         "options": [
           "Each player acted rationally under its own incentives, yet the whole was harmed",
           "Borrowers alone were at fault, since they took loans they could not afford",
-          "Regulators deliberately caused the collapse to punish the lenders",
-          "Appraisers designed the whole system to profit from rising prices"
+          "Regulators alone were at fault, since their rules pushed lenders into risky loans",
+          "Wall Street banks alone were at fault, since they designed the securities"
         ],
         "answer": 0,
         "explain": "Lecture 13's discussion concluded each actor followed the incentives created for it, so blaming one party is difficult.",
@@ -554,9 +554,9 @@
         "q": "Why is defending the status quo easier than changing it in US politics, per Lecture 14?",
         "options": [
           "The legislative process is full of veto points",
-          "Courts forbid new laws that change settled policy",
+          "The Supreme Court must approve each bill before it can take effect",
           "Voters always oppose change, whatever it would bring them",
-          "Lobbyists are not allowed to propose bills, so reforms rarely start"
+          "A two-thirds vote in both houses is needed to pass any bill"
         ],
         "answer": 0,
         "explain": "Lecture 14 notes legislation commonly dies in committee, so there are many veto points.",
@@ -601,9 +601,9 @@
       {
         "q": "In Lecture 24, where did Marx's revolutions actually occur?",
         "options": [
-          "In the least advanced market societies, such as the Soviet Union",
+          "In the least advanced market societies, such as Russia",
           "In the most advanced capitalist economies, as Marx had predicted",
-          "In countries with no state at all, where no property was protected",
+          "In the United States and Britain, during the Great Depression",
           "In England and Germany, where the working class was largest"
         ],
         "answer": 0,

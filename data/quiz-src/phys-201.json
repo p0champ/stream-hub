@@ -102,11 +102,11 @@
           "options": [
             "1 joule, because a volt is defined as one joule of energy",
             "1.6×10⁻¹⁹ joules, which is one electron volt",
-            "9×10⁹ joules, the same as the Coulomb force between 1 coulomb charges",
-            "1 coulomb, since a potential difference delivers its charge to the electron"
+            "6.2×10¹⁸ joules, one joule for each electron in a coulomb",
+            "1.6×10⁻¹⁹ coulombs, the charge that the electron carries"
           ],
           "answer": 1,
-          "explain": "Lecture 6 defines the volt as a joule per coulomb, so the energy is the electron's charge times 1 volt, 1.6×10⁻¹⁹ J.",
+          "explain": "A volt is a joule per coulomb, so the energy gained is charge × potential difference = 1.6×10⁻¹⁹ C × 1 V = 1.6×10⁻¹⁹ J. This unit of energy is called the electron volt; a coulomb is a unit of charge, not energy.",
           "lecture": 6
         },
         {
@@ -114,7 +114,7 @@
           "options": [
             "Charges are not allowed to sit on any surface of a conductor, whether it is an inner or an outer surface",
             "A field in the cavity would make the line integral of E depend on the path, impossible in electrostatics",
-            "The cavity is always filled with air, which neutralizes any charge that would otherwise sit on the inner surface",
+            "The conductor's metal absorbs any charge that reaches the inner surface and neutralizes it",
             "Gauss's law forbids field lines from existing in a cavity, whatever charges lie outside"
           ],
           "answer": 1,
@@ -126,11 +126,11 @@
           "options": [
             "The electric field switches direction rapidly, so the electrons never gain net speed",
             "They collide with impurities and bounce off in random directions, losing memory of their motion",
-            "Electrons have no mass inside a metal, so they do not accelerate at all under the field that is applied",
+            "Their mass grows with speed inside the metal, so the field soon stops accelerating them",
             "The battery limits their speed directly, setting it by the voltage across the resistor"
           ],
           "answer": 1,
-          "explain": "Lecture 7 explains resistance microscopically: collisions randomize the direction, so the average velocity stays finite.",
+          "explain": "Between collisions an electron accelerates in the field, but it soon scatters off impurities and lattice vibrations and leaves in a random direction. Averaged over many collisions this gives a small, constant drift velocity proportional to E, which is Ohm's law.",
           "lecture": 7
         },
         {
@@ -139,10 +139,10 @@
             "Both forces depend on speed in exactly the same way, so they cancel for every speed of particle that enters",
             "Neither force acts on a moving charge, so every particle passes undeflected at any speed",
             "Electric force is independent of speed while magnetic force grows with speed, so they balance at one speed",
-            "Slow and fast particles are both absorbed by the plates, leaving only those of one speed"
+            "The magnetic field slows fast particles and speeds up slow ones until they share one speed"
           ],
           "answer": 2,
-          "explain": "Lecture 8 notes that the magnetic force is the only one that depends on velocity, so faster particles are deflected one way and slower the other.",
+          "explain": "The electric force qE does not depend on speed, while the magnetic force qvB grows with speed. They cancel only when qE = qvB, that is v = E/B; faster particles are bent one way and slower ones the other. A magnetic force is always perpendicular to the velocity, so it can change direction but never speed.",
           "lecture": 8
         },
         {
@@ -150,7 +150,7 @@
           "options": [
             "Isolated north and south magnetic charges sit at its two ends, like electric charges",
             "It contains a net electric charge, and this charge produces the magnetic field around it",
-            "Gravity aligns its atoms along one direction, and the alignment gives the magnetic field",
+            "Earth's magnetic field passes through it, and the iron stores that field permanently",
             "It contains circulating currents, which behave like current loops"
           ],
           "answer": 3,
@@ -163,10 +163,10 @@
             "Only currents that penetrate the loop contribute, each with μ₀ times its value",
             "All currents anywhere in space contribute equally to the line integral around the loop",
             "Only currents outside the loop contribute, since those inside cancel each other out",
-            "Only the largest current contributes, and the smaller ones are ignored by the law"
+            "Only currents running parallel to the plane of the loop contribute to the integral"
           ],
           "answer": 0,
-          "explain": "Lecture 10 states the integral equals μ₀ times the currents trapped inside the loop, while currents outside make no contribution.",
+          "explain": "Ampère's law: ∮B·dl = μ₀ × (net current passing through any surface bounded by the loop). A current outside the loop contributes B along the path, but its contributions around the closed loop cancel; direction matters only through the sign of currents that pierce the loop.",
           "lecture": 10
         }
       ]
@@ -199,11 +199,11 @@
           "options": [
             "By chemical reactions in large batteries, whose output is switched at 50 or 60 cycles",
             "By a rotating coil in a magnetic field, which gives a time-dependent voltage",
-            "By static electricity on turbine blades, which discharges at a steady rate each second",
+            "By a coil sitting still in a steady magnetic field, which induces a constant voltage",
             "By passing a constant current through a resistor, which makes the voltage oscillate"
           ],
           "answer": 1,
-          "explain": "Lecture 11 explains that a rotating coil in a magnetic field gives a time-dependent (sinusoidal) voltage, and most of the world's supplies come this way.",
+          "explain": "As a coil turns at angular frequency ω in a field B, the flux through it is BA cos ωt, so by Faraday's law the EMF is BAω sin ωt, a sinusoid. A coil at rest in a steady field has no changing flux and gives no EMF.",
           "lecture": 11
         },
         {
@@ -224,10 +224,10 @@
             "L, since the inductance stores the energy that the spring stores",
             "R, since the resistance sets the restoring force on the charge",
             "C, since the capacitance gives the stiffness of the circuit",
-            "1/C"
+            "1/C, since the capacitor voltage q/C acts like the force kx"
           ],
           "answer": 3,
-          "explain": "Lecture 12 says L is to m what 1/C is to k, because the equations have the same mathematical form and solutions.",
+          "explain": "For the LC circuit L d²q/dt² + q/C = 0, which has the same form as m d²x/dt² + kx = 0. So L plays the role of the mass m and 1/C of the spring constant k, and the circuit oscillates at ω = 1/√(LC), just as the mass does at √(k/m).",
           "lecture": 12
         },
         {
@@ -246,12 +246,12 @@
           "q": "What conclusion did Maxwell's equations in free space lead to about the speed of electromagnetic waves?",
           "options": [
             "The wave speed depends on the wave's frequency, so that higher frequencies travel faster",
-            "The wave speed is zero, so that electromagnetic disturbances stay where they begin",
+            "The wave speed is infinite, so that electromagnetic effects act instantly at a distance",
             "The wave speed equals the speed of sound, so that the waves need a material medium",
             "The wave speed is about 3×10⁸ m/s, the speed of light, suggesting light is electromagnetic"
           ],
           "answer": 3,
-          "explain": "Lecture 14 shows the wave equation follows with speed equal to that of light, indicating correctly that light is an electromagnetic wave.",
+          "explain": "Combining Faraday's law with Maxwell's displacement-current term gives a wave equation whose speed is 1/√(μ₀ε₀) ≈ 3×10⁸ m/s, built from constants measured in static electricity and magnetism experiments. Its agreement with the measured speed of light showed that light is an electromagnetic wave.",
           "lecture": 14
         }
       ]
@@ -283,7 +283,7 @@
           "q": "Why does an elliptical mirror focus all light from one focus onto the other focus?",
           "options": [
             "Every path from one focus to the other via the ellipse has equal length, r₁ + r₂ = constant, so equal travel time",
-            "The mirror absorbs the light and re-emits it toward the second focus, which is how an elliptical mirror behaves in general",
+            "The ellipse has the same curvature everywhere, so it acts just like a spherical mirror",
             "The ellipse is a flat mirror in disguise, so each ray is reflected as if from a plane surface",
             "Light always bends toward the longer axis of the ellipse, and the second focus lies along it"
           ],
@@ -332,7 +332,7 @@
           "options": [
             "Narrowing the slit fixes position but makes the wave diffract and spread, so momentum is less certain",
             "A narrow slit stops all electrons from passing, so that no electron is ever prepared there with any position at all",
-            "Electrons do not have a momentum at all, so only their position can ever be prepared",
+            "The slit charges the electron, and that charge then alters its momentum unpredictably",
             "A narrow slit increases the electron's speed but not its direction, so momentum stays known"
           ],
           "answer": 0,
@@ -355,9 +355,9 @@
         {
           "q": "Why is the momentum of a particle on a ring quantized?",
           "options": [
-            "The ring forces the particle to move at the speed of light, so only fixed momenta are possible",
+            "Energy is conserved on the ring, and conserved quantities always take discrete values",
             "The wave function must be single valued, ψ(x+L) = ψ(x), allowing only discrete values p = 2πℏn/L",
-            "Electrons cannot have momentum on a circle, so their momentum is not defined at all",
+            "The ring's curvature exerts a force on the particle that allows only discrete momenta",
             "Momentum is quantized only in three dimensions, not on a one-dimensional ring"
           ],
           "answer": 1,
@@ -382,10 +382,10 @@
             "A particle with too little energy to cross a barrier classically has a small chance of being found beyond it",
             "A particle with enough energy to cross a barrier is always reflected back, and so cannot get to the other side",
             "Barriers absorb all particles that reach them, so none is ever found on the far side",
-            "Particles cross a barrier only when their energy is exactly zero, so they pass through it"
+            "Particles can only cross a barrier when their energy exceeds its height, as classically"
           ],
           "answer": 0,
-          "explain": "Lecture 23 says the wave leaks through the barrier, so no barrier is completely safe in quantum theory.",
+          "explain": "In a classically forbidden region the wave function does not vanish but decays exponentially. If the barrier is finite, some amplitude survives on the far side, so there is a small probability of finding the particle there; it falls rapidly as the barrier gets wider or higher.",
           "lecture": 23
         },
         {
@@ -404,7 +404,7 @@
           "q": "How do we learn about the energy levels of the hydrogen atom, according to Lecture 25?",
           "options": [
             "By seeing individual atoms directly under a microscope, and measuring the size and shape of each electron orbit",
-            "By measuring the atom's mass, which changes with the level that the electron occupies",
+            "By measuring the gas's temperature, which equals the energy of the level that is occupied",
             "By watching the light it absorbs and emits, where photon energy ℏω equals the gap between allowed levels",
             "By heating it until the levels are destroyed, and then reading off the ionization energy"
           ],
@@ -471,24 +471,24 @@
         "q": "Inside a battery, what drives charges against the electric field opposing their motion?",
         "options": [
           "A chemical force per unit charge that balances the electric field",
-          "Gravity, which pulls the charges up against the field in the battery",
-          "The magnetic field of the earth, which pushes the charges along the wire",
-          "The capacitor attached to the battery, which pumps the charges to the terminal"
+          "The electric field of the terminals, which pushes the charges toward the like charge",
+          "Magnetic forces from the current in the outside wire, which pump the charge round",
+          "The pressure of electrons already in the wire, which push new ones in behind them"
         ],
         "answer": 0,
-        "explain": "Lecture 7 describes a chemical force inside the battery that takes charge up against its natural direction and is balanced by an opposing electric field.",
+        "explain": "Inside the battery charges are moved from the low-potential terminal to the high-potential one, against the electric field. A non-electrostatic chemical force per unit charge does this; on open circuit it exactly balances the electric field, and its integral across the battery is the EMF.",
         "lecture": 7
       },
       {
-        "q": "What is the torque on a current loop of area A carrying current I in a uniform magnetic field B at angle θ?",
+        "q": "What is the torque on a flat current loop of area A carrying current I in a uniform magnetic field B, where θ is the angle between B and the normal to the loop?",
         "options": [
-          "BA sinθ divided by I",
+          "½BIA sinθ",
           "BIA sinθ",
           "BIA cosθ",
-          "IA divided by B"
+          "BIA² sinθ"
         ],
         "answer": 1,
-        "explain": "Lecture 8 finds the forces on opposite edges form a torque equal to B times I times the area times sinθ.",
+        "explain": "The loop has magnetic moment μ = IA along its normal, and τ = μ × B, so |τ| = BIA sinθ. For a rectangle of sides a and b, the forces IbB on two opposite sides each have lever arm (a/2) sinθ, giving IabB sinθ; the torque is greatest when the field lies in the plane of the loop.",
         "lecture": 8
       },
       {
@@ -496,11 +496,11 @@
         "options": [
           "The current amplitude can build up indefinitely, like pushing a swing at the right moments",
           "The circuit stops conducting, since the inductor and capacitor cancel each other exactly",
-          "The voltage becomes imaginary, so that no current can be measured in the circuit",
+          "The current falls to zero, since the L and C reactances add to infinity",
           "The inductor turns into a resistor, so that the energy is lost as heat at once"
         ],
         "answer": 0,
-        "explain": "Lecture 12 compares driving at resonance to pushing a swing at the right time so the amplitude keeps growing.",
+        "explain": "At resonance each push of the driving voltage arrives in step with the natural oscillation and adds energy, like pushing a swing at the right moment. Only resistance removes energy, so without it the current amplitude grows without limit; with R it levels off at V/R.",
         "lecture": 12
       },
       {
@@ -544,11 +544,11 @@
         "options": [
           "Light behaves only as a wave, with energy spread smoothly over the wavefront",
           "Light is made of particles that deliver definite momentum ℏk and energy ℏω per hit",
-          "Electrons have no energy until they are struck by light, which gives them it",
+          "Light's energy per hit depends on its intensity, not its frequency",
           "Light has no momentum, so it cannot push an electron out of a metal"
         ],
         "answer": 1,
-        "explain": "Lecture 19 describes each hit depositing momentum ℏk and energy ℏω, supporting the photon theory of light.",
+        "explain": "In the photoelectric effect the electrons' maximum energy depends on the light's frequency, not its intensity, and in Compton scattering X-rays recoil from electrons like billiard balls. Both fit light arriving in quanta, each carrying energy ℏω and momentum ℏk.",
         "lecture": 19
       },
       {
@@ -567,7 +567,7 @@
         "q": "Why does a particle on a ring have two states of the same energy for each nonzero momentum magnitude?",
         "options": [
           "Clockwise and anticlockwise motion have momenta +p and −p with the same energy p²/2m",
-          "It has two masses, and each mass has its own energy level on the ring",
+          "Kinetic and potential energy can be traded, giving two arrangements of each energy",
           "Energy is not quantized on a ring, so every energy level is doubly occupied",
           "The ring has two sides, and the particle can be on either side with equal energy"
         ],
@@ -580,7 +580,7 @@
         "options": [
           "In a box sin(−nπx/L) is just −1 times sin(nπx/L), the same state, but e^(ipx) and e^(−ipx) are not proportional",
           "A box allows only positive momentum, so negative values of n are never needed to describe the standing waves in it",
-          "A ring has no wave function, so n and −n cannot be compared on a ring",
+          "On a ring n and −n differ in energy, while in a box they have the same energy",
           "They are distinct in both cases, since the sign of n gives the direction of motion"
         ],
         "answer": 0,
@@ -592,11 +592,11 @@
         "options": [
           "It replaces probability, since it gives a definite value for each measurement",
           "It plays the role of Newton's second law, predicting future wave functions from an initial one",
-          "It describes only the vacuum, where no particles are present to be measured",
+          "It fixes only the allowed energies, and says nothing about how states change",
           "It applies to classical particles only, for which Newton's law already holds"
         ],
         "answer": 1,
-        "explain": "Lecture 24 calls it the analog of F = ma: given ψ(x) at time zero it tells how ψ changes.",
+        "explain": "Given ψ(x) at time zero, iℏ ∂ψ/∂t = Hψ determines ψ at all later times, just as F = ma with initial position and velocity determines a classical trajectory. Finding the allowed energies is the job of the time-independent equation; outcomes of measurements are still only probabilities.",
         "lecture": 24
       },
       {
@@ -605,10 +605,10 @@
           "It forbids all particles from interacting, so that atoms could not hold together",
           "It applies to photons, which therefore cannot be in the same state at once",
           "It is key to explaining the periodic table, as identical fermions cannot occupy one state",
-          "It determines the speed of light, which no massive particle can exceed"
+          "It sets the size of electron orbits by fixing their angular momentum at nℏ"
         ],
         "answer": 2,
-        "explain": "Lecture 25 says identical particles are bosons or fermions and that the exclusion principle for fermions underlies the periodic table.",
+        "explain": "Identical fermions such as electrons cannot occupy the same quantum state, so electrons in an atom fill successive levels instead of all dropping into the lowest one. That filling pattern gives the shell structure and the periodic table. Photons are bosons and can share states; the nℏ rule is Bohr's quantization condition.",
         "lecture": 25
       }
     ]

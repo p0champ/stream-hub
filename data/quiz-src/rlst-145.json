@@ -17,7 +17,7 @@
             "As psychologically realistic stories, with behaviour scandalous as well as loyal",
             "As pious parables about saints, whose spotless lives are offered as models to imitate",
             "As theological treatises disguised as stories, with each figure standing for a doctrine",
-            "As simple tales for children, each ending with a clear moral lesson about obedience"
+            "As idealised founding heroes, whose flaws later editors removed from the record"
           ],
           "answer": 0,
           "explain": "Hayes insists the Bible is not hagiography; its characters are human, and can be violent or rebellious as well as faithful.",
@@ -39,12 +39,12 @@
           "q": "Kaufmann argues that Israelite festivals were 'historicized'. What does that mean?",
           "options": [
             "Their rationale became remembering events in the people's life, not a god's myths",
-            "They were celebrated on dates fixed by the historical calendar of Egypt",
-            "They were limited to a historical elite, who alone knew their meaning",
-            "They were recorded in written histories only, and no longer observed in worship"
+            "Their dates were moved to anniversaries of victories won by Israel's kings",
+            "They re-enacted the myths of the gods, such as the storm god's defeat of the sea",
+            "They were reread as allegories of the soul's journey toward God"
           ],
           "answer": 0,
-          "explain": "Without mythology, Israel replaced mythological rationales for the cult with historical ones, as with Passover.",
+          "explain": "Kaufmann: with no mythology about the deity, the old seasonal festivals were tied to events in Israel's story instead, as Passover was linked to the Exodus; re-enacting divine myths is exactly the pagan pattern Israel dropped.",
           "lecture": 2
         },
         {
@@ -77,7 +77,7 @@
             "The story was composed from several sources, so the Pentateuch is not by Moses alone",
             "The flood was a purely poetic image, never meant to be taken as a story of events",
             "The flood story was copied word for word from the Epic of Gilgamesh, with some changes",
-            "The editor wanted to make the story harder to read, so that only priests could follow it"
+            "Two separate floods took place, which the narrator recounts one after the other"
           ],
           "answer": 0,
           "explain": "Repetitions and conflicting details, along with anachronisms, point to a complex composition and challenge the traditional view of Mosaic authorship.",
@@ -123,7 +123,7 @@
           "q": "Why do sceptics such as Thompson and Van Seters think Ancient Near Eastern parallels do not show the patriarchal stories are early?",
           "options": [
             "Many customs lasted into the first millennium, so they could come from either period",
-            "The parallels have all been proved to be modern forgeries, so they cannot be used",
+            "The Nuzi tablets turned out to be later than Genesis, so they had borrowed from it",
             "The parallels come from a different region, so they cannot bear on Israel's past",
             "The customs paralleled are unique to the second millennium, so they date the stories there"
           ],
@@ -137,10 +137,10 @@
             "The Bible itself gives four generations, and 430 and 480 look like ideal numbers",
             "Egyptian records report a stay of exactly 100 years, which fixes the true figure",
             "It is too short for the growth of the population that the text describes",
-            "It appears in the Priestly source only, so it is a late addition by one writer"
+            "Egyptian records show no Semitic people living in Egypt at any time in that era"
           ],
           "answer": 0,
-          "explain": "Exodus 6 counts only four generations from Levi to Moses, and 480 years before Solomon's Temple is a multiple of 12, a favourite biblical number.",
+          "explain": "Exodus 6 counts only four generations from Levi to Moses, which cannot fill 430 years, and the 480 years from the Exodus to Solomon's Temple (12 × 40) looks like a schematic ideal number rather than a record.",
           "lecture": 7
         },
         {
@@ -264,15 +264,15 @@
       ],
       "questions": [
         {
-          "q": "How does the preface to the book of Judges differ from the impression given by the book of Joshua?",
+          "q": "How does the preface to the book of Judges (chapter 1) differ from the impression given by Joshua 1-12?",
           "options": [
-            "It lists the many areas that Joshua failed to take from the Canaanites",
-            "It says that the Israelites took all of Canaan, and settled every part of it",
-            "It states that Moses himself led the conquest from beginning to end",
-            "It records Joshua's death only, and says nothing about the land that was taken"
+            "It lists the many areas the tribes failed to take from the Canaanites",
+            "It says the Israelites took all of Canaan and settled every part of it",
+            "It credits the whole conquest to Moses, before the crossing of the Jordan",
+            "It describes the land as won in one swift campaign under a single leader"
           ],
           "answer": 0,
-          "explain": "Judges 1 takes stock of what remained untaken, unlike the impression of complete conquest in the first part of Joshua.",
+          "explain": "Judges 1, set after Joshua's death, takes stock tribe by tribe of the Canaanite cities not driven out (Jerusalem's Jebusites, for example), a far cry from the sweeping conquest under one leader in Joshua 2-12.",
           "lecture": 13
         },
         {
@@ -293,10 +293,10 @@
             "The king was not divine or semi-divine, and had no regular role in the cult",
             "The king was the high priest, and so led the nation's worship each year",
             "The king was a god, but only after death, when he joined his ancestors",
-            "The king had no power at all, and was only a judge in time of war"
+            "The king was chosen by lot each year from among the tribal elders"
           ],
           "answer": 0,
-          "explain": "Though royal ideology borrowed from Canaan, the portrayal of David and Solomon as fully human is perhaps a critique of divine kingship.",
+          "explain": "Hayes: unlike Egypt's, Israel's king was neither divine nor semi-divine; he occasionally offered sacrifice but had no regular role in the cult. Royal ideology borrowed Canaanite language, yet David and Solomon are portrayed as fully human.",
           "lecture": 14
         },
         {
@@ -519,7 +519,7 @@
           "That it was composed over many centuries, and revised by later editors"
         ],
         "answer": 0,
-        "explain": "The narratives are about realistic and sometimes scandalous human beings.",
+        "explain": "Lecture 1: the Bible is not hagiography; its narratives present realistic, flawed and sometimes scandalous people. The other options are things Hayes affirms: many contributors, literary sophistication and long composition.",
         "lecture": 1
       },
       {
@@ -531,7 +531,7 @@
           "A god with a mythology and a family, like the gods of Canaan"
         ],
         "answer": 0,
-        "explain": "In polytheism the gods are bound by a primordial realm; in the Bible God's will is supreme.",
+        "explain": "Kaufmann: in polytheism even the gods are bound by a primordial metadivine realm of forces beyond them; the biblical God is not born, has no mythology, and his will is absolutely sovereign.",
         "lecture": 2
       },
       {
@@ -543,7 +543,7 @@
           "Humans are made after a cosmic battle, from the body of a defeated god"
         ],
         "answer": 0,
-        "explain": "Humans in Genesis are valued, and human life is sacred.",
+        "explain": "In Enuma Elish humans are made from the blood of a slain rebel god to do the gods' labour so the gods can rest. Genesis instead makes humans in God's image, which grounds the sanctity of human life (Genesis 9:6).",
         "lecture": 3
       },
       {
@@ -555,7 +555,7 @@
           "They show that it was copied from Egypt, with local changes added"
         ],
         "answer": 0,
-        "explain": "Hayes uses them to introduce the historical-critical approach.",
+        "explain": "Doublets, contradictions (one pair of each animal or seven pairs of the clean ones; 40 days or a year) and anachronisms point to interwoven sources, which is how Hayes introduces the historical-critical method and challenges Mosaic authorship.",
         "lecture": 4
       },
       {
@@ -567,7 +567,7 @@
           "Lord versus King, two titles of the one God"
         ],
         "answer": 0,
-        "explain": "Astruc noticed these names used in different passages.",
+        "explain": "Jean Astruc (1753) noticed that some Genesis passages call God Yahweh and others Elohim, the starting point for separating the J and E sources.",
         "lecture": 5
       },
       {
@@ -579,7 +579,7 @@
           "The Exodus is a myth with no connection to Sinai or to the covenant, and was added later"
         ],
         "answer": 0,
-        "explain": "The road from Egypt leads on to Sinai.",
+        "explain": "Lecture 8: the Exodus is the paradigm of God's deliverance of the nation, but it is not the climax; the road from Egypt leads to Sinai, where the purpose of the redemption is revealed in the covenant.",
         "lecture": 8
       },
       {
@@ -591,7 +591,7 @@
           "Prayer, then fasting for seven days"
         ],
         "answer": 0,
-        "explain": "Something must be purified of ritual impurity and then rededicated to God.",
+        "explain": "Lecture 9: something defiled is both impure and profane, so it must first be purged of its impurity and then re-dedicated to God, for example by anointing, to become holy again.",
         "lecture": 9
       },
       {
@@ -603,23 +603,23 @@
           "It is concerned only with ritual, and has no laws about crime"
         ],
         "answer": 0,
-        "explain": "Hammurabi and Assyrian laws impose death for property offences.",
+        "explain": "Greenberg: Hammurabi's and the Middle Assyrian laws punish some thefts with death, while biblical law never does, reserving death for offences such as homicide; life and property are incommensurable.",
         "lecture": 10
       },
       {
         "q": "What is one major theme of Deuteronomy?",
         "options": [
           "Centralisation of worship at a single sanctuary",
-          "Rule by judges, who judge the nation in time of crisis",
+          "Rule by charismatic judges raised up by God in times of crisis",
           "Priestly purity, with detailed rules for the handling of holy things",
           "Prophetic visions, which tell of the end of the age"
         ],
         "answer": 0,
-        "explain": "Sacrifice only in Jerusalem was a key reform.",
+        "explain": "Deuteronomy demands that sacrifice be offered only at the place God chooses (Jerusalem, in the Deuteronomistic reading), which made local slaughter profane; charismatic judges belong to the book of Judges.",
         "lecture": 11
       },
       {
-        "q": "Which two views of covenant theology and royal theology are in tension in Kings?",
+        "q": "Which two covenant ideas are in tension in the books of Kings?",
         "options": [
           "The conditional Mosaic covenant of Sinai and the unconditional Davidic covenant",
           "A northern covenant and a southern covenant, each with its own sanctuary",
@@ -627,7 +627,7 @@
           "The covenant of Moses and the covenant of Aaron, which differ on the priesthood"
         ],
         "answer": 0,
-        "explain": "The tension is between Sinai and Zion.",
+        "explain": "The Sinai covenant makes the nation's fate conditional on obedience, which explains the exiles; God's promise to David (2 Samuel 7) is unconditional, which explains why judgement on Judah is delayed \"for David's sake\". Levenson calls this the tension of Sinai and Zion.",
         "lecture": 14
       },
       {
@@ -639,7 +639,7 @@
           "They do not differ, as both blame the kings and the priests alike for the fall"
         ],
         "answer": 0,
-        "explain": "Amos and others focus on morality.",
+        "explain": "Amos and the other literary prophets condemn everyday injustice, oppression of the poor and empty ritual; the Deuteronomist judges each king mainly by idolatry and worship outside Jerusalem.",
         "lecture": 16
       },
       {
@@ -651,7 +651,7 @@
           "Punishment of the king alone, who answers for the whole nation"
         ],
         "answer": 0,
-        "explain": "He rejects punishing children for the sins of their fathers.",
+        "explain": "Ezekiel 18 rejects the proverb \"the fathers eat sour grapes and the children's teeth are set on edge\": each person dies for his own sin, against the Torah idea of punishment carried down the generations.",
         "lecture": 19
       },
       {
@@ -663,7 +663,7 @@
           "Suffering is a sign of wisdom, which God gives to those he loves"
         ],
         "answer": 0,
-        "explain": "Job subverts retributive justice.",
+        "explain": "Job is blameless yet suffers terribly, which undercuts the Deuteronomistic and Proverbs view that suffering is always punishment for sin and prosperity the reward of righteousness.",
         "lecture": 20
       },
       {
@@ -675,7 +675,7 @@
           "Daniel relies on human initiative, while Esther relies on divine intervention"
         ],
         "answer": 0,
-        "explain": "Esther is a counterpoint to apocalyptic literature.",
+        "explain": "In Esther, God is never even named; Esther and Mordecai save the Jews by their own courage and wits. In Daniel 7-12 the persecuted wait for God to intervene and destroy the wicked.",
         "lecture": 24
       },
       {
@@ -687,7 +687,7 @@
           "To prove that suffering is a punishment, so that every victim has sinned"
         ],
         "answer": 0,
-        "explain": "This concluding remark sums up the course.",
+        "explain": "Hayes closes by saying the Bible offers many unresolved models, each an attempt to sustain Israel's covenant relationship with God through catastrophe and doubt, rather than one theodicy that explains evil away.",
         "lecture": 24
       }
     ]

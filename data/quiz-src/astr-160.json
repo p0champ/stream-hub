@@ -15,7 +15,7 @@
      "q": "How do quantum mechanics and general relativity relate to Newton's laws, according to the opening lecture?",
      "options": [
       "They extend Newton's laws, reducing to them in the situations Newton studied",
-      "They overturn Newton's laws and replace them entirely, which is why Newton is no longer taught",
+      "They overturn Newton's laws, which turn out to be false even for everyday motions",
       "They apply only to the very small and the very fast and never overlap with Newton's laws",
       "They show that Kepler's laws were wrong while Newton's laws are right in every regime"
      ],
@@ -26,7 +26,7 @@
     {
      "q": "Why does Bailyn say a physics equation differs from a mathematical equation, using Kepler's third law as the example?",
      "options": [
-      "It is true only when its symbols stand for specific physical quantities, such as the semi-major axis for a",
+      "It holds only when each symbol stands for a specific quantity, such as a for the semi-major axis",
       "It holds only for planets in our own Solar System, since it was derived from their orbits alone",
       "It must contain at least one physical constant such as G, or it cannot describe a real system",
       "It stays true whatever values are substituted for its symbols, as a mathematical identity does"
@@ -51,7 +51,7 @@
      "q": "When a star and a planet orbit each other, what do both actually orbit?",
      "options": [
       "Their common center of mass, like the balance point of a seesaw",
-      "The center of the planet, because the much heavier star is only wobbling slightly in response",
+      "A fixed point set by the Galaxy, which each body circles on its own path",
       "The center of the star, with the planet moving around it in a path set by the star alone",
       "The midpoint between the two objects, regardless of how their masses compare with each other"
      ],
@@ -62,13 +62,13 @@
     {
      "q": "Why does the theory of planetary formation predict that a hotter, brighter star should have its inner, rocky-type planets farther out?",
      "options": [
-      "The dividing line between rocky and gas-plus-ice planets is set by the temperature at which ices melt",
+      "The line between rocky and ice-rich planets lies where it is cold enough for ices to condense",
       "Brighter stars push rocky planets outward through radiation pressure on the planets' surfaces alone",
       "Hotter stars are always more massive, so they pull their inner planets in more weakly",
       "Rocky planets can only form in the region where the star's light is brightest and hottest"
      ],
      "answer": 0,
-     "explain": "The lecture says the boundary is where it is cold enough for ices to survive, so it lies where the temperature is the same, which is farther out for a hotter star.",
+     "explain": "Beyond the 'snow line' it is cold enough for water and other ices to condense as solids, giving extra raw material for giant planets; around a hotter star that temperature is reached farther out, so the rocky zone extends farther.",
      "lecture": 4
     },
     {
@@ -123,7 +123,7 @@
      "q": "Why were planets not expected in the cores of dense star clusters?",
      "options": [
       "Stars are so close that passing stars would detach planets from their stars",
-      "The stars there are too old to have formed planets, as their heavy elements ran out long ago",
+      "The stars there spin too fast for disks to settle into planets around them",
       "The stars there are too cold for any planet to be seen against the glare of the cluster",
       "Clusters contain only red giants, which swallow their planets as they expand in old age"
      ],
@@ -149,7 +149,7 @@
       "A large but light, fluffy planet",
       "A small, dense planet with a long orbit",
       "A massive planet that orbits face-on",
-      "A planet that is always hidden behind its star"
+      "A small planet orbiting a large, bright giant star"
      ],
      "answer": 0,
      "explain": "Transits depend on the physical size of the planet, not its mass, while radial velocities depend on the mass.",
@@ -196,11 +196,11 @@
      "options": [
       "Matter outside the horizon moving faster than the escape velocity does not fall in",
       "Black holes lose mass as fast as they gain it, so their total mass always stays about constant",
-      "The Universe holds an infinite amount of mass, but black holes cannot ever touch any of it",
+      "Black holes repel matter that comes within a few horizon radii, so little reaches them",
       "Black holes only attract matter that is already inside the horizon, so nothing outside is drawn in"
      ],
      "answer": 0,
-     "explain": "The lecture says black holes gain mass only from what falls in, and the Universe is finite; anything moving faster than the escape velocity just passes by.",
+     "explain": "A black hole gains mass only from what actually crosses its horizon; matter orbiting it, or moving faster than the local escape velocity, simply passes by, just as it would around a star of the same mass.",
      "lecture": 9
     },
     {
@@ -221,7 +221,7 @@
       "They travel close to the speed of light, so time passes more slowly for them",
       "They are produced in the lower atmosphere by cosmic rays, so need only travel a short distance",
       "They decay more slowly because the dense air slows them down and so reduces their energy",
-      "They are carried down by the wind and by air currents, which delay their decay for a time"
+      "Their decay is triggered only by collisions, which are rare in the thin upper air"
      ],
      "answer": 0,
      "explain": "The travel time is far longer than the decay time, yet muons are detected; this is observed evidence that time is not absolute near the speed of light.",
@@ -290,7 +290,7 @@
     {
      "q": "Why do astronomers want to test general relativity in strong gravitational fields, like the binary pulsar?",
      "options": [
-      "Other theories might match Newton and the first correction but differ at higher order, which gives event horizons",
+      "Rival theories could match Newton and the first correction yet differ at higher order, where horizons arise",
       "Newton's laws fail completely in weak fields, so only strong fields can give a meaningful comparison",
       "Strong fields are the only place where light can be bent, so no weak-field test could ever work",
       "The first correction to Newton has already been disproved, so a new test of the theory is needed"
@@ -320,19 +320,19 @@
       "Whether stars have planets; Shapley won the debate on the strength of the Cepheid distances"
      ],
      "answer": 0,
-     "explain": "Shapley argued the spirals were part of our galaxy, but Curtis, with the 'island universes' view, was entirely right though he lost the debate for lack of evidence.",
+     "explain": "Shapley argued that the spirals lay inside a very large Milky Way, Curtis that they were separate 'island universes'. Hubble's Cepheids in Andromeda (1924 to 1925) showed Curtis right on this question, though Shapley was right that the Sun lies far from the galactic center.",
      "lecture": 16
     },
     {
-     "q": "What limits the parallax method of measuring distance?",
+     "q": "Why, at the time of the lecture, could the parallax method reach only a few hundred parsecs?",
      "options": [
-      "It works only to a few hundred parsecs, since farther shifts are too small to measure",
-      "It works only for stars brighter than the Sun, since fainter ones cannot be seen at six-month intervals",
-      "It needs the star to be in a binary system, so that its orbit can give a baseline for the shift",
-      "It works only for stars in the Milky Way's disk, as the halo stars shift too little for measurement"
+      "Farther stars shift by less than a few thousandths of an arc second, too small to measure",
+      "It worked only for stars brighter than the Sun, as fainter ones were lost in the glare",
+      "It needed the star to be in a binary system, whose orbit supplied the baseline for the shift",
+      "It worked only in the Milky Way's disk, as the halo stars move too fast to be tracked"
      ],
      "answer": 0,
-     "explain": "Parallax is a surveying technique, but the best measurable shift is about a hundredth of an arc second, giving a maximum of a few hundred parsecs.",
+     "explain": "Parallax is surveying with the Earth's orbit as baseline: distance in parsecs is 1 divided by the parallax in arc seconds, so with the smallest measurable shifts at a few thousandths of an arc second the method reached a few hundred parsecs. Since 2013 the Gaia satellite has pushed it to thousands of parsecs.",
      "lecture": 16
     }
    ]
@@ -352,7 +352,7 @@
      "options": [
       "Expansion has the same effect everywhere, so there is no special center",
       "The Universe expands only in the places where there is a lot of matter, and not in the voids",
-      "The expansion is caused by a valve-like pressure inside galaxies, which pushes the stars apart",
+      "Expansion is fastest near the center, where the Big Bang took place",
       "Galaxies grow by 20% when the Universe expands, so the stars inside them spread out as well"
      ],
      "answer": 0,
@@ -363,7 +363,7 @@
      "q": "Why does Bailyn call the question 'what happened before the Big Bang?' a theological question?",
      "options": [
       "It can be discussed with equations but is untestable, like what happens inside an event horizon",
-      "It has been answered by the Bible, whose creation story Bailyn treats as a physical account",
+      "It concerns the creation of matter, which physics treats as impossible by definition",
       "It requires beliefs about the creation of the Earth, which astronomy has no way of addressing",
       "It cannot be discussed in mathematics at all, so it falls outside any scientific description"
      ],
@@ -372,27 +372,27 @@
      "lecture": 17
     },
     {
-     "q": "Which discovery refuted the Steady State theory?",
+     "q": "In the lecture, which observation showed through lookback time that the Universe was different in the past, against the Steady State theory?",
      "options": [
-      "Quasars, showing that distant, earlier galaxies were different from those today",
-      "The Cosmic Microwave Background, whose uniform glow was the first evidence of a changing Universe",
-      "The existence of dark matter, which showed that galaxies could not keep the density constant",
-      "The detection of black holes, whose growth in time conflicted with a Universe that never changed"
+      "Quasars, which are common at great distances but absent nearby",
+      "Pulsars, whose spin periods are shorter in more distant galaxies",
+      "Dark matter, whose density proved too low to keep the Universe unchanged",
+      "Black holes, whose growth over time conflicts with an unchanging Universe"
      ],
      "answer": 0,
-     "explain": "The Steady State idea said the Universe stays the same as new matter is created, but quasars showed it was different in the past (the lookback-time test).",
+     "explain": "Steady State held that the Universe looks the same at all times, with new matter created as it expands; but quasars are found only far away, that is, long ago, so the past Universe differed from today's. The 1965 discovery of the Cosmic Microwave Background, relic radiation of a hot, dense past, was the other decisive blow.",
      "lecture": 18
     },
     {
      "q": "Why was Hubble's first value of his constant a problem for the Big Bang?",
      "options": [
-      "It gave an age of 2.5 billion years, younger than geologists' age of about 4 billion years for the Earth",
+      "It gave an age of about 2 billion years, less than geologists' age for the Earth",
       "It showed that the Universe was contracting rather than expanding, which Einstein had predicted",
       "It gave an infinite age for the Universe, so no beginning could be located in time at all",
       "It showed that galaxies were not moving at all, so no expansion could be measured from them"
      ],
      "answer": 0,
-     "explain": "The age is 1/H if expansion is constant, and Hubble's value gave 2.5 billion years, which made people suspicious of the Big Bang and fueled Steady State ideas.",
+     "explain": "If expansion is constant the age is 1/H; Hubble's value of about 500 km/s per megaparsec gave roughly 2 billion years, less than radioactive dating was giving for the Earth, which fueled doubts about the Big Bang and Steady State ideas until the distance scale was revised.",
      "lecture": 18
     },
     {
@@ -470,13 +470,13 @@
     {
      "q": "Why does the Cosmic Microwave Background not make the whole sky as bright as the surface of a star?",
      "options": [
-      "Its light is redshifted by a factor of about 3,000, so its wavelengths are far longer",
+      "Its light has been redshifted by a factor of about 1,100, into microwaves",
       "It comes from a part of the sky that we cannot see directly, behind the Milky Way's disk",
       "It is absorbed by the Earth's atmosphere, and so only a small fraction reaches our detectors",
       "It is too weak because the stars that emitted it are so distant that the light has faded"
      ],
      "answer": 0,
-     "explain": "The hot early Universe's radiation is redshifted by about 3,000, so it appears as microwaves rather than as stellar light.",
+     "explain": "The CMB was released when the Universe was about 3,000 K, as hot as the surface of a cool star; expansion since then has stretched its wavelengths by a factor of about 1,100, so today it is 2.7 K microwave radiation.",
      "lecture": 23
     },
     {
@@ -496,7 +496,7 @@
      "options": [
       "Only a narrow range of constants allows life, so many universes could exist and we are in one that works",
       "All constants are fixed by the existence of dark matter, which sets the strength of every force",
-      "Life depends on the existence of the Moon, so the Universe must have been tuned for Earth",
+      "The constants are fixed by symmetry, so every possible universe would share ours",
       "Our Universe has more dimensions than the others, which makes its constants suited to life"
      ],
      "answer": 0,
@@ -526,9 +526,9 @@
     "q": "What evidence argued against explaining the hot Jupiter velocity curves as pulsating stars?",
     "options": [
      "Sun-like stars are not expected to pulsate so strongly or sinusoidally, and the line shapes did not change",
-     "The curves were too weak to be measured, so the pulsation picture could not be tested",
+     "The velocity curves had periods of years, far longer than any pulsation",
      "The pulsations would have been too slow to be seen over the span of the observations",
-     "No telescope could measure the velocity of a star at the precision required for the check"
+     "The curves repeated with the star's own rotation period, which rules out pulsation"
     ],
     "answer": 0,
     "explain": "The lecture notes that pulsations would not naturally be sinusoidal, whereas a near-circular orbit would; the line shapes do not change as expected for pulsation.",
@@ -547,7 +547,7 @@
     "lecture": 8
    },
    {
-    "q": "Why is a neutron star with more than about 3 solar masses expected to be a black hole?",
+    "q": "In the lecture's rough argument, why should a neutron star of more than about 3 solar masses be a black hole?",
     "options": [
      "Its radius of about 10 km falls inside its Schwarzschild radius, which grows by about 3 km per solar mass",
      "Its magnetic field becomes strong enough to trap light, as in a pulsar's polar caps",
@@ -555,7 +555,7 @@
      "Neutrons cannot exist above 3 solar masses, so they decay and the star collapses to a point"
     ],
     "answer": 0,
-    "explain": "The Schwarzschild radius grows with mass, about 3 km per solar mass, so a neutron star above about 3 solar masses is smaller than its own Schwarzschild radius.",
+    "explain": "The Schwarzschild radius grows with mass, about 3 km per solar mass, so a neutron star of about 10 km above about 3 solar masses would lie inside its own Schwarzschild radius. (The true maximum, set by how stiff neutron matter is, is thought to be about 2 to 3 solar masses.)",
     "lecture": 8
    },
    {
@@ -595,15 +595,15 @@
     "lecture": 15
    },
    {
-    "q": "Why does Bailyn treat 'what happened before the Big Bang?' like the question of what is inside an event horizon?",
+    "q": "Star A has apparent magnitude 6 and star B has magnitude 1. How do their brightnesses compare?",
     "options": [
-     "Equations can be written for it, but it cannot be tested by observation",
-     "It has been answered by observing the Cosmic Microwave Background, which dates from the start",
-     "It concerns only galaxies that lie beyond the horizon of the observable Universe",
-     "It can be answered by using the Hubble diagram to extrapolate back to the moment of creation"
+     "B is 100 times brighter than A",
+     "A is 100 times brighter than B",
+     "B is 5 times brighter than A",
+     "B is about 12.5 times brighter than A"
     ],
     "answer": 0,
-    "explain": "He compares it with the interior of an event horizon: you can write equations but nothing can be tested.",
+    "explain": "Smaller magnitudes are brighter, and by definition a difference of 5 magnitudes is a factor of 100 in brightness (each magnitude is a factor of about 2.512), so B is 100 times brighter than A.",
     "lecture": 17
    },
    {
@@ -659,8 +659,8 @@
     "options": [
      "It constrains the amount and behavior of dark matter, as matter pulls structure together",
      "It tells us the temperature of the Cosmic Microwave Background, through the spacing of the clusters",
-     "It tells us the number of dimensions of space, by how the clusters are laid out on the sky",
-     "It shows whether the Sun is at the center of the Universe, from the symmetry of the pattern"
+     "It shows that the Universe rotates, from a shared alignment of the filaments",
+     "It dates the Big Bang directly, from the time light takes to cross the voids"
     ],
     "answer": 0,
     "explain": "Comparing simulations of walls, voids and filaments with redshift surveys constrains dark matter, because it is the matter that pulls things together.",
@@ -671,23 +671,23 @@
     "options": [
      "He took them seriously and concluded that space and time themselves change near the speed of light",
      "He assumed that the experiments were wrong and that Newton's mechanics must still be valid",
-     "He decided that mass is infinite at all times, which explains why nothing can reach light speed",
-     "He proposed that light travels faster in a vacuum than in air, which explains the anomalies"
+     "He added a new force that acts on fast particles and slows them down",
+     "He proposed an ether wind that drags light along with the Earth's motion"
     ],
     "answer": 0,
     "explain": "Velocity is space over time, so something wrong with velocities meant space and time are altered near the speed of light, while Newton's result is recovered at low speeds.",
     "lecture": 10
    },
    {
-    "q": "Why can astronomers conclude there is no Jupiter-like planet around Alpha Centauri?",
+    "q": "How can astrometry rule out a Jupiter-mass planet on a Jupiter-like orbit around a nearby Sun-like star?",
     "options": [
-     "A Jupiter-like planet would make the star move noticeably, and no such motion is seen",
-     "The star is too faint to hold any planets, since a dim star lacks enough material to form them",
-     "Planets cannot form around stars in binary systems, as the second star disrupts the disk",
-     "Its planets would be visible directly in a telescope, and none has been seen in the images"
+     "The planet would shift the star's position measurably, and no such wobble is seen",
+     "The planet would block a large share of the starlight every few days",
+     "The star would look redder, since the planet's reflected light adds to it",
+     "The planet's gravity would split the star's image into four, as in a lens"
     ],
     "answer": 0,
-    "explain": "Alpha Centauri is a Sun-like star, and a planet like Jupiter would pull it around in a detectable way, but no such motion is observed.",
+    "explain": "Star and planet circle their common center of mass; for Jupiter at 5.2 AU the Sun moves about 0.005 AU, which at 1.3 parsecs is about 4 thousandths of an arc second, within reach of precise astrometry. If no such wobble appears, the planet is excluded.",
     "lecture": 7
    }
   ]

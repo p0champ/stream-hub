@@ -13,15 +13,15 @@
       ],
       "questions": [
         {
-          "q": "When the physicalist says a person is \"just a body\", what does Kagan say this does NOT mean?",
+          "q": "When the physicalist says a person is 'just a body', how does Kagan say 'just a body' should be understood?",
           "options": [
-            "That a person is just any old physical object, with no special abilities",
-            "That a person is made of nothing but molecules and atoms, with no higher-level organization",
-            "That the body is a machine that can be fully studied by biologists and chemists",
-            "That a person is able to think and plan only by using a nonphysical mind"
+            "As a body that can do very special things, such as think, plan, feel and love",
+            "As an ordinary physical object, no different in its abilities from a rock or a chair",
+            "As a body steered by a nonphysical mind that does all of its thinking for it",
+            "As a body whose thoughts are illusions, since only physical motion is real"
           ],
           "answer": 0,
-          "explain": "Kagan stresses that the physicalist means a body that can do very special things (think, plan, create, love); the mind is just talk about those abilities, not an extra thing.",
+          "explain": "For Kagan the physicalist's body is no ordinary object: it is a body that thinks, plans, feels and loves. Talk of the mind is talk of these abilities, not of an extra nonphysical thing, and the physicalist need not deny that thoughts are real.",
           "lecture": 2
         },
         {
@@ -52,8 +52,8 @@
           "q": "How does the physicalist reply to the argument that a soul is needed to explain why living bodies are animated while corpses are not?",
           "options": [
             "A corpse has the same parts but broken, like a dropped boombox, so nothing nonmaterial is missing",
-            "A corpse is animated too, but so slowly that observers cannot notice the movement",
-            "Animation is an illusion created by the observer's own soul as it looks at a body that is in fact still",
+            "Corpses still contain the soul, which has merely lost its grip on the body",
+            "Animation is a brute fact that no theory, physical or not, could ever explain",
             "The soul leaves the body at death, but it is made of a very fine kind of matter"
           ],
           "answer": 0,
@@ -73,7 +73,7 @@
           "lecture": 4
         },
         {
-          "q": "The free-will argument for the soul assumes that all purely physical systems are deterministic. Which premise does Kagan question, and why?",
+          "q": "The free-will argument for a soul runs: (1) we have free will; (2) nothing subject to determinism has free will; (3) every purely physical system is deterministic. Which premise does Kagan press, and why?",
           "options": [
             "Premise three, since standard quantum mechanics denies that physics is deterministic",
             "Premise one, because science has proved beyond doubt that nobody has free will in any sense at all",
@@ -134,7 +134,7 @@
           "lecture": 7
         },
         {
-          "q": "What role does the analogy of harmony (the music of a harp) play in the objections of Simmias and Cebes?",
+          "q": "What role does the analogy of harmony (the attunement of a lyre) play in Simmias's objection in the Phaedo?",
           "options": [
             "Harmony is invisible yet destructible, so the soul may be invisible yet depend on the body and perish",
             "It shows that the soul is simple and has no parts, so it cannot be taken apart or destroyed at death",
@@ -142,7 +142,7 @@
             "It shows that invisible things are the only things that can last forever"
           ],
           "answer": 0,
-          "explain": "Harmony is a counterexample to the generalisation that invisible things cannot be destroyed, and it suggests mind might be a product of a working body.",
+          "explain": "Simmias offers harmony as a counterexample to the claim that invisible things cannot be destroyed: it is invisible, yet it perishes when the lyre is smashed, so the soul might likewise be a product of a working body. Cebes's separate objection uses the weaver who outlasts many cloaks.",
           "lecture": 8
         },
         {
@@ -185,7 +185,7 @@
           "q": "Why must the personality theory of personal identity speak of the same evolving personality rather than the same fixed set of beliefs and memories?",
           "options": [
             "We constantly gain new memories, so a fixed set would mean we survive only a few seconds",
-            "Personalities are inherited and never change, so a fixed set would do",
+            "Beliefs and memories belong to the soul, which changes at every moment",
             "The soul keeps the personality fixed throughout life, so no evolving is ever required to explain survival",
             "The brain is replaced every ten years, so a fixed set would last only that long"
           ],
@@ -199,7 +199,7 @@
             "Follow the brain, since losing a hand leaves you alive but losing the brain does not",
             "Follow the heart, since it is the organ that keeps the rest of the body going",
             "Follow the whole body, since every limb and organ is needed to remain the same person",
-            "Follow the skeleton, since it lasts longest and survives after the other parts decay"
+            "Follow the genes, since they stay the same in every cell throughout life"
           ],
           "answer": 0,
           "explain": "We lose a hand, arm or leg and remain alive, but lose the brain and we do not; so the key part of the body appears to be the brain.",
@@ -209,7 +209,7 @@
           "q": "What is the duplication problem for the personality theory?",
           "options": [
             "If one personality exists in two bodies, the theory cannot say that only one, both or neither is original",
-            "Two different people can never have similar personalities, so a duplicate could never occur, even in principle or fiction",
+            "Two people can never share a personality, so a duplicate can never arise",
             "Personalities can be copied only by souls, so duplication is impossible without them",
             "A copied personality will always be less detailed than the original, so it is a lesser person"
           ],
@@ -294,7 +294,7 @@
           "options": [
             "On battlefields many people die at the same time as others, so the claim is simply false",
             "Dying people are never aware of the others around them, so the claim is meaningless",
-            "Death happens at exactly the same moment for everybody on earth, so no one ever dies alone in the end",
+            "The dying always sense the presence of others, so they are never truly alone",
             "Nobody ever dies in the presence of others, so the claim is trivially true"
           ],
           "answer": 0,
@@ -329,7 +329,7 @@
           "q": "What is Feldman's point about wishing 'if only I had been born earlier'?",
           "options": [
             "We imagine a shifted life that starts and ends earlier, not a longer one, so it shows no real loss",
-            "We would be able to live forever if we had been born earlier, because time is unlimited",
+            "Being born earlier is impossible, since a person could not come from another sperm and egg",
             "Being born earlier would make us stronger and healthier, since we would have had more years of growth and training",
             "Prenatal nonexistence is worse than death, since it deprives us of a whole life"
           ],
@@ -353,7 +353,7 @@
           "q": "What does Nozick's experience machine suggest about hedonism?",
           "options": [
             "Experiences alone are not all that matter; we want to really do and be things, so hedonism falls short",
-            "Pleasure is the only thing that makes a life good, and the machine shows this by giving us pleasure",
+            "Machine pleasures are weaker than real ones, so hedonism itself rejects plugging in",
             "Virtual reality is impossible in principle, so the machine could never give us anything like real experiences",
             "We would all choose to plug in permanently, since it would give us the best life"
           ],
@@ -413,7 +413,7 @@
           "q": "According to Kagan's conditions for appropriate fear, why is it not appropriate to fear a phone call from your mother at midnight that you know for certain will come?",
           "options": [
             "Fear needs some uncertainty about whether a bad thing will happen or how bad; with certainty you may resent it",
-            "A call at midnight cannot be bad in any case, since a call from one's mother is always welcome and kind",
+            "A call from family is not bad enough to fear, so the condition on size fails",
             "Only unlikely events can be feared, so any event that is likely to happen cannot properly be feared",
             "You can easily avoid the call, and fear is appropriate only for unavoidable things"
           ],
@@ -451,22 +451,22 @@
             "For some stretch, life must go so badly that it is worse than nonexistence, below the zero line",
             "Life must merely begin to get worse, whatever the level it has reached",
             "Life must contain some pain, however small, since a life with no pain at all could never be worse than nothing",
-            "The person must be sure that the future will be negative, even if life is now good"
+            "The person must already have lived at least half of a normal lifespan"
           ],
           "answer": 0,
           "explain": "Suicide makes no sense if life only gets worse but stays above zero; it requires a turn bad enough to be worse than not existing.",
           "lecture": 24
         },
         {
-          "q": "In the two doors thought experiment, what does Kagan conclude about choosing the door with certain 70 years in a coma over the door with an almost certain torture but a small chance of a wonderful vacation?",
+          "q": "Kagan imagines a choice between a door with a certain 70-year dreamless coma and a door with almost certain torture but a small chance of a wonderful vacation. What does he conclude?",
           "options": [
-            "Choosing the safe door can be perfectly rational; door one is not the only rational choice",
-            "Door one is the only rational choice, since any chance of a good outcome must be taken",
+            "Choosing the coma can be rational; taking the gamble is not rationally required",
+            "Only the gamble is rational, since any chance of a good outcome must be taken",
             "Neither choice can be rational, since each leaves the person worse off than before",
-            "Door two is rational only if you believe in souls, since the soul survives the torture"
+            "The gamble becomes rational once the chance of the vacation is above one in ten"
           ],
           "answer": 0,
-          "explain": "Kagan finds the claim that you are required to take any small chance of a great outcome unconvincing; refusing near certain torture can be rational.",
+          "explain": "Kagan rejects the claim that any small chance of a great outcome must be taken; when the likely result is torture, preferring the certain blank of the coma can be perfectly rational. The case bears on suicide under uncertainty, where the alternative to an uncertain future is nonexistence.",
           "lecture": 25
         },
         {
@@ -522,7 +522,7 @@
         ],
         "answer": 0,
         "explain": "Kagan presents physicalism as the view that a person is a body able to think, plan and create; mind-talk describes those abilities.",
-        "lecture": 3
+        "lecture": 2
       },
       {
         "q": "Why is the free-will argument for the soul not compelling, according to Kagan?",
@@ -539,13 +539,13 @@
       {
         "q": "What does the Morning Star and Evening Star example show about the Cartesian argument?",
         "options": [
-          "Imagining one thing without another does not prove they are distinct, so mind and body are not shown separate",
-          "The soul is visible in the morning, which is why the star that appears then is named for the soul",
+          "Imagining one thing without another does not prove the two are distinct",
+          "Two names always pick out two objects, so mind and body must be distinct",
           "Descartes was right about minds being immaterial, since he could imagine them apart",
-          "Stars are made of souls, which is why we can imagine one without the other and still say both exist"
+          "Whatever can be imagined is possible, so Descartes' argument is sound"
         ],
         "answer": 0,
-        "explain": "Both are Venus; we can imagine one missing without the other, so imaginability does not guarantee distinctness.",
+        "explain": "Both stars are Venus; we can imagine one missing while the other exists, so imaginability does not guarantee distinctness, and Descartes' imagining his mind without his body does not show they are separate.",
         "lecture": 6
       },
       {
@@ -606,7 +606,7 @@
         ],
         "answer": 0,
         "explain": "Kagan distinguishes lip service from deep belief to make sense of Ilyich's surprise.",
-        "lecture": 16
+        "lecture": 15
       },
       {
         "q": "What is the deprivation account of the badness of death?",
@@ -684,9 +684,9 @@
         "q": "What does Kagan say about the deontological argument that suicide is wrong?",
         "options": [
           "If killing innocents is forbidden, killing oneself seems forbidden too, unless a constrained consent principle permits it",
-          "Deontologists say that suicide is required in suffering, since it relieves the pain of the person who is suffering and no one else is harmed by it",
+          "Deontologists hold that suicide is required whenever suffering is great, since it ends the pain",
           "Deontologists say only consequences matter in the end, so suicide is judged by its results and nothing else",
-          "Deontologists hold that suicide is always permissible, since it harms only oneself"
+          "Deontologists hold that suicide is always permissible, since a person may do as she likes with her own life"
         ],
         "answer": 0,
         "explain": "The prohibition seems to cover killing oneself; consent, as in boxing, might alter that if freely given by someone competent.",

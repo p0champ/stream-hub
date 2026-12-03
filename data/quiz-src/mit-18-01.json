@@ -365,15 +365,15 @@
      "lecture": 21
     },
     {
-     "q": "A point is chosen at random in a region, with probability proportional to area. What is the probability it lies in a sub-region?",
+     "q": "A point is chosen at random in the unit square 0 ≤ x, y ≤ 1, with probability proportional to area. What is the probability that it lies below the curve y = x²?",
      "options": [
-      "The area of the sub-region multiplied by the area of the whole region",
-      "The ratio of the sub-region's area to the whole region's area",
-      "The ratio of the sub-region's perimeter to the whole perimeter",
-      "Always one half, whatever the shapes of the sub-region and the whole"
+      "1/3",
+      "1/2",
+      "2/3",
+      "1/4"
      ],
-     "answer": 1,
-     "explain": "Lecture 21's probability examples take the ratio of the interesting part to the whole.",
+     "answer": 0,
+     "explain": "Probability is the area of the favourable region over the area of the whole: the integral of x² from 0 to 1 is 1/3, divided by the square's area 1 (lecture 21). 2/3 is the area above the curve.",
      "lecture": 21
     },
     {
@@ -454,11 +454,11 @@
      "options": [
       "A/(x - 1) + B/(x² + 1)",
       "A/(x - 1) + (Bx + C)/(x² + 1)",
-      "A/(x - 1) + B/(x + 1) + C/(x - 1)",
+      "A/(x - 1) + Bx/(x² + 1)",
       "(Ax + B)/(x - 1) + C/(x² + 1)"
      ],
      "answer": 1,
-     "explain": "An irreducible quadratic factor needs a linear numerator Bx + C (lecture 26).",
+     "explain": "An irreducible quadratic factor needs a general linear numerator Bx + C; a constant B alone or Bx alone cannot match every numerator (lecture 26).",
      "lecture": 26
     },
     {
@@ -494,20 +494,20 @@
       "4πa²"
      ],
      "answer": 0,
-     "explain": "The integral is 2a² times the integral of cos² over that range, 2a²(π/2) = πa²; going from 0 to 2π would sweep the circle twice (lecture 29).",
-     "lecture": 29
+     "explain": "The integral is 2a² times the integral of cos²θ over that range, 2a²(π/2) = πa², the area of a circle of radius a; going from 0 to 2π would sweep the circle twice (lecture 30).",
+     "lecture": 30
     },
     {
-     "q": "Which three inputs are needed to set up any of these integrals?",
+     "q": "Converting the off-centre circle (x - a)² + y² = a² to polar coordinates gives which equation?",
      "options": [
-      "The integrand, the lower limit and the upper limit",
-      "The antiderivative, the derivative and an arbitrary constant",
-      "The total area, the total volume and the arc length",
-      "Only the integrand, since the limits follow from it"
+      "r = 2a cos θ",
+      "r = a cos θ",
+      "r = 2a sin θ",
+      "r = a"
      ],
      "answer": 0,
-     "explain": "Lecture 30 stresses that setting up means identifying the integrand and the two limits, before evaluating.",
-     "lecture": 30
+     "explain": "Expanding gives x² + y² - 2ax = 0, i.e. r² = 2ar cos θ, so r = 2a cos θ; at θ = 0 it reaches the far point (2a, 0), and r = a would be a circle centred at the origin (lecture 29).",
+     "lecture": 29
     }
    ]
   },
@@ -575,11 +575,11 @@
      "options": [
       "The offsets form a convergent series, so the total overhang approaches a limit",
       "The offsets follow the harmonic series, whose partial sums are unbounded",
-      "Friction supports any stack, so the blocks never need to be balanced",
+      "The offsets are all equal, so each block adds the same fixed amount",
       "The blocks can be made heavier toward the bottom, so the stack stays balanced"
      ],
      "answer": 1,
-     "explain": "The harmonic partial sums S_N satisfy ln N < S_N, so they go to infinity and so does the overhang (lecture 34).",
+     "explain": "Placing each block at the balance point gives offsets 1/2, 1/4, 1/6, ..., half the harmonic series; its partial sums S_N satisfy ln N < S_N, so they grow without bound, slowly, and so does the overhang (lecture 34).",
      "lecture": 34
     },
     {
@@ -652,13 +652,13 @@
    {
     "q": "How is e^x > 1 + x + x²/2 (for x > 0) proved from e^x > 1 + x?",
     "options": [
-     "Let g = e^x - 1 - x - x²/2; g(0) = 0 and g' = e^x - 1 - x > 0, so g is increasing",
-     "Differentiate both sides and compare slopes at x = 0 only, which settles all x > 0",
-     "Substitute x = 1 and check the inequality numerically, which proves it for all x",
-     "Use L'Hôpital's rule on the ratio of the two sides as x → 0 to compare them"
+     "Let g = e^x - 1 - x - x²/2; g(0) = 0 and g' = e^x - 1 - x > 0, so g increases",
+     "Square e^x > 1 + x to get e^(2x) > 1 + 2x + x², then replace x by x/2",
+     "Let g = e^x - 1 - x - x²/2; g(0) = 0 and g is concave down, so g stays above 0",
+     "Divide e^x > 1 + x by x and let x → 0, applying L'Hôpital's rule to the quotient"
     ],
     "answer": 0,
-    "explain": "Lecture 13 shows g' > 0 by the previous step, so g(x) > g(0) = 0.",
+    "explain": "Lecture 13: a function with positive derivative is increasing (a consequence of the MVT), and g' > 0 is exactly the previous inequality, so g(x) > g(0) = 0. Squaring and rescaling only yields the weaker 1 + x + x²/4, and a limit at 0 says nothing about all x > 0.",
     "lecture": 13
    },
    {
@@ -666,8 +666,8 @@
     "options": [
      "Antiderivatives of the same function differ by a constant",
      "One of them is wrong, since sin x cos x has a single antiderivative",
-     "The constants c₁ and c₂ are always equal, so the two forms coincide",
-     "The function has two derivatives, one for each way of writing it"
+     "sin²x and -cos²x are equal, since sin²x + cos²x = 1",
+     "Only one is an antiderivative; the other differentiates to -sin x cos x"
     ],
     "answer": 0,
     "explain": "½sin²x = ½ - ½cos²x, so the two answers differ by the constant 1/2 (lecture 14).",
@@ -679,7 +679,7 @@
      "Concave down, since G'' = -2x e^(-x²) < 0",
      "Concave up, since G' = e^(-x²) is positive",
      "Neither, since G'' = 0 for every x > 0",
-     "G is decreasing, since e^(-x²) falls as x grows"
+     "Concave up, since G'' = 2x e^(-x²) > 0"
     ],
     "answer": 0,
     "explain": "By FTC 2, G' = e^(-x²), so G'' = -2x e^(-x²), negative for x > 0 (lecture 18).",
@@ -698,15 +698,15 @@
     "lecture": 17
    },
    {
-    "q": "What is the volume of the region under y = x² (0 ≤ x ≤ 1) rotated about the y-axis? (Compare using disks.)",
+    "q": "The witch's cauldron is the bowl y = x² spun about the y-axis, filled to height a. Using horizontal disks, what volume does it hold?",
     "options": [
-     "π/2",
-     "π/5",
-     "π/3",
-     "π"
+     "πa²/2",
+     "πa³/3",
+     "πa²",
+     "2πa³/3"
     ],
     "answer": 0,
-    "explain": "Shells give ∫2πx³dx = π/2; disks give ∫π y dy from 0 to 1 = π/2 too (lecture 20).",
+    "explain": "At height y the disk has radius x = √y, so area πy; the integral of πy dy from 0 to a is πa²/2. Shells give the same: the integral of 2πx(a - x²) dx from 0 to √a (lecture 20).",
     "lecture": 20
    },
    {
@@ -737,13 +737,13 @@
     "q": "Integrating ½r² dθ gives the area in polar coordinates. Why is r = 2a cos θ integrated only from -π/2 to π/2 for the circle?",
     "options": [
      "That range sweeps the circle once; 0 to 2π sweeps it twice",
-     "r is negative outside that range, so the area there would be counted negatively",
+     "The integrand ½r² is negative outside that range, so it would subtract area",
      "The circle has its center at the origin, which forces that range",
      "cos θ is zero at the endpoints, so the integral must start and end there"
     ],
     "answer": 0,
-    "explain": "Lecture 29 warns that going too far counts the region twice, since r² is positive.",
-    "lecture": 29
+    "explain": "Lecture 30: past ±π/2, r = 2a cos θ turns negative and retraces the same circle, so 0 to 2π sweeps it twice; since r² is never negative, going too far over-counts rather than cancels.",
+    "lecture": 30
    },
    {
     "q": "The 'naive' calculation of the integral of 1/x² from -1 to 1 gave -2. What went wrong?",
@@ -751,7 +751,7 @@
      "1/x² blows up at 0, so the integral diverges and FTC does not apply",
      "The antiderivative -1/x was wrong; the correct one is 1/x, giving +2",
      "The integrand is negative, so the area cannot be computed that way",
-     "The interval was too short for the fundamental theorem to apply"
+     "FTC needs a polynomial integrand, so Riemann sums had to be used"
     ],
     "answer": 0,
     "explain": "Lecture 32 says the area is infinite; ignoring the singularity gives nonsense, such as a negative area.",

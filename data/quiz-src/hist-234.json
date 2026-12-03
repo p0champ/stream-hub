@@ -69,7 +69,7 @@
             "That they had carried the disease in from the Mediterranean ports on their trading ships"
           ],
           "answer": 0,
-          "explain": "Lecture 4 cites Strasbourg as an example of scapegoating: rumor held that Jews were poisoning wells as vengeance, and crowds burned thousands of them.",
+          "explain": "Lecture 4 cites Strasbourg (February 1349) as an example of scapegoating: rumour held that Jews were poisoning the wells to destroy Christendom, and a crowd burned hundreds, perhaps as many as two thousand, before the plague had even reached the city.",
           "lecture": 4
         },
         {
@@ -294,13 +294,13 @@
         {
           "q": "What did the Italian malaria eradication campaign show about how success was achieved?",
           "options": [
-            "It combined several strategies: land drainage, quinine distribution and mosquito education",
+            "It combined several strategies: land drainage, free quinine and rural schooling",
             "It depended on a single measure, a vaccine given to the whole rural population in one year",
             "It relied entirely on quarantine of infected patients in hospitals until they were all cured",
-            "It succeeded by moving people away from malarial rural areas into new towns on the coast"
+            "It succeeded by banning rice growing, so no standing water was left on the plains"
           ],
           "answer": 0,
-          "explain": "Lecture 17 lists drainage and reclamation, pumping stations, quinine distribution, education and literacy; the overview stresses the diversity of strategies behind the success.",
+          "explain": "Lecture 17 lists land drainage and reclamation, pumping stations, state quinine distributed free, and rural schools that taught literacy and how to avoid mosquitoes. No single measure did it: the success came from combining many, which Snowden presents as the lesson of the Italian campaign.",
           "lecture": 17
         },
         {
@@ -332,11 +332,11 @@
           "options": [
             "It killed many adults in their prime, whereas influenza normally kills mostly the very young and old",
             "It killed only the elderly, who had no immunity because they had never met the virus before",
-            "It struck only the rich, because they traveled more and so were exposed to foreign soldiers",
-            "It was spread by rats and fleas, and so followed the same routes as medieval plague, killing the poor"
+            "It killed mainly infants, who had no antibodies left from earlier influenza waves",
+            "It killed mostly soldiers in crowded camps, while civilian deaths stayed at the usual level for influenza"
           ],
           "answer": 0,
-          "explain": "Lecture 20 shows the mortality curve with an extra peak in the middle for the Spanish Lady, compared with the normal U-shaped curve.",
+          "explain": "Influenza mortality normally forms a U-shaped curve, with deaths concentrated among infants and the elderly. In 1918 the curve was W-shaped: a third peak among adults aged about 20 to 40, many of them civilians, made the pandemic unusually devastating to families and economies.",
           "lecture": 20
         }
       ]
@@ -357,12 +357,12 @@
           "q": "What was the purpose of the Tuskegee Syphilis Study?",
           "options": [
             "To observe the natural history of untreated syphilis in African-American men, with no benefit to them",
-            "To test a new arsenic cure for syphilis on volunteers drawn from poor rural families in Alabama, and report",
+            "To test a new arsenic cure for syphilis on volunteers drawn from poor rural families in Alabama",
             "To compare the effects of mercury and penicillin on patients in different stages of syphilis",
             "To trace the sexual contacts of syphilis patients in Macon County and treat them early on"
           ],
           "answer": 0,
-          "explain": "Lecture 21 says Tagliaferro Clark wanted a companion to the Scandinavian study of untreated syphilis, using poor, deceived men from Macon County.",
+          "explain": "Lecture 21 says Taliaferro Clark of the U.S. Public Health Service wanted an American companion to the Oslo study of untreated syphilis. From 1932 poor African-American men in Macon County, Alabama, were deceived into believing they were being treated, and penicillin was withheld even after it became the standard cure in the 1940s.",
           "lecture": 21
         },
         {
@@ -507,13 +507,13 @@
       {
         "q": "Why did people often suspect that cholera might be poisoning?",
         "options": [
-          "Its symptoms resembled those of poisons such as strychnine",
-          "It struck only people who ate in particular restaurants and inns in the port districts",
+          "Its symptoms resembled those of poisons such as arsenic",
+          "Most victims had eaten imported foods, thought to be laced",
           "It was first noticed among foreign merchants, who were blamed for importing poison",
           "It first appeared among the officers of the army, who were thought to have been targeted"
         ],
         "answer": 0,
-        "explain": "Lecture 10 says cholera's agonizing symptoms resembled poisoning, so people suspected a crime rather than a natural event.",
+        "explain": "Cholera's sudden, violent vomiting and diarrhoea, cramps and collapse within hours looked much like arsenic poisoning. Because it struck the poor hardest, many suspected doctors or the authorities of poisoning them deliberately, which led to riots.",
         "lecture": 10
       },
       {
@@ -561,7 +561,7 @@
           "People who recover from malaria never become immune, so a vaccine has nothing to build on"
         ],
         "answer": 0,
-        "explain": "Lecture 17 notes that no vaccine had been developed against a pathogen with so complex a life cycle, and that acquired immunity fades within a couple of years away from malaria.",
+        "explain": "Plasmodium passes through several stages in mosquito and human (sporozoite, liver stage, blood stage), each with different surface proteins, and the immunity people acquire is partial and fades within a couple of years away from malarial areas. No vaccine existed when the lecture was given; the first, only partly effective vaccines were approved in 2021 and 2023.",
         "lecture": 17
       },
       {
@@ -606,10 +606,10 @@
           "Rich nations used the injected Salk vaccine themselves yet pressed the oral one on Nigerians, and polio seemed minor beside malaria, TB and HIV",
           "The vaccine was sold at high prices to the poor, who were forced to pay for each dose, while richer Nigerians were vaccinated free",
           "The campaign banned all traditional medicine and replaced healers with foreign doctors, which angered the northern emirs",
-          "Nigerian doctors had proved that vaccination was ineffective and caused harm in children, and published their findings"
+          "The campaign was run by the Nigerian army, which northern leaders saw as an occupying force"
         ],
         "answer": 0,
-        "explain": "Lecture 24 describes the Emir of Kano's suspicion: the double standard in vaccines and the puzzle of why polio was prioritized over greater killers.",
+        "explain": "Lecture 24 describes the suspicion of leaders such as the Emir of Kano in 2003: wealthy countries had switched to the injected Salk vaccine but pressed the oral vaccine on Nigerians, and polio was a minor killer beside malaria, TB and HIV. Rumours that the oral vaccine was contaminated to cause sterility fed the boycott.",
         "lecture": 24
       }
     ]

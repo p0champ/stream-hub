@@ -41,7 +41,7 @@
           "options": [
             "Binding books between covers forced choices on what went in and what stayed out",
             "It made it easier to add new writings as they appeared, so the collection stayed open",
-            "It made scrolls the only acceptable format for scripture, so the codex was avoided",
+            "Churches adopted it only after the canon was fixed, so it had no effect",
             "It ended debates about which gospels were genuine, as all the early ones were bound"
           ],
           "answer": 0,
@@ -65,11 +65,11 @@
           "options": [
             "It describes events well up to its own time but errs on the future, so it dates to Antiochus' day",
             "The book was written centuries before Antiochus lived, and foresaw him by revelation",
-            "The book was written after Antiochus died in Babylon, and so records his death",
+            "The book was written after Antiochus died in Persia, and so records his death",
             "The book predicted Antiochus' death correctly, in Judea, as it describes"
           ],
           "answer": 0,
-          "explain": "Daniel says Antiochus would conquer Egypt, Libya and Ethiopia and die in Judea; he did none of these and died in Babylon, which suggests the writer knew events only up to that point.",
+          "explain": "Daniel 11:40-45 has the king of the north overrun Egypt, with Libyans and Ethiopians in his train, and meet his end between the sea and the holy mountain. Antiochus IV did none of this and died in Persia in 164 BCE, so the writer knew events only up to about 165 BCE.",
           "lecture": 4
         },
         {
@@ -126,7 +126,7 @@
           "options": [
             "His church keeps the law, with no hint that it will be abrogated",
             "Jesus abolishes the law and replaces it with a new faith for all people",
-            "Only gentile believers must keep the law, while Jewish believers are freed from it",
+            "Its ritual rules are dropped, and only the moral commandments remain binding",
             "It was only a temporary measure, which ended with the coming of Jesus"
           ],
           "answer": 0,
@@ -137,7 +137,7 @@
           "q": "What worldview does the Gospel of Thomas sometimes seem to reflect, in the lecture's discussion?",
           "options": [
             "A 'Gnostic' view that rejects the material world and seeks secret knowledge",
-            "A view that the world is the best of all possible worlds, made by a good creator",
+            "A view that the material world is good, the work of Israel's one creator God",
             "A strict observance of the Jewish law, with the temple at its center",
             "An expectation that the Roman Empire will fall soon, in a final battle"
           ],
@@ -148,13 +148,13 @@
         {
           "q": "How do Matthew and Luke differ about where the risen Jesus appeared to his disciples?",
           "options": [
-            "Matthew puts all appearances in Galilee, while Luke has them in Jerusalem",
-            "Matthew places them in Jerusalem, while Luke places them in Galilee",
-            "Both place them only in Galilee, near the lake where the disciples fished",
+            "Matthew sends the disciples to meet him in Galilee; Luke keeps them in Jerusalem",
+            "Matthew keeps the disciples in Jerusalem; Luke sends them to meet him in Galilee",
+            "Both send the disciples to Galilee, near the lake where they had fished",
             "Neither says where they occurred, and both leave the matter vague"
           ],
           "answer": 0,
-          "explain": "Martin contrasts Matthew's Galilean appearances with Luke-Acts, where the disciples are told to stay in Jerusalem, showing that Luke's geography is thematic.",
+          "explain": "In Matthew 28 the risen Jesus meets the women near the tomb but appears to the eleven on a mountain in Galilee; in Luke-Acts the disciples are told to stay in Jerusalem, and every appearance is in or near it. Martin uses this to show Luke's geography is thematic.",
           "lecture": 9
         },
         {
@@ -186,7 +186,7 @@
           "options": [
             "It is not a Passover meal and has no Eucharist, but features a foot washing",
             "It is a Passover meal, with the institution of the Eucharist, and a foot washing as well",
-            "It happens on the Sabbath, with only the women of the group present",
+            "It takes place on the Mount of Olives, with no meal served at all",
             "It contains the words 'do this in memory of me', spoken over the bread"
           ],
           "answer": 0,
@@ -209,7 +209,7 @@
           "q": "Why can the four Gospels not simply be counted as four independent witnesses to a saying or event?",
           "options": [
             "Matthew and Luke used Mark, so their Markan material rests on one source",
-            "All four were written by the same person, who told the story in four styles",
+            "John copied Matthew, so their shared material counts only once",
             "They were written long after the events, so none is a reliable witness",
             "They were all copied from the Gospel of John, which came first"
           ],
@@ -330,7 +330,7 @@
           "options": [
             "James takes faith as belief that God is one, which demons share; Paul means trust",
             "James holds that faith is unimportant, and that only works count before God",
-            "James uses the word to mean good works, exactly as Paul does",
+            "James means trust in Christ, the same sense that Paul gives the word",
             "James believes that only Jews can have faith, as Gentiles lack the law"
           ],
           "answer": 0,
@@ -379,10 +379,10 @@
             "Male heads of households, who see challenges to sex and family as a threat",
             "Roman soldiers sent to arrest Paul, who was a leader of a rebel movement",
             "Other apostles in Jerusalem, who disapproved of his teaching about celibacy",
-            "Women who are loyal to their husbands, and who report Paul to the city authorities"
+            "Jewish synagogue leaders, who drive Paul out of Iconium for blasphemy"
           ],
           "answer": 0,
-          "explain": "Martin says the opposition is not men versus women but male household heads against everyone else in the household who find the message compelling.",
+          "explain": "Martin says the opposition is not men versus women: Thamyris, Thecla's fiancé, and other male household heads see the call to celibacy as a threat, while women and others in the household find the message compelling.",
           "lecture": 20
         },
         {
@@ -527,13 +527,13 @@
       {
         "q": "Why was calling oneself 'messiah' politically dangerous in the Roman world?",
         "options": [
-          "Messiah means 'anointed one', a royal title, and only the Senate could appoint a king",
+          "Messiah means 'anointed one', a royal title, and only Rome could make a king",
           "Messiah was a title reserved for the Roman emperor, and was used on coins",
           "It meant that one claimed to be a god, which was a crime against the emperor",
           "Jewish law forbade the use of the word, so anyone using it was condemned"
         ],
         "answer": 0,
-        "explain": "Anointing was how a king was made, so claimants to the title challenged Rome, which executed such figures.",
+        "explain": "Anointing was how a king was made, so a claimant to the title challenged Rome, which alone made client kings (Herod was named king by the Senate) and executed such figures.",
         "lecture": 4
       },
       {
@@ -552,8 +552,8 @@
         "q": "Why does Martin say the Gospels are not biographies in the modern sense?",
         "options": [
           "They tell us little of Jesus' development, family or personal portrait",
-          "They were written by Jesus' own family, who knew his life in detail",
-          "They were written as legal documents, to be used in the trial of Jesus",
+          "They record only his public sayings, with no events from his life",
+          "They follow Greek rules for biography, which forbade mention of family",
           "They describe only Jesus' death, with little about his teaching"
         ],
         "answer": 0,
@@ -623,13 +623,13 @@
       {
         "q": "Why do some scholars think Ephesians was not originally written to the Ephesians?",
         "options": [
-          "Many Greek manuscripts lack 'in Ephesus', give another place, or leave a blank",
-          "The letter mentions no cities at all, so no destination can be worked out from it",
+          "Early manuscripts lack the words 'in Ephesus', so no city is named",
+          "Its greetings name members of the church at Colossae, not Ephesus",
           "Its author was a resident of Corinth, who wrote to his own church there",
-          "It was written in Latin, which the Ephesians did not read"
+          "It quotes the Gospel of John, which was written later at Ephesus"
         ],
         "answer": 0,
-        "explain": "The manuscript problem suggests it may have been a circular letter, possibly an introduction written for a collection of Paul's letters.",
+        "explain": "The words 'in Ephesus' (1:1) are missing from the oldest manuscripts, such as P46, Sinaiticus and Vaticanus; that suggests a circular letter, possibly an introduction written for a collection of Paul's letters.",
         "lecture": 17
       },
       {
@@ -689,7 +689,7 @@
           "As a scribe who copies the law, and teaches its meaning to the crowds of Galilee"
         ],
         "answer": 0,
-        "explain": "The overview names the prophet-martyr as a major theme, with Jesus as the best example, along with the movement from Jews to Gentiles.",
+        "explain": "Luke-Acts presents Jesus, like Stephen after him, as the prophet rejected and killed by his own people, and ties that rejection to the gospel's turn to the Gentiles.",
         "lecture": 10
       }
     ]

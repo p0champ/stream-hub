@@ -54,10 +54,10 @@
       "They can form stable static arrangements only if the charges are exactly equal and opposite in sign",
       "They cannot sit in a stable static arrangement unless on top of one another or blown apart",
       "They always collapse into a single point, since the attraction grows without limit at small distances",
-      "They can be stable only when moving in circular orbits, as the planets do around the Sun"
+      "They can be stable only if all the charges share one sign, so they hold one another in place"
      ],
      "answer": 1,
-     "explain": "Lecture 3 uses Earnshaw's Theorem to show why static arrangements of electrons, such as Lewis's cubic octet, seem impossible with inverse-square forces.",
+     "explain": "Earnshaw's Theorem says no static arrangement of point charges under an inverse-square force is stable: the particles either collapse together or fly apart. Lecture 3 uses it to show why Lewis's static cubic octet seemed impossible.",
      "lecture": 3
     },
     {
@@ -100,13 +100,13 @@
     {
      "q": "In a diffraction pattern of a helix like Franklin's DNA photograph, what does the spacing of the spots tell you?",
      "options": [
-      "The pitch of the helix, which can be read from the angle of the X in the photograph",
+      "The steepness of the helix, that is, the angle its strands make with the helix axis",
       "The actual size of the helix, given the wavelength and distance",
       "The number of atoms in each turn of the helix, from the number of spots in the pattern",
       "The wavelength of the X-rays, which is found from the spacing of the spots on the film"
      ],
      "answer": 1,
-     "explain": "Lecture 6 says the angle of the X gives how steep the helix is, while the spacing of the dots gives the actual scale of the helix.",
+     "explain": "Spot spacing in reciprocal space is inversely related to repeat distances in the molecule, so with the X-ray wavelength and film distance known it gives the actual scale of the helix. The angle of the X, by contrast, gives how steep the helix is (Lecture 6).",
      "lecture": 6
     },
     {
@@ -137,12 +137,12 @@
      "q": "Why are only certain energies allowed for a bound particle in a given potential well?",
      "options": [
       "The wave function must not diverge in regions of negative kinetic energy",
-      "Energies must be whole numbers of kilocalories, since the well can only hold complete units of energy",
+      "The wave function must be zero at the centre of the well, which fixes where its nodes may lie",
       "The particle's mass must match the depth of the well, or it would escape from the potential",
       "The potential must be exactly symmetric, as otherwise the wave function could not be normalized"
      ],
      "answer": 0,
-     "explain": "Lecture 8 shows that only for particular energies does a wave function that is acceptable in regions of negative kinetic energy also fit smoothly elsewhere, leading to quantized energies.",
+     "explain": "In regions where the potential exceeds the total energy the kinetic energy is negative, and ψ curves away from zero; for most energies it then shoots off to infinity. Only for particular energies does it die away properly on both sides, so the allowed energies are quantized (Lecture 8).",
      "lecture": 8
     },
     {
@@ -154,7 +154,7 @@
       "The electron's motion could be treated as one-dimensional, so the problem reduced to a single equation"
      ],
      "answer": 0,
-     "explain": "Lecture 9 notes that the solutions are 3D analogues of Chladni's vibrating-plate nodal patterns, already available from mathematicians like Euler and Lagrange.",
+     "explain": "Lecture 9 notes that the angular solutions are the spherical harmonics already worked out more than a century earlier for acoustics; Chladni's vibrating-plate figures show the same kinds of nodal patterns as the hydrogen-atom orbitals.",
      "lecture": 9
     },
     {
@@ -331,11 +331,11 @@
      "options": [
       "Gases are small, relatively simple molecules that are easy to separate and weigh",
       "Gases are the only substances that contain oxygen, and so were the key to the new theory of burning",
-      "Gases avoid the need for any measurements, since their behavior can be seen by eye in the jar",
+      "Gases react much faster than solids, so experiments could be finished in minutes rather than weeks",
       "Gases were the only substances the alchemists had not studied, so no older theory stood in the way"
      ],
      "answer": 0,
-     "explain": "Lecture 19 says gases are simple, so they could be separated and weighed, which was essential to Lavoisier and Scheele's work.",
+     "explain": "Lecture 19 says gases are relatively simple substances that could be separated, collected and weighed; accounting for the weight of gases absorbed or released was what let Lavoisier (and Scheele and Priestley) explain combustion and calcination.",
      "lecture": 19
     }
    ]
@@ -352,7 +352,7 @@
    ],
    "questions": [
     {
-     "q": "Which idea could have clarified atomic weights early but was ignored for more than half a century?",
+     "q": "Which idea could have clarified atomic weights early but was largely ignored for about half a century?",
      "options": [
       "Equal volumes of gases contain equal numbers of particles (Avogadro and Gay-Lussac)",
       "Atoms of the same element repel one another, so a gas must consist of atoms that are far apart",
@@ -360,7 +360,7 @@
       "Heat is a weightless fluid called caloric, which flows from hot bodies to cold ones"
      ],
      "answer": 0,
-     "explain": "Lecture 20 says the law of Avogadro and Gay-Lussac relating gas volume to number of particles could have resolved the confusion about atomic weight multiples.",
+     "explain": "Gay-Lussac's combining volumes (1808) and Avogadro's hypothesis (1811) imply equal gas volumes hold equal numbers of particles, which would have fixed the multiples in atomic weights; the idea was neglected until Cannizzaro revived it in 1860 (Lecture 20).",
      "lecture": 20
     },
     {
@@ -560,12 +560,12 @@
      "q": "What assumption of Baeyer's strain theory about cyclohexane was wrong?",
      "options": [
       "That the ring is flat",
-      "That its bond angles are 90 degrees",
-      "That it has six carbons",
-      "That its carbons are not tetrahedral"
+      "That carbon prefers tetrahedral bond angles",
+      "That each ring carbon carries two hydrogens",
+      "That the ring bonds are C-C single bonds"
      ],
      "answer": 0,
-     "explain": "Lecture 32 says Baeyer assumed a flat ring and was corrected by Sachse, whose poor rhetoric led to a quarter-century of confusion.",
+     "explain": "Baeyer correctly assumed tetrahedral carbon and a ring of CH2 groups joined by single bonds, but he took the ring to be flat, which would force 120° angles and strain. Sachse showed a puckered chair or boat keeps tetrahedral angles (Lecture 32).",
      "lecture": 32
     },
     {
@@ -712,11 +712,11 @@
     "options": [
      "Heavier isotopes vibrate at lower frequency",
      "Heavier isotopes vibrate at higher frequency",
-     "Heavier isotopes form no bonds",
+     "Heavier isotopes have a longer average bond",
      "Heavier isotopes have identical vibrations"
     ],
     "answer": 0,
-    "explain": "Lecture 8 shows that mass influences the energy, vibration frequency and length of bonds, with heavier isotopes vibrating more slowly.",
+    "explain": "The potential (force constant) is the same for all isotopes, but vibration frequency goes as the square root of force constant over reduced mass, so a heavier isotope vibrates more slowly, has less zero-point energy and a slightly shorter average bond (Lecture 8).",
     "lecture": 8
    },
    {
@@ -728,7 +728,7 @@
      "180 degrees"
     ],
     "answer": 0,
-    "explain": "Lecture 15 recalls that hybrids on one atom must differ: pure p gives 90°, sp3 gives 109.5°, and sp2 gives 120°.",
+    "explain": "Three sp2 hybrids lie in one plane and must be mutually orthogonal, which puts them 120° apart; by the same logic sp3 hybrids are 109.5° apart, sp 180°, and pure p orbitals 90° (Lecture 15).",
     "lecture": 15
    },
    {
@@ -749,10 +749,10 @@
      "Conservation of mass",
      "That elements can be transmuted",
      "That matter is continuous",
-     "That heat is an element"
+     "That water is an element"
     ],
     "answer": 0,
-    "explain": "Lecture 19 names conservation of mass for the elements and oxidation as Lavoisier's key concepts, supported by weighing gases.",
+    "explain": "By weighing all reactants and products, gases included, Lavoisier showed that mass is conserved in chemical change; he also showed water is a compound of hydrogen and oxygen, not an element (Lecture 19).",
     "lecture": 19
    },
    {
@@ -809,10 +809,10 @@
      "Fischer's D/L was genealogical, and settling tartaric acid's true arrangement in 1949 motivated a priority-based system",
      "D/L could not describe sugars, so a new system had to be introduced to handle them",
      "R/S describes the direction of optical rotation, which D/L could not do for chiral molecules",
-     "D/L was banned by IUPAC for patents, since it could not distinguish one enantiomer from another"
+     "D/L was tied to the sign of optical rotation, which changes with solvent and wavelength"
     ],
     "answer": 0,
-    "explain": "Lecture 28 says the 1949 determination of the actual atomic arrangement motivated moving from Fischer's genealogical D/L to CIP R/S.",
+    "explain": "Fischer's D/L labels a molecule by its chemical genealogy from glyceraldehyde, not by rotation sign. Once Bijvoet's 1949 X-ray work fixed tartaric acid's true arrangement, chemists adopted the CIP R/S system, which is read directly from structure using group priorities (Lecture 28).",
     "lecture": 28
    },
    {
@@ -832,11 +832,11 @@
     "options": [
      "Its energy relative to CO2 and H2O",
      "Its energy relative to separated atoms",
-     "Its bond angles",
-     "Its entropy of mixing"
+     "The energy of its weakest bond",
+     "Its activation energy for burning"
     ],
     "answer": 0,
-    "explain": "Lecture 35 explains that burning a substance gives its energy relative to CO2 and H2O, for example 881.6 kcal/mol for cyclohexane.",
+    "explain": "Combustion converts the compound to CO2 and H2O, so the heat released measures its energy relative to those products. Getting energy relative to atoms needs further data, such as graphite's heat of atomization (Lecture 35).",
     "lecture": 35
    },
    {

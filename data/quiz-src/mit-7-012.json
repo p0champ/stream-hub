@@ -33,7 +33,7 @@
             "They are built of a single protein layer, so each side of the cell faces water"
           ],
           "answer": 0,
-          "explain": "Lecture 2 explains that membranes separate two watery spaces, so the hydrophilic heads face the aqueous spaces on both sides.",
+          "explain": "A membrane separates two aqueous spaces (inside and outside the cell), so a single layer would leave hydrophobic tails exposed to water; two layers tail-to-tail bury the tails and present hydrophilic heads to the water on both sides.",
           "lecture": 2
         },
         {
@@ -106,7 +106,7 @@
             "To make counting offspring unnecessary, since the pure lines would give the ratios"
           ],
           "answer": 0,
-          "explain": "Lecture 6 emphasizes that Mendel's first order of business was varieties that bred true when selfed.",
+          "explain": "True-breeding lines meant each parent was genetically uniform for the trait, so any new pattern in the offspring came from the cross itself rather than hidden variation already in the parents.",
           "lecture": 6
         },
         {
@@ -114,23 +114,23 @@
           "options": [
             "An after-the-fact model always fits; it must predict new results that can be verified",
             "He had not counted enough peas, so the fit could be put down to random chance alone",
-            "Models cannot be tested at all, so no data set could ever count as a real confirmation of one",
-            "A 3:1 ratio is not a whole number, so a model built on it could never be exact enough"
+            "Mendel's data were collected by hand, so a reviewer would insist on repeating them by machine",
+            "The model used algebra rather than chemistry, so it could not say what a gene was made of"
           ],
           "answer": 0,
-          "explain": "Lecture 6 says an ex post facto model is easy to make; the confirmation comes from predictions verified in new experiments.",
+          "explain": "Any data set can be fitted by some model after the fact; a model earns belief when it predicts the outcome of a new cross (such as a test cross) that is then verified.",
           "lecture": 6
         },
         {
           "q": "What was a major practical advantage of fruit flies over peas for Morgan's group?",
           "options": [
             "A new generation every couple of weeks, grown in small vials",
-            "They are easy to cross-pollinate by hand, as the flowers are large and open",
-            "They carry a single chromosome, so every mutation shows up at once",
-            "They are far larger than peas, so traits can be scored by eye alone"
+            "Each female lays a single egg, so every family tree stays simple to follow",
+            "They reproduce without mating, so pure lines are kept with no effort",
+            "Their genome had been mapped already, so mutations were quick to locate"
           ],
           "answer": 0,
-          "explain": "Lecture 7 notes peas take too long, whereas flies give a generation every couple of weeks in vials with food and a cotton stopper.",
+          "explain": "Peas give one generation a year; flies give a new generation every couple of weeks in small vials with food and a cotton stopper, so many crosses and generations fit into a short time.",
           "lecture": 7
         },
         {
@@ -188,10 +188,10 @@
             "Each strand carries the full information, so each can be a template for the other",
             "Each strand carries half of the information, so the two must be recombined each time",
             "DNA is first converted to RNA, which is then copied into new strands",
-            "The helix unwinds only after the cell dies, so copies are made from fragments"
+            "The two strands are identical, so either one can be copied straight into a duplicate strand"
           ],
           "answer": 0,
-          "explain": "Lecture 11 says the structure contained the secret of replication: each strand can serve as a template for making the other.",
+          "explain": "Because A pairs only with T and G only with C, each strand fully specifies its partner; separating the strands gives two templates, each able to direct synthesis of a new complementary strand.",
           "lecture": 11
         },
         {
@@ -211,7 +211,7 @@
           "options": [
             "Reverse transcriptase makes a DNA copy that integrates into host chromosomes and stays",
             "The virus has a DNA genome that replicates only in the nucleus and is cleared by repair",
-            "The virus has no genes of its own, so drugs have no viral product to target",
+            "Its RNA genome stays in the cytoplasm, where antibodies and drugs cannot reach it",
             "The virus rewrites the host genetic code, so drugs cannot recognize new proteins"
           ],
           "answer": 0,
@@ -295,12 +295,12 @@
           "q": "Why does the Sanger sequencing reaction include modified (dideoxy) nucleotides?",
           "options": [
             "They cannot be extended, so chains terminate at specific bases",
-            "They make the DNA fluorescent, so each band can be read directly as it passes the detector",
+            "They are more stable, so the new strand resists breakdown by nucleases in the tube",
             "They speed up the polymerase, so that longer chains are made in the same amount of time",
             "They cut DNA at specific sites, so every fragment ends at that base"
           ],
           "answer": 0,
-          "explain": "Lecture 17 describes a defective nucleotide that cannot be extended, stopping the polymerase at that base.",
+          "explain": "A dideoxy nucleotide lacks the 3' OH needed to attach the next nucleotide, so once the polymerase adds one the chain stops; a mix of chains ending at every position of that base gives the ladder that is read.",
           "lecture": 17
         },
         {
@@ -308,8 +308,8 @@
           "options": [
             "Test cells of IVF embryos at the 8 to 16 cell stage and re-implant a healthy one",
             "Amplify DNA from the mother's blood and infer which embryos carry the disease allele",
-            "Sequence the whole embryo genome before any cells are removed",
-            "Clone the embryo many times and keep the copy that grows fastest in culture"
+            "Grow each embryo to a fetus and test the amniotic fluid before transfer",
+            "Test each parent's blood and implant the embryo that matches the healthier parent"
           ],
           "answer": 0,
           "explain": "Lecture 18 says PCR is sensitive enough for a single sperm or egg, enabling typing of embryos before re-implantation.",
@@ -320,11 +320,11 @@
           "options": [
             "Cells spend only 10 to 15 minutes of a 24 hour cycle in metaphase, so few are seen otherwise",
             "Metaphase lasts most of the cell cycle, so the block mostly makes chromosomes easier to spread",
-            "Colcemid makes the chromosomes disappear, so that only the spindle remains and can be studied",
+            "Colcemid condenses the chromosomes, so they become visible in cells at any stage",
             "It stops DNA replication, so every cell is blocked with one copy of each chromosome"
           ],
           "answer": 0,
-          "explain": "Lecture 19 explains that only a tiny fraction of cycling cells are in metaphase at any time.",
+          "explain": "Only a tiny fraction of cycling cells are in metaphase at any moment; colcemid blocks microtubules, so cells entering mitosis pile up in metaphase, where condensed chromosomes can be seen.",
           "lecture": 19
         },
         {
@@ -392,9 +392,9 @@
           "q": "Which mechanisms generate antibody diversity?",
           "options": [
             "Random fusion of V, D and J segments, imprecise joining and somatic hypermutation",
-            "Reverse transcription of antibody mRNA, followed by mutation in the new DNA copy of the gene",
-            "Alternative promoters in mitochondria, giving each cell a different antibody",
-            "Deletion of genes in all body cells, so that each cell is left with one antibody gene"
+            "A vast set of separate germline antibody genes, one inherited for every possible antigen",
+            "Alternative splicing of a single antibody gene, giving each B cell a different specificity",
+            "Reverse transcription of antibody mRNA, followed by mutation in the new DNA copy"
           ],
           "answer": 0,
           "explain": "Lecture 23 lists combinatorial V, D, J joining, sloppy joining and somatic hypermutation.",
@@ -404,9 +404,9 @@
           "q": "Why does HIV cripple the immune response?",
           "options": [
             "It kills helper T cells, which it enters through CD4 and which antibody and killer T responses need",
-            "It destroys red blood cells, so oxygen delivery to the immune organs falls and they fail",
+            "It kills neutrophils, so bacteria are no longer engulfed and destroyed in the blood",
             "It infects only B cells, so no new antibodies can be made after infection",
-            "It blocks MHC class 1, so killer T cells can no longer recognize infected cells"
+            "It destroys the bone marrow, so no new white blood cells of any kind are made"
           ],
           "answer": 0,
           "explain": "Lecture 24 says HIV adsorbs to cells carrying CD4 and kills helper T cells, the keystones of the immune response.",
@@ -467,7 +467,7 @@
             "It enters through voltage-gated channels and activates a kinase that phosphorylates synapsin",
             "It blocks the sodium channels, so the terminal stops firing after one spike has arrived",
             "It is pumped out of the terminal, so vesicles are released from the membrane at once",
-            "It builds the synaptic cleft directly, so transmitter can then cross to the next cell"
+            "It binds the receptors on the next cell, so that cell fires without any transmitter"
           ],
           "answer": 0,
           "explain": "Lecture 27 describes calcium influx activating a calcium-dependent kinase that phosphorylates synapsin on synaptic vesicles.",
@@ -479,22 +479,22 @@
             "Alternative splicing can give 38,016 forms from one gene, so neurons get unique identities",
             "It has no introns, so every neuron makes the same single protein and has the same identity",
             "It is expressed only in muscle, where it controls fiber type and speed of contraction",
-            "It makes one protein that all neurons share, so each cell gets the same identity"
+            "It encodes the main sodium channel, so mutant flies are paralysed when warmed"
           ],
           "answer": 0,
           "explain": "Lecture 28 explains each neuron randomly picks forms, so neighboring cells have different repertoires.",
           "lecture": 28
         },
         {
-          "q": "What does 'pluripotent' mean for a hematopoietic stem cell?",
+          "q": "When Lecture 29 calls the hematopoietic stem cell 'pluripotent', what does it mean?",
           "options": [
-            "Its descendants can commit and differentiate in several distinct directions",
+            "Its descendants can commit and differentiate along several distinct blood lineages",
             "It cannot divide, so blood cells must be made by other kinds of cell in the marrow",
             "It becomes only red blood cells, as soon as it has committed to one direction",
-            "It can differentiate into any tissue of the body, from nerve to muscle"
+            "It is already committed to a single lineage, such as the lymphocytes"
           ],
           "answer": 0,
-          "explain": "Lecture 29 explains all blood cells descend from a pluripotent progenitor.",
+          "explain": "All blood cell types (red cells, platelets, lymphocytes, macrophages and others) descend from this one progenitor, whose descendants commit to different lineages. Many texts today call such a cell 'multipotent' and keep 'pluripotent' for embryonic cells that can form any tissue.",
           "lecture": 29
         },
         {
@@ -537,25 +537,25 @@
         {
           "q": "Why does greater genetic diversity among chimpanzees compared with humans suggest humans are a young species?",
           "options": [
-            "Alternative splicing can give 38,016 forms from one gene, so neurons get unique IDs",
-            "Chimps mutate faster than humans, so their greater diversity says nothing about the age of the species",
-            "Humans interbreed more, so human diversity was lost in recent times through mixing",
-            "Chimps have more genes than humans, so they have more variants that differ between individuals"
+            "New variants accumulate over generations, so low diversity means a recent, small founding group",
+            "Humans mutate faster than chimps, so new variants replace older ones before they can build up",
+            "Humans have fewer genes than chimps, so there are fewer places where variants can arise",
+            "Chimps descend from several merged species, so their variation comes from mixing, not time"
           ],
           "answer": 0,
-          "explain": "Lecture 32 says older species become more diverse, and we are a young species.",
+          "explain": "Random mutations build up in a species for as long as it exists. Chimps differ from one another far more than humans do, so by this reckoning the chimp species is many times older; humans descend from a small population that arose recently.",
           "lecture": 32
         },
         {
           "q": "What does the Finnish Y-chromosome polymorphism indicate?",
           "options": [
-            "Its descendants can commit and differentiate in several distinct directions",
-            "It cannot divide, so blood cells must be made by other kinds of cell in the marrow",
+            "Most Finnish men descend from one man in a small founder group that arrived fairly recently",
             "Finland has an unusually high mutation rate on the Y chromosome, which created the marker",
-            "It can differentiate into any tissue of the body, from nerve to muscle to skin"
+            "Finns mixed so freely with other Europeans that their Y chromosomes match the continental average",
+            "The marker arose separately in many Finnish families, showing that selection strongly favors it"
           ],
           "answer": 0,
-          "explain": "Lecture 32 argues for a small founder group that did not freely interbreed with the rest of Europe.",
+          "explain": "About 70% of Finnish men share a Y-chromosome polymorphism almost unknown elsewhere in Europe; because the Y passes intact from father to son, they must descend from one man of a small founder group that settled Finland a few thousand years ago.",
           "lecture": 32
         },
         {
@@ -628,13 +628,13 @@
       {
         "q": "Which statement about male pattern baldness is correct per Lecture 9?",
         "options": [
-          "It is sex-limited, not sex-linked, since it needs male testosterone levels",
-          "It is sex-linked on the X chromosome, so it passes from mothers to their sons",
+          "It is sex-limited: autosomal, but expressed only with male testosterone levels",
+          "It is a dominant trait that shows up equally often in men and in women carriers",
           "It is caused by a gene on the Y chromosome, so it passes from father to son only",
           "It does not run in families, since it depends mostly on age and diet"
         ],
         "answer": 0,
-        "explain": "Lecture 9 says the trait is sex-limited and runs vertically in families.",
+        "explain": "Baldness is common in men but is passed vertically, including father to son, which rules out simple X linkage; it is sex-limited, meaning women with the predisposing genotype do not show it because they lack high testosterone.",
         "lecture": 9
       },
       {
@@ -691,10 +691,10 @@
           "Smaller fragments move faster through the gel pores",
           "Larger fragments move faster, since they carry more charge",
           "All move at the same speed, since charge scales with size",
-          "Fragments move toward the positive pole only if radioactive"
+          "Fragments move toward the negative pole, drawn by their positive charge"
         ],
         "answer": 0,
-        "explain": "Lecture 17 states smaller fragments wiggle through the pores better.",
+        "explain": "DNA carries a uniform negative charge per unit length and runs toward the positive pole; since charge scales with size, the gel's sieving decides speed, and short fragments slip through the pores fastest.",
         "lecture": 17
       },
       {
@@ -703,10 +703,10 @@
           "Cancer cells can grow without tethering to a surface, as colonies in semi-solid agar",
           "Normal cells grow in agar as colonies, while cancer cells grow only on plastic dishes",
           "Cancer cells need to be tethered to a solid surface in order to divide and survive",
-          "Cancer cells stop dividing when they are placed in agar, so they are not anchorage independent"
+          "Cancer cells keep dividing when they touch their neighbors, piling up in dense foci"
         ],
         "answer": 0,
-        "explain": "Lecture 21 describes this phenotype.",
+        "explain": "Normal cells must attach to a solid surface before they will divide; transformed cells lose this need and can grow as colonies suspended in semi-solid agar. Piling up despite contact is a separate trait, loss of contact inhibition.",
         "lecture": 21
       },
       {
@@ -730,14 +730,14 @@
           "By using stem cells to screen compounds against known defects"
         ],
         "answer": 0,
-        "explain": "Lecture 31 notes defects were obscure when the drugs were developed.",
+        "explain": "The classic drugs were found by screening compounds for their ability to kill rapidly dividing cells, long before anyone knew the molecular defects in cancer cells; rational design starts from such a known defect.",
         "lecture": 31
       },
       {
         "q": "Why is cholesterol carried in the blood in lipoprotein particles?",
         "options": [
           "It is extremely hydrophobic and will not dissolve in water",
-          "It is a protein, and so it needs a carrier to be folded correctly",
+          "It carries a strong negative charge, so it would stick to red blood cells",
           "It is too small to stay in solution on its own in the blood",
           "It is toxic to blood cells unless it is wrapped up in a particle"
         ],
@@ -763,10 +763,10 @@
           "Dead smooth bacteria plus live rough bacteria yielded live virulent smooth bacteria",
           "Dead rough bacteria mixed with dead smooth bacteria killed the mouse within a few days",
           "Smooth bacteria were harmless, while rough bacteria killed the mouse",
-          "Rough bacteria were virulent, while smooth bacteria were not"
+          "Heat-killed smooth bacteria alone killed the mouse, so their toxin survived heating"
         ],
         "answer": 0,
-        "explain": "Lecture 10 describes a transforming principle.",
+        "explain": "Neither heat-killed smooth (virulent) bacteria nor live rough (harmless) bacteria killed the mouse alone, but the mixture did, and live smooth bacteria were recovered: a 'transforming principle' from the dead cells, later shown to be DNA, had changed rough into smooth.",
         "lecture": 10
       },
       {
@@ -775,10 +775,10 @@
           "Epistasis relates mutations to steps in the pathway",
           "Mutations are random, so the order can be found by counting them",
           "Enzymes are purified from each mutant and tested one by one",
-          "Pathways are linear in humans only, so the order is taken from them"
+          "Each mutant piles up the final product of the pathway, which reveals its place"
         ],
         "answer": 0,
-        "explain": "Lecture 9 discusses epistasis relating mutations to steps and pathways, a complement to biochemistry.",
+        "explain": "In a double mutant, the phenotype or intermediate that builds up is that of the earlier block in the pathway (epistasis), so comparing single and double mutants orders the steps without purifying any enzyme.",
         "lecture": 9
       }
     ]

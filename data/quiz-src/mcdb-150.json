@@ -17,7 +17,7 @@
      "options": [
       "Eggs are scarce in these species, so males compete intensely for access to females",
       "Males are far smaller than females and rely on violence to compensate for their size",
-      "Females in these species produce too many eggs, so males must restrict their output",
+      "Females mate only once in a lifetime, so a male must seize that single chance by force",
       "Males have longer canine teeth than other primates, which makes fighting inevitable"
      ],
      "answer": 0,
@@ -41,7 +41,7 @@
      "options": [
       "Groups fight each other and the one with more adult males wins, so males must be allowed some matings",
       "Females always choose the youngest male in the group each season, regardless of the alpha's wishes",
-      "Males who mate more than once a year become sterile, so the alpha must ration his matings",
+      "The alpha is usually too old to father young, so younger males do most of the mating",
       "Females leave the group whenever the alpha male approaches them, so he cannot keep them"
      ],
      "answer": 0,
@@ -54,7 +54,7 @@
       "Males began providing resources and child care, which freed females to reproduce faster",
       "Human females began to ovulate several times a month, allowing more conceptions",
       "Humans gave up mating with several partners and became strictly monogamous in all groups",
-      "Humans evolved to wean infants at birth, so that mothers could conceive again sooner"
+      "Human infants became independent sooner, walking and feeding themselves within months"
      ],
      "answer": 0,
      "explain": "Wyman says male contribution to rearing children, with the male staying and bringing resources, likely allowed greater fecundity.",
@@ -102,7 +102,7 @@
      "options": [
       "Women often prefer men with resources, and co-wives form support groups and share the work",
       "Men are legally required to take several wives once they can afford to support them",
-      "Women's fertility drops sharply unless the husband also has other wives in the household",
+      "Husbands with several wives are barred by custom from divorce, so wives have more security",
       "Women in these societies cannot own land unless they are in a polygamous marriage"
      ],
      "answer": 0,
@@ -113,12 +113,12 @@
      "q": "What change in thinking after Newton's Principia (1687) helped start the decline in European death rates?",
      "options": [
       "Scientific attitudes began to replace religious ones, leading to sanitation and vaccination",
-      "Church authorities began to mandate bloodletting as the standard treatment for plague",
+      "States built large hospitals, where most women now went to give birth in safety",
       "Mercantilist ideas spread that rulers should maximize population, so states encouraged early marriage",
       "Philosophers began arguing that children should be raised with harsher discipline to toughen them"
      ],
      "answer": 0,
-     "explain": "Newton showed that the same laws govern heaven and earth, encouraging rationality and science, which fed sanitation, hygiene, inoculation and vaccination.",
+     "explain": "Newton showed that the same laws govern heaven and earth, which encouraged a rational, scientific outlook in place of a religious, fatalistic one; that outlook fed sanitation, hygiene, inoculation and vaccination. (Early hospitals, by contrast, were often deadly places to give birth.)",
      "lecture": 7
     },
     {
@@ -136,13 +136,13 @@
     {
      "q": "How was fertility controlled in northwestern Europe before the demographic transition?",
      "options": [
-      "By delaying marriage until a man could support a family, so only half of adults were wed",
+      "By delaying marriage until a couple could support a household, with many never marrying",
       "By widespread use of modern contraceptives within marriage, available from pharmacists",
       "By state laws limiting each family to two children, enforced by parish officials",
       "By having all women marry early but nurse their children for years in order to delay conception"
      ],
      "answer": 0,
-     "explain": "Landowners and churches regulated marriage, and once married, couples did not limit births, so fertility was kept to about half its potential through late and incomplete marriage.",
+     "explain": "Landowners, guilds and churches regulated who could marry and when. Married couples did not limit births, but late and incomplete marriage kept many women of childbearing age single; Wyman estimates these controls cut England's birth rate roughly in half.",
      "lecture": 9
     },
     {
@@ -328,15 +328,15 @@
      "lecture": 19
     },
     {
-     "q": "How has US teen pregnancy changed relative to teen sexual activity, according to lecture 20?",
+     "q": "How has the US teen birth rate changed since the 1950s relative to teen sexual activity, according to Lecture 20?",
      "options": [
-      "Teen pregnancy has steadily fallen thanks to contraception, even as teen sex increased",
-      "Teen pregnancy has fallen only because teen sex has fallen by the same proportion",
-      "Teen pregnancy has risen, because contraception is unavailable to most teenagers",
-      "Teen pregnancy is lower in the US than in liberal European countries such as Sweden and Denmark"
+      "It has fallen by more than half, even though teen sex has become much more common",
+      "It has fallen only because teen sex has fallen by about the same proportion",
+      "It has risen steadily, because contraception is unavailable to most teenagers",
+      "It has dropped below the rates of liberal European countries such as Sweden"
      ],
      "answer": 0,
-     "explain": "Wyman notes that contraception has let teen pregnancy decline steadily while teen sexuality has increased; US rates remain higher than in European countries.",
+     "explain": "The share of teenagers having sex roughly doubled after the 1950s, yet the teen birth rate fell from about 80 to 90 per thousand in the mid-1950s to about 40, apart from a temporary rise in the late 1980s; contraception made the difference. US rates still exceed those of Western Europe.",
      "lecture": 20
     }
    ]
@@ -393,7 +393,7 @@
       "Life comes only from life, so it is a continuous cycle with no scientific starting point",
       "Science has shown that life begins at birth, when the newborn first breathes on its own",
       "Science has shown that life begins when the heart starts beating, around six weeks",
-      "Fertilization is the first event in the development of every sexually reproducing organism"
+      "Scientists have never been able to observe fertilization taking place in humans"
      ],
      "answer": 0,
      "explain": "Redi, Spallanzani and Pasteur disproved spontaneous generation; since life arises only from life, assigning a beginning to the cycle is arbitrary.",
@@ -460,7 +460,7 @@
      "Women use it to resume sexual relations without pregnancy, not to reduce total fertility",
      "It is used mainly to limit family size to two children, as in Europe and East Asia today",
      "It is mostly used by unmarried men who want to delay marriage until they are better off",
-     "It is banned by every African government, which forbids the import of all contraceptives and devices"
+     "It is used mostly by older women who have finished childbearing, to stop for good"
     ],
     "answer": 0,
     "explain": "In Africa one of the major reasons for accepting contraception is to resume intercourse after a birth without another pregnancy.",
@@ -484,7 +484,7 @@
      "Population can grow faster than the food supply, trapping people in subsistence misery",
      "A growing population always increases a country's wealth, so governments should encourage it",
      "Population growth would stop on its own through contraception, making food supply irrelevant",
-     "Food would become so plentiful that nobody would need to work for wages at all"
+     "Emigration to America would drain Britain of the farm workers it needed for food"
     ],
     "answer": 0,
     "explain": "Malthus argued that because population can rise very fast, it can outstrip gains in productivity.",

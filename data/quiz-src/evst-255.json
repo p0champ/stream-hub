@@ -16,12 +16,12 @@
      "q": "Why does uncertainty tend to make environmental regulation slow and weak, according to the lecture on principles of environmental law?",
      "options": [
       "Compliance costs are fairly well known and near-term, while harms to the environment and health are uncertain and far in the future",
-      "Environmental harms are always smaller than the compliance costs, so regulators rightly decline to act on them at all, in every case",
+      "Uncertain harms are legally presumed to be zero, so agencies may not count them until they are proven",
       "Courts refuse to hear any case in which the harm has not yet occurred, so agencies must wait for proof before acting",
       "Industries are never required to share data about the chemicals they make with regulators, so agencies lack even basic facts"
      ],
      "answer": 0,
-     "explain": "Lecture 2 contrasts costs that can be projected with relative precision in the short term with harms that are highly uncertain and far off, which slows regulation.",
+     "explain": "Firms can project compliance costs fairly precisely and they fall now, while health and ecological harms are uncertain, delayed and spread over many people, so the political and legal case for acting is weak and slow to build (Lecture 2).",
      "lecture": 2
     },
     {
@@ -30,10 +30,10 @@
       "Cleanup is proceeding quickly, and the backlog of contaminated sites will soon be eliminated at the current pace",
       "Nearly all contaminated sites are on private land, so the federal government has no sites of its own to clean",
       "The pace of cleanup is less than one percent of the rate at which new hazardous sites are discovered",
-      "Hazardous sites are rare, with only a few thousand on EPA's list nationwide, and most are being closed out"
+      "Hazardous sites are rare, numbering only a few hundred nationwide, and most have been closed out"
      ],
      "answer": 2,
-     "explain": "Lecture 1 cites more than 350,000 sites on EPA's list and says cleanup is not even one percent of the rate of discovery.",
+     "explain": "Lecture 1 cites EPA's estimate of more than 350,000 contaminated sites nationwide (the Superfund National Priorities List itself holds only about 1,300 to 1,800) and says cleanups are not even one percent of the rate at which new sites are discovered.",
      "lecture": 1
     },
     {
@@ -51,25 +51,25 @@
     {
      "q": "Why did the effort to return the Bikinians to their island fail in the case discussed in the Bikini lecture?",
      "options": [
-      "The topsoil was scraped but not deeply enough, and plants drew up contaminated nutrients, pushing body burdens above the limit by 1978",
       "The Bikinians voted to move permanently to Kili Island before any cleanup began, so no resettlement was ever tried",
+      "The topsoil was scraped but not deeply enough, and plants drew up contaminated nutrients, pushing body burdens above the limit by 1978",
       "Radiation measurements proved the island had never been contaminated, so the compensation fund was cancelled and the claim ended",
       "Ocean storms washed away the island's topsoil, leaving nothing on which the returning residents could plant food crops"
      ],
      "answer": 1,
-     "explain": "Lecture 4 explains that the surveillance and cleanup underestimated contamination in deeper soils and aquifers, so people who returned accumulated radionuclides beyond the permissible limit.",
+     "explain": "After a limited cleanup some Bikinians returned in the early 1970s, but caesium-137 left in deeper soil was taken up by coconuts and other food plants; by 1978 residents' body burdens exceeded the permissible limit and they had to be moved off again (Lecture 4).",
      "lecture": 4
     },
     {
      "q": "In the Massachusetts school nutrition study described in Lecture 5, what was the central ethical problem?",
      "options": [
-      "The boys were paid so much that they could not realistically refuse to take part, and so they never gave real consent",
+      "The boys were recruited from local colleges, so results could not be applied to growing children",
       "The study gave the boys no milk at all, which harmed their growth and left them undernourished by the end of the term",
       "The study was run by a university rather than by the government, so its findings were never reviewed by anyone outside",
       "The parents' letter described a special breakfast and blood samples but did not mention that the meal contained a radionuclide"
      ],
      "answer": 3,
-     "explain": "Lecture 5 reads the parent letter, which omitted any mention of the radionuclide, as an example of experimenting on people without informed consent.",
+     "explain": "The letter to parents of boys at the Fernald State School spoke of a special diet and blood samples but never said the cereal and milk carried radioactive tracers, so no one could give informed consent (Lecture 5).",
      "lecture": 5
     },
     {
@@ -122,7 +122,7 @@
      "lecture": 6
     },
     {
-     "q": "According to Lecture 7, what stalled RCRA and Superfund cleanups for much of the 1980s and 1990s until the 1986 Superfund amendments?",
+     "q": "According to Lecture 7, what slowed RCRA and Superfund cleanups in the early 1980s, until the 1986 Superfund amendments curbed it?",
      "options": [
       "A shortage of qualified contractors to do the cleanup work, which left funded sites waiting years for crews to arrive",
       "Lawsuits by responsible parties claiming they were not the main culprit or should pay only a proportional share",
@@ -130,7 +130,7 @@
       "The absence of any list of contaminated sites, since no agency had yet been assigned the job of compiling one"
      ],
      "answer": 1,
-     "explain": "Lecture 7 says litigation by potentially responsible parties slowed cleanups, and the 1986 amendments blocked certain forms of such suits, speeding things up.",
+     "explain": "Potentially responsible parties sued to argue they were minor contributors or owed only a proportional share, tying cleanups up in court; the 1986 amendments (SARA) limited such pre-enforcement challenges and encouraged settlements, speeding work (Lecture 7).",
      "lecture": 7
     },
     {
@@ -154,7 +154,7 @@
       "Protecting farmers from fraudulent labeling and adulterated products"
      ],
      "answer": 3,
-     "explain": "Lecture 9 begins the sequence of regulatory priorities in 1906 with labeling and adulteration, before residue limits and wildlife concerns.",
+     "explain": "The Insecticide Act of 1910 protected farmers who bought pesticides from mislabelled or adulterated products; concern for residues on food and for wildlife such as eagles came decades later (Lecture 9).",
      "lecture": 9
     },
     {
@@ -162,11 +162,11 @@
      "options": [
       "Atrazine is applied in spring and rain washes it into water supplies, creating a seasonal pulse that a late-season sample would miss",
       "Atrazine is applied only in autumn after the harvest, so September samples overstate what people drink during the rest of the year",
-      "Atrazine dissolves completely in water and so leaves no residue, which means that it can never be detected in any sample",
+      "Atrazine is used mainly on golf courses and lawns, which drain to sewers rather than to drinking-water sources",
       "September rainfall dilutes all herbicides below the detection limits of the laboratory in every year, whatever their levels in spring"
      ],
      "answer": 0,
-     "explain": "Lecture 10 shows the spring application and runoff pulse and argues that sampling design must reflect application timing and climate.",
+     "explain": "Atrazine is sprayed on corn fields in spring, and spring rains wash it into streams and reservoirs, so concentrations spike for a few weeks; a single September sample misses that pulse, which is why sampling must follow application timing and weather (Lecture 10).",
      "lecture": 10
     }
    ]
@@ -236,22 +236,22 @@
       "Plastics were proven harmless in tests ordered by Congress before the Act was passed, so no further review was needed",
       "The Act covered only chemicals used in pesticides, and so plastics fell outside its scope from the day that it took effect",
       "Most chemicals in commerce were grandfathered in, and EPA never used its authority to demand broad pre-market testing",
-      "EPA banned plastics in 1986 and so no regulation was needed, since manufacturers shifted to materials that the Act did cover"
+      "The Act let manufacturers certify their own products as safe, and the plastics makers all did so"
      ],
      "answer": 2,
-     "explain": "Lecture 14 says Congress gave EPA pre-market testing authority but little was done, and roughly 62,000 of the 82,000 chemicals in commerce were exempted as grandfathered.",
+     "explain": "TSCA (1976) grandfathered the roughly 62,000 chemicals already in commerce, and EPA seldom used its power to demand testing, so most plastic ingredients were never reviewed for health effects (Lecture 14).",
      "lecture": 14
     },
     {
      "q": "What was the legal basis of the FDA's claim to regulate tobacco, as Lecture 15 describes it?",
      "options": [
       "Nicotine is a drug and a cigarette is a drug delivery device under the Food, Drug, and Cosmetic Act",
-      "Tobacco is a food additive that spoils quickly, so its sale falls under the FDA's authority over food safety and freshness",
-      "Cigarettes are consumer products under the plastics statute, because their filters and wrappers are made of synthetic materials",
-      "Tobacco farmers are required to hold an FDA license, which gave the agency its basis for regulating what they grew and sold"
+      "Tobacco smoke is an indoor air pollutant, which the Clean Air Act lets FDA regulate in public buildings",
+      "Cigarettes are household consumer products, which the FDA's charter for household goods already covers",
+      "Tobacco is a food crop, and the FDA licenses every crop that is grown for people to consume"
      ],
      "answer": 0,
-     "explain": "Lecture 15 explains FDA asserted jurisdiction by finding nicotine to be a drug and the cigarette a device for delivering it.",
+     "explain": "In the 1990s FDA argued that nicotine is addictive and affects the body's function, making it a drug under the Food, Drug, and Cosmetic Act, and that a cigarette is a device for delivering that drug (Lecture 15).",
      "lecture": 15
     }
    ]
@@ -280,15 +280,15 @@
      "lecture": 16
     },
     {
-     "q": "What strategy against regulation does Wargo describe industries using in Lecture 16?",
+     "q": "In Lecture 16, how long does Wargo say industry litigation has often delayed the prohibition of a hazardous product, and to what end?",
      "options": [
-      "Surrendering patents early to encourage competition, so that rivals share the cost of defending a product against regulators",
-      "Welcoming immediate bans so that products can be reformulated, which lets the company launch a new patented version at once",
-      "Publishing all internal research so that regulators can verify it, which wins the trust of agencies and delays enforcement",
-      "Using litigation to keep a product on the market, often delaying prohibition fifteen to twenty years, until patent life ends"
+      "One to two years, just long enough for the company to sell off its existing stocks",
+      "About five years, after which a proposed ban lapses and has to be proposed again",
+      "About fifty years, since courts are generally unwilling to rule on questions of toxicity",
+      "Fifteen to twenty years, often long enough for the product's patent life to run out"
      ],
      "answer": 3,
-     "explain": "Lecture 16 says industries fight regulation until the end of patent life and that litigation is often effective in delaying prohibitions for fifteen to twenty years.",
+     "explain": "Wargo says firms fight regulation until a product's patent expires, and litigation has often delayed prohibition by fifteen to twenty years, by which time the firm has had its monopoly profits and may be ready with a successor product (Lecture 16).",
      "lecture": 16
     },
     {
@@ -356,23 +356,23 @@
      "options": [
       "It rewards energy efficiency and waste reduction but gives less priority to chemical contents and indoor health",
       "It is run by a federal agency with no input from industry, and so reflects only the preferences of government officials",
-      "It is awarded permanently once a building is built, so owners have no reason to maintain the systems that earned the rating over later years",
+      "It is awarded only to government buildings, so most private construction is left out of the system",
       "It ignores energy use entirely, and counts only the materials and the location of the building in giving its points"
      ],
      "answer": 0,
-     "explain": "Lecture 21 says LEED emphasizes energy and waste but not limiting dangerous plastics and chemicals, and that it is run by a nonprofit with for-profit board members.",
+     "explain": "LEED's points mainly reward energy efficiency and waste reduction; few points depend on avoiding hazardous plastics and chemicals or on indoor environmental health, which Wargo sees as the system's blind spot (Lecture 21).",
      "lecture": 21
     },
     {
-     "q": "What distinguishes LEED certification over time?",
+     "q": "Who runs the LEED certification system, and why does Wargo find that significant?",
      "options": [
-      "It lasts for the life of the building regardless of performance, so a building keeps its rating even if its systems fail",
-      "It is granted for a limited period and requires demonstrating performance, so a malfunctioning system can lose recertification",
-      "It is renewed automatically every ten years, with no new inspection, on payment of a fee to the certifying body",
-      "It applies only before construction begins, as a review of the design drawings, and no later check is ever made"
+      "The EPA, which sets the LEED points by regulation after public notice and comment",
+      "The Department of Energy, which ties LEED ratings to federal energy-efficiency standards",
+      "Each state's building-code office, which adapts the LEED points to its own local codes",
+      "The U.S. Green Building Council, a nonprofit with employees of for-profit firms on its board"
      ],
-     "answer": 1,
-     "explain": "Lecture 21 explains a building is certified for a fixed period, often a year, and must demonstrate performance during that period.",
+     "answer": 3,
+     "explain": "LEED is a private system: the USGBC is a nonprofit, not a government agency, and people from companies in the building industry sit on its board, which raises questions about who decides what counts as a healthy, 'green' building (Lecture 21).",
      "lecture": 21
     },
     {
@@ -380,11 +380,11 @@
      "options": [
       "Waste is harmless after a decade, so no permanent site is really needed and temporary storage on reactor grounds is enough",
       "The waste must be isolated for a million years or more because of long half-lives",
-      "Only one country in the world produces nuclear waste, which makes agreement on an international site impossible to reach",
+      "International treaties forbid storing waste in the country that produced it, so a foreign host is needed",
       "Waste can be stored in ordinary landfills at low cost, but communities refuse to accept it near their homes"
      ],
      "answer": 1,
-     "explain": "Lecture 22 says a facility must store waste for a million years or more given the long half-lives involved.",
+     "explain": "Spent fuel contains isotopes such as plutonium-239 (half-life about 24,000 years), so a repository must isolate it for hundreds of thousands to a million years, far beyond any institution's lifespan, which makes siting and guarantees extraordinarily hard (Lecture 22).",
      "lecture": 22
     },
     {
@@ -403,24 +403,24 @@
      "q": "Why did the Cape Wind project face a 'cobweb of rights'?",
      "options": [
       "Only one federal agency had any jurisdiction over the site, and its slow review was the sole cause of the delay",
-      "No one lived or fished near the proposed site, so the project had to be approved by a distant federal board",
+      "It lay in international waters, so it needed approval from a United Nations maritime body",
       "The project touched fishing rights, aviation flight paths and jurisdiction at three levels of government plus local authorities",
-      "Wind power is illegal under federal law, and the project needed a special act of Congress to proceed at all in federal waters"
+      "It required the consent of every town on Cape Cod, each of which held a veto over the turbines"
      ],
      "answer": 2,
-     "explain": "Lecture 23 lists fishermen, the FAA and overlapping federal, state and local jurisdictions as a legal quagmire.",
+     "explain": "Cape Wind's site in Nantucket Sound touched fishermen's rights, FAA flight-path rules and overlapping federal, state and local authorities, so permitting dragged on for years (Lecture 23).",
      "lecture": 23
     },
     {
-     "q": "What does 'reversibility' mean as a consideration in environmental law?",
+     "q": "What does 'reversibility' mean as a consideration in environmental decisions, in Lecture 23?",
      "options": [
-      "Whether a company can reverse its profit decisions once the regulators have set new rules on the cost of compliance",
-      "Whether a court can reverse its own earlier ruling when a later case raises the same question on new evidence",
-      "Whether a law can later be repealed by Congress, so that a statute passed in one year can be removed in another",
-      "Whether a law can later be repealed by Congress, so that a statute passed in one year can be removed in a later year by a new majority"
+      "Whether a company can recover its compliance costs if regulators later relax a rule",
+      "Whether a court can overturn an agency permit once new scientific evidence emerges",
+      "Whether a statute can later be repealed by a new majority in Congress or a state",
+      "Whether a project's effects can be undone later, as turbines can but plutonium cannot"
      ],
      "answer": 3,
-     "explain": "Lecture 23 notes that statutes require consideration of reversibility, contrasting plutonium's persistence with removable facilities.",
+     "explain": "Decisions whose consequences can be undone, such as wind turbines that can be taken down, carry less long-term risk than ones that commit future generations, such as plutonium that persists for millennia; Wargo argues law should weigh that difference (Lecture 23).",
      "lecture": 23
     }
    ]
@@ -463,19 +463,19 @@
      "They ignored all weapons tests and looked only at power reactors, which left the main sources of fallout unmanaged"
     ],
     "answer": 1,
-    "explain": "The Lecture 5 overview says the strategies underestimated how long radionuclides persist.",
+    "explain": "Officials treated fallout as something that would disperse and decay quickly, but radionuclides such as caesium-137 and strontium-90 lingered in soil, coral and food chains for decades, as at Bikini (Lecture 5).",
     "lecture": 5
    },
    {
     "q": "What difficulty did the Vieques residents' lawsuit raise?",
     "options": [
      "No one on the island claimed to be ill, and so the case rested only on fears about what might happen later",
-     "Federal law bars all suits against the military, and so the court dismissed the claims at the first hearing",
+     "The residents were barred from testifying, because the case was heard by a military court",
      "The island had never been used for weapons testing, so the residents had to prove that any contamination existed at all",
      "Residents had to show exposure amounts and link them to health effects despite scientific uncertainty and limited access to the site"
     ],
     "answer": 3,
-    "explain": "Lecture 7 highlights burden of proof, uncertain exposure and causation as central difficulties in the suit.",
+    "explain": "To win, residents had to show how much of which contaminants they were exposed to and link that to their illnesses, yet the Navy controlled access to the range and the science of dose and effect was uncertain, so the burden of proof was very hard to meet (Lecture 7).",
     "lecture": 7
    },
    {
@@ -484,10 +484,10 @@
      "Processing, such as drying grapes into raisins, concentrates residues",
      "Processed foods are never sprayed with pesticides, so only fresh forms need a limit on the amount of residue",
      "Fresh foods are tested more rarely than processed ones, so the limits for them were set at a higher level",
-     "Laws apply only to canned foods, so fresh and dried forms are covered by no limit at all under federal law"
+     "Processed foods are mostly imported, so their limits follow the exporting country's rules"
     ],
     "answer": 0,
-    "explain": "Lecture 9 attributes the difference to a concentration factor in processing such as raisins or oils.",
+    "explain": "Drying or pressing removes water or concentrates oils while the pesticide stays behind, so raisins or oils can carry several times the residue of the fresh crop; separate tolerances reflect that concentration factor (Lecture 9).",
     "lecture": 9
    },
    {
@@ -507,11 +507,11 @@
     "options": [
      "End-of-pipe filtering has received more attention than the nature of the fuel, as with leaded fuel that spread lead",
      "Fuel is always more heavily regulated than emissions are, which explains why lead was removed from gasoline so early and so fully",
-     "Leaded fuel improved children's neurological development, which is why its use was allowed for so many years in cities",
+     "Lead was taken out of fuel within a year of the first rules, showing fuel rules work faster than filters",
      "Emissions controls are unnecessary where fuel is clean, so Wargo argues that tailpipe rules should be dropped altogether"
     ],
     "answer": 0,
-    "explain": "Lecture 12 says regulators focused on stacks and tailpipes instead of fuel content, citing lead's harm to children.",
+    "explain": "Regulators concentrated on stack and tailpipe controls rather than on what was burned; tetraethyl lead in gasoline spread lead across the country and harmed children's development until its phase-out between the 1970s and 1996 (Lecture 12).",
     "lecture": 12
    },
    {
@@ -556,10 +556,10 @@
      "Companies must destroy all stocks at their own cost, since a ban takes effect on the date that it is announced",
      "The ban is automatically void, because a licence to sell a product cannot be withdrawn after it has been granted",
      "No compensation is ever required, because a licence is a privilege that the government may withdraw at any time",
-     "Companies can argue a taking, requiring the government to purchase existing stocks"
+     "The government may have to buy up existing stocks, as FIFRA long required"
     ],
     "answer": 3,
-    "explain": "Lecture 19 states the government must purchase existing stocks of newly banned products, treated as a compensable taking.",
+    "explain": "FIFRA long required EPA to indemnify holders of stocks of a pesticide whose registration it cancelled, treating a ban much like a taking of property; Wargo notes how this made bans costly (Lecture 19). Congress cut the indemnity back in 1988.",
     "lecture": 19
    },
    {
@@ -604,10 +604,10 @@
      "The price of food, which affects how much of a given crop people eat and therefore how much residue they take in",
      "The cost of monitoring, which determines how many sites an agency can test and how often it can collect new data",
      "The variability among people, such as pockets of high consumption or higher breathing rates in athletes",
-     "The colour of the product, which affects how much of it consumers buy and therefore how much pesticide they ingest"
+     "The share of food that is imported, since imported crops face no residue limits at all"
     ],
     "answer": 2,
-    "explain": "Lecture 9 stresses that variability in diet and respiration was neglected in standard setting.",
+    "explain": "Standards were set for an 'average' person, but exposure varies widely: children eat far more of some foods per kilogram of body weight, some groups eat unusual amounts of one crop, and athletes or outdoor workers breathe more air (Lecture 9).",
     "lecture": 9
    }
   ]

@@ -54,7 +54,7 @@
       "A simulation of ease that hides the labour, a traditionally aristocratic ideal",
       "A poetry that shows its labour as plainly as the work of a mower, a democratic ideal that Frost shares and Yeats endorses",
       "A poetry written entirely in the language of ordinary speech with no archaism, as the poet works like a laborer",
-      "A poetry that refuses beauty and avoids formal decorum, as the work of the poet is like that of a stone breaker"
+      "A poetry that refuses beauty and decorum, since the age prefers plain truth to grace"
      ],
      "answer": 0,
      "explain": "Hammer says Yeats calls for hiding the work of making beauty so accomplishments seem natural, a contrast with Frost's poetry of work.",
@@ -223,7 +223,7 @@
      "options": [
       "Against Eliot's lack of shared myths, Crane proposes the Brooklyn Bridge as a central organizing symbol for modern culture",
       "It rejects Eliot's use of any symbols and relies on plain description, as in the work of Williams and the Imagists",
-      "It adopts Eliot's fragmentary form and ironic distance, and carries them forward into a poem about American cities",
+      "It accepts Eliot's diagnosis of cultural ruin and sets it in a decaying American city",
       "It argues that modern culture has no need of epic, and that a sequence of short lyrics will do as well as any long poem could"
      ],
      "answer": 0,
@@ -309,7 +309,7 @@
       "The deepest feeling shows itself in restraint, so what is withheld discloses identity",
       "Deep feeling must be expressed loudly to be real, and a person who stays quiet has nothing of value to say",
       "Silence is better than any form of expression, so that a poet who writes has already failed to be sincere",
-      "Restraint is a weakness of women poets, which the poem asks the reader to pity and to overcome"
+      "Restraint is a social mask that hides one's real feelings from other people"
      ],
      "answer": 0,
      "explain": "Hammer reads 'the deepest feeling shows itself in restraint', paradoxically allied to self-disclosure, like her 'neatness of finish'.",
@@ -482,13 +482,13 @@
    {
     "q": "How does H.D.'s 'Sea Rose' transform the traditional image of the rose?",
     "options": [
-     "The rose is 'clear' and 'hard', not soft, sweet or sensual, as an Imagist poem is meant to be",
+     "The rose is harsh, meagre and stunted, not soft, sweet or lush",
      "The rose becomes a symbol of Celtic myth, in the manner of Yeats, whose poems H.D. admired and imitated",
      "The rose is shown as a faded sign of lost love, in the manner of the Victorians, with a sad closing refrain",
      "The rose is described in rich and ornamental language, in the manner of the Pre-Raphaelites, with a long list of colors"
     ],
     "answer": 0,
-    "explain": "Hammer contrasts H.D.'s hard, clear rose, cut in rock, with the romantic rose of Yeats's early poems.",
+    "explain": "H.D.'s rose is 'harsh', 'marred and with stint of petals', yet 'more precious / than a wet rose / single on a stem'; Hammer contrasts this hard, spare image, true to the Imagist ideal, with the lush symbolic rose of Yeats's early poems.",
     "lecture": 8
    },
    {
@@ -519,9 +519,9 @@
     "q": "Why does Hammer raise Freud when discussing The Waste Land and 'private ritual'?",
     "options": [
      "For Freud, private ritual meant neurosis, and the poem asks whether an individual can produce shared patterns of experience",
-     "Freud wrote the notes to the poem, and Eliot added them at the request of the publisher to explain the allusions",
+     "Eliot had been in analysis with Freud in Vienna while he was writing the poem",
      "Freud thought rituals cured all psychological problems, and Eliot agreed with him that the poem should work as a kind of cure for the reader",
-     "Freud was Eliot's editor at the Hogarth Press, where he cut the manuscript to the length of the poem"
+     "Freud had praised the poem in print as a case study of shell shock in the war generation"
     ],
     "answer": 0,
     "explain": "Ritual should be collective; the poem tries to imagine a form of private ritual, which some readers saw as neurotic.",
@@ -540,12 +540,12 @@
     "lecture": 13
    },
    {
-    "q": "What does the phrase 'a cross roads tree' in Hughes's 'Song for a Dark Girl' evoke?",
+    "q": "Beyond the lynching it records, what does the phrase 'a cross roads tree' in Hughes's 'Song for a Dark Girl' evoke, in Hammer's reading?",
     "options": [
      "Christ's cross, the meeting of white and black, and the crossroads of the blues where choices are made",
      "A pagan sacrifice in an African village, where a tree stood as the altar for a ritual of the whole community and its elders",
      "A railroad junction in the city, where the speaker waits to leave the South for a job in the north",
-     "A hanging tree in a poem about the Civil War, where a soldier is executed for desertion from the army"
+     "A family tree, which traces the speaker's line back to the days of slavery in Dixie"
     ],
     "answer": 0,
     "explain": "Hammer reads it as evoking the tree of the cross, the intersection of white and black, and the crossroads of Robert Johnson's blues.",
@@ -572,7 +572,7 @@
      "An attack on all national cultures, whose pride Moore finds as foolish in England as it is in America"
     ],
     "answer": 0,
-    "explain": "The overview of lecture 17 describes 'England' as a defense of American culture in opposition to modernist Eurocentrism: 'if you don't think you can get poetry in America, you haven't looked'.",
+    "explain": "Moore's 'England' surveys national cultures and insists that excellence 'has never been confined to one locality'; Hammer reads it as a defense of American culture against the Eurocentrism of Eliot and Pound.",
     "lecture": 17
    },
    {
@@ -584,7 +584,7 @@
      "The Catholic rituals of Sunday worship only, which she finds an empty show without any meaning for her day"
     ],
     "answer": 0,
-    "explain": "Hammer says poetry represents release from Puritan injunctions to refuse pleasure and save for a life beyond life, which Crane also fought.",
+    "explain": "Hammer reads the poem as a release from the Protestant, Puritan injunction to refuse earthly pleasure and save for a life beyond this one; Stevens's woman finds divinity instead in 'passions of rain' and the beauty of the earth.",
     "lecture": 19
    },
    {

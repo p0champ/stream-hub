@@ -65,7 +65,7 @@
           "options": [
             "Platonists think matter is evil and spirit good, just as the Manichees do, and so seek escape from the body through knowledge",
             "Platonists believe evil is a separate power equal to good, locked in a struggle with it in every soul",
-            "Platonists deny that evil exists at all in any form, treating every apparent wrong as an illusion",
+            "Platonists hold that evil comes from the stars, which fix the fate of each soul",
             "For Platonists everything is good but some goods are inferior, and evil is preferring the inferior to the superior"
           ],
           "answer": 3,
@@ -81,7 +81,7 @@
             "A purely rational proof of God with no role for emotion, grace or the will"
           ],
           "answer": 0,
-          "explain": "Lecture 5 lists exactly these three teachings implicit in the Confessions.",
+          "explain": "Lecture 5: against the Pelagian hope that people can make themselves good, Augustine holds that humans cannot reach perfection by effort, that salvation depends on God's freely given grace, and that sin is a permanent part of the fallen human condition rather than a problem education can solve.",
           "lecture": 5
         }
       ]
@@ -153,16 +153,16 @@
             "To record the history of the Vandals and Ostrogoths whom his armies had defeated in the West"
           ],
           "answer": 0,
-          "explain": "Lecture 9 explains the law consisted of countless responsae and legislation, which Justinian organized into a single code.",
+          "explain": "Lecture 9 explains that Roman law had piled up over centuries in countless jurists' opinions (responsa) and imperial statutes, often contradictory; Justinian's commission reduced them to an ordered Code, Digest and Institutes.",
           "lecture": 9
         },
         {
-          "q": "Which of Procopius's works is a harsh invective against Justinian and Theodora?",
+          "q": "Which sixth-century work is a harsh invective against Justinian and Theodora?",
           "options": [
-            "The Wars of Justinian",
-            "The Buildings of Justinian",
-            "The Secret History",
-            "The Confessions of Procopius"
+            "Procopius's Wars",
+            "Procopius's Buildings",
+            "Procopius's Secret History",
+            "John Malalas's Chronicle"
           ],
           "answer": 2,
           "explain": "Lecture 9 contrasts the adulatory Buildings with the invective Secret History, showing how enforced praise and rage can coexist.",
@@ -195,13 +195,13 @@
         {
           "q": "What religious distinction marked the Franks among the barbarian invaders?",
           "options": [
-            "They were pagan long after the other peoples had converted to Christianity",
+            "They stayed pagan until Charlemagne, centuries after the others converted",
             "They were Arian Christians, like the Goths and the Vandals",
             "They were the first Catholic rather than Arian people",
             "They were Orthodox Christians loyal to the emperor in Constantinople"
           ],
           "answer": 2,
-          "explain": "The Lecture 10 overview emphasizes that the Franks were the first Catholic people among the barbarian invaders.",
+          "explain": "Clovis was baptised a Catholic, not an Arian like the Goths, Vandals and Burgundians; sharing the faith of the Gallo-Roman bishops and population gave the Franks a support other barbarian kings lacked.",
           "lecture": 10
         },
         {
@@ -233,7 +233,7 @@
           "options": [
             "It was more hierarchical and centered on bishops, who ruled over large territorial dioceses",
             "It was less hierarchical and more decentralized, with less importance for bishops",
-            "It had never accepted Christianity and remained devoted to the old Celtic gods",
+            "It followed the Greek rite and looked to Constantinople rather than to Rome",
             "It was controlled by the English king, who appointed its abbots and bishops"
           ],
           "answer": 1,
@@ -293,7 +293,7 @@
           "options": [
             "Islam forbids any conversion, since faith must be inherited from the Arab tribes of the peninsula",
             "Non-Muslim subjects paid higher taxes than Muslims, so conversion cost the rulers revenue",
-            "The conquerors were themselves Christian and saw no reason to change their subjects",
+            "Converted subjects would have gained a vote in choosing the next caliph",
             "The conquered populations refused to convert, and the conquerors respected their wish"
           ],
           "answer": 1,
@@ -305,7 +305,7 @@
           "options": [
             "The two empires had exhausted each other militarily and spiritually in their wars",
             "The Arabs had a much larger army, drawn from the whole peninsula, and better weapons",
-            "Both empires had already converted to Islam under the earlier caliphs",
+            "The Arabs were allied with the Avars and Slavs, who attacked both from the north",
             "Both had abandoned their frontiers voluntarily to concentrate on defending their capitals"
           ],
           "answer": 0,
@@ -329,8 +329,8 @@
           "options": [
             "That Islam broke Mediterranean unity and so raised northern Europe; archaeology of continued trade has largely disproved it",
             "That Islam spread mainly through trade rather than conquest; archaeological finds then confirmed it",
-            "That the Roman Empire fell in 476 mainly because of plague; skeletons in burial sites confirmed it",
-            "That Persia caused the fall of Constantinople; the letters of the emperors proved it"
+            "That trade had already collapsed in the third century; coin hoards then confirmed it",
+            "That Viking raids, not Islam, closed the Mediterranean; Norse hoards confirmed it"
           ],
           "answer": 0,
           "explain": "Lecture 17 calls it an elegant theory disproven largely by archaeology, which shows lots of Mediterranean trade after Islam's arrival.",
@@ -367,7 +367,7 @@
             "Wealth, control of trade and skill in diplomacy with the Lombards",
             "Descent from Clovis, tradition and election by the nobles",
             "War leadership, Christian rule and the legacy of Rome",
-            "Conquest of Persia, Spain and Africa in the name of the emperor"
+            "Wealth from the Frisian trade and an alliance with the Byzantine emperor"
           ],
           "answer": 2,
           "explain": "The Lecture 19 overview names war leadership, Christian rule and the legacy of Rome.",
@@ -377,7 +377,7 @@
           "q": "Why did the papacy turn to the Carolingians in the eighth century?",
           "options": [
             "Lombard pressure grew and the Byzantine emperors turned iconoclast, so the pope sought a new protector",
-            "Because the Carolingians were the only Christians left in Europe, all others having fallen to the Arabs and Lombards",
+            "Because the Carolingians had converted the Lombards and already ruled most of Italy",
             "Because the Byzantine emperors demanded the pope's removal and the Carolingians sheltered him",
             "Because Muslims had taken Rome and driven the papal court north across the Alps"
           ],
@@ -403,7 +403,7 @@
             "Chiefly because of Viking conquest, which overran the heartland before the death of Charlemagne",
             "Its rulers could not manage so large an empire, and officials and nobles pursued hereditary, independent power",
             "Because the Church abolished it and withdrew its blessing after the death of Louis the Pious",
-            "Because it was split by the Muslims in 800, after they crossed the Pyrenees and took Aquitaine"
+            "Because the Magyars destroyed its army at the Lechfeld and took its capital at Aachen"
           ],
           "answer": 1,
           "explain": "The Lecture 21 overview says it collapsed from internal causes despite external threats, as servants sought hereditary positions and nobles sought independent kingdoms.",
@@ -446,7 +446,7 @@
           "An army that realized it could make and unmake emperors",
           "A lack of any army, which left the frontiers open to every raider",
           "Excessive size of the Senate, which filled the government with rivals",
-          "A lack of any cities, so that the provinces had no centers of government"
+          "The permanent loss of every eastern province to Persia"
         ],
         "answer": 0,
         "explain": "Lecture 1 lists the empire's size, East-West and urban-rural imbalance and an army that could make and unmake emperors.",
@@ -467,13 +467,13 @@
       {
         "q": "What was the significance of Constantine's conversion?",
         "options": [
-          "It had no effect on the Church, which continued as an illegal and persecuted sect",
+          "It changed little, since Christians were already a majority of the empire",
           "It fundamentally changed the character of both the Empire and the Church",
-          "It ended Roman rule in the East, where the emperor withdrew from Constantinople",
-          "It made Christianity illegal again, ending the toleration granted by earlier emperors"
+          "It was purely private, and left the Church's legal position unchanged",
+          "It made Christianity the sole legal religion of the empire at once"
         ],
         "answer": 1,
-        "explain": "Lecture 3 says it seemed foolish as politics but proved brilliant and changed the empire and the early Church.",
+        "explain": "Lecture 3: Christians were a small minority, so backing them looked foolish as politics, but it proved brilliant: the emperor became patron and arbiter of the Church, and the Church gained wealth, privileges and a public role, changing both. (Christianity became the sole legal religion only under Theodosius.)",
         "lecture": 3
       },
       {
@@ -545,7 +545,7 @@
           "Monks were exiled to the desert by emperors who feared their influence"
         ],
         "answer": 1,
-        "explain": "Lecture 13 explains monasticism arose after the Church became official, when world-renunciation was no longer automatic.",
+        "explain": "Lecture 13: while Christians risked persecution, belonging to the Church was itself a renunciation of the world. Monasticism began in the late third century and spread after Constantine, when being Christian became safe and ordinary and those seeking a harder path withdrew to the desert.",
         "lecture": 13
       },
       {
@@ -575,25 +575,25 @@
       {
         "q": "What happened to the Abbasid caliphate in the tenth century?",
         "options": [
-          "States such as Umayyad Spain and Fatimid Egypt split off",
+          "Rival caliphs arose in Fatimid Egypt and Umayyad Spain",
           "It conquered Europe as far as the Rhine before turning back",
           "It moved to Rome, after the defeat of the Byzantine emperor",
           "It became a republic ruled by councils of provincial notables"
         ],
         "answer": 0,
-        "explain": "Lecture 17 notes states splitting from the Caliphate, such as Umayyad Spain and the Fatimids of Egypt.",
+        "explain": "Lecture 17: the Abbasids' reach shrank as independent states broke away; the Fatimids proclaimed a rival caliphate in 909 and took Egypt in 969, and the Umayyad ruler of Spain (independent since 756) declared himself caliph in 929.",
         "lecture": 17
       },
       {
         "q": "What happened to Charlemagne in 800?",
         "options": [
           "He was crowned emperor in Rome by Pope Leo III",
-          "He conquered Constantinople and ended the Byzantine empire",
+          "He was crowned emperor at Aachen by his son Louis",
           "He was deposed by his sons and sent to a monastery",
-          "He converted to Islam after negotiating with Harun al-Rashid"
+          "He took Pavia and became king of the Lombards"
         ],
         "answer": 0,
-        "explain": "The Lecture 19 overview reports his coronation as emperor in Rome by Pope Leo III.",
+        "explain": "On Christmas Day 800 Pope Leo III crowned Charlemagne emperor in St Peter's, Rome. He had become king of the Lombards in 774, and it was Louis the Pious who was crowned at Aachen, in 813, by Charlemagne.",
         "lecture": 19
       },
       {
@@ -601,11 +601,11 @@
         "options": [
           "That the piety of the learned was not very different from that of common people",
           "That relics were rejected by educated clergy as superstition fit only for peasants",
-          "That learning destroyed belief among the educated, who dismissed the saints' cults",
-          "That only peasants believed in the power of relics, never the learned"
+          "That Roman relics were sent north openly, as official gifts from the pope",
+          "That learned men valued relics only as political tools, not for their power"
         ],
         "answer": 0,
-        "explain": "Lecture 20 ends with Einhard's account of Sts. Marcellinus and Peter to show shared piety.",
+        "explain": "Lecture 20: Einhard, a leading Carolingian scholar, tells of acquiring the relics of Sts. Marcellinus and Peter (in fact by theft from Rome) and of their miracles with the same wonder as any peasant, showing that learned and popular piety were much alike.",
         "lecture": 20
       }
     ]

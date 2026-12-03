@@ -27,7 +27,7 @@
      "q": "In the Vita nuova lecture, what is the difference between the 'voluntarists' and the 'rationalists' of the thirteenth century?",
      "options": [
       "Voluntarists say you must love in order to know; rationalists say you must know in order to love",
-      "Voluntarists say faith is chosen freely by the will; rationalists say evidence compels it",
+      "Voluntarists say love must be renounced; rationalists say reason should steer it to marriage",
       "Voluntarists defend the secular power of kings; rationalists defend the authority of the pope",
       "Voluntarists prefer poetry composed in Latin; rationalists prefer poetry in the vernacular tongue"
      ],
@@ -63,12 +63,12 @@
      "q": "What does the story of Francesca da Rimini (Inferno V) illustrate about reading, as discussed in the lecture?",
      "options": [
       "Failing to tell romance from reality makes reading dangerous",
-      "Reading should be forbidden to those who are not yet married or betrothed",
+      "Romances are harmless pastimes with no real power over the reader's will",
       "Classical poetry is more dangerous to readers than medieval romance",
       "Reading aloud in company is more harmful than reading alone in silence"
      ],
      "answer": 0,
-     "explain": "Francesca's 'that day we read no further' shows that she confused the romance she read with reality, which the lecture treats as the dangerous side of the act of reading.",
+     "explain": "Francesca blames the book ('Galeotto was the book'): reading of Lancelot and Guinevere, she and Paolo took the romance as a script for their own lives. The lecture treats this confusion of literature with life as the dangerous side of reading.",
      "lecture": 4
     },
     {
@@ -110,13 +110,13 @@
     {
      "q": "What contrast does the lecture draw in Inferno X, the canto of the heretics, regarding the Epicureans?",
      "options": [
-      "They deny the soul's immortality, yet are shut in tombs until the Last Judgment",
+      "They denied life after death, yet their tombs will be sealed at the Last Judgment",
       "They believe in the resurrection of the body but reject the authority of the Church",
       "They worship pagan gods and are punished for idolatry by being buried alive in the earth",
       "They teach that the soul is reborn in other bodies after death, and burn in tombs"
      ],
      "answer": 0,
-     "explain": "The tombs will be closed when the dead return from Jehoshaphat, so those who denied the soul's immortality await resurrection: an opposition between Athens and Jerusalem.",
+     "explain": "Virgil says the tombs will be closed when the souls return from Jehoshaphat with their bodies: those who denied any life after death must await resurrection, an irony the lecture frames as Athens against Jerusalem.",
      "lecture": 5
     },
     {
@@ -218,13 +218,13 @@
     {
      "q": "In Purgatory II, Dante and the souls are distracted by Casella's song. How does the lecture read this?",
      "options": [
-      "As an idolatrous, nostalgic moment, like the Israelites' golden calf in the Exodus story",
+      "As a nostalgic, idolatrous lapse, like the Israelites looking back to Egypt in Exodus",
       "As proof that the souls have already been fully purified and are ready to ascend",
       "As an example of divine justice punishing the art of music as a sin of its own",
       "As a sign that the pilgrim will leave Purgatory without ever finishing his journey"
      ],
      "answer": 0,
-     "explain": "Mazzotta parallels the pull of nostalgia and the work of art with the Exodus people's longing for Egypt: the past can distract the pilgrim from his ascent.",
+     "explain": "The souls arrive singing 'In exitu Israel de Aegypto', yet stop to listen to Casella sing one of Dante's own love poems until Cato drives them on; Mazzotta parallels this pull of art and nostalgia with the Exodus people's longing for Egypt.",
      "lecture": 10
     },
     {
@@ -236,8 +236,8 @@
       "They are grouped by whether the sinner acted against God, neighbour or self"
      ],
      "answer": 0,
-     "explain": "Reading Canto X, Mazzotta says that Purgatory is a sequence of variations on love, with the three subdivisions of wrong object, excess and deficiency.",
-     "lecture": 11
+     "explain": "In Purgatory XVII Virgil explains that every act springs from love, so the terraces punish love misdirected to a wrong object (pride, envy, wrath), love too weak (sloth) or love excessive for worldly goods (avarice, gluttony, lust).",
+     "lecture": 12
     },
     {
      "q": "What does Dante learn from looking at the penitents of pride in Purgatory, as compared to Michal watching from her window?",
@@ -276,15 +276,15 @@
      "lecture": 13
     },
     {
-     "q": "Why does the lecture say Bonagiunta noticed that Dante differs from the older love poets?",
+     "q": "In Purgatory XXIV, what had Bonagiunta once criticised in Guinizelli, whose new style Dante carries on?",
      "options": [
-      "Guinizelli had brought university terms such as metaphysics into the love lyric",
-      "Dante wrote his love poems in Latin, unlike the vernacular poets before him",
-      "Guinizelli had refused to write about love and turned instead to religious poetry",
-      "Dante had abandoned love poetry altogether in favour of heroic epic verse"
+      "Bringing university terms such as metaphysics into the love lyric",
+      "Writing love lyrics in Latin rather than in the vernacular",
+      "Giving up love poetry entirely for verse on religious themes",
+      "Writing love lyrics too plain and simple for learned readers"
      ],
      "answer": 0,
-     "explain": "Bonagiunta had earlier criticized Guinizelli for importing the language of epistemology, metaphysics and theology into love poetry, which is the new style Dante continues.",
+     "explain": "Bonagiunta, of the older school, had accused Guinizelli of importing the language of epistemology, metaphysics and theology into love poetry; in Purgatory XXIV he recognises that this 'sweet new style' is what separates Dante's generation from his own.",
      "lecture": 14
     },
     {
@@ -372,7 +372,7 @@
      "lecture": 17
     },
     {
-     "q": "Why does Bonaventure object to the ideas of Joachim of Flora?",
+     "q": "Dante has Bonaventure praise Joachim of Flora in Paradise XII. Why had the historical Bonaventure objected to Joachim's ideas?",
      "options": [
       "Joachim's three ages of history dissolve the unity of the Trinity",
       "Joachim denied that Christ was a real man, calling his body an illusion",
@@ -494,13 +494,13 @@
     {
      "q": "What does Mazzotta emphasize in his review about the poem's beginning and ending?",
      "options": [
-      "It begins with the prayer 'Miserere di me' and ends in prayer, so language is a prayer",
+      "It opens with the plea 'Miserere di me', and its last canto opens with a prayer",
       "It begins with Virgil's praise of Rome and ends with Bernard's praise of the pope in heaven",
       "It begins with a curse against Florence and ends with a blessing on the city, in kind",
       "It begins with the poet's boast of his own talent and ends with his silent surrender"
      ],
      "answer": 0,
-     "explain": "In the review Mazzotta stresses that Inferno I opens with 'Have mercy on me' and Paradiso XXXIII ends with a prayer, so the nature of language is prayer.",
+     "explain": "In the review Mazzotta stresses that the pilgrim's first words in Inferno I are 'Have mercy on me' and that Paradiso XXXIII begins with St Bernard's prayer to the Virgin, so the poem's language is, at bottom, prayer.",
      "lecture": 24
     }
    ]
@@ -528,7 +528,7 @@
      "Her story is framed by memory and past happiness, as in her 'no greater grief' line",
      "She was sentenced to eternal punishment for sins committed over many years",
      "Time shows that she repented before she died, though too late to be saved",
-     "The clock was the instrument of her punishment, striking each hour of her torment"
+     "She counts the years since her murder to show how long she has suffered"
     ],
     "answer": 0,
     "explain": "Francesca's account is built from time ('we were reading one day', 'that day we read no further') and the grief of remembering past happiness.",
@@ -675,8 +675,8 @@
      "He asks the poets to recite their verses so he may compare them with his own"
     ],
     "answer": 0,
-    "explain": "The overview says the pilgrim falls prey to poetic hubris in Limbo by joining the ranks of the ancient poets.",
-    "lecture": 4
+    "explain": "In Inferno IV Homer, Horace, Ovid and Lucan welcome Virgil and then make Dante 'sixth among such wisdom'; the lecture reads this self-promotion into the ranks of the ancient poets as poetic hubris.",
+    "lecture": 3
    },
    {
     "q": "According to the lecture, what gives the whole of Inferno its coherence when the pilgrim meets Satan in Canto XXXIV?",
@@ -684,7 +684,7 @@
      "It began with the neutral angels who watched the disruption and ends with Lucifer's rebellion",
      "Satan repeats Virgil's words from the first canto, closing the circle of the poem",
      "Satan is the first sinner whom the pilgrim recognizes by name in the lower circles",
-     "Satan turns out to be a former teacher whom the pilgrim knew from his student days"
+     "Satan names each of the sinners the pilgrim met on the way down"
     ],
     "answer": 0,
     "explain": "Mazzotta says the story began with the neutral angels at the time of Lucifer's rebellion and now ends with Lucifer, giving angelic, cosmic proportion to the whole movement of Inferno.",
