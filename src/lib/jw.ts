@@ -39,7 +39,7 @@ export interface RealmIndex {
 }
 
 /** A catalog older than this is no longer trusted (the nightly walk has stopped); the live backup is asked instead. */
-export const REALM_MAX_AGE_DAYS = 4;
+export const REALM_MAX_AGE_DAYS = 2;
 
 export const isFresh = (c: { syncedAt: number } | null | undefined, nowMs = Date.now()): boolean =>
   !!c && c.syncedAt * 1000 > nowMs - REALM_MAX_AGE_DAYS * 86400000;
@@ -73,14 +73,48 @@ const RECHECK_MS = 20 * 60_000;
 /** After a failure, how long before trying again. */
 const RETRY_MS = 30_000;
 
+/** A fetch that gives up after `ms` (without AbortSignal.timeout, which older TVs and phones lack). */
+async function fetchWithin(url: string, ms: number, init: RequestInit = {}): Promise<Response> {
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl?.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: ctrl?.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ---- Telling the screens when what they show may have changed (the TV can stay on one screen for days) ---- */
+
+let version = 0;
+const listeners = new Set<() => void>();
+/** Goes up whenever the catalogs change: a new read, a realm that couldn't be read now can, or a leaving date passes. */
+export const catalogVersion = () => version;
+export function onCatalogChange(cb: () => void): () => void {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+function changed() {
+  version++;
+  for (const cb of [...listeners]) cb();
+}
+
 let index: { at: number; p: Promise<RealmIndex | null> } | undefined;
+let seenRead: number | undefined;
 function loadIndex(): Promise<RealmIndex | null> {
   if (!index || Date.now() - index.at > RECHECK_MS) {
     const at = Date.now();
-    const p = fetch('/jw/index.json', { cache: 'no-cache' })
+    const p = fetchWithin('/jw/index.json', 20_000, { cache: 'no-cache' })
       .then((r) => (r.ok ? (r.json() as Promise<RealmIndex>) : null))
       .then((ix) => (ix && typeof ix.files === 'object' ? ix : null))
       .catch(() => null);
+    p.then((ix) => {
+      if (!ix) return;
+      if (seenRead !== undefined && ix.syncedAt !== seenRead) setTimeout(changed); // after the realms have re-read
+      seenRead = ix.syncedAt;
+    });
     index = { at, p };
     // A failure is tried again soon, not kept for the whole period.
     p.then((ix) => {
@@ -90,18 +124,32 @@ function loadIndex(): Promise<RealmIndex | null> {
   return index.p;
 }
 
+/** The catalogs as last read, to notice leaving dates passing while a screen stays open. */
+const current = new Map<string, RealmCatalog | null>();
+let lastLook = Date.now();
+function look() {
+  const now = Date.now();
+  const left = [...current.values()].some((c) => c && Object.values(c.expires).some((t) => t * 1000 > lastLook && t * 1000 <= now));
+  lastLook = now;
+  if (left) changed();
+  void loadIndex(); // a new read is announced when it arrives
+}
+
 if (typeof document !== 'undefined') {
-  // Coming back to the app (or the TV waking up): ask for the latest catalogs before anything new is shown.
-  const stale = () => {
+  // Coming back to the app (or the TV waking up): ask for the latest catalogs; screens update if they changed.
+  const back = () => {
     if (index && Date.now() - index.at > 5 * 60_000) index = undefined;
+    look();
   };
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && stale());
-  window.addEventListener('ygg:tv-resume', stale);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && back());
+  window.addEventListener('ygg:tv-resume', back);
+  // And every ten minutes while it's open.
+  setInterval(() => document.visibilityState !== 'hidden' && look(), 10 * 60_000);
 }
 
 async function getJson<T>(url: string, timeoutMs: number): Promise<T | null> {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    const r = await fetchWithin(url, timeoutMs);
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;
@@ -113,6 +161,8 @@ const valid = (c: RealmCatalog | null, country: string, service: ServiceId): c i
 
 /** A realm's catalog as last loaded, and which read of the index it was checked against. */
 const loaded = new Map<string, { index: Promise<RealmIndex | null>; p: Promise<RealmCatalog | null> }>();
+/** Failed reads in a row, per realm. */
+const failures = new Map<string, number>();
 
 async function readRealm(country: string, service: ServiceId, before: RealmCatalog | null): Promise<RealmCatalog | null> {
   const pair = `${country}-${service}`;
@@ -124,7 +174,7 @@ async function readRealm(country: string, service: ServiceId, before: RealmCatal
   }
   if (before && isFresh(before)) return before;
   // No recent file: read the catalog live (the site caches it for 12 hours).
-  const live = await getJson<RealmCatalog>(`/api/realm?country=${country}&service=${service}`, 70_000);
+  const live = await getJson<RealmCatalog>(`/api/realm?country=${country}&service=${service}`, 65_000);
   return valid(live, country, service) ? live : null;
 }
 
@@ -143,7 +193,20 @@ export function loadRealm(country: string, service: ServiceId): Promise<RealmCat
   const next = { index: ix, p };
   loaded.set(pair, next);
   p.then((c) => {
-    if (!c && loaded.get(pair) === next) setTimeout(() => loaded.get(pair) === next && loaded.delete(pair), RETRY_MS);
+    // A realm that couldn't be read before and now can: the screens showing "couldn't check" update.
+    if (c && current.has(pair) && !current.get(pair)) setTimeout(changed);
+    current.set(pair, c);
+    failures.set(pair, c ? 0 : (failures.get(pair) ?? 0) + 1);
+    if (!c && loaded.get(pair) === next) {
+      // Tried again by itself (so the screens update without a click): after 30 s, then a minute, … up to 10 min.
+      const wait = Math.min(RETRY_MS * 2 ** ((failures.get(pair) ?? 1) - 1), 10 * 60_000);
+      const timer = setTimeout(() => {
+        if (loaded.get(pair) !== next) return;
+        loaded.delete(pair);
+        void loadRealm(country, service);
+      }, wait) as unknown as { unref?: () => void };
+      timer.unref?.(); // (in Node, for the tests: doesn't keep the process running)
+    }
   });
   return p;
 }

@@ -125,6 +125,7 @@ test('a listing known to be wrong stays hidden even though the catalog has it', 
 
 test('a title JustWatch files under another title’s TMDB ID is not shown', async () => {
   assert.deepEqual(myServicesFor(await availability('movie', MISMATCH, { year: '1985' }), MINE), []);
+  assert.deepEqual(myServicesFor(await availability('movie', MISMATCH), MINE), [], 'year looked up where not given');
   const d = await details('movie', MISMATCH);
   assert.deepEqual(myServicesFor(d.availability, MINE), [], 'the title page passes its year');
 });
@@ -133,4 +134,10 @@ test('Amazon Prime Video under its other provider ID counts as Prime Video, so t
   const a = await availability('movie', ADS_ONLY);
   assert.deepEqual(myServicesFor(a, MINE), []);
   assert.deepEqual(otherStreaming(a, MINE), [], 'not offered as "elsewhere" either');
+});
+
+test('"Elsewhere" names a service that isn’t ours only if JustWatch confirms it live for this title', () => {
+  const a = { streaming: [{ id: 1898, name: 'Joyn', logo: null }, { id: 30, name: 'WOW', logo: null }, { id: 8, name: 'Netflix', logo: null }], rentOrBuy: [], link: null, services: {}, confirmed: [], hidden: [], unchecked: [] };
+  assert.deepEqual(otherStreaming(a, ['prime'], [1898, 613]).map((p) => p.name), ['Joyn', 'Netflix'], 'WOW isn’t confirmed; Netflix is from its catalog');
+  assert.deepEqual(otherStreaming(a, ['prime']).map((p) => p.name), ['Joyn', 'WOW', 'Netflix'], 'without a live answer: as listed');
 });

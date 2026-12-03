@@ -22,15 +22,16 @@ Games films on Disney+ in Germany, and Dune, The Godfather and Inception on Viap
 (`scripts/sync-justwatch.mjs`, in the Sync catalog workflow) every realm's whole current catalog is read from
 JustWatch's live data into `public/jw/`; a title shows on a service only if it's in that catalog, and Play opens the
 exact page from it. Nothing else can add a title: not TMDB, not the second source's feed (which can only remove).
-A realm without a catalog newer than 4 days is read live by the site (`api/realm.ts`, cached 12 hours); if that
+A realm without a catalog newer than 2 days is read live by the site (`api/realm.ts`, cached 6 hours); if that
 fails too, the realm shows nothing and the title page says it couldn't check. Titles JustWatch files under the
 wrong TMDB ID (release years more than a year apart) are left out.
 
 Every night `scripts/audit-accuracy.mjs` runs the app's own code for each Hall on the catalogs just read: anything it
 would show that isn't in its realm's catalog fails the run (the app's fault, no allowance), and a sample of what it
 shows, including the titles where TMDB or the feed disagree with the catalogs, is checked live with JustWatch title
-by title (more than 2% wrong fails). A failed check keeps the previous catalogs. It fails on the old code (19 titles
-outside their catalogs for Bastian). Tests: `tests/catalog-only.test.mjs`, `tests/jw*.test.mjs`.
+by title (more than 2% wrong fails). A realm whose new catalog looks wrong keeps its previous one. It fails on the
+old code (19 titles outside their catalogs for Bastian). Screens update by themselves when the catalogs change or a
+leaving date passes, so the TV can stay on. Tests: `tests/catalog-only.test.mjs`, `tests/jw*.test.mjs`.
 
 ## Row arrows and See all (30 Nov 2026)
 

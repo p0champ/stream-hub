@@ -459,10 +459,22 @@ export async function withLiveCheck(a: Availability, type: MediaType, id: number
   return applyLive(a, await liveCheck(type, id));
 }
 
-/** Where a title streams for the current Hall. Pass `year` (TMDB's) where known, to catch mismatched IDs. */
+/** TMDB's release year for a title ('' if it has none or can't be had), to check against the catalog's. */
+async function tmdbYear(type: MediaType, id: number): Promise<string> {
+  try {
+    return toTitle(await get<RawTitle>(`/${type}/${id}`), type).year;
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Where a title streams for the current Hall. Pass `year` (TMDB's) where it's at hand; otherwise it is looked up,
+ * since the catalogs' titles are checked against it (JustWatch files a few titles under another title's ID).
+ */
 export async function availability(type: MediaType, id: number, opts: { live?: boolean; year?: string } = {}): Promise<Availability> {
-  const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  const a = await withChecks(availabilityIn(data.results), type, id, opts.year);
+  const [data, year] = await Promise.all([get<RawProviders>(`/${type}/${id}/watch/providers`), opts.year || tmdbYear(type, id)]);
+  const a = await withChecks(availabilityIn(data.results), type, id, year);
   if (opts.live) return withLiveCheck(a, type, id);
   const known = knownLive(`${type}:${id}`);
   return known ? applyLive(a, known) : a;
@@ -473,10 +485,13 @@ export function myServicesFor(a: Availability, mine: ServiceId[]): Service[] {
   return SERVICES.filter((s) => mine.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)));
 }
 
-/** Streaming providers that are not one of the user's services. */
-export function otherStreaming(a: Availability, mine: ServiceId[]): Provider[] {
+/**
+ * Streaming providers that are not one of the user's services. Our other services come from their catalogs; the
+ * rest are TMDB's word, so where JustWatch's live answer for the title is at hand (`live`), only those it confirms.
+ */
+export function otherStreaming(a: Availability, mine: ServiceId[], live?: number[]): Provider[] {
   const mineIds = SERVICES.filter((s) => mine.includes(s.id)).flatMap((s) => s.providerIds);
-  return a.streaming.filter((p) => !mineIds.includes(p.id));
+  return a.streaming.filter((p) => !mineIds.includes(p.id) && (!live || serviceForProvider(p.id) || live.includes(p.id)));
 }
 
 export interface Season {
@@ -634,8 +649,12 @@ export function interleave<T>(a: T[], b: T[]): T[] {
   return out;
 }
 
-/** Exact links into each service for a title (free, from Wikidata). Missing services fall back to search. */
-export async function exactLinks(type: MediaType, id: number, title?: string, originalTitle?: string | null): Promise<Partial<Record<ServiceId, string>>> {
+/**
+ * Exact links into each service for a title (Wikidata, JustWatch), and `streaming`: which services stream it in the
+ * Hall's country right now, per JustWatch (absent if it couldn't be found). Shown services use the catalogs' links.
+ */
+export type TitleLinks = Partial<Record<ServiceId, string>> & { streaming?: number[] };
+export async function exactLinks(type: MediaType, id: number, title?: string, originalTitle?: string | null): Promise<TitleLinks> {
   try {
     // Realms read from a country other than Germany get their links from that country's catalog.
     const abroad = currentRealms()
@@ -644,9 +663,10 @@ export async function exactLinks(type: MediaType, id: number, title?: string, or
     const q =
       (title ? `&title=${encodeURIComponent(title)}` : '') +
       (originalTitle && originalTitle !== title ? `&original=${encodeURIComponent(originalTitle)}` : '') +
-      (abroad.length ? `&where=${abroad.join(',')}` : '');
+      (abroad.length ? `&where=${abroad.join(',')}` : '') +
+      `&home=${homeCountry()}`;
     const r = await fetch(`/api/links?type=${type}&id=${id}${q}`, { signal: AbortSignal.timeout(5000) });
-    return r.ok ? ((await r.json()) as Partial<Record<ServiceId, string>>) : {};
+    return r.ok ? ((await r.json()) as TitleLinks) : {};
   } catch {
     return {};
   }
@@ -674,12 +694,35 @@ export async function newOnMyServices(mine: ServiceId[], type?: MediaType): Prom
   const KIDS = [16, 10751, 10762];
   const score = (r: CatalogRowItem) => r.meta.popularity * (r.meta.genres.some((g) => KIDS.includes(g)) ? 0.25 : 1);
   const ordered = [...wellKnown.sort((a, b) => score(b) - score(a)), ...decent.sort((a, b) => score(b) - score(a))];
-  return (ordered.length >= 8 ? ordered : rows).slice(0, 40);
+  return sameAsTmdb((ordered.length >= 8 ? ordered : rows).slice(0, 40));
 }
 
 /** Titles leaving the user's services soon, soonest first. */
 export async function leavingMyServices(mine: ServiceId[], type?: MediaType): Promise<CatalogRowItem[]> {
-  return catalogRow(mine, type, 'expires', (a, b) => a - b, (ts) => `Leaves ${shortDate(ts)}`);
+  return sameAsTmdb(await catalogRow(mine, type, 'expires', (a, b) => a - b, (ts) => `Leaves ${shortDate(ts)}`));
+}
+
+/**
+ * These rows are described by the catalogs (JustWatch), but each card opens TMDB's page for its ID. Each title is
+ * looked up on TMDB, shown as TMDB has it (the same name and picture as its page), and left out where TMDB has no
+ * such title or a different one (release years more than a year apart: JustWatch filed it under the wrong ID).
+ */
+async function sameAsTmdb(rows: CatalogRowItem[]): Promise<CatalogRowItem[]> {
+  const checks = await loadChecks([...new Set(rows.flatMap((r) => r.services.map((s) => s.id)))]);
+  const out = await Promise.all(
+    rows.map((r) =>
+      limited(async () => {
+        const t = await get<RawTitle>(`/${r.type}/${r.id}`).then((raw) => toTitle(raw, r.type), () => null);
+        if (!t) return null;
+        const services = r.services.filter((s) => {
+          const realm = checks.realms[s.id];
+          return !!realm && sameTitle(realm, `${r.type}:${r.id}`, t.year);
+        });
+        return services.length ? { ...r, ...t, poster: t.poster ?? r.poster, services } : null;
+      }),
+    ),
+  );
+  return out.filter((r): r is CatalogRowItem => r !== null);
 }
 
 /**

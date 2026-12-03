@@ -144,3 +144,33 @@ test('realms read from another country get that country’s link (Canal+ in Fran
   });
   assert.deepEqual(linksFromJustWatch(nodes, 'movie', '2190', ['viaplay']), {}, 'only the title with this type and TMDB ID');
 });
+
+test('the title page names as "elsewhere" only services JustWatch says stream it there right now', async () => {
+  const { exactLinks } = await import('../api/links.ts');
+  const realFetch = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    if (url.startsWith('https://apis.justwatch.com/')) {
+      const { variables } = JSON.parse(init.body);
+      asked.push(variables.country);
+      const node = (tmdbId, offers) => ({ objectType: 'MOVIE', content: { externalIds: { tmdbId } }, offers });
+      return new Response(JSON.stringify({ data: { popularTitles: { edges: [
+        { node: node('999', [{ monetizationType: 'FLATRATE', package: { packageId: 30 }, standardWebURL: 'https://x' }]) },
+        { node: node('545611', [
+          { monetizationType: 'FLATRATE', package: { packageId: 1898 }, standardWebURL: 'https://x' },
+          { monetizationType: 'ADS', package: { packageId: 613 }, standardWebURL: 'https://x' },
+          { monetizationType: 'RENT', package: { packageId: 2 }, standardWebURL: 'https://x' },
+        ]) },
+      ] } } }), { status: 200 });
+    }
+    return new Response('no', { status: 500 }); // Wikidata down
+  };
+  try {
+    const r = await exactLinks(new URL('http://x/api/links?type=movie&id=545611&title=Everything&home=DE'));
+    assert.deepEqual((await r.json()).streaming, [1898, 613], 'this title only, streaming offers only');
+    assert.ok(asked.includes('DE'));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

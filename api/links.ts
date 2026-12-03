@@ -3,6 +3,8 @@
 // - Wikidata (CC0 open data), by TMDB ID: partial coverage, best for Netflix, Disney+ and Apple TV.
 // - JustWatch's German catalog, by title and TMDB ID: the exact HBO Max page of each title in Germany, so HBO Max's
 //   TV app opens the film rather than its search screen. Preferred for HBO Max.
+// - With home=<country>: which services stream it there right now (`streaming`: JustWatch package IDs, the same as
+//   TMDB's provider IDs), so the title page names only services that really have it as "elsewhere".
 // Without a link the app falls back to each service's search.
 
 type ServiceId = 'netflix' | 'prime' | 'disney' | 'hbomax' | 'appletv' | 'canal' | 'viaplay';
@@ -141,6 +143,22 @@ export async function exactLinks(url: URL): Promise<Response> {
     }),
   ).then((all) => Object.assign({}, ...all) as Partial<Record<ServiceId, string>>);
 
+  // What streams it in the Hall's country right now, from JustWatch (null if the title can't be found there).
+  const home = url.searchParams.get('home') ?? '';
+  const streaming: Promise<number[] | null> = (async () => {
+    if (!COUNTRY.test(home)) return null;
+    for (const q of [title, original].filter((x, i, all) => x && all.indexOf(x) === i)) {
+      const node = (await justWatch(home, type, q)).find((n) => n.objectType === (type === 'movie' ? 'MOVIE' : 'SHOW') && n.content?.externalIds?.tmdbId === id);
+      if (node)
+        return [...new Set((node.offers ?? []).filter((o) => ['FLATRATE', 'ADS', 'FREE'].includes(o.monetizationType)).map((o) => o.package?.packageId ?? 0))].filter(Boolean);
+    }
+    return null;
+  })();
+  const withStreaming = async (links: Record<string, unknown>) => {
+    const s = await streaming;
+    return s ? { ...links, streaming: s } : links;
+  };
+
   const tmdbProp = type === 'movie' ? 'P4947' : 'P4983';
   const props = PROPS.filter((p) => p.types.includes(type));
   const query = `SELECT ?prop ?value WHERE {
@@ -158,8 +176,8 @@ export async function exactLinks(url: URL): Promise<Response> {
     });
     if (!res.ok) {
       const h = await hbo;
-      const more = { ...(h ? { hbomax: h } : {}), ...(await abroad) };
-      return Object.keys(more).length ? json(200, more, 'public, max-age=3600, s-maxage=86400') : json(502, { error: `Wikidata answered ${res.status}` });
+      const more = await withStreaming({ ...(h ? { hbomax: h } : {}), ...(await abroad) });
+      return Object.keys(more).length ? json(200, more, 'public, max-age=3600, s-maxage=21600') : json(502, { error: `Wikidata answered ${res.status}` });
     }
     const data = (await res.json()) as { results: { bindings: { prop: { value: string }; value: { value: string } }[] } };
     const found = new Map(data.results.bindings.map((b) => [b.prop.value.split('/').pop()!, b.value.value]));
@@ -174,11 +192,11 @@ export async function exactLinks(url: URL): Promise<Response> {
     if (h) links.hbomax = h;
     // A realm read from another country takes that country's link (the German one may not exist there).
     Object.assign(links, await abroad);
-    return json(200, links, 'public, max-age=3600, s-maxage=86400');
+    return json(200, await withStreaming(links), 'public, max-age=3600, s-maxage=21600');
   } catch {
     const h = await hbo;
-    const more = { ...(h ? { hbomax: h } : {}), ...(await abroad) };
-    return Object.keys(more).length ? json(200, more, 'public, max-age=3600, s-maxage=86400') : json(502, { error: 'Could not reach Wikidata' });
+    const more = await withStreaming({ ...(h ? { hbomax: h } : {}), ...(await abroad) });
+    return Object.keys(more).length ? json(200, more, 'public, max-age=3600, s-maxage=21600') : json(502, { error: 'Could not reach Wikidata' });
   }
 }
 

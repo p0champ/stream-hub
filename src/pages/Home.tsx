@@ -21,7 +21,7 @@ import {
   type Sort,
   type Title,
 } from '../lib/tmdb';
-import { useAsync } from '../lib/useAsync';
+import { useAsync, useCatalogVersion } from '../lib/useAsync';
 import { isTv } from '../lib/tv';
 import { servicesOf } from '../lib/useServices';
 
@@ -46,7 +46,7 @@ async function stillStreaming(items: RecentItem[], mine: ServiceId[]) {
     items.map((r) =>
       limited(async () => {
         try {
-          const a = await availability(r.type, r.id);
+          const a = await availability(r.type, r.id, { year: r.year });
           const now = myServicesFor(a, mine);
           if (!now.length) {
             // Listed on one of your services but not confirmed yet (or not checkable right now): keep it, unlabelled.
@@ -76,6 +76,7 @@ async function loadRow(filter: Filter, providers: number[], sort: Sort): Promise
 function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[] }) {
   const [settings] = useSettings();
   const { data } = useAsync(load, deps);
+  const version = useCatalogVersion();
   const [target, setTarget] = useState<BifrostTarget>();
   const t = data?.find((x) => x.backdrop && x.overview);
 
@@ -83,7 +84,7 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
     if (!t) return;
     let live = true;
     // Show Bifrost as soon as availability is known; upgrade to an exact link when one arrives.
-    availability(t.type, t.id).then((a) => {
+    availability(t.type, t.id, { year: t.year }).then((a) => {
       if (!live) return;
       setTarget(bifrostTargets(t.title, a, settings.services, {})[0]);
       exactLinks(t.type, t.id, t.title).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));
@@ -91,7 +92,7 @@ function Featured({ load, deps }: { load: () => Promise<Title[]>; deps: unknown[
     return () => {
       live = false;
     };
-  }, [t?.type, t?.id, t?.title, settings.services, settings.region]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [t?.type, t?.id, t?.title, settings.services, settings.region, version]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!t) return <section className="hero hero-empty" />;
   const ref = { key: itemKey(t.type, t.id), id: t.id, type: t.type, title: t.title, poster: t.poster, year: t.year };

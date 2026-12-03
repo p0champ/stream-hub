@@ -8,7 +8,7 @@ import { isTv, tvOpen } from '../lib/tv';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
 import { countryName, serviceById } from '../lib/services';
 import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
-import { details, exactLinks, img, needsLiveCheck, onMyServices, otherStreaming, season, withLiveCheck, type Detail, type MediaType } from '../lib/tmdb';
+import { details, exactLinks, img, needsLiveCheck, onMyServices, otherStreaming, season, withLiveCheck, type Detail, type MediaType, type TitleLinks } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
 
 function runtimeLabel(min: number | null) {
@@ -133,7 +133,7 @@ export function TitlePage() {
   const [trailerOpen, setTrailerOpen] = useState(false);
   const { data: d, error, loading } = useAsync(() => details(type, id), [type, id, settings.language, settings.region]);
   // Exact links per service (HBO Max's found by the title's name, so this waits for the details).
-  const links = useAsync(() => (d ? exactLinks(type, id, d.title, d.originalTitle) : Promise.resolve({})), [type, id, d?.title]).data ?? {};
+  const links: TitleLinks = useAsync<TitleLinks>(() => (d ? exactLinks(type, id, d.title, d.originalTitle) : Promise.resolve({})), [type, id, d?.title]).data ?? {};
   // Anything the nightly check hasn't confirmed is checked live; the page shows "Checking…" meanwhile.
   const live = useAsync(
     async () => (d ? { key: `${d.type}:${d.id}`, a: await withLiveCheck(d.availability, d.type, d.id) } : null),
@@ -152,7 +152,7 @@ export function TitlePage() {
   const card = { key, id, type, title: d.title, poster: d.poster, year: d.year };
   const lastOpened = recent.find((r) => r.key === key);
   const targets = bifrostTargets(d.title, avail, settings.services, links, lastOpened?.service);
-  const others = otherStreaming(avail, settings.services);
+  const others = otherStreaming(avail, settings.services, links.streaming);
   const country = countryName(settings.region);
   const meta = [
     d.year,

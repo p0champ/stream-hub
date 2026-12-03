@@ -36,6 +36,10 @@ globalThis.fetch = async (input) => {
 
 mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
 const { discover, availability, myServicesFor } = await import('../src/lib/tmdb.ts');
+const { catalogVersion } = await import('../src/lib/jw.ts');
+const flush = async () => {
+  for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+};
 const MINE = ['netflix', 'prime', 'disney', 'hbomax', 'appletv', 'canal'];
 
 test('nothing is shown when no catalog can be read, and the page says it couldn’t check', async () => {
@@ -45,10 +49,14 @@ test('nothing is shown when no catalog can be read, and the page says it couldn�
   assert.deepEqual([...a.unchecked].sort(), [...MINE].sort());
 });
 
-test('a failed read is tried again, not kept', async () => {
+test('a failed read is tried again by itself, and the screens are told', async () => {
+  const before = catalogVersion();
   up = true;
-  mock.timers.tick(31_000);
-  await new Promise((r) => setImmediate(r));
+  mock.timers.tick(31_000); // the retry, without anyone asking
+  await flush();
+  mock.timers.tick(1);
+  await flush();
+  assert.ok(catalogVersion() > before, 'screens showing "couldn’t check" update');
   const a = await availability('movie', TITLE);
   assert.deepEqual(myServicesFor(a, MINE).map((s) => s.id), ['netflix']);
   assert.equal(a.services.netflix?.link, 'https://www.netflix.com/title/70131314');

@@ -4,7 +4,7 @@
 // The nightly walk (scripts/sync-justwatch.mjs) uses this code too. The app asks here only when it has no recent
 // nightly file for a realm (a Hall just moved country, or the nightly walk stopped), so it never has to fall back
 // to TMDB, whose copy of this data runs behind (in Dec 2026 it still had Fight Club and the Hunger Games films on
-// Disney+ in Germany, and Dune and The Godfather on Viaplay in Denmark). Answers are cached for 12 hours.
+// Disney+ in Germany, and Dune and The Godfather on Viaplay in Denmark). Answers are cached for 6 hours.
 // Self-contained: Vercel functions here can't import from src/.
 
 export type ServiceId = 'netflix' | 'prime' | 'disney' | 'hbomax' | 'appletv' | 'canal' | 'viaplay';
@@ -305,12 +305,13 @@ export async function GET(request: Request): Promise<Response> {
   if (!/^[A-Z]{2}$/.test(country) || !(service in PACKAGES)) return json(400, { error: 'Bad country or service' }, 'no-store');
   try {
     const r = await walk(country, service as ServiceId, { deadline: Date.now() + 50_000, parallel: 6 });
-    if (!r.offered) return json(404, { error: 'Not offered there' }, 'public, s-maxage=86400');
+    if (!r.offered) return json(404, { error: 'Not offered there' }, 'public, s-maxage=3600');
     const problem = judgeWalk(r);
-    if (problem) return json(502, { error: problem }, 'no-store');
-    // Cached at the edge for 12 hours; an older copy may be served for up to a day more while a new one is read.
-    return json(200, realmFile(country, service, r, Math.round(Date.now() / 1000)), 'public, max-age=600, s-maxage=43200, stale-while-revalidate=86400');
+    // Failures are kept for a minute at the edge, so a JustWatch outage doesn't start a new walk on every request.
+    if (problem) return json(502, { error: problem }, 'public, s-maxage=60');
+    // Cached at the edge for 6 hours; an older copy may be served for up to 6 hours more while a new one is read.
+    return json(200, realmFile(country, service, r, Math.round(Date.now() / 1000)), 'public, max-age=600, s-maxage=21600, stale-while-revalidate=21600');
   } catch (e) {
-    return json(502, { error: (e as Error).message }, 'no-store');
+    return json(502, { error: (e as Error).message }, 'public, s-maxage=60');
   }
 }

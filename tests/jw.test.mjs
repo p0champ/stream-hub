@@ -19,13 +19,19 @@ const DISNEY = {
     'movie:24428': '0c520152-b81f-4c20-9310-003debd1947e',
     'movie:299534': 'https://www.disneyplus.com/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9',
     'movie:118340': '295fb45a-c8bb-477e-816f-b0706b4d9984',
+    'movie:777': '11111111-1111-4111-8111-111111111111',
+    'movie:778': '22222222-2222-4222-8222-222222222222',
   },
-  added: { 'movie:299534': now - 2 * 86400 },
+  // 777: JustWatch's title under this ID came out in 2021; TMDB's 777 in 1990 (a different film). 778: no such TMDB title.
+  years: { 'movie:777': 2021 },
+  added: { 'movie:299534': now - 2 * 86400, 'movie:777': now - 86400, 'movie:778': now - 86400 },
   // 118340's last day was yesterday: gone, though the walk was before that.
   expires: { 'movie:24428': now + 20 * 86400, 'movie:118340': now - 60 },
   news: {
     'movie:299534': { title: 'Avengers: Endgame', year: '2019', poster: null, votes: 1200000, rating: 8.2, popularity: 90, genres: [28] },
     'movie:24428': { title: 'The Avengers', year: '2012', poster: null, votes: 1500000, rating: 7.7, popularity: 80, genres: [28] },
+    'movie:777': { title: 'Some Film', year: '2021', poster: null, votes: 900000, rating: 8, popularity: 95, genres: [28] },
+    'movie:778': { title: 'Gone From TMDB', year: '2021', poster: null, votes: 900000, rating: 8, popularity: 94, genres: [28] },
   },
 };
 const files = { 'DE-disney': DISNEY };
@@ -50,6 +56,12 @@ globalThis.fetch = async (input) => {
     if (p) {
       const id = Number(p[1]);
       return json({ id, results: tmdbListed.has(id) ? { DE: { flatrate: [{ provider_id: 337, provider_name: 'Disney Plus', logo_path: null }] } } : {} });
+    }
+    const d = /^\/movie\/(\d+)$/.exec(path ?? '');
+    if (d && d[1] !== '778') {
+      const id = Number(d[1]);
+      const year = { 299534: '2019', 24428: '2012', 777: '1990' }[id] ?? '2000';
+      return json({ id, title: id === 299534 ? 'Avengers: Endgame (TMDB)' : `Film ${id}`, release_date: `${year}-04-24`, poster_path: `/p${id}.jpg` });
     }
   }
   return new Response('not found', { status: 404 });
@@ -84,7 +96,11 @@ test('a title past its leaving date is hidden even before the next nightly read'
 });
 
 test('New in your realms and Leaving soon come from the current catalogs', async () => {
-  assert.deepEqual((await newOnMyServices(['disney'])).map((r) => r.id), [299534]);
+  // 777 and 778 would open a different title's page, or none: left out.
+  const fresh = await newOnMyServices(['disney']);
+  assert.deepEqual(fresh.map((r) => r.id), [299534]);
+  assert.equal(fresh[0].title, 'Avengers: Endgame (TMDB)', 'shown as its page shows it');
+  assert.equal(fresh[0].poster, '/p299534.jpg');
   const leaving = await leavingMyServices(['disney']);
   assert.deepEqual(leaving.map((r) => [r.id, r.services.map((s) => s.id)]), [[24428, ['disney']]]);
 });

@@ -16,7 +16,7 @@ function VisionCard({ v, onNext, onClose }: { v: Vision; onNext: () => void; onC
   const ref = { key: itemKey(t.type, t.id), id: t.id, type: t.type, title: t.title, poster: t.poster, year: t.year };
   useEffect(() => {
     let live = true;
-    availability(t.type, t.id).then((a) => {
+    availability(t.type, t.id, { year: t.year }).then((a) => {
       if (!live) return;
       setTarget(bifrostTargets(t.title, a, settings.services, {})[0]);
       exactLinks(t.type, t.id, t.title).then((links) => live && setTarget(bifrostTargets(t.title, a, settings.services, links)[0]));

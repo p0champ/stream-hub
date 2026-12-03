@@ -33,14 +33,11 @@ jobs:
         continue-on-error: true
         run: node --experimental-strip-types scripts/sync-justwatch.mjs
       # Would the app show anything that isn't there? The app's own code, run for each Hall on the catalogs just
-      # read, and each claim checked live with JustWatch. If not, the previous catalogs are kept.
+      # read, and its claims checked live with JustWatch. A realm whose new catalog looks wrong keeps its previous one.
       - name: Check what the app would show, title by title
         id: audit
         continue-on-error: true
-        run: node --experimental-strip-types scripts/audit-accuracy.mjs
-      - name: Keep the previous catalogs
-        if: steps.audit.outcome == 'failure'
-        run: git checkout -- public/jw
+        run: node --experimental-strip-types scripts/audit-accuracy.mjs --keep-previous
       # The second source, where it is set up (it can only take titles away). Never holds back the catalogs.
       - name: Pull changes and check the full catalogs
         id: second
@@ -66,6 +63,6 @@ jobs:
         if: steps.realms.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.second.outcome == 'failure'
         run: |
           [ "${{ steps.realms.outcome }}" = failure ] && echo "::error::At least one realm's catalog couldn't be read; it keeps the previous one."
-          [ "${{ steps.audit.outcome }}" = failure ] && echo "::error::The check of what the app would show failed; the previous catalogs were kept."
+          [ "${{ steps.audit.outcome }}" = failure ] && echo "::error::The check of what the app would show failed (see that step)."
           [ "${{ steps.second.outcome }}" = failure ] && echo "::error::The second source's sync failed."
           exit 1

@@ -4,13 +4,15 @@
 // (src/lib/tmdb.ts) on the catalogs just read, in a separate process, and collects what the app would claim: the
 // titles in each realm's rows (popular, top rated, newest; films and series), "New in your realms", "Leaving soon",
 // and a random sample of title pages, including what they name as streaming elsewhere. Each claim is then checked
-// live with JustWatch, title by title. The run fails if more than 2% of the claims checked are wrong, if too few
-// could be checked, or if anything errors; the workflow then keeps the previous catalogs.
+// live with JustWatch, title by title. The run fails if anything shown isn't in its realm's catalog, if more than 2%
+// of the claims checked are wrong, if too few could be checked, or if anything errors.
 // It also checks the other way: titles TMDB puts on a service that aren't in its catalog at all really are missing.
+// With --keep-previous (the nightly workflow), a realm whose catalog looks wrong (3 or more wrong titles, or more
+// than 1 in 10, or real titles missing) gets its previous catalog back; the other realms keep tonight's.
 //
-// Usage: node --experimental-strip-types scripts/audit-accuracy.mjs [hall ...]   (default: every household Hall)
+// Usage: node --experimental-strip-types scripts/audit-accuracy.mjs [--keep-previous] [hall ...]
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PACKAGES, exactLink } from '../api/realm.ts';
 
@@ -81,9 +83,19 @@ async function runHall(hall) {
   const claim = (t, svc, source) =>
     claims.push({ key: `${t.type}:${t.id}`, svc, country: serviceCountry(serviceById(svc), region), names: [t.title, t.originalTitle].filter(Boolean), source });
 
+  const catalogOf = (svc) => {
+    const pair = `${serviceCountry(serviceById(svc), region)}-${svc}`;
+    try {
+      return JSON.parse(readFileSync(`${ROOT}public/jw/${pair}.json`, 'utf8'));
+    } catch {
+      errors.push(`${pair}: no catalog file`);
+      return null;
+    }
+  };
   for (const svc of mine) {
     const s = serviceById(svc);
-    const catalog = JSON.parse(readFileSync(`${ROOT}public/jw/${serviceCountry(s, region)}-${svc}.json`, 'utf8'));
+    const catalog = catalogOf(svc);
+    if (!catalog) continue;
     for (const type of ['movie', 'tv'])
       for (const sort of ['popular', 'top', 'new']) {
         try {
@@ -110,10 +122,7 @@ async function runHall(hall) {
   // doesn't have them), which is where wrong titles came from before.
   const sample = [];
   const some = (keys, n) => Array.from({ length: Math.min(n, keys.length) }, () => keys[Math.floor(Math.random() * keys.length)]);
-  for (const svc of mine) {
-    const s = serviceById(svc);
-    sample.push(...some(Object.keys(JSON.parse(readFileSync(`${ROOT}public/jw/${serviceCountry(s, region)}-${svc}.json`, 'utf8')).titles), 12));
-  }
+  for (const svc of mine) sample.push(...some(Object.keys(catalogOf(svc)?.titles ?? {}), 25));
   sample.push(...leftOut.map((l) => l.key));
   try {
     const feed = JSON.parse(readFileSync(`${ROOT}public/catalog.json`, 'utf8'));
@@ -204,9 +213,29 @@ function pick(list, n) {
   return a.slice(0, n);
 }
 
+/** Puts back a realm's previous catalog (as last committed), or removes it if it had none (then it's read live). */
+function keepPrevious(pair) {
+  const indexFile = `${ROOT}public/jw/index.json`;
+  const index = JSON.parse(readFileSync(indexFile, 'utf8'));
+  try {
+    const before = execFileSync('git', ['show', `HEAD:public/jw/${pair}.json`], { cwd: ROOT, maxBuffer: 64 << 20 }).toString();
+    const c = JSON.parse(before);
+    writeFileSync(`${ROOT}public/jw/${pair}.json`, before);
+    index.files[pair] = { syncedAt: c.syncedAt, count: c.count };
+  } catch {
+    rmSync(`${ROOT}public/jw/${pair}.json`, { force: true });
+    delete index.files[pair];
+  }
+  writeFileSync(indexFile, JSON.stringify(index, null, 1));
+}
+
 async function main() {
-  const halls = process.argv.slice(2).length ? process.argv.slice(2) : HALLS;
+  const args = process.argv.slice(2);
+  const restore = args.includes('--keep-previous');
+  const named = args.filter((a) => !a.startsWith('--'));
+  const halls = named.length ? named : HALLS;
   let failed = false;
+  const badPairs = new Set();
   for (const hall of halls) {
     let r;
     try {
@@ -226,9 +255,11 @@ async function main() {
     // is a fault in the app itself, so there's no allowance for it.
     const unique = new Map(r.claims.map((c) => [`${c.key}|${c.svc}`, c]));
     const outside = [...unique.values()].filter((c) => !(c.key in (catalog(c.country, c.svc)?.titles ?? {})));
-    // Then at most PER_SERVICE per service checked live (the catalogs themselves against JustWatch, title by title).
-    const bySvc = Map.groupBy([...unique.values()], (c) => c.svc);
-    const toCheck = [...bySvc.values()].flatMap((list) => pick(list, PER_SERVICE));
+    // Title pages (a random sample of each catalog, and the disputed titles) are all checked: they catch a bad
+    // catalog. Of the rest, at most PER_SERVICE per service.
+    const pages = [...unique.values()].filter((c) => c.source.startsWith('title page'));
+    const bySvc = Map.groupBy([...unique.values()].filter((c) => !pages.includes(c)), (c) => c.svc);
+    const toCheck = [...pages, ...[...bySvc.values()].flatMap((list) => pick(list, PER_SERVICE))];
     const answers = await pool(toCheck, 6, liveOn);
     const checked = answers.filter((a) => a !== null).length;
     const wrong = toCheck.filter((_, i) => answers[i] === false);
@@ -251,8 +282,20 @@ async function main() {
       failed = true;
       console.log(`::error::${hall}: ${problems.join('; ')}`);
     }
+    // Realms whose catalog itself looks wrong.
+    const pairOf = (c) => `${c.country}-${c.svc}`;
+    for (const pair of new Set(toCheck.map(pairOf))) {
+      const checkedHere = toCheck.filter((c, i) => pairOf(c) === pair && answers[i] !== null).length;
+      const wrongHere = wrong.filter((c) => pairOf(c) === pair).length;
+      const missingHere = missing.filter((c) => pairOf(c) === pair).length;
+      if (wrongHere >= 3 || (checkedHere && wrongHere / checkedHere > 0.1) || missingHere > 2) badPairs.add(pair);
+    }
   }
-  if (failed) process.exitCode = 1;
+  for (const pair of badPairs) {
+    console.log(`::error::${pair}: tonight's catalog looks wrong${restore ? '; the previous one is kept' : ''}`);
+    if (restore) keepPrevious(pair);
+  }
+  if (failed || badPairs.size) process.exitCode = 1;
 }
 
 if (process.argv[2] === '--hall') console.log(JSON.stringify(await runHall(process.argv[3])));
