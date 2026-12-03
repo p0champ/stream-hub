@@ -330,18 +330,24 @@ input, textarea { font: inherit; color: inherit; }
 /* ---------- TV (Google TV app, ?tv=1): 10-foot sizes, remote focus, menu across the top ---------- */
 .tv body { font-size: 17px; }
 .tv .tabbar {
-  top: 0; bottom: auto; height: 72px; padding: 0 48px; justify-content: flex-start; gap: 8px; border: 0;
-  background: linear-gradient(180deg, rgba(7, 12, 18, 0.85), rgba(7, 12, 18, 0));
+  position: absolute; top: 0; bottom: auto; height: 72px; padding: 0 48px; justify-content: flex-start; gap: 8px; border: 0;
+  background: var(--ink);
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
+.tv body:has(.hero) .tabbar { background: linear-gradient(180deg, rgba(7, 12, 18, 0.85), rgba(7, 12, 18, 0)); }
 .tv .tabbar a { flex: 0 0 auto; flex-direction: row; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; color: rgba(255, 255, 255, 0.75); font-size: 15px; }
 .tv .tabbar a.active { color: #fff; }
 .tv .tabbar a:focus { background: #fff; color: var(--ink); outline: none; }
 .tv .app { padding-bottom: 0; }
 .tv .app:not(.no-tabs) > main > :first-child:not(.hero) { padding-top: 84px; }
-.tv .brandmark, .tv .round-btn { display: none; }
+.tv .brandmark, .tv .round-btn, .tv .glass-btn.back { display: none; }
 .tv .hero { height: 78vh; }
-.tv .hero-copy { left: 64px; bottom: 70px; max-width: 760px; }
+.tv .section-head a { display: none; }
+.hero-open { position: absolute; left: 64px; bottom: 34px; display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; z-index: 3; }
+.hero-open small { font-size: 12px; font-weight: 500; opacity: 0; transition: opacity 0.2s; }
+.tv .hero-open:focus { background: #fff; color: var(--ink); }
+.tv .hero-open:focus small { opacity: 0.6; }
+.tv .hero-copy { left: 64px; bottom: 104px; max-width: 760px; }
 .tv .hero-copy h2 { font-size: 76px; }
 .tv .row { padding: 6px 64px 18px; overflow-x: auto; scroll-padding: 0 64px; }
 .tv .section-head { padding: 0 64px 12px; }

@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, [tabindex="0"]'
+const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), input, textarea, [tabindex="0"]'
 
 function visible(el: HTMLElement) {
   const r = el.getBoundingClientRect()
@@ -36,44 +36,67 @@ function move(dir: 'up' | 'down' | 'left' | 'right') {
   const a = cur.getBoundingClientRect()
   const ax = a.left + a.width / 2
   const ay = a.top + a.height / 2
-  let best: HTMLElement | null = null
-  let bestScore = Infinity
-  for (const el of all) {
+  if (Number.isNaN(ax)) return
+  const geo = all.map((el) => {
     const b = el.getBoundingClientRect()
-    const bx = b.left + b.width / 2
-    const by = b.top + b.height / 2
-    const dx = bx - ax
-    const dy = by - ay
-    let along: number
-    let across: number
-    if (dir === 'right') [along, across] = [b.left - a.right + 1, dy]
-    else if (dir === 'left') [along, across] = [a.left - b.right + 1, dy]
-    else if (dir === 'down') [along, across] = [b.top - a.bottom + 1, dx]
-    else [along, across] = [a.top - b.bottom + 1, dx]
-    if (along < -4) continue
-    // Prefer things straight ahead; in rows, stay in the same row.
+    const along =
+      dir === 'right' ? b.left - a.right + 1 : dir === 'left' ? a.left - b.right + 1 : dir === 'down' ? b.top - a.bottom + 1 : a.top - b.bottom + 1
+    const across = dir === 'left' || dir === 'right' ? b.top + b.height / 2 - ay : b.left + b.width / 2 - ax
     const overlap =
       dir === 'left' || dir === 'right' ? Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) : Math.min(a.right, b.right) - Math.max(a.left, b.left)
-    const score = Math.max(0, along) + Math.abs(across) * (overlap > 0 ? 0.3 : 2.5)
-    if (score < bestScore) {
-      bestScore = score
-      best = el
-    }
+    return { el, along: Math.max(0, along), raw: along, across: Math.abs(across), overlap }
+  }).filter((g) => g.raw >= -4)
+  let best: HTMLElement | null = null
+  if (dir === 'up' || dir === 'down') {
+    // Always the next line first (never skip a short row), then the item in it closest to where we are.
+    const near = Math.min(...geo.map((g) => g.along))
+    const line = geo.filter((g) => g.along <= near + 40)
+    line.sort((p, q) => p.across - q.across)
+    best = line[0]?.el ?? null
+  } else {
+    // Sideways: stay on the same line; only leave it if nothing is left on it.
+    const same = geo.filter((g) => g.overlap > 0)
+    const pool = same.length ? same : geo
+    pool.sort((p, q) => p.along + p.across * 2 - (q.along + q.across * 2))
+    best = pool[0]?.el ?? null
   }
   if (best) {
     best.focus({ preventScroll: true })
-    best.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
-    // Keep a row's first item away from the screen edge.
-    const row = best.closest('.row')
-    if (row && (dir === 'left' || dir === 'right')) best.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
-    if (dir === 'up' && best.getBoundingClientRect().top < 120 && !best.closest('.tabbar')) window.scrollBy({ top: -160, behavior: 'smooth' })
+    reveal(best)
   }
 }
 
+/** Scroll so the focused thing sits in a calm, predictable place: rows slide so the item lines up with the row's
+ * left edge; the page puts the item's row a third of the way down (the top bar when at the top). Instant, so the
+ * next press always measures the settled layout. */
+function reveal(el: HTMLElement) {
+  const row = el.closest<HTMLElement>('.row')
+  if (row) {
+    const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0
+    const r = el.getBoundingClientRect()
+    const rr = row.getBoundingClientRect()
+    row.scrollLeft += r.left - rr.left - pad
+  }
+  if (el.closest('.tabbar') || el.closest('.hero')) {
+    window.scrollTo(0, 0)
+    return
+  }
+  const block = el.closest<HTMLElement>('section, .tv-block') || el
+  const b = block.getBoundingClientRect()
+  const r = el.getBoundingClientRect()
+  const vh = window.innerHeight
+  // Whole section fits: show it from its heading; otherwise keep the item itself in view.
+  const target = b.height < vh * 0.8 ? b.top - vh * 0.18 : r.top - vh * 0.3
+  if (r.top < vh * 0.12 || r.bottom > vh * 0.95 || b.top < 0 || b.bottom > vh) window.scrollBy(0, target)
+}
+
+let started = false
 export function startTV(back: () => boolean) {
   if (!isTV) return
-  document.documentElement.classList.add('tv')
   window.__dtBack = back
+  if (started) return
+  started = true
+  document.documentElement.classList.add('tv')
   window.addEventListener(
     'keydown',
     (e) => {
@@ -85,7 +108,8 @@ export function startTV(back: () => boolean) {
       const typing = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
       const map: Record<string, 'up' | 'down' | 'left' | 'right'> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }
       const dir = map[e.key]
-      if (dir && !(typing && (dir === 'left' || dir === 'right'))) {
+      const sideways = dir === 'left' || dir === 'right'
+      if (dir && !(sideways && (typing || target.dataset?.tvLr))) {
         e.preventDefault()
         move(dir)
       }
@@ -97,7 +121,7 @@ export function startTV(back: () => boolean) {
     const a = document.activeElement
     if (!a || a === document.body) {
       const first =
-        [...document.querySelectorAll<HTMLElement>('.welcome button')].find(visible) ||
+        [...document.querySelectorAll<HTMLElement>('.welcome button, main .solid-btn, .hero-open')].find(visible) ||
         [...document.querySelectorAll<HTMLElement>('main ' + FOCUSABLE.split(', ').join(', main '))].find(visible)
       first?.focus({ preventScroll: true })
     }

@@ -1,0 +1,105 @@
+name: Build the TV app
+
+# Builds the Google TV app, checks it in an Android emulator, and saves the signed APK in public/ (served by the
+# site, where the TV app's updater and the first install download it).
+on:
+  push:
+    branches: ['claude/dont-try']
+    paths: ['tv/**', '.github/workflows/build-tv.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: build-tv-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      ready: ${{ steps.site.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      # The app opens the site's address (tv/site.txt); until the site has one, there is nothing to build.
+      - id: site
+        run: |
+          if grep -q '^https://' tv/site.txt 2>/dev/null; then echo "ready=yes" >> "$GITHUB_OUTPUT"; echo "Site: $(cat tv/site.txt)"
+          else echo "ready=no" >> "$GITHUB_OUTPUT"; echo "::notice::tv/site.txt has no address yet; the TV app is built once it does."; fi
+      - if: steps.site.outputs.ready == 'yes'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: steps.site.outputs.ready == 'yes'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Build
+        if: steps.site.outputs.ready == 'yes'
+        working-directory: tv
+        run: gradle --no-daemon assembleRelease
+      - name: Collect
+        if: steps.site.outputs.ready == 'yes'
+        run: |
+          mkdir -p out
+          cp tv/app/build/outputs/apk/release/app-release.apk out/dont-try-tv.apk
+          ls -la out
+      - if: steps.site.outputs.ready == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/
+
+  emulator:
+    needs: build
+    if: needs.build.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: out
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Android 14's standard emulator (the TV images fall over in cloud runners); installing and starting the
+      # app are the same Android code.
+      - name: Check in an Android 14 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash tv/check-on-emulator.sh out
+
+  publish:
+    needs: [build, emulator]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: out
+      - name: Save the APK in public/
+        run: |
+          cp out/dont-try-tv.apk public/
+          # The version note the TV app checks, written from the version just built.
+          VC=$(grep -oP 'versionCode = \K[0-9]+' tv/app/build.gradle.kts)
+          jq -n --argjson v "$VC" --arg notes "$(cat tv/release-notes.txt)" '{versionCode: $v, apk: "/dont-try-tv.apk", notes: $notes}' > public/tv-app.json
+          cat public/tv-app.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/dont-try-tv.apk public/tv-app.json
+          git diff --cached --quiet && exit 0
+          git commit -m "TV app: built and checked in the emulator"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

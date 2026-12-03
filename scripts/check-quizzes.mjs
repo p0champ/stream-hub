@@ -43,6 +43,8 @@ for (const f of files) {
     if (!Array.isArray(data.quizzes) || data.quizzes.length < 2) problems.push('needs at least 2 quizzes')
     if (!data.final || data.final.id !== 'final') problems.push('needs a final exam with id "final"')
     const ids = new Set()
+    let longest = 0
+    let total = 0
     for (const q of all) {
       if (!q.id || ids.has(q.id)) problems.push(`quiz id missing or repeated: ${q.id}`)
       ids.add(q.id)
@@ -60,6 +62,14 @@ for (const f of files) {
         else {
           if (new Set(qq.options.map((o) => String(o).trim().toLowerCase())).size !== 4) problems.push(`${where}: options repeat`)
           if (qq.options.some((o) => /^(all|none|both) of the above/i.test(o))) problems.push(`${where}: no "all/none of the above"`)
+          // The right answer mustn't give itself away by being the longest or most detailed option.
+          const lens = qq.options.map((o) => String(o).length)
+          const a = lens[qq.answer] ?? 0
+          const others = lens.filter((_, i) => i !== qq.answer)
+          total++
+          if (others.every((x) => x < a)) longest++
+          if (a > Math.max(...others) * 1.3 && a - Math.max(...others) > 12)
+            problems.push(`${where}: the right answer is much longer than every other option (${a} vs at most ${Math.max(...others)} characters)`)
         }
         if (!Number.isInteger(qq.answer) || qq.answer < 0 || qq.answer > 3) problems.push(`${where}: answer must be 0-3`)
         if (!qq.explain || qq.explain.length < 15) problems.push(`${where}: explanation missing`)
@@ -67,12 +77,14 @@ for (const f of files) {
         if (/\\\(|\\\[|\$[^$]+\$/.test(qq.q + qq.options?.join(' '))) problems.push(`${where}: LaTeX won't display; use plain text`)
       }
     }
+    if (total && longest / total > 0.35)
+      problems.push(`the right answer is the longest option in ${Math.round((100 * longest) / total)}% of questions (at most 35%): make wrong options as long and specific as the right one`)
     const missing = course.lectures.filter((l) => !covered.has(l.n)).map((l) => l.n)
     if (missing.length > Math.max(2, course.lectures.length * 0.15)) problems.push(`quizzes don't cover lectures ${missing.join(', ')}`)
   }
   if (problems.length) {
     failed++
-    console.error(`✗ ${id}\n  ` + problems.slice(0, 25).join('\n  '))
+    console.error(`✗ ${id}\n  ` + problems.slice(0, 80).join('\n  '))
     continue
   }
   // Publish with options shuffled.

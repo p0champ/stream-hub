@@ -1,3 +1,4 @@
+import { isTV } from '../lib/tv'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Cover } from '../components/Cover'
@@ -142,9 +143,25 @@ function Hero({ courses, progress }: { courses: Course[]; progress: State['progr
       <Link to="/search" className="round-btn right" aria-label="Search">
         <Icon name="search" size={19} stroke={2} />
       </Link>
+      {isTV && (
+        <button
+          className="hero-open"
+          data-tv-lr="1"
+          onClick={() => nav(`/course/${courses[i].id}`)}
+          onFocus={() => (paused.current = true)}
+          onBlur={() => (paused.current = false)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') setI((v) => (v + 1) % courses.length)
+            if (e.key === 'ArrowLeft') setI((v) => (v + courses.length - 1) % courses.length)
+          }}
+        >
+          <span>View course</span>
+          <small>◀ ▶ more</small>
+        </button>
+      )}
       <div className="hero-dots">
         {courses.map((c, k) => (
-          <button key={c.id} className={k === i ? 'on' : ''} aria-label={`Show ${c.title}`} onClick={() => setI(k)} />
+          <button key={c.id} tabIndex={isTV ? -1 : undefined} className={k === i ? 'on' : ''} aria-label={`Show ${c.title}`} onClick={() => setI(k)} />
         ))}
       </div>
     </section>

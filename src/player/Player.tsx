@@ -32,8 +32,11 @@ const clockListeners = new Set<() => void>()
 function setClock(c: Partial<Clock>) {
   const next = { ...clock, ...c }
   if (next.time === clock.time && next.duration === clock.duration && next.playing === clock.playing) return
+  const changed = next.playing !== clock.playing
   clock = next
   clockListeners.forEach((l) => l())
+  // The TV app keeps the screen awake only while something plays.
+  if (changed) (window as { DontTryTV?: { keepAwake(on: boolean): void } }).DontTryTV?.keepAwake(next.playing)
 }
 export function usePlayerClock(): Clock {
   return useSyncExternalStore(
@@ -300,6 +303,16 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [current, open, engineTime],
   )
+  // The remote's media keys (play/pause, rewind, fast-forward), passed in by the TV app.
+  useEffect(() => {
+    ;(window as { __dtMedia?: (a: string) => void }).__dtMedia = (a) => {
+      if (a === 'toggle') api.toggle()
+      else if (a === 'play') api.play()
+      else if (a === 'pause') api.pause()
+      else if (a === 'back') api.skip(-10)
+      else if (a === 'forward') api.skip(10)
+    }
+  }, [api])
 
   return (
     <Ctx.Provider value={api}>
