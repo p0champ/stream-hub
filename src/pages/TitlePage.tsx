@@ -6,7 +6,7 @@ import { Dropdown } from '../components/Dropdown';
 import { FilmIcon } from '../components/Icons';
 import { isTv, tvOpen } from '../lib/tv';
 import { bifrostTargets, type BifrostTarget } from '../lib/bifrost';
-import { serviceById } from '../lib/services';
+import { countryName, serviceById } from '../lib/services';
 import { itemKey, markFinished, useRecent, useSettings } from '../lib/store';
 import { details, exactLinks, img, needsLiveCheck, onMyServices, otherStreaming, season, withLiveCheck, type Detail, type MediaType } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
@@ -153,6 +153,7 @@ export function TitlePage() {
   const lastOpened = recent.find((r) => r.key === key);
   const targets = bifrostTargets(d.title, avail, settings.services, links, lastOpened?.service);
   const others = otherStreaming(avail, settings.services);
+  const country = countryName(settings.region);
   const meta = [
     d.year,
     type === 'tv'
@@ -230,12 +231,12 @@ export function TitlePage() {
                 <h2>Not in your realms</h2>
                 <p className="muted">
                   {avail.unchecked.length
-                    ? `Couldn’t confirm it on ${avail.unchecked.map((s) => serviceById(s).name).join(' or ')} just now.${others.length ? ' Elsewhere in Germany:' : ''}`
+                    ? `Couldn’t check ${avail.unchecked.map((s) => serviceById(s).name).join(' or ')} just now.${others.length ? ` Elsewhere in ${country}:` : ''}`
                     : others.length
-                      ? 'It’s streaming elsewhere in Germany:'
+                      ? `It’s streaming elsewhere in ${country}:`
                       : avail.rentOrBuy.length
-                        ? 'Only available to rent or buy in Germany.'
-                        : 'Not available to stream in Germany right now.'}
+                        ? `Only available to rent or buy in ${country}.`
+                        : `Not available to stream in ${country} right now.`}
                 </p>
                 {others.length > 0 && (
                   <div className="providers">

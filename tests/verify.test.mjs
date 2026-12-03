@@ -19,42 +19,33 @@ const walkOnly = (v) => ({
   deep: Object.fromEntries(SERVICES.map((s) => [s, { pages: 1, cursor: null, done: true, fails: 0 }])),
 });
 
-test('while the second check runs, JustWatch alone never puts a title in a realm', () => {
-  assert.deepEqual(decide({ justwatch: true, active: true }), { show: false, why: 'unconfirmed' });
+test('only the realm’s current catalog can put a title on a service', () => {
+  assert.deepEqual(decide({ inCatalog: true }), { show: true, confirmed: true });
+  assert.deepEqual(decide({ inCatalog: false }), { show: false, why: null });
+  // The second check finding it (or its changes feed listing it) doesn't add a title the catalog doesn't have.
+  assert.deepEqual(decide({ inCatalog: false, verified: entry, checked: true }), { show: false, why: null });
 });
 
-test('found by the second check with an exact link → shown, even when JustWatch is late', () => {
-  assert.deepEqual(decide({ justwatch: false, active: true, verified: entry }), { show: true, confirmed: true });
-  assert.deepEqual(decide({ justwatch: true, active: true, feed: { link: 'https://www.netflix.com/title/1' } }), { show: true, confirmed: true });
+test('a realm whose catalog can’t be read shows nothing, and says so', () => {
+  assert.deepEqual(decide({ inCatalog: null }), { show: false, why: 'unchecked' });
+  assert.deepEqual(decide({ inCatalog: null, verified: entry, checked: true }), { show: false, why: 'unchecked' });
 });
 
-test('a changes-feed entry without an exact link is not enough', () => {
-  assert.equal(decide({ justwatch: true, active: true, feed: { link: null } }).show, false);
-});
-
-test('seen removed by the second check → hidden', () => {
-  assert.deepEqual(decide({ justwatch: true, active: false, removedAt: nowS }), { show: false, why: 'removed' });
-});
-
-test('with no second-check data at all, the app falls back to JustWatch', () => {
-  assert.deepEqual(decide({ justwatch: true, active: false }), { show: true, confirmed: false });
-  assert.deepEqual(decide({ justwatch: false, active: false }), { show: false, why: null });
+test('the second check can only take a title away', () => {
+  assert.deepEqual(decide({ inCatalog: true, removed: true }), { show: false, why: 'removed' });
+  // It has walked the whole catalog and didn't find it: hidden until a live check finds it.
+  assert.deepEqual(decide({ inCatalog: true, checked: true }), { show: false, why: 'unconfirmed' });
+  assert.deepEqual(decide({ inCatalog: true, checked: true, verified: entry }), { show: true, confirmed: true });
 });
 
 test('Breathless and The Graduate never show on HBO Max unless the second check finds them there', () => {
   for (const id of [269, 37247]) {
     const knownWrong = KNOWN_WRONG.has(listingKey(`movie:${id}`, 'hbomax'));
     assert.ok(knownWrong, `movie:${id} is a known wrong listing`);
-    for (const active of [true, false]) assert.equal(decide({ justwatch: true, active, knownWrong }).show, false);
-    // If HBO Max's German catalog really has it, the exact link takes you straight there.
-    assert.equal(decide({ justwatch: true, active: true, knownWrong, verified: entry }).show, true);
+    assert.deepEqual(decide({ inCatalog: true, knownWrong }), { show: false, why: 'known-wrong' });
+    assert.equal(decide({ inCatalog: true, knownWrong, verified: entry }).show, true);
+    assert.equal(decide({ inCatalog: false, knownWrong, verified: entry }).show, false);
   }
-});
-
-test('a known wrong listing stays hidden even when old feed data has a link-less entry for it', () => {
-  assert.equal(decide({ justwatch: true, active: false, knownWrong: true, feed: { link: null } }).show, false);
-  assert.equal(decide({ justwatch: true, active: false, removedAt: nowS, feed: { link: null } }).show, false);
-  assert.equal(decide({ justwatch: false, active: false, feed: { link: null } }).show, true, 'other feed entries still count');
 });
 
 test('second-check data counts only while the nightly sync keeps it recent', () => {
@@ -279,15 +270,4 @@ test('with a reported quota, a sweep night stays within that night’s budget', 
     Object.assign(quota, { remaining: null, resetSeconds: null });
   }
   assert.ok(asked.length <= budget, `${asked.length} requests, budget ${budget}`);
-});
-
-test('a listing found wrong in practice stays hidden against old second-check data, until a fresh check confirms it', () => {
-  const feed = { link: 'https://app.primevideo.com/detail?gti=amzn1.dv.gti.x' };
-  // The nightly check isn't running (old data): the report wins.
-  assert.deepEqual(decide({ justwatch: true, active: false, feed, knownWrong: true }), { show: false, why: 'known-wrong' });
-  assert.deepEqual(decide({ justwatch: true, active: false, verified: entry, knownWrong: true }), { show: false, why: 'known-wrong' });
-  // The check is running and found it there with an exact link: shown again.
-  assert.deepEqual(decide({ justwatch: true, active: true, feed, knownWrong: true }), { show: true, confirmed: true });
-  // Not reported wrong: old second-check data still counts as before.
-  assert.deepEqual(decide({ justwatch: true, active: false, feed }), { show: true, confirmed: true });
 });

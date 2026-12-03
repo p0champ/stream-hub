@@ -34,8 +34,8 @@ function Checks({ services, region }: { services: ServiceId[]; region: string })
     <div className="check-status">
       <p className="muted small">
         {allRead
-          ? 'Every night Yggdrasil reads each realm’s whole catalog: a title shows in a realm only if it’s there now, and Bifrost goes straight to it.'
-          : 'Every night Yggdrasil reads each realm’s whole catalog. Realms not read in the last few days use TMDB’s listing until the next read.'}
+          ? 'Twice a day Yggdrasil reads each realm’s whole catalog: a title shows in a realm only if it’s there now, and Bifrost goes straight to it.'
+          : 'Twice a day Yggdrasil reads each realm’s whole catalog. A realm not read in the last few days is read live when needed; if that fails, it shows nothing rather than guess.'}
         {active ? ' A second source checks them too.' : ''}
       </p>
       <details className="check-details">

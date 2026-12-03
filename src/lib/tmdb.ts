@@ -1,8 +1,8 @@
 import { currentRealms, settingsStore } from './store';
 import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
 import { SERVICES, serviceById, serviceCountry, serviceForProvider, type Service, type ServiceId } from './services';
-import { decide, isActive, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
-import { inRealm, loadRealm, realmLink, type NewsMeta, type RealmCatalog } from './jw';
+import { decide, isActive, isChecked, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
+import { inRealm, isFresh, loadRealm, realmLink, sameTitle, type NewsMeta, type RealmCatalog } from './jw';
 
 /** The country the second check (nightly walk, live check, known-wrong listings) covers. */
 export const CHECKED_COUNTRY = 'DE';
@@ -10,6 +10,12 @@ export const CHECKED_COUNTRY = 'DE';
 export const homeCountry = () => currentRealms().region;
 /** The country whose catalog a realm is read from for the current Hall (Canal+ from Germany: France). */
 export const countryOf = (svc: ServiceId) => serviceCountry(serviceById(svc), homeCountry());
+/**
+ * The services whose catalogs decide a title's page: the Hall's realms, and the other services sold in the Hall's
+ * country (for "Elsewhere in Germany"). A service sold only abroad that isn't one of the Hall's realms isn't shown.
+ */
+const decidedServices = (): ServiceId[] =>
+  SERVICES.filter((s) => currentRealms().services.includes(s.id) || countryOf(s.id) === homeCountry()).map((s) => s.id);
 export const img = (path: string | null, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
   path ? (path.startsWith('http') ? path : `https://image.tmdb.org/t/p/${size}${path}`) : null;
 
@@ -158,26 +164,12 @@ export async function discoverAtLeast(o: DiscoverOptions, min = 12, maxPages = 3
 }
 
 /**
- * TMDB/JustWatch picked this title for some of the asked-for services, without saying which.
- * Keeps it only if it really is on one of them: decided from the checks alone where possible,
- * otherwise from the title's own availability.
+ * TMDB picked this title for some of the asked-for services, without saying which, from its own copy of where
+ * titles stream, which runs behind. Kept only if it is in one of those realms' current catalogs.
  */
 async function onAskedServices(t: Title, asked: ServiceId[]): Promise<boolean> {
-  const checks = await loadChecks();
-  const key = `${t.type}:${t.id}`;
-  let onTmdbsWord = 0;
-  for (const svc of asked) {
-    // In the realm's current catalog (or confirmed by the second check): shown.
-    if (verdict(checks, key, svc, false).show) return true;
-    // A realm with a current catalog that doesn't have it: not there, whatever TMDB's search says.
-    if (!checks.realms[svc] && verdict(checks, key, svc, true).show) onTmdbsWord++;
-  }
-  if (onTmdbsWord === 0) return false;
-  // Realms without a current catalog: TMDB's search runs behind even its own title pages (in Dec 2026 it put Dune
-  // and The Godfather on Viaplay in Denmark; their own pages didn't), so the title's own listing decides. If that
-  // can't be had right now, the title is left out rather than risk a wrong one.
-  const a = await limited(() => availability(t.type, t.id)).catch(() => null);
-  return !!a && SERVICES.some((s) => asked.includes(s.id) && a.streaming.some((p) => s.providerIds.includes(p.id)));
+  const checks = await loadChecks(asked);
+  return asked.some((svc) => verdict(checks, `${t.type}:${t.id}`, svc, t.year).show);
 }
 
 /** Runs at most 6 of these lookups at once, so a screen full of rows doesn't flood the network. */
@@ -272,13 +264,14 @@ function uniqueProviders(lists: (RawProvider[] | undefined)[]): Provider[] {
 }
 
 /**
- * A title's availability for the current Hall: its own country's listing, plus, for realms read from another
- * country's catalog (Canal+ from Germany), that country's listing of them.
+ * TMDB's listing of a title for the current Hall: its own country's, plus, for the Hall's realms read from another
+ * country's catalog (Canal+ from Germany), that country's listing of them. Only for the other services' names and
+ * logos and for renting: whether it is on one of our services is decided by the catalogs (withChecks).
  */
 function availabilityIn(results: Record<string, RawRegionProviders> | undefined): Availability {
   const home = homeCountry();
   const a = parseAvailability(results?.[home]);
-  for (const s of SERVICES) {
+  for (const s of currentRealms().services.map(serviceById)) {
     const c = serviceCountry(s, home);
     if (c === home) continue;
     for (const p of parseAvailability(results?.[c]).streaming)
@@ -303,78 +296,75 @@ interface Checks {
   catalog: Catalog;
   verified: Verified;
   active: boolean;
-  /** The current Hall's realms that have a recent catalog (src/lib/jw.ts), each read from its own country. */
-  realms: Partial<Record<ServiceId, RealmCatalog>>;
+  /** The asked-for services' current catalogs (src/lib/jw.ts), each read from its own country; null if unavailable. */
+  realms: Partial<Record<ServiceId, RealmCatalog | null>>;
 }
 
-async function loadChecks(): Promise<Checks> {
-  const services = currentRealms().services;
+async function loadChecks(services: ServiceId[]): Promise<Checks> {
+  const want = [...new Set(services)];
   const [catalog, verified, realms] = await Promise.all([
     loadCatalog(),
     loadVerified(),
-    Promise.all(services.map((s) => loadRealm(countryOf(s), s))),
+    Promise.all(want.map((s) => loadRealm(countryOf(s), s))),
   ]);
   return {
     catalog,
     verified,
     active: isActive(verified),
-    realms: Object.fromEntries(services.flatMap((s, i) => (realms[i] ? [[s, realms[i]]] : []))),
+    realms: Object.fromEntries(want.map((s, i) => [s, isFresh(realms[i]) ? realms[i] : null])),
   };
 }
 
 /**
- * Whether Yggdrasil may say this title is on this service (see src/lib/verify.ts for the rules). `tmdbListed` is
- * TMDB's word; where the realm's current catalog is at hand, that catalog decides instead (TMDB's copy runs behind).
+ * Whether Yggdrasil may say this title is on this service (the rules: src/lib/verify.ts). The realm's current
+ * catalog decides; the second check can only take a title away. `year` is TMDB's, to catch the few titles
+ * JustWatch files under another title's TMDB ID.
  */
-function verdict(c: Checks, key: string, svc: ServiceId, tmdbListed: boolean): Verdict {
-  const realm = c.realms[svc];
-  const justwatch = realm ? inRealm(realm, key) : tmdbListed;
-  // Outside Germany there's no second check: the realm's catalog (or TMDB's word) alone.
-  if (countryOf(svc) !== CHECKED_COUNTRY) return decide({ justwatch, active: false });
-  const feed = c.catalog.titles[key]?.services[svc];
+function verdict(c: Checks, key: string, svc: ServiceId, year?: string): Verdict {
+  const realm = c.realms[svc] ?? null;
+  const inCatalog = realm ? inRealm(realm, key) && sameTitle(realm, key, year) : null;
+  // Outside Germany there's no second check: the realm's catalog alone.
+  if (countryOf(svc) !== CHECKED_COUNTRY) return decide({ inCatalog });
+  const removedAt = c.catalog.removed[key]?.[svc];
   return decide({
-    justwatch,
-    verified: c.verified.titles[key]?.[svc],
-    feed: feed ? { link: feed.link } : undefined,
-    removedAt: c.catalog.removed[key]?.[svc] ?? null,
-    active: c.active,
+    inCatalog,
+    verified: c.active ? c.verified.titles[key]?.[svc] : undefined,
+    checked: isChecked(c.verified, svc),
+    // Only a removal seen after the catalog was read counts (the catalog is newer otherwise).
+    removed: !!realm && !!removedAt && removedAt > realm.syncedAt,
     knownWrong: KNOWN_WRONG.has(listingKey(key, svc)),
   });
 }
 
-/** Checks TMDB/JustWatch's answer against the second source and the household's reports. */
-async function withChecks(a: Availability, type: MediaType, id: number): Promise<Availability> {
-  const c = await loadChecks();
+/**
+ * Which of our services have the title, from their current catalogs, with the exact page in each. TMDB's listing
+ * (`a`) only supplies the other services and renting.
+ */
+async function withChecks(a: Availability, type: MediaType, id: number, year?: string): Promise<Availability> {
+  const c = await loadChecks(decidedServices());
   const key = `${type}:${id}`;
-  // Services that aren't ours pass through as JustWatch lists them.
+  const mine = currentRealms().services;
+  // Services that aren't ours pass through as TMDB lists them.
   const streaming = a.streaming.filter((p) => !serviceForProvider(p.id));
   const services: Availability['services'] = {};
   const confirmed: ServiceId[] = [];
   const hidden: Availability['hidden'] = [];
+  const unchecked: ServiceId[] = [];
   for (const s of SERVICES) {
-    const listed = a.streaming.filter((p) => s.providerIds.includes(p.id));
-    const v = verdict(c, key, s.id, listed.length > 0);
+    if (!(s.id in c.realms)) continue;
+    const v = verdict(c, key, s.id, year);
     if (!v.show) {
       if (v.why) hidden.push({ service: s.id, why: v.why });
+      if (v.why === 'unchecked' && mine.includes(s.id)) unchecked.push(s.id);
       continue;
     }
+    const listed = a.streaming.filter((p) => s.providerIds.includes(p.id));
     streaming.push(...(listed.length ? listed : [{ id: s.providerIds[0], name: s.name, logo: null }]));
-    const realm = c.realms[s.id];
-    const inCatalog = realm ? realmLink(realm, key) : null;
-    // Found in the realm's current catalog, with its exact page: as good as confirmed (no live check needed).
-    if (v.confirmed || inCatalog) confirmed.push(s.id);
-    const checked = countryOf(s.id) === CHECKED_COUNTRY;
-    const found = checked ? c.verified.titles[key]?.[s.id] : undefined;
-    const feed = checked ? c.catalog.titles[key]?.services[s.id] : undefined;
-    if (found || inCatalog || feed)
-      services[s.id] = {
-        link: found?.l ?? inCatalog ?? feed?.link ?? null,
-        play: found?.p ?? (inCatalog ? null : feed?.play) ?? null,
-        added: realm?.added[key] ?? feed?.added ?? null,
-        expires: realm ? (realm.expires[key] ?? null) : (feed?.expires ?? null),
-      };
+    confirmed.push(s.id);
+    const realm = c.realms[s.id]!;
+    services[s.id] = { link: realmLink(realm, key), play: null, added: realm.added[key] ?? null, expires: realm.expires[key] ?? null };
   }
-  return { ...a, streaming, services, confirmed, hidden };
+  return { ...a, streaming, services, confirmed, hidden, unchecked };
 }
 
 type LiveServices = Partial<Record<ServiceId, { l: string; p: string | null }>>;
@@ -440,7 +430,7 @@ export const needsLiveCheck = (a: Availability) => {
 function applyLive(a: Availability, live: LiveServices | null): Availability {
   const pending = livePending(a);
   if (!pending.hidden.length && !pending.shown.length) return a;
-  if (!live) return { ...a, unchecked: pending.hidden.filter((h) => h.why === 'unconfirmed').map((h) => h.service) };
+  if (!live) return { ...a, unchecked: [...new Set([...a.unchecked, ...pending.hidden.filter((h) => h.why === 'unconfirmed').map((h) => h.service)])] };
   const services = { ...a.services };
   const confirmed = [...a.confirmed];
   const hidden: Availability['hidden'] = a.hidden.filter((h) => !pending.hidden.includes(h));
@@ -469,9 +459,10 @@ export async function withLiveCheck(a: Availability, type: MediaType, id: number
   return applyLive(a, await liveCheck(type, id));
 }
 
-export async function availability(type: MediaType, id: number, opts: { live?: boolean } = {}): Promise<Availability> {
+/** Where a title streams for the current Hall. Pass `year` (TMDB's) where known, to catch mismatched IDs. */
+export async function availability(type: MediaType, id: number, opts: { live?: boolean; year?: string } = {}): Promise<Availability> {
   const data = await get<RawProviders>(`/${type}/${id}/watch/providers`);
-  const a = await withChecks(availabilityIn(data.results), type, id);
+  const a = await withChecks(availabilityIn(data.results), type, id, opts.year);
   if (opts.live) return withLiveCheck(a, type, id);
   const known = knownLive(`${type}:${id}`);
   return known ? applyLive(a, known) : a;
@@ -587,7 +578,7 @@ export async function details(type: MediaType, id: number): Promise<Detail> {
     recommendations: recs.map((r) => toTitle(r, type)),
     // The live check (if any) is applied by the title page afterwards, so the page doesn't wait for it.
     availability: await (async () => {
-      const a = await withChecks(availabilityIn(d['watch/providers']?.results), type, id);
+      const a = await withChecks(availabilityIn(d['watch/providers']?.results), type, id, base.year);
       const known = knownLive(`${type}:${id}`);
       return known ? applyLive(a, known) : a;
     })(),
@@ -621,7 +612,7 @@ export async function season(id: number, number: number): Promise<Episode[]> {
 export async function onMyServices(titles: Title[], mine: ServiceId[]): Promise<(Title & { services: Service[] })[]> {
   const checked = await Promise.all(
     titles.map(async (t) => {
-      const a = await availability(t.type, t.id).catch(() => null);
+      const a = await availability(t.type, t.id, { year: t.year }).catch(() => null);
       return { ...t, services: a ? myServicesFor(a, mine) : [] };
     }),
   );
@@ -692,8 +683,8 @@ export async function leavingMyServices(mine: ServiceId[], type?: MediaType): Pr
 }
 
 /**
- * New or leaving titles in the user's realms: from each realm's current catalog (src/lib/jw.ts), or, for a German
- * realm without one, from the second check's changes feed. Every title still has to pass the realm's rules.
+ * New or leaving titles in the user's realms, from each realm's current catalog (src/lib/jw.ts). Every title still
+ * has to pass the realm's rules. A realm whose catalog can't be read just now adds nothing.
  */
 async function catalogRow(
   mine: ServiceId[],
@@ -703,33 +694,24 @@ async function catalogRow(
   note: (ts: number) => string,
   limit = 40,
 ): Promise<CatalogRowItem[]> {
-  const checks = await loadChecks();
+  const checks = await loadChecks(mine);
   const now = Date.now() / 1000;
   type Found = { hits: { svc: ServiceId; ts: number }[]; title: string; year: string; poster: string | null; meta: CatalogRowItem['meta'] };
   const found = new Map<string, Found>();
   const add = (key: string, svc: ServiceId, ts: number | null | undefined, info: Omit<Found, 'hits'>) => {
     if (!ts || (field === 'expires' && ts <= now)) return;
     if (type && !key.startsWith(`${type}:`)) return;
-    if (!verdict(checks, key, svc, false).show) return;
+    if (!verdict(checks, key, svc).show) return;
     const f = found.get(key) ?? { ...info, hits: [] };
     f.hits.push({ svc, ts });
     found.set(key, f);
   };
   for (const svc of mine) {
     const realm = checks.realms[svc];
-    if (realm) {
-      for (const [key, ts] of Object.entries(realm[field])) {
-        const m = realm.news[key];
-        if (m) add(key, svc, ts, { title: m.title, year: m.year, poster: m.poster, meta: { votes: m.votes, rating: m.rating, popularity: m.popularity, genres: m.genres } });
-      }
-    } else if (countryOf(svc) === CHECKED_COUNTRY) {
-      for (const [key, t] of Object.entries(checks.catalog.titles))
-        add(key, svc, t.services[svc]?.[field], {
-          title: t.title,
-          year: t.year,
-          poster: t.poster,
-          meta: { votes: t.votes ?? 0, rating: t.rating ?? 0, popularity: t.popularity ?? 0, genres: t.genres ?? [] },
-        });
+    if (!realm) continue;
+    for (const [key, ts] of Object.entries(realm[field])) {
+      const m = realm.news[key];
+      if (m) add(key, svc, ts, { title: m.title, year: m.year, poster: m.poster, meta: { votes: m.votes, rating: m.rating, popularity: m.popularity, genres: m.genres } });
     }
   }
   const rows: CatalogRowItem[] = [];

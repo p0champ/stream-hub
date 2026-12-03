@@ -2,21 +2,23 @@ import type { ServiceId } from './services';
 
 // What Yggdrasil is allowed to claim about a title on a service. Fully automatic: nobody has to report anything.
 //
-// Two sources:
-// 1. TMDB/JustWatch: the big live catalog, used to find titles and their details. Its word alone is not trusted
-//    while the second check runs: it listed films on services that don't have them (Breathless and The Graduate
-//    on HBO Max, Nov 2026).
-// 2. The second check (Streaming Availability, nightly, see scripts/sync-catalog.mjs): its changes feed
-//    (catalog.json) and its walk through each service's whole German catalog (verified.json). It reads the
-//    services' own German catalogs and gives the exact link to each title in each service.
+// The sources:
+// 1. Each realm's whole current catalog, read twice a day from JustWatch's live data (public/jw, src/lib/jw.ts;
+//    /api/realm when that file is missing or old). It alone can put a title on a service, with its exact link.
+//    TMDB is used to find and describe titles, never to say where they stream: its copy of JustWatch's data runs
+//    days behind (Dec 2026: Fight Club on Disney+ and Dune on Viaplay, long after they had left).
+// 2. The second check (Streaming Availability, nightly, scripts/sync-catalog.mjs), where it is set up: its changes
+//    feed (catalog.json) and its walk through each service's German catalog (verified.json). It can only take a
+//    title away, never add one.
 //
 // The rules, per title and service:
-// - Found by the second check, with an exact German link → shown. Play goes straight to the title.
-// - Seen removed by the second check → hidden.
-// - While the second check is running (its data is recent), nothing else is shown: a title the check hasn't
-//   found on a service is not offered there, whatever JustWatch says.
-// - Only if there is no recent second-check data at all (it was never set up, or it stopped) does the app fall
-//   back to JustWatch, minus the listings known to be wrong.
+// - The realm's catalog couldn't be read → not shown, and the title page says it couldn't check.
+// - Not in the realm's catalog (or past its leaving date) → not shown.
+// - Seen removed by the second check since the catalog was read → not shown.
+// - The second check has walked the service's whole catalog and didn't find it → not shown (unless a live check
+//   then finds it).
+// - A listing found wrong in practice → not shown unless the second check finds it there.
+// - Otherwise → shown, and Play opens the exact page from the catalog.
 
 export interface VerifiedEntry {
   /** Exact link to the title's page in the service. */
@@ -65,34 +67,32 @@ export const KNOWN_WRONG = new Set(['movie:269|hbomax', 'movie:37247|hbomax', 'm
 export const listingKey = (titleKey: string, svc: ServiceId) => `${titleKey}|${svc}`;
 
 export interface Evidence {
-  /** TMDB/JustWatch lists it as streaming on the service. */
-  justwatch: boolean;
-  /** Found in the second check's catalog walk. */
+  /** In the realm's current catalog (and not past its leaving date); null if the catalog couldn't be read. */
+  inCatalog: boolean | null;
+  /** Found by the second check's catalog walk (only while the second check is running). */
   verified?: VerifiedEntry;
-  /** In the second check's changes feed as on the service, with its exact link if it gave one. */
-  feed?: { link: string | null };
-  /** The second check saw it removed (seconds). */
-  removedAt?: number | null;
-  /** The second check is running (recent data). */
-  active: boolean;
+  /** The second check is running and has walked this service's whole catalog. */
+  checked?: boolean;
+  /** The second check saw it removed since the realm's catalog was read. */
+  removed?: boolean;
   /** One of the listings known to be wrong. */
   knownWrong?: boolean;
 }
 
-/** unconfirmed: the nightly check hasn't found it (yet); not-found: the live check didn't find it either. */
-export type Why = 'removed' | 'unconfirmed' | 'known-wrong' | 'not-found';
+/**
+ * unchecked: the realm's catalog couldn't be read just now; unconfirmed: the second check hasn't found it;
+ * not-found: the live check didn't find it either.
+ */
+export type Why = 'removed' | 'unconfirmed' | 'known-wrong' | 'not-found' | 'unchecked';
 
-export type Verdict = { show: true; confirmed: boolean } | { show: false; why: Why | null };
+export type Verdict = { show: true; confirmed: true } | { show: false; why: Why | null };
 
 export function decide(e: Evidence): Verdict {
-  // A listing found wrong in practice is only shown again when the running (recent) second check confirms it;
-  // older second-check data doesn't outweigh it.
-  const found = !!(e.verified?.l || e.feed?.link);
-  if (found && (e.active || !e.knownWrong)) return { show: true, confirmed: true };
-  if (e.removedAt) return { show: false, why: 'removed' };
-  if (e.knownWrong) return { show: false, why: 'known-wrong' };
-  // Without recent second-check data, a changes-feed entry still counts, as JustWatch's listing does.
-  if (!e.active && e.feed) return { show: true, confirmed: false };
-  if (e.active) return { show: false, why: e.justwatch ? 'unconfirmed' : null };
-  return e.justwatch ? { show: true, confirmed: false } : { show: false, why: null };
+  if (e.inCatalog === null) return { show: false, why: 'unchecked' };
+  if (!e.inCatalog) return { show: false, why: null };
+  if (e.removed) return { show: false, why: 'removed' };
+  const found = !!e.verified?.l;
+  if (e.knownWrong && !found) return { show: false, why: 'known-wrong' };
+  if (e.checked && !found) return { show: false, why: 'unconfirmed' };
+  return { show: true, confirmed: true };
 }

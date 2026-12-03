@@ -40,7 +40,7 @@ export const SERVICES: Service[] = [
     id: 'prime',
     short: 'prime',
     name: 'Prime Video',
-    providerIds: [9, 2100],
+    providerIds: [9, 119, 2100],
     color: '#1f8fff',
     searchUrl: (t) => `https://www.primevideo.com/search/ref=atv_nb_sug?ie=UTF8&phrase=${q(t)}`,
     androidPackage: 'com.amazon.avod.thirdpartyclient',

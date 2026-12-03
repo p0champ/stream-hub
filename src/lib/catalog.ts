@@ -1,9 +1,9 @@
 import type { ServiceId } from './services';
-import { EMPTY_VERIFIED, type Verified } from './verify';
+import { CHECK_MAX_AGE_DAYS, EMPTY_VERIFIED, type Verified } from './verify';
 
-// The nightly-synced second source (public/catalog.json, built by scripts/sync-catalog.mjs).
-// Fills in titles TMDB/JustWatch adds late, drops ones it still lists after removal,
-// and carries exact play links and leaving dates.
+// The second source's changes feed (public/catalog.json, built nightly by scripts/sync-catalog.mjs), where it is
+// set up. Only its removals are used: a title it saw leave after the realm's catalog was read is hidden.
+// Ignored once it is older than a week (the sync has stopped).
 
 export interface CatalogService {
   link: string | null;
@@ -36,6 +36,7 @@ let promise: Promise<Catalog> | undefined;
 export function loadCatalog(): Promise<Catalog> {
   promise ??= fetch('/catalog.json')
     .then((r) => (r.ok ? (r.json() as Promise<Catalog>) : EMPTY))
+    .then((c) => (c.syncedAt * 1000 > Date.now() - CHECK_MAX_AGE_DAYS * 86400000 ? c : EMPTY))
     .catch(() => EMPTY);
   return promise;
 }

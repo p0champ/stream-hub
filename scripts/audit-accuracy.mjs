@@ -1,38 +1,140 @@
-// Nightly audit, after the catalogs are read: would the app show anything that isn't there?
+// After the catalogs are read: would the app show anything that isn't there?
 //
-// For every realm with a catalog (public/jw), it takes the titles the app's rows would show (TMDB's popular, top
-// rated and newest titles for that service, kept only if they are in the catalog, as src/lib/tmdb.ts does) plus a
-// random sample of the catalog, and asks JustWatch about each title on its own, live. Any title the app would show
-// that JustWatch doesn't have on that service right now is listed, and more than a few fail the run.
-// It also checks the opposite way round: titles TMDB puts on the service that the catalog leaves out really are
-// missing from the service (so the app isn't hiding real titles because of a bad read).
+// For each Hall (Bastian, Brenda, Peter, with their real realms from the site), this runs the app's own code
+// (src/lib/tmdb.ts) on the catalogs just read, in a separate process, and collects what the app would claim: the
+// titles in each realm's rows (popular, top rated, newest; films and series), "New in your realms", "Leaving soon",
+// and a random sample of title pages, including what they name as streaming elsewhere. Each claim is then checked
+// live with JustWatch, title by title. The run fails if more than 2% of the claims checked are wrong, if too few
+// could be checked, or if anything errors; the workflow then keeps the previous catalogs.
+// It also checks the other way: titles TMDB puts on a service that aren't in its catalog at all really are missing.
 //
-// Usage: node --experimental-strip-types scripts/audit-accuracy.mjs [COUNTRY-service ...]
+// Usage: node --experimental-strip-types scripts/audit-accuracy.mjs [hall ...]   (default: every household Hall)
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { SERVICES } from '../src/lib/services.ts';
-import { PACKAGES, exactLink } from './sync-justwatch.mjs';
+import { fileURLToPath } from 'node:url';
+import { PACKAGES, exactLink } from '../api/realm.ts';
 
-const DIR = new URL('../public/jw/', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SITE = 'https://yggdrasil-gray.vercel.app';
-/** JustWatch changes during the day too: a title or two out of every hundred can differ by the time this runs. */
-const MAX_WRONG_SHARE = 0.03;
+const HALLS = ['bastian', 'brenda', 'peter'];
+/** JustWatch changes during the day too: a title or two in a hundred can differ by the time this runs. */
+const MAX_WRONG_SHARE = 0.02;
+/** At least this share of the claims must be found by name in JustWatch, or the audit proves nothing. */
+const MIN_CHECKED_SHARE = 0.6;
+/** Claims checked per Hall and service. */
+const PER_SERVICE = 40;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const read = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
-async function tmdb(path, params = {}) {
-  const sp = new URLSearchParams({ path, language: 'en-US', ...params });
-  for (let i = 0; i < 4; i++) {
-    try {
-      const r = await fetch(`${SITE}/api/tmdb?${sp}`, { signal: AbortSignal.timeout(20000) });
-      if (r.ok) return r.json();
-    } catch {
-      /* retry */
-    }
-    await sleep(1000 * (i + 1));
+/* ---------------- The app, run for one Hall (child process) ---------------- */
+
+async function runHall(hall) {
+  const mem = new Map([['ygg.current', JSON.stringify(hall)]]);
+  try {
+    const state = await (await fetch(`${SITE}/api/state`, { signal: AbortSignal.timeout(20000) })).json();
+    const settings = state.docs?.settings?.v;
+    if (settings?.services) mem.set('ygg.settings', JSON.stringify({ onboarded: true, ...settings }));
+  } catch {
+    /* the Halls' starting realms */
   }
-  throw new Error(`TMDB ${path} unavailable`);
+  globalThis.window = { addEventListener() {}, removeEventListener() {} };
+  globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const realFetch = globalThis.fetch;
+  const asked = { realm: [] };
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(String(input), 'http://app');
+    if (url.origin !== 'http://app') return realFetch(input, init);
+    const file = (p) => {
+      try {
+        return new Response(readFileSync(`${ROOT}public${p}`), { status: 200, headers: { 'content-type': 'application/json' } });
+      } catch {
+        return new Response('<!doctype html>', { status: 200 });
+      }
+    };
+    if (url.pathname.startsWith('/jw/') || url.pathname === '/catalog.json' || url.pathname === '/verified.json') return file(url.pathname);
+    if (url.pathname === '/api/realm') {
+      // Every realm the Hall needs should have a file just read; asking live means one is missing.
+      asked.realm.push(`${url.searchParams.get('country')}-${url.searchParams.get('service')}`);
+      return new Response('{}', { status: 502 });
+    }
+    if (url.pathname === '/api/tmdb') {
+      for (let i = 0; i < 5; i++) {
+        try {
+          const r = await realFetch(`${SITE}/api/tmdb${url.search}`, { signal: AbortSignal.timeout(20000) });
+          if (r.ok || r.status === 404) return r;
+        } catch {
+          /* retry */
+        }
+        await sleep(1000 * (i + 1));
+      }
+      throw new Error('TMDB unavailable');
+    }
+    return new Response('{}', { status: 503 }); // the live second check isn't part of the audit
+  };
+  const { SERVICES, serviceById, serviceCountry } = await import('../src/lib/services.ts');
+  const { currentRealms } = await import('../src/lib/store.ts');
+  const tmdb = await import('../src/lib/tmdb.ts');
+  const { region, services: mine } = currentRealms();
+  const claims = [];
+  const leftOut = [];
+  const errors = [];
+  const claim = (t, svc, source) =>
+    claims.push({ key: `${t.type}:${t.id}`, svc, country: serviceCountry(serviceById(svc), region), names: [t.title, t.originalTitle].filter(Boolean), source });
+
+  for (const svc of mine) {
+    const s = serviceById(svc);
+    const catalog = JSON.parse(readFileSync(`${ROOT}public/jw/${serviceCountry(s, region)}-${svc}.json`, 'utf8'));
+    for (const type of ['movie', 'tv'])
+      for (const sort of ['popular', 'top', 'new']) {
+        try {
+          for (const t of await tmdb.discoverAtLeast({ type, providers: s.providerIds, sort }, 12, 2)) claim(t, svc, `${sort} ${type}`);
+          // What TMDB lists on the service that isn't in its catalog at all (titles left out on purpose excluded).
+          const sp = new URLSearchParams({ path: `/discover/${type}`, language: 'en-US', watch_region: serviceCountry(s, region), with_watch_providers: s.providerIds.join('|'), with_watch_monetization_types: 'flatrate|ads|free', sort_by: 'popularity.desc' });
+          if (sort === 'popular') {
+            const d = await (await globalThis.fetch(`/api/tmdb?${sp}`)).json();
+            for (const r of d.results ?? []) if (!(`${type}:${r.id}` in catalog.titles)) leftOut.push({ key: `${type}:${r.id}`, svc, country: serviceCountry(s, region), names: [r.title ?? r.name, r.original_title ?? r.original_name] });
+          }
+        } catch (e) {
+          errors.push(`${svc} ${sort} ${type}: ${e.message}`);
+        }
+      }
+  }
+  for (const [row, items] of [
+    ['new', await tmdb.newOnMyServices(mine).catch((e) => (errors.push(`new: ${e.message}`), []))],
+    ['leaving', await tmdb.leavingMyServices(mine).catch((e) => (errors.push(`leaving: ${e.message}`), []))],
+  ])
+    for (const r of items) for (const s of r.services) claim(r, s.id, row);
+
+  // Title pages, and every service they name, ours or "elsewhere": a random sample from each realm's catalog, and
+  // the titles where the sources disagree (TMDB or the second check's feed puts them on a service whose catalog
+  // doesn't have them), which is where wrong titles came from before.
+  const sample = [];
+  const some = (keys, n) => Array.from({ length: Math.min(n, keys.length) }, () => keys[Math.floor(Math.random() * keys.length)]);
+  for (const svc of mine) {
+    const s = serviceById(svc);
+    sample.push(...some(Object.keys(JSON.parse(readFileSync(`${ROOT}public/jw/${serviceCountry(s, region)}-${svc}.json`, 'utf8')).titles), 12));
+  }
+  sample.push(...leftOut.map((l) => l.key));
+  try {
+    const feed = JSON.parse(readFileSync(`${ROOT}public/catalog.json`, 'utf8'));
+    sample.push(...some(Object.keys(feed.titles ?? {}).filter((k) => mine.some((svc) => feed.titles[k].services?.[svc])), 40));
+  } catch {
+    /* no feed */
+  }
+  for (const key of new Set(sample)) {
+    const [type, id] = key.split(':');
+    try {
+      const d = await tmdb.details(type, Number(id));
+      for (const s of SERVICES) if (d.availability.streaming.some((p) => s.providerIds.includes(p.id))) claim(d, s.id, mine.includes(s.id) ? 'title page' : 'title page, elsewhere');
+    } catch (e) {
+      if (!/404/.test(e.message)) errors.push(`${key}: ${e.message}`);
+    }
+  }
+  for (const pair of new Set(asked.realm)) errors.push(`${pair}: no catalog file just read, so the app would read it live`);
+  return { hall, region, mine, claims, leftOut, errors };
 }
+
+/* ---------------- Checking claims live (parent) ---------------- */
 
 const Q = `query($q: String!, $types: [ObjectType!], $country: Country!) {
   popularTitles(country: $country, first: 10, filter: { searchQuery: $q, objectTypes: $types }) {
@@ -40,9 +142,11 @@ const Q = `query($q: String!, $types: [ObjectType!], $country: Country!) {
       offers(country: $country, platform: WEB) { monetizationType package { packageId } standardWebURL } } } } }`;
 
 /** JustWatch's live answer for one title: true (on the service), false (not), or null (title not found by name). */
-async function liveOn(country, service, type, id, names) {
+export async function liveOn({ country, svc, key, names }) {
+  const [type, id] = key.split(':');
   for (const name of names.filter(Boolean)) {
-    for (let i = 0; i < 4; i++) {
+    let answered = false;
+    for (let i = 0; i < 4 && !answered; i++) {
       try {
         const r = await fetch('https://apis.justwatch.com/graphql', {
           method: 'POST',
@@ -51,12 +155,13 @@ async function liveOn(country, service, type, id, names) {
           signal: AbortSignal.timeout(20000),
         });
         const j = await r.json();
-        if (j.errors) throw new Error('errors');
-        const node = (j.data?.popularTitles?.edges ?? []).map((e) => e.node).find((n) => n.content?.externalIds?.tmdbId === String(id));
-        if (!node) break;
-        return node.offers.some(
-          (o) => PACKAGES[service].includes(o.package?.packageId) && ['FLATRATE', 'ADS', 'FREE'].includes(o.monetizationType) && exactLink(service, o.standardWebURL ?? ''),
-        );
+        if (j.errors || !j.data) throw new Error('errors');
+        answered = true;
+        const node = (j.data.popularTitles?.edges ?? []).map((e) => e.node).find((n) => n.content?.externalIds?.tmdbId === id);
+        if (node)
+          return node.offers.some(
+            (o) => PACKAGES[svc].includes(o.package?.packageId) && ['FLATRATE', 'ADS', 'FREE'].includes(o.monetizationType) && exactLink(svc, o.standardWebURL ?? ''),
+          );
       } catch {
         await sleep(1000 * (i + 1));
       }
@@ -65,68 +170,90 @@ async function liveOn(country, service, type, id, names) {
   return null;
 }
 
-async function audit(pair) {
-  const [country, service] = pair.split('-');
-  const cat = read(`${DIR}${pair}.json`);
-  const providers = SERVICES.find((s) => s.id === service).providerIds;
-  const shown = new Map();
-  const leftOut = new Map();
-  for (const type of ['movie', 'tv'])
-    for (const sort of ['popularity.desc', 'vote_average.desc', `${type === 'movie' ? 'primary_release_date' : 'first_air_date'}.desc`]) {
-      const params = { watch_region: country, with_watch_providers: providers.join('|'), with_watch_monetization_types: 'flatrate|ads|free', sort_by: sort, page: '1' };
-      if (sort.startsWith('vote')) params['vote_count.gte'] = type === 'movie' ? '1000' : '300';
-      if (sort.includes('date')) Object.assign(params, { 'vote_count.gte': '15', [`${type === 'movie' ? 'primary_release_date' : 'first_air_date'}.lte`]: new Date().toISOString().slice(0, 10) });
-      const d = await tmdb(`/discover/${type}`, params);
-      for (const r of d.results ?? []) {
-        const key = `${type}:${r.id}`;
-        const names = [r.title ?? r.name, r.original_title ?? r.original_name];
-        (key in cat.titles ? shown : leftOut).set(key, names);
-      }
+async function pool(items, n, job) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: n }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await job(items[i]);
     }
-  // A random sample of the rest of the catalog.
-  const keys = Object.keys(cat.titles);
-  for (let i = 0; i < 25 && keys.length; i++) {
-    const key = keys[Math.floor(Math.random() * keys.length)];
-    if (shown.has(key)) continue;
-    const [type, id] = key.split(':');
-    const d = await tmdb(`/${type}/${id}`).catch(() => null);
-    if (d) shown.set(key, [d.title ?? d.name, d.original_title ?? d.original_name]);
-  }
-  const wrong = [];
-  const missing = [];
-  let checked = 0;
-  for (const [key, names] of shown) {
-    const [type, id] = key.split(':');
-    const on = await liveOn(country, service, type, id, names);
-    if (on === null) continue;
-    checked++;
-    if (!on) wrong.push(`${key} ${names[0]}`);
-  }
-  for (const [key, names] of [...leftOut].slice(0, 15)) {
-    const [type, id] = key.split(':');
-    if ((await liveOn(country, service, type, id, names)) === true) missing.push(`${key} ${names[0]}`);
-  }
-  return { pair, checked, wrong, missing, leftOut: leftOut.size };
+  }));
+  return out;
 }
 
-const index = read(`${DIR}index.json`);
-const pairs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(index.files);
-let failed = false;
-for (const pair of pairs) {
-  let r;
-  try {
-    r = await audit(pair);
-  } catch (e) {
-    console.log(`::warning::${pair}: audit could not run (${e.message})`);
-    continue;
+const catalogs = new Map();
+function catalog(country, svc) {
+  const pair = `${country}-${svc}`;
+  if (!catalogs.has(pair)) {
+    try {
+      catalogs.set(pair, JSON.parse(readFileSync(`${ROOT}public/jw/${pair}.json`, 'utf8')));
+    } catch {
+      catalogs.set(pair, null);
+    }
   }
-  const share = r.checked ? r.wrong.length / r.checked : 0;
-  console.log(`${pair}: ${r.checked} titles the app would show checked live, ${r.wrong.length} not there; TMDB's ${r.leftOut} left out, ${r.missing.length} of those really there`);
-  for (const w of r.wrong) console.log(`  would show, but not on the service: ${w}`);
-  for (const m of r.missing) console.log(`  left out, but on the service: ${m}`);
-  if (share > MAX_WRONG_SHARE || r.missing.length > 2) {
-    failed = true;
-    console.log(`::error::${pair}: ${r.wrong.length} of ${r.checked} shown titles not on the service, ${r.missing.length} real titles left out`);
-  }
+  return catalogs.get(pair);
 }
-if (failed) process.exitCode = 1;
+
+function pick(list, n) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, n);
+}
+
+async function main() {
+  const halls = process.argv.slice(2).length ? process.argv.slice(2) : HALLS;
+  let failed = false;
+  for (const hall of halls) {
+    let r;
+    try {
+      const out = execFileSync(process.execPath, ['--experimental-strip-types', '--no-warnings', '--import', './tests/ts-resolve.mjs', 'scripts/audit-accuracy.mjs', '--hall', hall], {
+        cwd: ROOT,
+        maxBuffer: 64 << 20,
+        timeout: 15 * 60_000,
+        stdio: ['ignore', 'pipe', 'inherit'],
+      });
+      r = JSON.parse(out.toString().trim().split('\n').pop());
+    } catch (e) {
+      console.log(`::error::${hall}: the app couldn't be run (${e.message.split('\n')[0]})`);
+      failed = true;
+      continue;
+    }
+    // Each distinct claim once. Every one must be in its realm's catalog just read: the app showing anything else
+    // is a fault in the app itself, so there's no allowance for it.
+    const unique = new Map(r.claims.map((c) => [`${c.key}|${c.svc}`, c]));
+    const outside = [...unique.values()].filter((c) => !(c.key in (catalog(c.country, c.svc)?.titles ?? {})));
+    // Then at most PER_SERVICE per service checked live (the catalogs themselves against JustWatch, title by title).
+    const bySvc = Map.groupBy([...unique.values()], (c) => c.svc);
+    const toCheck = [...bySvc.values()].flatMap((list) => pick(list, PER_SERVICE));
+    const answers = await pool(toCheck, 6, liveOn);
+    const checked = answers.filter((a) => a !== null).length;
+    const wrong = toCheck.filter((_, i) => answers[i] === false);
+    const leftOut = pick(r.leftOut, 15);
+    const leftAnswers = await pool(leftOut, 6, liveOn);
+    const missing = leftOut.filter((_, i) => leftAnswers[i] === true);
+
+    console.log(`${hall} (${r.region}; ${r.mine.join(', ')}): ${unique.size} claims, ${outside.length} not in their realm's catalog; ${toCheck.length} checked live, ${checked} found by name, ${wrong.length} wrong; ${missing.length} of ${leftOut.length} titles left out are really there`);
+    for (const o of outside) console.log(`  shown on ${o.svc}, not in its catalog: ${o.key} ${o.names[0]} (${o.source})`);
+    for (const w of wrong) console.log(`  shown on ${w.svc}, but not there: ${w.key} ${w.names[0]} (${w.source})`);
+    for (const m of missing) console.log(`  left out of ${m.svc}, but there: ${m.key} ${m.names[0]}`);
+    for (const e of r.errors) console.log(`  error: ${e}`);
+    const problems = [];
+    if (outside.length) problems.push(`${outside.length} titles shown that aren't in their realm's catalog`);
+    if (checked && wrong.length / checked > MAX_WRONG_SHARE) problems.push(`${wrong.length} of ${checked} claims wrong`);
+    if (checked < toCheck.length * MIN_CHECKED_SHARE) problems.push(`only ${checked} of ${toCheck.length} claims could be checked`);
+    if (missing.length > 2) problems.push(`${missing.length} real titles missing from the catalogs`);
+    if (r.errors.length) problems.push(`${r.errors.length} errors while running the app`);
+    if (problems.length) {
+      failed = true;
+      console.log(`::error::${hall}: ${problems.join('; ')}`);
+    }
+  }
+  if (failed) process.exitCode = 1;
+}
+
+if (process.argv[2] === '--hall') console.log(JSON.stringify(await runHall(process.argv[3])));
+else if (import.meta.url === `file://${process.argv[1]}`) await main();

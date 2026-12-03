@@ -21,9 +21,16 @@ TMDB's copy of JustWatch's data runs behind: it still had Fight Club, Gone Girl,
 Games films on Disney+ in Germany, and Dune, The Godfather and Inception on Viaplay in Denmark. Now twice a day
 (`scripts/sync-justwatch.mjs`, in the Sync catalog workflow) every realm's whole current catalog is read from
 JustWatch's live data into `public/jw/`; a title shows on a service only if it's in that catalog, and Play opens the
-exact page from it. Without a catalog newer than 4 days a realm falls back to TMDB, checking each title's own listing.
-`scripts/audit-accuracy.mjs` then checks what the rows would show, title by title, against JustWatch live, and fails
-the run if anything shown isn't there. Tests: `tests/jw.test.mjs`, `tests/jw-fallback.test.mjs`.
+exact page from it. Nothing else can add a title: not TMDB, not the second source's feed (which can only remove).
+A realm without a catalog newer than 4 days is read live by the site (`api/realm.ts`, cached 12 hours); if that
+fails too, the realm shows nothing and the title page says it couldn't check. Titles JustWatch files under the
+wrong TMDB ID (release years more than a year apart) are left out.
+
+Every night `scripts/audit-accuracy.mjs` runs the app's own code for each Hall on the catalogs just read: anything it
+would show that isn't in its realm's catalog fails the run (the app's fault, no allowance), and a sample of what it
+shows, including the titles where TMDB or the feed disagree with the catalogs, is checked live with JustWatch title
+by title (more than 2% wrong fails). A failed check keeps the previous catalogs. It fails on the old code (19 titles
+outside their catalogs for Bastian). Tests: `tests/catalog-only.test.mjs`, `tests/jw*.test.mjs`.
 
 ## Row arrows and See all (30 Nov 2026)
 

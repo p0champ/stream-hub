@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SearchIcon } from '../components/Icons';
 import { PosterCard, SkeletonCard } from '../components/PosterCard';
 import { Row } from '../components/Row';
-import { SERVICES, providerIdsFor, type Service } from '../lib/services';
+import { SERVICES, countryName, providerIdsFor, type Service } from '../lib/services';
 import { useSettings, type Settings } from '../lib/store';
 import { availability, discoverAtLeast, interleave, myServicesFor, otherStreaming, search, type Provider, type Title } from '../lib/tmdb';
 import { useAsync } from '../lib/useAsync';
@@ -20,7 +20,7 @@ async function searchEverywhere(query: string, mine: Settings['services']): Prom
   return Promise.all(
     // The top few results are checked live if the nightly check hasn't confirmed them yet.
     titles.map(async (title, i) => {
-      const a = await availability(title.type, title.id, { live: i < 6 }).catch(() => null);
+      const a = await availability(title.type, title.id, { live: i < 6, year: title.year }).catch(() => null);
       return {
         title,
         mine: a ? myServicesFor(a, mine) : [],
@@ -111,7 +111,7 @@ export function Search() {
             </div>
           ) : (
             <p className="muted">
-              {data && data.length === 0 ? `Nothing found for “${query}”.` : 'None of the matches are streaming in your realms in Germany right now.'}
+              {data && data.length === 0 ? `Nothing found for “${query}”.` : `None of the matches are streaming in your realms in ${countryName(settings.region)} right now.`}
             </p>
           )}
           {elsewhere.length > 0 && (
@@ -126,7 +126,7 @@ export function Search() {
                         ? `On ${r.others.slice(0, 2).map((p) => p.name).join(', ')}`
                         : r.rentable
                           ? 'Rent or buy only'
-                          : 'Not streaming in Germany'}
+                          : `Not streaming in ${countryName(settings.region)}`}
                     </span>
                   </li>
                 ))}

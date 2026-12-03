@@ -32,7 +32,19 @@ jobs:
         id: realms
         continue-on-error: true
         run: node --experimental-strip-types scripts/sync-justwatch.mjs
+      # Would the app show anything that isn't there? The app's own code, run for each Hall on the catalogs just
+      # read, and each claim checked live with JustWatch. If not, the previous catalogs are kept.
+      - name: Check what the app would show, title by title
+        id: audit
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/audit-accuracy.mjs
+      - name: Keep the previous catalogs
+        if: steps.audit.outcome == 'failure'
+        run: git checkout -- public/jw
+      # The second source, where it is set up (it can only take titles away). Never holds back the catalogs.
       - name: Pull changes and check the full catalogs
+        id: second
+        continue-on-error: true
         run: node scripts/sync-catalog.mjs
         env:
           MOTN_API_KEY: ${{ secrets.MOTN_API_KEY }}
@@ -50,11 +62,10 @@ jobs:
       # After the data is saved, so a failing check never holds back the night's sync; it still marks the run failed.
       - name: Check the rules the app uses to decide what's on each service
         run: npm run test:verify
-      # Would the app show anything that isn't there? Each shown title checked live with JustWatch, one by one.
-      - name: Check what the app shows against the services, title by title
-        run: node --experimental-strip-types scripts/audit-accuracy.mjs
-      - name: A realm's catalog couldn't be read
-        if: steps.realms.outcome == 'failure'
+      - name: Report what went wrong
+        if: steps.realms.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.second.outcome == 'failure'
         run: |
-          echo "::error::At least one realm's catalog couldn't be read tonight; it keeps the previous one (see the step above)."
+          [ "${{ steps.realms.outcome }}" = failure ] && echo "::error::At least one realm's catalog couldn't be read; it keeps the previous one."
+          [ "${{ steps.audit.outcome }}" = failure ] && echo "::error::The check of what the app would show failed; the previous catalogs were kept."
+          [ "${{ steps.second.outcome }}" = failure ] && echo "::error::The second source's sync failed."
           exit 1
