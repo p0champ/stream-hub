@@ -6,6 +6,7 @@ import { DownloadButton } from '../components/DownloadButton'
 import { audioSource, findCourse, fmtClock, fmtDuration, lectureKey, useCatalog, ytThumb, type Course, type Lecture } from '../lib/catalog'
 import { addNote, deleteNote, editNote, liveNotes, markDone, setMode, useStore } from '../lib/store'
 import { usePlayer, usePlayerClock } from '../player/Player'
+import { isTV } from '../lib/tv'
 
 type Transcript = { sections: { title: string; start: number; paras: { text: string; start?: number }[] }[] }
 
@@ -112,12 +113,37 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
 function VideoSlot() {
   const player = usePlayer()
   const ref = useRef<HTMLDivElement>(null)
+  const focusRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     player.setSlot(ref.current)
     return () => player.setSlot(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return <div className="video-slot" ref={ref} />
+  // On the TV, the video itself takes the remote: OK plays/pauses, left/right skip 10 seconds.
+  useEffect(() => {
+    if (!isTV) return
+    focusRef.current?.focus({ preventScroll: true })
+    window.__dtKeys = (e) => {
+      if (document.activeElement !== focusRef.current) return false
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause') player.toggle()
+      else if (e.key === 'ArrowLeft' || e.key === 'MediaRewind') player.skip(-10)
+      else if (e.key === 'ArrowRight' || e.key === 'MediaFastForward') player.skip(10)
+      else return false
+      return true
+    }
+    return () => {
+      window.__dtKeys = undefined
+    }
+  }, [player])
+  return (
+    <div className="video-slot" ref={ref}>
+      {isTV && (
+        <button ref={focusRef} className="tv-video-focus" aria-label="Play or pause">
+          <span>OK play / pause · ◀ ▶ 10 seconds · ▼ more</span>
+        </button>
+      )}
+    </div>
+  )
 }
 
 function ListenPanel({ course, lecture }: { course: Course; lecture: Lecture }) {

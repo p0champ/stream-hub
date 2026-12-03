@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { audioSource, courseArt, lectureKey, type Course, type Lecture } from '../lib/catalog'
 import { getState, saveProgress, setMode } from '../lib/store'
 import { localFileUrl } from '../lib/downloads'
+import { pullWithin, pushSoon } from '../lib/sync'
 import { Icon } from '../components/Icon'
 import { Cover } from '../components/Cover'
 
@@ -111,6 +112,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       const [t, d] = engineTime()
       const playing =
         current.engine === 'yt' ? yt.current?.getPlayerState?.() === 1 : !!media.current && !media.current.paused
+      if (clock.playing && !playing && t > 5) {
+        // Paused: save the exact spot and send it, so another device resumes right here.
+        saveProgress(key, t, d || current.lecture.seconds || 0)
+        pushSoon()
+      }
       setClock({ time: t, duration: d || current.lecture.seconds || 0, playing })
       if (playing && t > 5 && Date.now() - last > 4000) {
         last = Date.now()
@@ -196,6 +202,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const open: Api['open'] = useCallback(async (course, lecture, opts = {}) => {
     const key = lectureKey(course.id, lecture.n)
+    if (opts.start == null) await pullWithin(1500) // the latest position from your other devices
     const prog = getState().progress[key]
     let start = opts.start ?? (prog && !prog.done && prog.pos < prog.dur - 20 ? prog.pos : 0)
     const mode = opts.mode || getState().mode
@@ -281,6 +288,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       close: () => {
         const [t, d] = engineTime()
         if (current && t > 5) saveProgress(lectureKey(current.course.id, current.lecture.n), t, d)
+        pushSoon()
         yt.current?.stopVideo?.()
         audioEl.current?.pause()
         videoEl.current?.pause()

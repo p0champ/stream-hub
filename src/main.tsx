@@ -11,6 +11,9 @@ import '@fontsource/montserrat/600.css'
 import '@fontsource/montserrat/700.css'
 import './styles.css'
 import App from './App'
+import { startSync } from './lib/sync'
+
+startSync()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

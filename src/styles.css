@@ -326,3 +326,51 @@ input, textarea { font: inherit; color: inherit; }
   .list, .prose, .transcript, .notes, .lecture-info, .lecture-actions { max-width: 860px; margin-left: auto; margin-right: auto; }
   .course-head .inner { max-width: 640px; margin: 0 auto; }
 }
+
+/* ---------- TV (Google TV app, ?tv=1): 10-foot sizes, remote focus, menu across the top ---------- */
+.tv body { font-size: 17px; }
+.tv .tabbar {
+  top: 0; bottom: auto; height: 72px; padding: 0 48px; justify-content: flex-start; gap: 8px; border: 0;
+  background: linear-gradient(180deg, rgba(7, 12, 18, 0.85), rgba(7, 12, 18, 0));
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.tv .tabbar a { flex: 0 0 auto; flex-direction: row; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; color: rgba(255, 255, 255, 0.75); font-size: 15px; }
+.tv .tabbar a.active { color: #fff; }
+.tv .tabbar a:focus { background: #fff; color: var(--ink); outline: none; }
+.tv .app { padding-bottom: 0; }
+.tv .app:not(.no-tabs) > main > :first-child:not(.hero) { padding-top: 84px; }
+.tv .brandmark, .tv .round-btn { display: none; }
+.tv .hero { height: 78vh; }
+.tv .hero-copy { left: 64px; bottom: 70px; max-width: 760px; }
+.tv .hero-copy h2 { font-size: 76px; }
+.tv .row { padding: 6px 64px 18px; overflow-x: auto; scroll-padding: 0 64px; }
+.tv .section-head { padding: 0 64px 12px; }
+.tv .card { width: 300px; }
+.tv .card.poster { width: 200px; }
+.tv a:focus, .tv button:focus { outline: none; }
+.tv .card:focus .thumb, .tv .subject-tile:focus, .tv .result:focus .thumb, .tv .hero-slide:focus {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ink); transform: scale(1.04); transition: transform 0.15s;
+}
+.tv .card:focus h4 { text-decoration: underline; }
+.tv .lec:focus { box-shadow: 0 0 0 3px var(--ink); }
+.tv .pill:focus, .tv .mode-switch button:focus, .tv .tabs button:focus, .tv .option:focus, .tv .outline-btn:focus, .tv .solid-btn:focus, .tv .icon-btn:focus, .tv .stamp:focus, .tv .chap button:focus, .tv .welcome .enter:focus {
+  box-shadow: 0 0 0 3px var(--gold); border-radius: 8px;
+}
+.tv .course-head .outline-btn:focus, .tv .course-head .solid-btn:focus { box-shadow: 0 0 0 4px var(--gold-soft); }
+.tv .course-head { padding-top: 64px; }
+.tv .course-head .inner { max-width: 760px; margin: 0 auto; }
+.tv .course-head .prof { margin-top: 60px; }
+.tv .list, .tv .prose, .tv .transcript, .tv .notes, .tv .lecture-info, .tv .lecture-actions, .tv .question { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.tv .lecture-top { max-width: 100vw; }
+.tv .video-slot { height: 100vh; width: auto; aspect-ratio: 16 / 9; margin: 0 auto; position: relative; max-width: 100vw; }
+.tv .lecture-head { display: none; }
+.tv-video-focus { position: absolute; inset: 0; width: 100%; background: transparent; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; }
+.tv-video-focus span { opacity: 0; transition: opacity 0.3s; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; position: relative; z-index: 70; }
+.tv-video-focus:focus span { opacity: 1; }
+.tv .player-host.mini { bottom: 24px; right: 24px; width: 360px; }
+.tv .subject-grid { grid-template-columns: repeat(4, 1fr); padding: 8px 64px 32px; }
+.tv .course-grid { padding: 8px 64px 32px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.tv .page-head { padding: 96px 64px 10px; }
+.tv .search-box { margin: 12px 64px 8px; }
+.tv .result { padding: 12px 64px; }
+.tv .profile-head { padding: 96px 64px 8px; }

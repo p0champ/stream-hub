@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { isTV, startTV } from './lib/tv'
 import { Icon } from './components/Icon'
 import { PlayerProvider } from './player/Player'
 import { useStore } from './lib/store'
@@ -17,7 +18,22 @@ import Welcome from './pages/Welcome'
 export default function App() {
   const entered = useStore((s) => s.entered)
   const loc = useLocation()
+  const nav = useNavigate()
+  const depth = useRef(0)
   useCatalog() // start loading straight away
+
+  // The remote's Back: step back inside the app; only from Home does the TV app close.
+  const backRef = useRef<() => boolean>(() => false)
+  backRef.current = () => {
+    if (loc.pathname === '/' && !loc.search) return false
+    if (depth.current > 0) nav(-1)
+    else nav('/', { replace: true })
+    return true
+  }
+  useEffect(() => startTV(() => backRef.current()), [])
+  useEffect(() => {
+    depth.current = (window.history.state?.idx as number) ?? 0
+  }, [loc])
   const fullScreen = /^\/(course\/[^/]+\/\d+|quiz\/)/.test(loc.pathname)
 
   useEffect(() => {
@@ -27,7 +43,7 @@ export default function App() {
 
   return (
     <PlayerProvider>
-      <div className={`app ${fullScreen ? 'no-tabs' : ''}`}>
+      <div className={`app ${fullScreen ? 'no-tabs' : ''} ${isTV ? 'is-tv' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
