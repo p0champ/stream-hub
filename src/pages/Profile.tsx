@@ -13,7 +13,7 @@ export default function Profile() {
   if (!cat) return null
   const st = stats(cat, s)
   return (
-    <main>
+    <main className="profile-page">
       <div className="profile-head">
         <div className="avatar">{s.name[0]}</div>
         <div>
@@ -25,6 +25,7 @@ export default function Profile() {
         <h3>Overall Grade</h3>
         <p>The average of every quiz and exam you've taken, across all courses.</p>
         <Ring value={st.grade} />
+        {st.grade == null && <p className="muted small" style={{ margin: '-6px 0 18px' }}>No quizzes yet. Each course has them under Quizzes.</p>}
         <div className="stats">
           <div>
             <b>{st.completed.length}</b>
@@ -105,7 +106,7 @@ function stats(cat: Catalog, s: State) {
       const p = s.progress[lectureKey(c.id, l.n)]
       if (!p) continue
       if (p.done) lecturesDone++
-      seconds += p.done ? l.seconds || p.dur : p.pos
+      seconds += (p.done ? l.seconds || p.dur : p.pos) || 0
     }
   return { grade, completed, inProgress, mine, lecturesDone, hours: Math.round(seconds / 360) / 10 }
 }

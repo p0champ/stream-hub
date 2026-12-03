@@ -39,12 +39,12 @@ export function DownloadButton({ course, lecture, label }: { course: Course; lec
   const text = job !== undefined ? `${Math.round(job * 100)}%` : have ? 'Downloaded' : error ? 'Try again' : 'Download'
   return (
     <button
-      className={label ? `pill ${have ? 'on' : ''}` : 'icon-btn'}
+      className={label ? `pill ${have ? 'on' : ''}` : `icon-btn ${have ? 'on' : ''}`}
       onClick={onClick}
       aria-label={have ? 'Remove download' : job !== undefined ? 'Cancel download' : 'Download'}
       title={text}
     >
-      {job !== undefined ? <Ring p={job} /> : have ? <Icon name="check" size={label ? 16 : 22} stroke={2.2} /> : <Icon name="cloud" size={label ? 17 : 24} />}
+      {job !== undefined ? <Ring p={job} /> : have ? <Icon name={label ? 'check' : 'download'} size={label ? 16 : 20} stroke={2.2} /> : <Icon name="cloud" size={label ? 17 : 24} />}
       {label && <span>{text}</span>}
     </button>
   )

@@ -155,10 +155,10 @@ function Hero({ courses, progress }: { courses: Course[]; progress: State['progr
             if (e.key === 'ArrowLeft') setI((v) => (v + courses.length - 1) % courses.length)
           }}
         >
-          <span>View course</span>
-          <small>◀ ▶ more</small>
+          View course
         </button>
       )}
+      {isTV && <div className="hero-hint">◀ ▶ More courses</div>}
       <div className="hero-dots">
         {courses.map((c, k) => (
           <button key={c.id} tabIndex={isTV ? -1 : undefined} className={k === i ? 'on' : ''} aria-label={`Show ${c.title}`} onClick={() => setI(k)} />

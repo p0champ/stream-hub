@@ -30,6 +30,7 @@ export function Cover({
       {!(plain && img) && <div className="tone" />}
       {blocks && !plain && <Blocks seed={seed} color={s.hl} size={size} />}
       {!plain && <div className="grain" />}
+      {title && <div className="scrim" />}
       {title && (
         <div className="title" style={{ fontSize: size === 'poster' ? 21 : size === 'hero' ? 40 : 19 }}>
           <small>{course.professor.split(/,| & /)[0]}</small>

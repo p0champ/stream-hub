@@ -24,7 +24,7 @@ export default function CoursePage() {
   const done = course.lectures.filter((l) => progress[lectureKey(course.id, l.n)]?.done).length
 
   return (
-    <main>
+    <main className="course-page">
       <header className="course-head">
         <div className="art">
           <Cover course={course} size="hero" />
@@ -99,11 +99,11 @@ function Lectures({ course }: { course: Course }) {
                 <span className="meta">
                   {p?.done ? (
                     <span className="done" style={{ display: 'inline-flex', gap: 5, alignItems: 'center' }}>
-                      <Icon name="check" size={14} stroke={2.4} /> Watched
+                      <Icon name="check" size={14} stroke={2.4} /> Watched{l.seconds ? ` · ${fmtDuration(l.seconds)}` : ''}
                     </span>
                   ) : (
                     <>
-                      <Icon name="clock" size={13} /> {fmtDuration(l.seconds)}
+                      <Icon name="clock" size={13} /> {l.seconds ? fmtDuration(l.seconds) : 'Lecture'}
                     </>
                   )}
                 </span>

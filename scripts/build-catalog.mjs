@@ -5,6 +5,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+/** Typographer's quotes and apostrophes for titles. */
+const smart = (t) =>
+  String(t)
+    .replace(/(^|[\s(\[—–-])"/g, '$1\u201c')
+    .replace(/"/g, '\u201d')
+    .replace(/(^|[\s(\[—–-])'/g, '$1\u2018')
+    .replace(/'/g, '\u2019')
+
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname))
 const RAW = path.join(ROOT, 'data', 'raw')
 const OUT = path.join(ROOT, 'public', 'data')
@@ -106,7 +114,7 @@ for (const c of yale) {
     .filter((l) => l.youtube || l.audio)
     .map((l) => ({
       n: l.n,
-      title: l.title.replace(/^Lecture \d+\s*[-:]\s*/, ''),
+      title: smart(l.title.replace(/^Lecture \d+\s*[-:]\s*/, '')),
       overview: clean(l.overview),
       yt: VIDEO_FIXES[`${c.id}/${l.n}`] || l.youtube || undefined,
       audio: fileOk(l.audio)?.url,
@@ -118,7 +126,7 @@ for (const c of yale) {
     if (fs.existsSync(src)) {
       const t = JSON.parse(fs.readFileSync(src, 'utf8'))
       writeJson(path.join(OUT, 't', c.id, `${l.n}.json`), {
-        sections: t.chapters.map((ch) => ({ title: ch.title, start: ch.start, paras: ch.paras.map((p) => ({ text: p })) })),
+        sections: t.chapters.map((ch) => ({ title: smart(ch.title), start: ch.start, paras: ch.paras.map((p) => ({ text: p })) })),
       })
       l.transcript = true
     }
@@ -148,7 +156,7 @@ for (const c of mit) {
   const lectures = c.lectures.map((l) => ({
     n: l.n,
     num: Number((l.fullTitle.match(/^(?:Lecture|Lec|Session|Class)?\s*(\d+)/i) || [])[1]) || undefined,
-    title: l.title,
+    title: smart(l.title),
     overview: clean(l.overview),
     yt: l.youtube || undefined,
     video: fileOk(l.video)?.url,

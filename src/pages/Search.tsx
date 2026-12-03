@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cover } from '../components/Cover'
 import { Icon } from '../components/Icon'
-import { courseHours, fmtDuration, useCatalog, ytThumb } from '../lib/catalog'
+import { courseHours, fmtDuration, SUBJECTS, subjectSlug, useCatalog, ytThumb } from '../lib/catalog'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -36,7 +36,30 @@ export default function Search() {
           </button>
         )}
       </label>
-      {!results && <p className="muted small" style={{ padding: '6px 20px' }}>Try “Dante”, “black holes”, “Kagan” or “game theory”.</p>}
+      {!results && (
+        <>
+          <section className="section" style={{ paddingTop: 18 }}>
+            <h2 className="eyebrow" style={{ margin: '0 20px 12px' }}>Try</h2>
+            <div className="chips">
+              {['Dante', 'Black holes', 'Kagan', 'Game theory', 'Milton', 'Free will', 'Linear algebra', 'Rome'].map((t) => (
+                <button key={t} className="chip" onClick={() => setQ(t)}>
+                  {t}
+                </button>
+              ))}
+            </div>
+          </section>
+          <section className="section" style={{ paddingTop: 22 }}>
+            <h2 className="eyebrow" style={{ margin: '0 20px 12px' }}>Browse by subject</h2>
+            <div className="chips">
+              {SUBJECTS.filter((s) => cat?.courses.some((c) => c.subject === s.name)).map((s) => (
+                <Link key={s.name} to={`/subjects/${subjectSlug(s.name)}`} className="chip subject" style={{ ['--sh' as string]: s.sh }}>
+                  {s.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
       {results && !results.courses.length && !results.lectures.length && <div className="empty">Nothing found for “{q}”.</div>}
       {results && results.courses.length > 0 && (
         <section className="section" style={{ paddingTop: 14 }}>

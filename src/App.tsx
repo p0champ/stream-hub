@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { isTV, startTV } from './lib/tv'
 import { Icon } from './components/Icon'
+import { Crest } from './components/Crest'
 import { PlayerProvider } from './player/Player'
 import { useStore } from './lib/store'
 import { useCatalog } from './lib/catalog'
@@ -59,6 +60,12 @@ export default function App() {
       </div>
       {!fullScreen && (
         <nav className="tabbar" aria-label="Main">
+          {isTV && (
+            <div className="tv-brand" aria-hidden="true">
+              <Crest size={26} motto={false} />
+              DON'T TRY
+            </div>
+          )}
           <NavLink to="/" end>
             <Icon name="home" />
             Home

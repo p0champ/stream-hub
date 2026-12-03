@@ -50,7 +50,7 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
   const next = course.lectures[idx + 1]
 
   return (
-    <main>
+    <main className="lecture-page">
       <div className="lecture-head">
         <button className="icon-btn" aria-label="Back" onClick={() => (history.length > 1 ? nav(-1) : nav(`/course/${course.id}`))}>
           <Icon name="left" size={22} />
@@ -79,23 +79,36 @@ function LectureView({ course, lecture }: { course: Course; lecture: Lecture }) 
             <Icon name="headphones" size={16} /> Listen
           </button>
         </div>
-        <DownloadButton course={course} lecture={lecture} label />
+        <div className="round-actions">
+          <button
+            className={`round ${prog?.done ? 'on' : ''}`}
+            aria-label={prog?.done ? 'Watched (tap to undo)' : 'Mark as watched'}
+            title={prog?.done ? 'Watched' : 'Mark as watched'}
+            onClick={() => markDone(key, !prog?.done)}
+          >
+            <Icon name="check" size={18} stroke={2.2} />
+          </button>
+          <DownloadButton course={course} lecture={lecture} />
+        </div>
       </div>
-      <div style={{ display: 'flex', gap: 8, padding: '0 20px 14px', flexWrap: 'wrap' }}>
-        <button className={`pill ${prog?.done ? 'on' : ''}`} onClick={() => markDone(key, !prog?.done)}>
-          <Icon name="check" size={15} stroke={2.2} /> {prog?.done ? 'Watched' : 'Mark as watched'}
-        </button>
-        {prev && (
-          <Link className="pill" to={`/course/${course.id}/${prev.n}`} replace>
-            <Icon name="left" size={15} /> Previous
-          </Link>
-        )}
-        {next && (
-          <Link className="pill" to={`/course/${course.id}/${next.n}`} replace>
-            Next <Icon name="right" size={15} />
-          </Link>
-        )}
-      </div>
+      {(prev || next) && (
+        <div className="lecture-nav">
+          {prev ? (
+            <Link className="outline-btn dark" to={`/course/${course.id}/${prev.n}`} replace>
+              <Icon name="left" size={16} /> Lecture {prev.n}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link className="outline-btn dark" to={`/course/${course.id}/${next.n}`} replace>
+              Lecture {next.n} <Icon name="right" size={16} />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </div>
+      )}
       <div className="tabs" role="tablist" style={{ top: 0 }}>
         {(lecture.transcript ? (['transcript', 'notes', 'lectures'] as const) : (['notes', 'lectures'] as const)).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>

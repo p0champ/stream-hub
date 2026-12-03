@@ -71,9 +71,9 @@ export function QuizList({ course }: { course: Course }) {
             {data.final.questions.length} questions covering the whole course. {Math.round(PASS * 100)}% passes and earns your certificate.
           </p>
         )}
-        <div className="meta" style={{ marginBottom: 14 }}>
-          <b style={{ color: 'var(--text)' }}>{taken}</b>&nbsp;of {data.quizzes.length} quizzes taken
-        </div>
+        <p className="muted small" style={{ margin: '0 0 14px' }}>
+          <b style={{ color: 'var(--text)' }}>{taken}</b> of {data.quizzes.length} quizzes taken
+        </p>
         <Link to={`/quiz/${course.id}/${data.final.id}`} className="solid-btn dark">
           {final ? 'Retake Final Exam' : 'Take Final Exam'}
         </Link>
@@ -85,14 +85,12 @@ export function QuizList({ course }: { course: Course }) {
             <div className="head">
               <div>
                 <b>Quiz {i + 1}:</b> {q.title}
-                <div className="meta">
+                <div className="muted small" style={{ marginTop: 4 }}>
                   {q.questions.length} questions
                   {q.lectures?.length ? ` · Lectures ${q.lectures[0]}–${q.lectures[q.lectures.length - 1]}` : ''}
                 </div>
               </div>
-              <span className="meta" style={{ fontWeight: 600, color: r ? 'var(--text)' : undefined }}>
-                {r ? Math.round((r.score / r.total) * 100) + '%' : '0%'}
-              </span>
+              <span className="score">{r ? Math.round((r.score / r.total) * 100) + '%' : '—'}</span>
             </div>
             <Link to={`/quiz/${course.id}/${q.id}`} className="outline-btn dark take">
               {r ? 'Retake Quiz' : 'Take Quiz'}
@@ -126,7 +124,7 @@ export default function QuizPage() {
     const p = score / quiz.questions.length
     const missed = quiz.questions.map((qq, k) => ({ qq, k })).filter(({ qq, k }) => picks[k] !== qq.answer)
     return (
-      <main>
+      <main className="quiz-page">
         <div className="question" style={{ textAlign: 'center', paddingTop: 'calc(var(--safe-t) + 48px)' }}>
           <div className="eyebrow muted">{quiz.title}</div>
           <div className="display" style={{ fontSize: 72, margin: '18px 0 4px' }}>{letter(p)}</div>
@@ -177,8 +175,8 @@ export default function QuizPage() {
   }
 
   return (
-    <main>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 'calc(var(--safe-t) + 10px) 12px 0' }}>
+    <main className="quiz-page">
+      <div className="quiz-bar" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 'calc(var(--safe-t) + 10px) 12px 0' }}>
         <button className="icon-btn" aria-label="Close quiz" onClick={close}>
           <Icon name="x" />
         </button>
@@ -216,6 +214,7 @@ export default function QuizPage() {
                 </>
               )}
             </div>
+            <div className="quiz-next">
             <button
               className="solid-btn dark"
               onClick={() => {
@@ -228,6 +227,7 @@ export default function QuizPage() {
             >
               {i + 1 < quiz.questions.length ? 'Next question' : 'See my grade'}
             </button>
+            </div>
           </>
         )}
       </div>
