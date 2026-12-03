@@ -1,0 +1,1935 @@
+[
+ {
+  "slug": "21l-011-the-film-experience-fall-2013",
+  "dept": "Literature",
+  "title": "The Film Experience",
+  "description": "This course concentrates on close analysis and criticism of a wide range of films, from the early silent period, classic Hollywood genres including musicals, thrillers and westerns, and European and Japanese art cinema. It explores the work of Griffith, Chaplin, Keaton, Capra, Hawks, Hitchcock, Altman, Renoir, DeSica, and Kurosawa. Through comparative reading of films from different eras and countries, students develop the skills to turn their in-depth analyses into interpretations and explore theoretical issues related to spectatorship.",
+  "image": "https://ocw.mit.edu/courses/21l-011-the-film-experience-fall-2013/a6377eab1423431f1f7b1129239d4be7_21l-011f13.jpg",
+  "professors": [
+   "Prof. David Thorburn"
+  ],
+  "term": "Fall 2013",
+  "id": "mit-21l-011",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction (2007)",
+    "fullTitle": "Lecture 1: Introduction (2007)",
+    "overview": "Description: Introducing film as a cultural form, an institution and an art. Beginning as a novelty without conventions, film developed a unique language and grew into an embedded social norm. Examples: Fred Ott’s Sneeze, Great Train Robbery.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "LFOsw1Vccac",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L01_300k.mp4",
+    "seconds": 3065
+   },
+   {
+    "n": 2,
+    "title": "Keaton (2007)",
+    "fullTitle": "Lecture 2:  Keaton (2007)",
+    "overview": "Description: Continues the discussion of the evolution of early film, centering on D.W. Griffith and Buster Keaton, whose 1927 masterpiece The General is seen as a culmination of the Silent Era.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "vpJba2qIXjs",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L02_300k.mp4",
+    "seconds": 3437
+   },
+   {
+    "n": 3,
+    "title": "Chaplin, Part I (2007)",
+    "fullTitle": "Lecture 3: Chaplin, Part I (2007)",
+    "overview": "Description: Explore the emergence of Charlie Chaplin during the early years of Hollywood. Examples: Keystone Kops, The Tramp.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "m4ZuXay_qOo",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L03_300k.mp4",
+    "seconds": 3113
+   },
+   {
+    "n": 4,
+    "title": "Chaplin, Part II (2007)",
+    "fullTitle": "Lecture 4: Chaplin, Part II (2007)",
+    "overview": "Description: Continue discussion of Charlie Chaplin, comparing his films to those of Buster Keaton. Examples: Keaton’s Cops, Chaplin’s The Gold Rush, City Lights, and particularly Modern Times.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "0jWfHFBLnv0",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L04_300k.mp4",
+    "seconds": 3724
+   },
+   {
+    "n": 5,
+    "title": "Film as Global & Cultural Form; Montage, Mise en Scène",
+    "fullTitle": "Lecture 5: Film as Global & Cultural Form; Montage, Mise en Scène",
+    "overview": "Description: Film emerges as a global cultural form. Compare American vs. European cinemas, Hollywood vs. “high art”, and montage vs. mise en scène styles. End with viewing and discussing the “Odessa Steps” montage in Eisenstein’s Battleship Potemkin.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "r67dVaGtBGA",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L05_300k.mp4",
+    "seconds": 2871
+   },
+   {
+    "n": 6,
+    "title": "German Film, Murnau",
+    "fullTitle": "Lecture 6: German Film, Murnau",
+    "overview": "Description: Continue discussing film as a global cultural form through early German cinema. Establish key themes of German Expressionism, with paintings as a backdrop. View & discuss clips: The Cabinet of Dr. Caligari, Metropolis, Nosferatu. Preview The Last Laugh.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "BgozyEIGsuc",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L06_300k.mp4",
+    "seconds": 2889
+   },
+   {
+    "n": 7,
+    "title": "The Studio Era",
+    "fullTitle": "Lecture 7: The Studio Era",
+    "overview": "Description: Emergence of Hollywood system of stars and genres, producing populist “aesthetics of connection” with the mass moviegoing audience. Three strains of comedy: Anarchic, worldly, & screwball. View & discuss two screwball clips: The Lady Eve & Ball of Fire.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "NOT1VZrNkMo",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L07_300k.mp4",
+    "seconds": 3322
+   },
+   {
+    "n": 8,
+    "title": "The Work of Movies; Capra & Hawks",
+    "fullTitle": "Lecture 8: The Work of Movies; Capra & Hawks",
+    "overview": "Description: Continue discussion of the Hollywood “Studio Era” of 1930s-1940s. Explore cultural implications of film as entertainment and as consensus narrative. Survey careers of Capra and Hawks, and preview their films It Happened One Night and His Girl Friday.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "ilM34q8F6rY",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L08_300k.mp4",
+    "seconds": 3367
+   },
+   {
+    "n": 9,
+    "title": "Alfred Hitchcock",
+    "fullTitle": "Lecture 9: Alfred Hitchcock",
+    "overview": "Description: Hitchcock’s style dovetails with the Hollywood system’s imposed contstraints. Survey his career (Silent Era through the 1960s) and method as a fastidious technician. Clip from Strangers on a Train demonstrates key themes like confinement and authority.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "vtViG3o2mgg",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L09_300k.mp4",
+    "seconds": 2938
+   },
+   {
+    "n": 10,
+    "title": "Shadow of a Doubt, Rear Window",
+    "fullTitle": "Lecture 10: Shadow of a Doubt, Rear Window",
+    "overview": "Description: Shadow of a Doubt and Rear Window show how Hitchcock films can be considered a genre all their own. Themes include divided self (good/evil, masculine / feminine), attractiveness of evil, nature of cinema entertainment, double plots (story & meta-story).\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "xt_0iNlUQ2U",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L10_300k.mp4",
+    "seconds": 3238
+   },
+   {
+    "n": 11,
+    "title": "The Musical",
+    "fullTitle": "Lecture 11: The Musical",
+    "overview": "Description: Define what makes a film a “musical.” Key themes: creating community and putting on the show, high vs popular culture, social class vs merit, restraint vs spontaneity. Films discussed: Love Me Tonight, 42nd Street, Top Hat.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "mPCTR32vxWo",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L11_300k.mp4",
+    "seconds": 2723
+   },
+   {
+    "n": 12,
+    "title": "The Musical (continued)",
+    "fullTitle": "Lecture 12: The Musical (continued)",
+    "overview": "Description: Compare and contrast the dance styles of Fred Astaire and Gene Kelly, and their contributions to the musical genre. Discuss in detail the films Singin’ in the Rain (1952) and Cabaret (1972). The course theme of multiplicity in art and film returns.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "tHttGDNmgKI",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L12_300k.mp4",
+    "seconds": 3511
+   },
+   {
+    "n": 13,
+    "title": "The Western",
+    "fullTitle": "Lecture 13: The Western",
+    "overview": "Description: The Western as a genre form, exemplifying Hollywood cinema’s emergence as a central form of storytelling (“consensus narrative”) for the founding myths of the United States. Example: McCabe and Mrs. Miller.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "wAojFJTmsxE",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L13_300k.mp4",
+    "seconds": 2629
+   },
+   {
+    "n": 14,
+    "title": "The Western (continued)",
+    "fullTitle": "Lecture 14: The Western (continued)",
+    "overview": "Description: Conclude discussion of the Western as genre form. The Western’s role in movie house culture and Saturday matinees. Surveys key films and themes by decade, from silent films to today; overview of John Ford’s career and preview of The Searchers.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "oocw6x_kCQs",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L14_300k.mp4",
+    "seconds": 3567
+   },
+   {
+    "n": 15,
+    "title": "American Film in the 1970s, Part I (2007)",
+    "fullTitle": "Lecture 15: American Film in the 1970s, Part I (2007)",
+    "overview": "Description: Dramatic changes in American film of the late 60s & early 70s linked with the period’s turbulent social history, and with TV supplanting film as the medium for consensus narrative. Discuss Jack Nicholson / Five Easy Pieces; Altman’s The Long Goodbye, MASH.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "BWLwSqLZd2o",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L15_300k.mp4",
+    "seconds": 3126
+   },
+   {
+    "n": 16,
+    "title": "American Film in the 1970s, Part II (2007)",
+    "fullTitle": "Lecture 16: American Film in the 1970s, Part II (2007)",
+    "overview": "Description: Continue the discussion of transformation and subversion in 1970s films, specifically as embodied in the work of director Robert Altman. Detailed preview of McCabe and Mrs. Miller, and consider High Noon as a baseline Western reference.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "j-F3Sy1nxPA",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L16_300k.mp4",
+    "seconds": 3318
+   },
+   {
+    "n": 17,
+    "title": "Jean Renoir and Poetic Realism",
+    "fullTitle": "Lecture 17: Jean Renoir and Poetic Realism",
+    "overview": "Description: Parallels between French and American cinema, and French contribution to developing film theory and criticism. Survey Renoir’s career and some key associates (Vigo, Bazin). Analyze short clips from Grand Illusion and Boudu Saved From Drowning.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "WsEPhUu8kKU",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L17_300k.mp4",
+    "seconds": 2805
+   },
+   {
+    "n": 18,
+    "title": "Renoir's Grand Illusion (1937)",
+    "fullTitle": "Lecture 18: Renoir's Grand Illusion (1937)",
+    "overview": "Description: Rules of the Game demonstrates Renoir’s camera technique. Discuss key actors (Von Stroheim, Gabin) and key themes including prison camp as microcosm, transcending barriers, effects of social class, Europe in transition.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "eO3RNUAFtDE",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L18_300k.mp4",
+    "seconds": 3216
+   },
+   {
+    "n": 19,
+    "title": "Italian Neorealism, Part I (2007)",
+    "fullTitle": "Lecture 19: Italian Neorealism, Part I (2007)",
+    "overview": "Description: Origins and historical context of Italian neorealism, with brief accounts of the major figures and artistic principles of the movement. Discuss the quality of “multiplicity,” a key attribute of all good films. Examples: Bicycle Thieves; Rome, Open City.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "Fq0mvAbzUrY",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L19_300k.mp4",
+    "seconds": 3232
+   },
+   {
+    "n": 20,
+    "title": "Italian Neorealism, Part II (2007)",
+    "fullTitle": "Lecture 20: Italian Neorealism, Part II (2007)",
+    "overview": "Description: A general account of De Sica’s career as an actor and director, and a close reading of his most famous film Bicycle Thieves.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "HypQZfQPtYk",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L20_300k.mp4",
+    "seconds": 3039
+   },
+   {
+    "n": 21,
+    "title": "Truffaut, the Nouvelle Vague, The 400 Blows",
+    "fullTitle": "Lecture 21: Truffaut, the Nouvelle Vague, The 400 Blows",
+    "overview": "Description: Introduce the French New Wave style, with comparisons to Italian neorealism and Hollywood, and use of improvisation, jump cuts, elliptical editing, and self-reflexiveness. Focus on Truffaut and his key films, especially The 400 Blows.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "flAwb1TmOkQ",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L21_300k.mp4",
+    "seconds": 3359
+   },
+   {
+    "n": 22,
+    "title": "Kurosawa and Rashomon",
+    "fullTitle": "Lecture 22: Kurosawa and Rashomon",
+    "overview": "Description: Kurosawa’s Rashomon demonstrates film’s emergence as an international medium and fully-recognized art form. The lecture highlights connections to modernism and Japanese theater traditions, and summarizes the film’s key stylistic and structural features.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "6B8FySbsUsM",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L22_300k.mp4",
+    "seconds": 3515
+   },
+   {
+    "n": 23,
+    "title": "Summary Perspectives - Film as Art and Artifact",
+    "fullTitle": "Lecture 23: Summary Perspectives - Film as Art and Artifact",
+    "overview": "Description: A review and summary of the key themes of this course, such as consensus narrative, organic form, and the multiplicity principle.\nInstructor: David Thorburn\nSee the Video Index tab for a chapter outline of this lecture and links to view each chapter.",
+    "youtube": "lbtrbE_kK_Q",
+    "video": "https://archive.org/download/MIT21L.011F13/MIT21L_011F13_L23_300k.mp4",
+    "seconds": 2560
+   }
+  ]
+ },
+ {
+  "slug": "9-13-the-human-brain-spring-2019",
+  "dept": "Brain and Cognitive Sciences",
+  "title": "The Human Brain",
+  "description": "This course surveys the core perceptual and cognitive abilities of the human mind and asks how they are implemented in the brain. Key themes include the representations, development, and degree of functional specificity of these components of mind and brain. The course will take students straight to the cutting edge of the field, empowering them to understand and critically evaluate empirical articles in the current literature.",
+  "image": "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/6a08eddd73159f17c840c47b8e052a02_MIT9_13S19.jpg",
+  "professors": [
+   "Prof. Nancy Kanwisher"
+  ],
+  "term": "Spring 2019",
+  "id": "mit-9-13",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction",
+    "fullTitle": "Lecture 1: Introduction",
+    "overview": "Summary: Prof. Kanwisher tells a true story to introduce the course, then covers the why, how, and what of studying the human brain, and gives a course overview.\nSpeaker: Nancy Kanwisher",
+    "youtube": "ba-HMvDn_vU",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec01_300k.mp4",
+    "seconds": 4787
+   },
+   {
+    "n": 2,
+    "title": "Neuroanatomy",
+    "fullTitle": "Lecture 2: Neuroanatomy",
+    "overview": "Summary: Basic brief neuroanatomy review in preparation for dissection, including an introduction to the cortex, primary regions, and topographic maps.\nSpeaker: Nancy Kanwisher",
+    "youtube": "bAkuNXtgrLA",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec02_300k.mp4",
+    "seconds": 3005
+   },
+   {
+    "n": 3,
+    "title": "Cognitive Neuroscience Methods I",
+    "fullTitle": "Lecture 4: Cognitive Neuroscience Methods I",
+    "overview": "Summary: Introduction to methods in cognitive neuroscience including computation, behavior, fMRI, ERPs & MEG, neuropsychology patients, TMS, and intracranial recordings in humans and nonhuman primates.\nSpeaker: Nancy Kanwisher",
+    "youtube": "vFZY--lgmHs",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec04_300k.mp4",
+    "seconds": 3630
+   },
+   {
+    "n": 4,
+    "title": "Cognitive Neuroscience Methods II",
+    "fullTitle": "Lecture 5: Cognitive Neuroscience Methods II",
+    "overview": "Summary: Continuation of discussion of methods in cognitive neuroscience including computation, behavior, fMRI, ERPs & MEG, neuropsychology patients, TMS, and intracranial recordings in humans and nonhuman primates.\nSpeaker: Nancy Kanwisher",
+    "youtube": "YD7QG4G7WVg",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec05_300k.mp4",
+    "seconds": 4299
+   },
+   {
+    "n": 5,
+    "title": "Experimental Design",
+    "fullTitle": "Lecture 6: Experimental Design",
+    "overview": "Summary: This session reviews the last two lectures, face recognition, and explores types of experimental methods.\nSpeaker: Nancy Kanwisher",
+    "youtube": "Nk0H3o-hRMA",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec06_300k.mp4",
+    "seconds": 3397
+   },
+   {
+    "n": 6,
+    "title": "Category Selectivity, Controversies, and MVPA",
+    "fullTitle": "Lecture 7: Category Selectivity, Controversies, and MVPA",
+    "overview": "Summary: Covers controversies and alternative views of the ventral visual pathway, multiple voxel pattern analysis, and the two visual pathways.\nSpeaker: Nancy Kanwisher",
+    "youtube": "otriwYhNtm0",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec07_300k.mp4",
+    "seconds": 4156
+   },
+   {
+    "n": 7,
+    "title": "Navigation I",
+    "fullTitle": "Lecture 8: Navigation I",
+    "overview": "Summary: The functional organization of scene perception and navigation and the various brain structures that implement them.\nSpeaker: Nancy Kanwisher",
+    "youtube": "MuRVOQY8KoY",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec08_300k.mp4",
+    "seconds": 4980
+   },
+   {
+    "n": 8,
+    "title": "Navigation II",
+    "fullTitle": "Lecture 9: Navigation II",
+    "overview": "Summary: Scene perception and navigation continued.\nSpeaker: Nancy Kanwisher",
+    "youtube": "ppxK4R8XWfU",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec09_300k.mp4",
+    "seconds": 4295
+   },
+   {
+    "n": 9,
+    "title": "Development, Nature & Nurture I",
+    "fullTitle": "Lecture 10: Development, Nature & Nurture I",
+    "overview": "Summary: This lecture examines how we think the cortex organizes in the brain over infancy and childhood, and the function of genes vs experience.\nSpeaker: Nancy Kanwisher",
+    "youtube": "kAX_PRnliMo",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec10_300k.mp4",
+    "seconds": 4856
+   },
+   {
+    "n": 10,
+    "title": "Development, Nature & Nurture II (2018)",
+    "fullTitle": "Lecture 11: Development, Nature & Nurture II (2018)",
+    "overview": "Summary: Continues the discussion of genes vs experience on cortical organization, and whether the cortex can change in adulthood.\nSpeaker: Nancy Kanwisher",
+    "youtube": "xA00vkxG3lE",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec11_300k.mp4",
+    "seconds": 4659
+   },
+   {
+    "n": 11,
+    "title": "Number",
+    "fullTitle": "Lecture 13: Number",
+    "overview": "Summary: Explores the nature of the human representation of number and how it is implemented in the brain.\nSpeaker: Nancy Kanwisher",
+    "youtube": "W2PY6z1Wddg",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec13_300k.mp4",
+    "seconds": 4213
+   },
+   {
+    "n": 12,
+    "title": "Hearing and Speech",
+    "fullTitle": "Lecture 15: Hearing and Speech",
+    "overview": "Summary: Humans use hearing in species-specific ways, for speech and music. Ongoing research is working out the functional organization of these and other human auditory skills.\nSpeaker: Nancy Kanwisher",
+    "youtube": "9Bz-5-RC690",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec15_300k.mp4",
+    "seconds": 4697
+   },
+   {
+    "n": 13,
+    "title": "Music",
+    "fullTitle": "Lecture 16: Music",
+    "overview": "Summary: This session explores the functional organization of music in human beings.\nSpeaker: Nancy Kanwisher",
+    "youtube": "YVHM8dSkimo",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec16_300k.mp4",
+    "seconds": 4327
+   },
+   {
+    "n": 14,
+    "title": "Language I",
+    "fullTitle": "Lecture 18: Language I",
+    "overview": "Summary: Covers the basic organization of language in the brain and the long-standing question of the relationship between thought and language.\nSpeaker: Nancy Kanwisher",
+    "youtube": "XRdJ5mXBo8A",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec18_300k.mp4",
+    "seconds": 4120
+   },
+   {
+    "n": 15,
+    "title": "Mentalizing and Theory of Mind",
+    "fullTitle": "Lecture 20: Mentalizing and Theory of Mind",
+    "overview": "Summary: The ability of humans to think about what other people are thinking is implemented in brain regions highly specialized for this function alone.\nSpeaker: Nancy Kanwisher",
+    "youtube": "pfZY5aDJazA",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec20_300k.mp4",
+    "seconds": 4552
+   },
+   {
+    "n": 16,
+    "title": "Brain Networks",
+    "fullTitle": "Lecture 21: Brain Networks",
+    "overview": "Summary: Looks at the major white matter tracts in the human brain, predicting function and correlations between regions.\nSpeaker: Nancy Kanwisher",
+    "youtube": "SchmVoc5NzY",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec21_300k.mp4",
+    "seconds": 4991
+   },
+   {
+    "n": 17,
+    "title": "Attention and Awareness",
+    "fullTitle": "Lecture 24: Attention and Awareness",
+    "overview": "Summary: Looks at the differences in the mind and brain between perceptual information we are aware of versus information we are not.\nSpeaker: Nancy Kanwisher",
+    "youtube": "B4a0WdGp52g",
+    "video": "https://archive.org/download/MIT9.13S19/MIT9_13S19_lec24_300k.mp4",
+    "seconds": 3390
+   }
+  ]
+ },
+ {
+  "slug": "6-034-artificial-intelligence-fall-2010",
+  "dept": "Electrical Engineering and Computer Science",
+  "title": "Artificial Intelligence",
+  "description": "This course introduces students to the basic knowledge representation, problem solving, and learning methods of artificial intelligence. Upon completion of 6.034, students should be able to develop intelligent systems by assembling solutions to concrete computational problems; understand the role of knowledge representation, problem solving, and learning in intelligent-system engineering; and appreciate the role of problem solving, vision, and language in understanding human intelligence from a computational perspective.",
+  "image": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/222f721ca21fb802fd00fa09e17b7f80_6-034f10.JPG",
+  "professors": [],
+  "term": "Fall 2010",
+  "id": "mit-6-034",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction and Scope",
+    "fullTitle": "Lecture 1: Introduction and Scope",
+    "overview": "Description: In this lecture, Prof. Winston introduces artificial intelligence and provides a brief history of the field. The last ten minutes are devoted to information about the course at MIT.\nInstructor: Patrick H. Winston",
+    "youtube": "TjZBTDzGeGg",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec01_300k.mp4",
+    "seconds": 2816
+   },
+   {
+    "n": 2,
+    "title": "Reasoning: Goal Trees and Problem Solving",
+    "fullTitle": "Lecture 2: Reasoning: Goal Trees and Problem Solving",
+    "overview": "Description: This lecture covers a symbolic integration program from the early days of AI. We use safe and heuristic transformations to simplify the problem, and then consider broader questions of how much knowledge is involved, and how the knowledge is represented.\nInstructor: Patrick H. Winston",
+    "youtube": "PNKj529yY5c",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec02_300k.mp4",
+    "seconds": 2744
+   },
+   {
+    "n": 3,
+    "title": "Reasoning: Goal Trees and Rule-Based Expert Systems",
+    "fullTitle": "Lecture 3: Reasoning: Goal Trees and Rule-Based Expert Systems",
+    "overview": "Description: We consider a block-stacking program, which can answer questions about its own behavior, and then identify an animal given a list of its characteristics. Finally, we discuss how to extract knowledge from an expert, using the example of bagging groceries.\nInstructor: Patrick H. Winston",
+    "youtube": "leXa7EKUPFk",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec03_300k.mp4",
+    "seconds": 2981
+   },
+   {
+    "n": 4,
+    "title": "Search: Depth-First, Hill Climbing, Beam",
+    "fullTitle": "Lecture 4: Search: Depth-First, Hill Climbing, Beam",
+    "overview": "Description: This lecture covers algorithms for depth-first and breadth-first search, followed by several refinements: keeping track of nodes already considered, hill climbing, and beam search. We end with a brief discussion of commonsense vs. reflective knowledge.\nInstructor: Patrick H. Winston",
+    "youtube": "j1H3jAAGlEA",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec04_300k.mp4",
+    "seconds": 2907
+   },
+   {
+    "n": 5,
+    "title": "Search: Optimal, Branch and Bound, A*",
+    "fullTitle": "Lecture 5: Search: Optimal, Branch and Bound, A*",
+    "overview": "Description: This lecture covers strategies for finding the shortest path. We discuss branch and bound, which can be refined by using an extended list or an admissible heuristic, or both (known as A*). We end with an example where the heuristic must be consistent.\nInstructor: Patrick H. Winston",
+    "youtube": "gGQ-vAmdAOI",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec05_300k.mp4",
+    "seconds": 2902
+   },
+   {
+    "n": 6,
+    "title": "Search: Games, Minimax, and Alpha-Beta",
+    "fullTitle": "Lecture 6: Search: Games, Minimax, and Alpha-Beta",
+    "overview": "Description: In this lecture, we consider strategies for adversarial games such as chess. We discuss the minimax algorithm, and how alpha-beta pruning improves its efficiency. We then examine progressive deepening, which ensures that some answer is always available.\nInstructor: Patrick H. Winston",
+    "youtube": "STjW3eH0Cik",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec06_300k.mp4",
+    "seconds": 2881
+   },
+   {
+    "n": 7,
+    "title": "Constraints: Interpreting Line Drawings",
+    "fullTitle": "Lecture 7: Constraints: Interpreting Line Drawings",
+    "overview": "Description: How can we recognize the number of objects in a line drawing? We consider how Guzman, Huffman, and Waltz approached this problem. We then solve an example using a method based on constraint propagation, with a limited set of junction and line labels.\nInstructor: Patrick H. Winston",
+    "youtube": "l-tzjenXrvI",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec07_300k.mp4",
+    "seconds": 2942
+   },
+   {
+    "n": 8,
+    "title": "Constraints: Search, Domain Reduction",
+    "fullTitle": "Lecture 8: Constraints: Search, Domain Reduction",
+    "overview": "Description: This lecture covers map coloring and related scheduling problems. We develop pseudocode for the domain reduction algorithm and consider how much constraint propagation is most efficient, and whether to start with the most or least constrained variables.\nInstructor: Patrick H. Winston",
+    "youtube": "dARl_gGrS4o",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec08_300k.mp4",
+    "seconds": 2692
+   },
+   {
+    "n": 9,
+    "title": "Constraints: Visual Object Recognition",
+    "fullTitle": "Lecture 9: Constraints: Visual Object Recognition",
+    "overview": "Description: We consider how object recognition has evolved over the past 30 years. In alignment theory, 2-D projections are used to determine whether an additional picture is of the same object. To recognize faces, we use intermediate-sized features and correlation.\nInstructor: Patrick H. Winston",
+    "youtube": "gvmfbePC2pc",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec09_300k.mp4",
+    "seconds": 3077
+   },
+   {
+    "n": 10,
+    "title": "Introduction to Learning, Nearest Neighbors",
+    "fullTitle": "Lecture 10: Introduction to Learning, Nearest Neighbors",
+    "overview": "Description: This lecture begins with a high-level view of learning, then covers nearest neighbors using several graphical examples. We then discuss how to learn motor skills such as bouncing a tennis ball, and consider the effects of sleep deprivation.\nInstructor: Patrick H. Winston",
+    "youtube": "09mb78oiPkA",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec10_300k.mp4",
+    "seconds": 2975
+   },
+   {
+    "n": 11,
+    "title": "Learning: Identification Trees, Disorder",
+    "fullTitle": "Lecture 11: Learning: Identification Trees, Disorder",
+    "overview": "Description: In this lecture, we build an identification tree based on yes/no tests. We start by arranging the tree based on tests that result in homogeneous subsets. For larger datasets, this is generalized by measuring the disorder of subsets.\nInstructor: Patrick H. Winston",
+    "youtube": "SXBG3RGr_Rc",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec11_300k.mp4",
+    "seconds": 2967
+   },
+   {
+    "n": 12,
+    "title": "Neural Nets",
+    "fullTitle": "Lecture 12A: Neural Nets",
+    "overview": "Description: In this video, Prof. Winston introduces neural nets and back propagation.\nInstructor: Patrick H. Winston",
+    "youtube": "uXt8qF2Zzfo",
+    "video": "https://archive.org/download/MIT6.034F10/MIT6_034F10_lec12A_300k.mp4",
+    "seconds": 3037
+   },
+   {
+    "n": 13,
+    "title": "Deep Neural Nets",
+    "fullTitle": "Lecture 12B: Deep Neural Nets",
+    "overview": "Description: In this lecture, Prof. Winston discusses modern breakthroughs in neural net research.\nInstructor: Patrick H. Winston",
+    "youtube": "VrMHA3yX_QI",
+    "video": "https://archive.org/download/MIT6.034F10/MIT6_034F10_lec12B_300k.mp4",
+    "seconds": 2940
+   },
+   {
+    "n": 14,
+    "title": "Learning: Genetic Algorithms",
+    "fullTitle": "Lecture 13: Learning: Genetic Algorithms",
+    "overview": "Description: This lecture explores genetic algorithms at a conceptual level. We consider three approaches to how a population evolves towards desirable traits, ending with ranks of both fitness and diversity. We briefly discuss how this space is rich with solutions.\nInstructor: Patrick H. Winston",
+    "youtube": "kHyNqSnzP8Y",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec13_300k.mp4",
+    "seconds": 2819
+   },
+   {
+    "n": 15,
+    "title": "Learning: Sparse Spaces, Phonology",
+    "fullTitle": "Lecture 14: Learning: Sparse Spaces, Phonology",
+    "overview": "Description: Why do “cats” and “dogs” end with different plural sounds, and how do we learn this? We can represent this problem in terms of distinctive features, and then generalize. We end this lecture with a brief discussion of how to approach AI problems.\nInstructor: Patrick H. Winston",
+    "youtube": "L73hY1pBcQI",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec14_300k.mp4",
+    "seconds": 2853
+   },
+   {
+    "n": 16,
+    "title": "Learning: Near Misses, Felicity Conditions",
+    "fullTitle": "Lecture 15: Learning: Near Misses, Felicity Conditions",
+    "overview": "Description: To determine whether three blocks form an arch, we use a model which evolves through examples and near misses; this is an example of one-shot learning. We also discuss other aspects of how students learn, and how to package your ideas better.\nInstructor: Patrick H. Winston",
+    "youtube": "sh3EPjhhd40",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec15_300k.mp4",
+    "seconds": 2799
+   },
+   {
+    "n": 17,
+    "title": "Learning: Support Vector Machines",
+    "fullTitle": "Lecture 16: Learning: Support Vector Machines",
+    "overview": "Description: In this lecture, we explore support vector machines in some mathematical detail. We use Lagrange multipliers to maximize the width of the street given certain constraints. If needed, we transform vectors into another space, using a kernel function.\nInstructor: Patrick H. Winston",
+    "youtube": "_PwhiWxHK8o",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec16_300k.mp4",
+    "seconds": 2959
+   },
+   {
+    "n": 18,
+    "title": "Learning: Boosting",
+    "fullTitle": "Lecture 17: Learning: Boosting",
+    "overview": "Description: Can multiple weak classifiers be used to make a strong one? We examine the boosting algorithm, which adjusts the weight of each classifier, and work through the math. We end with how boosting doesn’t seem to overfit, and mention some applications.\nInstructor: Patrick H. Winston",
+    "youtube": "UHBmv7qCey4",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec17_300k.mp4",
+    "seconds": 3086
+   },
+   {
+    "n": 19,
+    "title": "Representations: Classes, Trajectories, Transitions",
+    "fullTitle": "Lecture 18: Representations: Classes, Trajectories, Transitions",
+    "overview": "Description: In this lecture, we consider the nature of human intelligence, including our ability to tell and understand stories. We discuss the most useful elements of our inner language: classification, transitions, trajectories, and story sequences.\nInstructor: Patrick H. Winston",
+    "youtube": "bQI0OmJPby4",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec18_300k.mp4",
+    "seconds": 2916
+   },
+   {
+    "n": 20,
+    "title": "Architectures: GPS, SOAR, Subsumption, Society of Mind",
+    "fullTitle": "Lecture 19: Architectures: GPS, SOAR, Subsumption, Society of Mind",
+    "overview": "Description: In this lecture, we consider cognitive architectures, including General Problem Solver, SOAR, Emotion Machine, Subsumption, and Genesis. Each is based on a different hypothesis about human intelligence, such as the importance of language and stories.\nInstructor: Patrick H. Winston",
+    "youtube": "PimSbFGrwXM",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec19_300k.mp4",
+    "seconds": 2932
+   },
+   {
+    "n": 21,
+    "title": "Probabilistic Inference I",
+    "fullTitle": "Lecture 21: Probabilistic Inference I",
+    "overview": "Description: We begin this lecture with basic probability concepts, and then discuss belief nets, which capture causal relationships between events and allow us to specify the model more simply. We can then use the chain rule to calculate the joint probability table.\nInstructor: Patrick H. Winston",
+    "youtube": "A6Ud6oUCRak",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec21_300k.mp4",
+    "seconds": 2894
+   },
+   {
+    "n": 22,
+    "title": "Probabilistic Inference II",
+    "fullTitle": "Lecture 22: Probabilistic Inference II",
+    "overview": "Description: We begin with a review of inference nets, then discuss how to use experimental data to develop a model, which can be used to perform simulations. If we have two competing models, we can use Bayes’ rule to determine which is more likely to be accurate.\nInstructor: Patrick H. Winston",
+    "youtube": "EC6bf8JCpDQ",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec22_300k.mp4",
+    "seconds": 2911
+   },
+   {
+    "n": 23,
+    "title": "Model Merging, Cross-Modal Coupling, Course Summary",
+    "fullTitle": "Lecture 23: Model Merging, Cross-Modal Coupling, Course Summary",
+    "overview": "Description: This lecture begins with a brief discussion of cross-modal coupling. Prof. Winston then reviews big ideas of the course, suggests possible next courses, and demonstrates how a story can be understood from multiple points of view at a conceptual level.\nInstructor: Patrick H. Winston",
+    "youtube": "XPEJg_6Cg6o",
+    "video": "https://www.archive.org/download/MIT6.034F10/MIT6_034F10_lec23_300k.mp4",
+    "seconds": 2952
+   }
+  ]
+ },
+ {
+  "slug": "18-01-single-variable-calculus-fall-2006",
+  "dept": "Mathematics",
+  "title": "Single Variable Calculus",
+  "description": "This introductory calculus course covers differentiation and integration of functions of one variable, with applications.",
+  "image": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/18-01f06.jpg",
+  "professors": [
+   "Prof. David Jerison"
+  ],
+  "term": "Fall 2006",
+  "id": "mit-18-01",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Rate of Change",
+    "fullTitle": "Lecture 1: Rate of Change",
+    "overview": "Topics covered:: Derivatives, slope, velocity, rate of change\nInstructor: Prof. David Jerison",
+    "youtube": "7K1sB05pE0A",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec01_300k.mp4",
+    "seconds": 3092
+   },
+   {
+    "n": 2,
+    "title": "Limits",
+    "fullTitle": "Lecture 2: Limits",
+    "overview": "Topics covered: Limits, continuity - Trigonometric limits\nInstructor: Prof. David Jerison",
+    "youtube": "ryLdyDrBfvI",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec02_300k.mp4",
+    "seconds": 3165
+   },
+   {
+    "n": 3,
+    "title": "Derivatives",
+    "fullTitle": "Lecture 3: Derivatives",
+    "overview": "Topics covered: Derivatives, slope, velocity, rate of change\nInstructor: Prof. David Jerison",
+    "youtube": "kCPVBl953eY",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec03_300k.mp4",
+    "seconds": 2993
+   },
+   {
+    "n": 4,
+    "title": "Chain Rule",
+    "fullTitle": "Lecture 4: Chain Rule",
+    "overview": "Topics covered: Chain rule - Higher derivatives\nInstructor: Prof. David Jerison",
+    "youtube": "4sTKcvYMNxk",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec04_300k.mp4",
+    "seconds": 2759
+   },
+   {
+    "n": 5,
+    "title": "Implicit Differentiation",
+    "fullTitle": "Lecture 5: Implicit Differentiation",
+    "overview": "Topics covered:: Implicit differentiation, inverses\nInstructor: Prof. David Jerison",
+    "youtube": "5q_3FDOkVRQ",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec05_300k.mp4",
+    "seconds": 2938
+   },
+   {
+    "n": 6,
+    "title": "Exponential and Log",
+    "fullTitle": "Lecture 6: Exponential and Log",
+    "overview": "Topics covered: Exponential and log - Logarithmic differentiation; hyperbolic functions\nNote: More on “exponents continued” in lecture 7\nInstructor: Prof. David Jerison",
+    "youtube": "9v25gg2qJYE",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec06_300k.mp4",
+    "seconds": 2876
+   },
+   {
+    "n": 7,
+    "title": "Exam 1 Review",
+    "fullTitle": "Lecture 7: Exam 1 Review",
+    "overview": "N_ote: the review for the exam in lecture 7 is not comprehensive because the students already have practice exams available to them. There is no lecture 8 video because the exam was given during this session._\nTopics covered: Exam 1 review\nInstructor: Prof. David Jerison",
+    "youtube": "eHJuAByQf5A",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec07_300k.mp4",
+    "seconds": 3050
+   },
+   {
+    "n": 8,
+    "title": "Linear and Quadratic Approximations",
+    "fullTitle": "Lecture 9: Linear and Quadratic Approximations",
+    "overview": "Topics covered: Linear and quadratic approximations\nInstructor: Prof. David Jerison",
+    "youtube": "BSAA0akmPEU",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec09_300k.mp4",
+    "seconds": 2807
+   },
+   {
+    "n": 9,
+    "title": "Curve Sketching",
+    "fullTitle": "Lecture 10: Curve Sketching",
+    "overview": "Topics covered: Curve sketching\nInstructor: Prof. David Jerison",
+    "youtube": "eRCN3daFCmU",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec10_300k.mp4",
+    "seconds": 3103
+   },
+   {
+    "n": 10,
+    "title": "Max-min",
+    "fullTitle": "Lecture 11: Max-min",
+    "overview": "Topics covered: Max-min problems\nInstructor: Prof. David Jerison",
+    "youtube": "twzGBqPeW0M",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec11_300k.mp4",
+    "seconds": 2981
+   },
+   {
+    "n": 11,
+    "title": "Related Rates",
+    "fullTitle": "Lecture 12: Related Rates",
+    "overview": "Topics covered: Related rates\nInstructor: Prof. David Jerison",
+    "youtube": "YN7k_bXXggY",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec12_300k.mp4",
+    "seconds": 2995
+   },
+   {
+    "n": 12,
+    "title": "Newton's Method",
+    "fullTitle": "Lecture 13: Newton's Method",
+    "overview": "Topics covered: Newton’s method and other applications\nInstructor: Prof. David Jerison",
+    "youtube": "sRIDVAcoG5A",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec13_300k.mp4",
+    "seconds": 3201
+   },
+   {
+    "n": 13,
+    "title": "Mean Value Theorem",
+    "fullTitle": "Lecture 14: Mean Value Theorem",
+    "overview": "Topics covered: Mean value theorem; Inequalities\nInstructor: Prof. David Jerison",
+    "youtube": "4Q37iOyBq44",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec14_300k.mp4",
+    "seconds": 2981
+   },
+   {
+    "n": 14,
+    "title": "Antiderivatives",
+    "fullTitle": "Lecture 15: Antiderivatives",
+    "overview": "Topics covered: Differentials, antiderivatives\nInstructor: Prof. David Jerison",
+    "youtube": "-MI0b4h3rS0",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec15_300k.mp4",
+    "seconds": 2932
+   },
+   {
+    "n": 15,
+    "title": "Differential Equations",
+    "fullTitle": "Lecture 16: Differential Equations",
+    "overview": "Note: There is no video for lecture 17 because students took an exam during this session.\nTopics covered: Differential equations, separation of variables\nInstructor: Prof. David Jerison",
+    "youtube": "60VGKnYBpbg",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec16_300k.mp4",
+    "seconds": 2723
+   },
+   {
+    "n": 16,
+    "title": "Definite Integrals",
+    "fullTitle": "Lecture 18: Definite Integrals",
+    "overview": "Topics covered: Definite integrals\nInstructor: Prof. David Jerison",
+    "youtube": "hjZhPczMkL4",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec18_300k.mp4",
+    "seconds": 2832
+   },
+   {
+    "n": 17,
+    "title": "First Fundamental Theorem",
+    "fullTitle": "Lecture 19: First Fundamental Theorem",
+    "overview": "Topics covered: First fundamental theorem of calculus\nInstructor: Prof. David Jerison",
+    "youtube": "1RLctDS2hUQ",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec19_300k.mp4",
+    "seconds": 2893
+   },
+   {
+    "n": 18,
+    "title": "Second Fundamental Theorem",
+    "fullTitle": "Lecture 20: Second Fundamental Theorem",
+    "overview": "Topics covered: Second fundamental theorem\nInstructor: Prof. David Jerison",
+    "youtube": "Pd2xP5zDsRw",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec20_300k.mp4",
+    "seconds": 2969
+   },
+   {
+    "n": 19,
+    "title": "Applications to Logarithms",
+    "fullTitle": "Lecture 21: Applications to Logarithms",
+    "overview": "Topics covered: Applications to logarithms and geometry\nInstructor: Prof. David Jerison",
+    "youtube": "_JXPe2J069c",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec21_300k.mp4",
+    "seconds": 3015
+   },
+   {
+    "n": 20,
+    "title": "Volumes",
+    "fullTitle": "Lecture 22: Volumes",
+    "overview": "Topics covered: Volumes by disks and shells\nInstructor: Prof. David Jerison",
+    "youtube": "ShGBRUx2ub8",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec22_300k.mp4",
+    "seconds": 2996
+   },
+   {
+    "n": 21,
+    "title": "Work, Probability",
+    "fullTitle": "Lecture 23: Work, Probability",
+    "overview": "Topics covered: Work, average value, probability\nInstructor: Prof. David Jerison",
+    "youtube": "R9a_NHXrBcg",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec23_300k.mp4",
+    "seconds": 2915
+   },
+   {
+    "n": 22,
+    "title": "Numerical Integration",
+    "fullTitle": "Lecture 24: Numerical Integration",
+    "overview": "Topics covered: Numerical integration\nInstructor: Prof. David Jerison",
+    "youtube": "jBkXbAgMj6s",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec24_300k.mp4",
+    "seconds": 3028
+   },
+   {
+    "n": 23,
+    "title": "Exam 3 Review",
+    "fullTitle": "Lecture 25: Exam 3 Review",
+    "overview": "Note: Lecture 26 was an exam session. No video was recorded.\nTopics covered: Exam 3 review\nInstructor: Prof. David Jerison",
+    "youtube": "zUEuKrxgHws",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec25_300k.mp4",
+    "seconds": 2957
+   },
+   {
+    "n": 24,
+    "title": "Trig Integrals",
+    "fullTitle": "Lecture 27: Trig Integrals",
+    "overview": "Topics covered: Trigonometric integrals and substitution\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 26 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "Bv9kVDcj7yo",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec27_300k.mp4",
+    "seconds": 2803
+   },
+   {
+    "n": 25,
+    "title": "Inverse Substitution",
+    "fullTitle": "Lecture 28: Inverse Substitution",
+    "overview": "Topics covered: Integration by inverse substitution; completing the square\nInstructor: Prof. David Jerison",
+    "youtube": "CXKoCMVqM9s",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec28_300k.mp4",
+    "seconds": 2908
+   },
+   {
+    "n": 26,
+    "title": "Partial Fractions",
+    "fullTitle": "Lecture 29: Partial Fractions",
+    "overview": "Topics covered: Partial fractions\nInstructor: Prof. David Jerison",
+    "youtube": "HgEqXhsIq_g",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec29_300k.mp4",
+    "seconds": 2916
+   },
+   {
+    "n": 27,
+    "title": "Integration by Parts",
+    "fullTitle": "Lecture 30: Integration by Parts",
+    "overview": "Topics covered: Integration by parts, reduction formulae\nInstructor: Prof. David Jerison",
+    "youtube": "aeXp1zC6Hls",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec30_300k.mp4",
+    "seconds": 3080
+   },
+   {
+    "n": 28,
+    "title": "Parametric Equations",
+    "fullTitle": "Lecture 31: Parametric Equations",
+    "overview": "Topics covered: Parametric equations, arclength, surface area\nInstructor: Prof. David Jerison",
+    "youtube": "TpWQlKHPyJ4",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec31_300k.mp4",
+    "seconds": 2723
+   },
+   {
+    "n": 29,
+    "title": "Polar Coordinates",
+    "fullTitle": "Lecture 32: Polar Coordinates",
+    "overview": "Topics covered: Polar coordinates; area in polar coordinates\nInstructor: Prof. David Jerison",
+    "youtube": "XRkgBWbWvg4",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec32_300k.mp4",
+    "seconds": 2961
+   },
+   {
+    "n": 30,
+    "title": "Exam 4 Review",
+    "fullTitle": "Lecture 33: Exam 4 Review",
+    "overview": "Note: Lecture 34 was an exam session. No video was recorded.\nTopics covered: Exam 4 review\nInstructor: Prof. David Jerison",
+    "youtube": "BGE3wb7H2PA",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec33_300k.mp4",
+    "seconds": 2945
+   },
+   {
+    "n": 31,
+    "title": "Indeterminate Forms",
+    "fullTitle": "Lecture 35: Indeterminate Forms",
+    "overview": "Topics covered: Indeterminate forms - L’Hôspital’s rule\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 34 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "PNTnmH6jsRI",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec35_300k.mp4",
+    "seconds": 2922
+   },
+   {
+    "n": 32,
+    "title": "Improper Integrals",
+    "fullTitle": "Lecture 36: Improper Integrals",
+    "overview": "Topics covered: Improper integrals\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 35 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "KhwQKE_tld0",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec36_300k.mp4",
+    "seconds": 2964
+   },
+   {
+    "n": 33,
+    "title": "Infinite Series",
+    "fullTitle": "Lecture 37: Infinite Series",
+    "overview": "Topics covered: Infinite series and convergence tests\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 36 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "MK_0QHbUnIA",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec37_300k.mp4",
+    "seconds": 3010
+   },
+   {
+    "n": 34,
+    "title": "Taylor's Series",
+    "fullTitle": "Lecture 38: Taylor's Series",
+    "overview": "Topics covered: Taylor’s series\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 37 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "wOHrNt9ScYs",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec38_300k.mp4",
+    "seconds": 2849
+   },
+   {
+    "n": 35,
+    "title": "Final Review",
+    "fullTitle": "Lecture 39: Final Review",
+    "overview": "Topics covered: Final review\nNote: This video lecture was recorded in the Fall of 2007 and corresponds to the lecture notes for lecture 38 taught in the Fall of 2006.\nInstructor: Prof. David Jerison",
+    "youtube": "--lPz7VFnKI",
+    "video": "https://www.archive.org/download/MIT18.01JF07/ocw-18.01-f07-lec39_300k.mp4",
+    "seconds": 2346
+   }
+  ]
+ },
+ {
+  "slug": "18-06-linear-algebra-spring-2010",
+  "dept": "Mathematics",
+  "title": "Linear Algebra",
+  "description": "This is a basic subject on matrix theory and linear algebra. Emphasis is given to topics that will be useful in other disciplines, including systems of equations, vector spaces, determinants, eigenvalues, similarity, and positive definite matrices.",
+  "image": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/862a5bbedf159572528b0f0766d1e611_18-06s10.jpg",
+  "professors": [
+   "Prof. Gilbert Strang"
+  ],
+  "term": "Spring 2010",
+  "id": "mit-18-06",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "The geometry of linear equations",
+    "fullTitle": "Lecture 1: The geometry of linear equations",
+    "overview": "A major application of linear algebra is to solving systems of linear equations. This lecture presents three ways of thinking about these systems. The “row method” focuses on the individual equations, the “column method” focuses on combining the columns, and the “matrix method” is an even more compact and powerful way of describing systems of linear equations.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "J7DzL2_Na80",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/01.mp4",
+    "seconds": 2369
+   },
+   {
+    "n": 2,
+    "title": "Elimination with matrices",
+    "fullTitle": "Lecture 2: Elimination with matrices",
+    "overview": "This session introduces the method of elimination, an essential tool for working with matrices. The method follows a simple algorithm. To help make sense of material presented later, we describe this algorithm in terms of matrix multiplication.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "QVKj3LADCnA",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/02.mp4",
+    "seconds": 2843
+   },
+   {
+    "n": 3,
+    "title": "Multiplication and inverse matrices",
+    "fullTitle": "Lecture 3: Multiplication and inverse matrices",
+    "overview": "This lecture looks at matrix multiplication from five different points of view. We then learn how to find the inverse of a matrix using elimination, and why the Gauss-Jordan method works.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "FX4C-JpTFgY",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/03.mp4",
+    "seconds": 2794
+   },
+   {
+    "n": 4,
+    "title": "Factorization into A = LU",
+    "fullTitle": "Lecture 4: Factorization into A = LU",
+    "overview": "This session explains inverses, transposes and permutation matrices. We also learn how elimination leads to a useful factorization A = LU and how hard a computer will work to invert a very large matrix.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "MsIvs_6vC38",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/04.mp4",
+    "seconds": 2877
+   },
+   {
+    "n": 5,
+    "title": "Transposes, permutations, spaces R^n",
+    "fullTitle": "Lecture 5: Transposes, permutations, spaces R^n",
+    "overview": "To account for row exchanges in Gaussian elimination, we include a permutation matrix P in the factorization PA = LU. Then we learn about vector spaces and subspaces; these are central to linear algebra.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "JibVXBElKL0",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/05.mp4",
+    "seconds": 2852
+   },
+   {
+    "n": 6,
+    "title": "Column space and nullspace",
+    "fullTitle": "Lecture 6: Column space and nullspace",
+    "overview": "This lecture discusses column space and nullspace. The column space of a matrix A tells us when the equation Ax = b will have a solution x. The nullspace of A tells us which values of x solve the equation Ax = 0.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "8o5Cmfpeo6g",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/06.mp4",
+    "seconds": 2758
+   },
+   {
+    "n": 7,
+    "title": "Solving Ax = 0: pivot variables, special solutions",
+    "fullTitle": "Lecture 7: Solving Ax = 0: pivot variables, special solutions",
+    "overview": "We apply the method of elimination to all matrices, invertible or not. Counting the pivots gives us the rank of the matrix. Further simplifying the matrix puts it in reduced row echelon form R and improves our description of the nullspace.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "VqP2tREMvt0",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/07.mp4",
+    "seconds": 2586
+   },
+   {
+    "n": 8,
+    "title": "Solving Ax = b: row reduced form R",
+    "fullTitle": "Lecture 8: Solving Ax = b: row reduced form R",
+    "overview": "When does Ax = b have solutions x, and how can we describe those solutions? We describe all solutions to Ax = b based on the free variables and special solutions encoded in the reduced form R.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "9Q1q7s1jTzU",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/08.mp4",
+    "seconds": 2828
+   },
+   {
+    "n": 9,
+    "title": "Independence, basis, and dimension",
+    "fullTitle": "Lecture 9: Independence, basis, and dimension",
+    "overview": "What does it mean for vectors to be independent? How does the idea of independence help us describe subspaces like the nullspace? A basis is a set of vectors, as few as possible, whose combinations produce all vectors in the space. The number of basis vectors for a space equals the dimension of that space.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "yjBerM5jWsc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/09.mp4",
+    "seconds": 2998
+   },
+   {
+    "n": 10,
+    "title": "The four fundamental subspaces",
+    "fullTitle": "Lecture 10: The four fundamental subspaces",
+    "overview": "For some vectors b the equation Ax = b has solutions and for others it does not. Some vectors x are solutions to the equation Ax = 0 and some are not. To understand these equations we study the column space, nullspace, row space and left nullspace of the matrix A.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "nHlE7EgJFds",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/10.mp4",
+    "seconds": 2951
+   },
+   {
+    "n": 11,
+    "title": "Matrix spaces; rank 1; small world graphs",
+    "fullTitle": "Lecture 11: Matrix spaces; rank 1; small world graphs",
+    "overview": "As we learned last session, vectors don’t have to be lists of numbers. In this session we explore important new vector spaces while practicing the skills we learned in the old ones. Then we begin the application of matrices to the study of networks.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "2IdtqGM6KWU",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/11.mp4",
+    "seconds": 2742
+   },
+   {
+    "n": 12,
+    "title": "Graphs, networks, incidence matrices",
+    "fullTitle": "Lecture 12: Graphs, networks, incidence matrices",
+    "overview": "This session explores the linear algebra of electrical networks and the Internet, and sheds light on important results in graph theory.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "6-wh6yvk6uc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/12.mp4",
+    "seconds": 2862
+   },
+   {
+    "n": 13,
+    "title": "Quiz 1 review",
+    "fullTitle": "Lecture 13: Quiz 1 review",
+    "overview": "By approaching what we’ve learned from new directions, the questions in this exam review session test the depth of your understanding. This unit reached the key ideas of subspaces—a higher level of linear algebra.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "l88D4r74gtM",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/13.mp4",
+    "seconds": 2859
+   },
+   {
+    "n": 14,
+    "title": "Orthogonal vectors and subspaces",
+    "fullTitle": "Lecture 14: Orthogonal vectors and subspaces",
+    "overview": "Vectors are easier to understand when they’re described in terms of orthogonal bases. In addition, the Four Fundamental Subspaces are orthogonal to each other in pairs. If A is a rectangular matrix, Ax = b is often unsolvable.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "YzZUIYRCE38",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/14.mp4",
+    "seconds": 2977
+   },
+   {
+    "n": 15,
+    "title": "Projections onto subspaces",
+    "fullTitle": "Lecture 15: Projections onto subspaces",
+    "overview": "We often want to find the line (or plane, or hyperplane) that best fits our data. This amounts to finding the best possible approximation to some unsolvable system of linear equations Ax = b. The algebra of finding these best fit solutions begins with the projection of a vector onto a subspace.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "Y_Ac6KiQ1t0",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/15.mp4",
+    "seconds": 2930
+   },
+   {
+    "n": 16,
+    "title": "Projection matrices and least squares",
+    "fullTitle": "Lecture 16: Projection matrices and least squares",
+    "overview": "Linear regression is commonly used to fit a line to a collection of data. The method of least squares can be viewed as finding the projection of a vector. Linear algebra provides a powerful and efficient description of linear regression in terms of the matrix A_T_A.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "osh80YCg_GM",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/16.mp4",
+    "seconds": 2878
+   },
+   {
+    "n": 17,
+    "title": "Orthogonal matrices and Gram-Schmidt",
+    "fullTitle": "Lecture 17: Orthogonal matrices and Gram-Schmidt",
+    "overview": "Many calculations become simpler when performed using orthonormal vectors or orthogonal matrices. In this session, we learn a procedure for converting any basis to an orthonormal one.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "0MtwqhIwdrI",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/17.mp4",
+    "seconds": 2939
+   },
+   {
+    "n": 18,
+    "title": "Properties of determinants",
+    "fullTitle": "Lecture 18: Properties of determinants",
+    "overview": "The determinant of a matrix is a single number which encodes a lot of information about the matrix. Three simple properties completely describe the determinant. In this lecture we also list seven more properties like det_AB_ = (det_A_)(det_B_) that can be derived from the first three.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "srxexLishgY",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/18.mp4",
+    "seconds": 2929
+   },
+   {
+    "n": 19,
+    "title": "Determinant formulas and cofactors",
+    "fullTitle": "Lecture 19: Determinant formulas and cofactors",
+    "overview": "One way to compute the determinant is by elimination. In this lecture we derive two related formulas for the determinant using the properties from last lecture.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "23LLB9mNJvc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/19.mp4",
+    "seconds": 3188
+   },
+   {
+    "n": 20,
+    "title": "Cramer's rule, inverse matrix, and volume",
+    "fullTitle": "Lecture 20: Cramer's rule, inverse matrix, and volume",
+    "overview": "Now we start to use the determinant. Understanding the cofactor formula allows us to show that A_-1 = (1/det_A)_C_T, where C is the matrix of cofactors of A. Combining this formula with the equation x = A_-1_b gives us Cramer’s rule for solving Ax = b. Also, the absolute value of the determinant gives the volume of a box.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "QNpj-gOXW9M",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/20.mp4",
+    "seconds": 3049
+   },
+   {
+    "n": 21,
+    "title": "Eigenvalues and eigenvectors",
+    "fullTitle": "Lecture 21: Eigenvalues and eigenvectors",
+    "overview": "If the product Ax points in the same direction as the vector x, we say that x is an eigenvector of A. Eigenvalues and eigenvectors describe what happens when a matrix is multiplied by a vector. In this session we learn how to find the eigenvalues and eigenvectors of a matrix.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "cdZnhQjJu4I",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/21.mp4",
+    "seconds": 3082
+   },
+   {
+    "n": 22,
+    "title": "Diagonalization and powers of A",
+    "fullTitle": "Lecture 22: Diagonalization and powers of A",
+    "overview": "We know how to find eigenvalues and eigenvectors. In this lecture we learn to diagonalize any matrix that has n independent eigenvectors and see how diagonalization simplifies calculations. The lecture concludes by using eigenvalues and eigenvectors to solve difference equations.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "13r9QY6cmjc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/22.mp4",
+    "seconds": 3110
+   },
+   {
+    "n": 23,
+    "title": "Differential equations and exp(At)",
+    "fullTitle": "Lecture 23: Differential equations and exp(At)",
+    "overview": "In this lecture we apply linear algebra to solve differential equations. We also talk about matrix exponential e_At_. We can copy Taylor’s series for e_At_ to define e_At_ for a matrix A. If A is diagonalizable, we can use Λ to find the exact value of e_At_.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "IZqwi0wJovM",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/23.mp4",
+    "seconds": 3053
+   },
+   {
+    "n": 24,
+    "title": "Markov matrices; fourier series",
+    "fullTitle": "Lecture 24: Markov matrices; fourier series",
+    "overview": "Like differential equations, Markov matrices describe changes over time. Once again, the eigenvalues and eigenvectors describe the long term behavior of the system. In this session we also learn about Fourier series, which describe periodic functions as points in an infinite dimensional vector space.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "lGGDIGizcQ0",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/24.mp4",
+    "seconds": 3062
+   },
+   {
+    "n": 25,
+    "title": "Quiz 2 review",
+    "fullTitle": "Lecture 24b: Quiz 2 review",
+    "overview": "Unit II covered a lot of material, the heart of this course. This session reviews the material covered by Quiz 2. Sample questions are given in this video, too.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "QuZL5IKpO_U",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/24b.mp4",
+    "seconds": 2890
+   },
+   {
+    "n": 26,
+    "title": "Symmetric matrices and positive definiteness",
+    "fullTitle": "Lecture 25: Symmetric matrices and positive definiteness",
+    "overview": "Special matrices have special eigenvalues and eigenvectors. Symmetric and positive definite matrices have extremely nice properties, and studying these matrices brings together everything we’ve learned about pivots, determinants and eigenvalues. In this session we also practice doing linear algebra with complex numbers and learn how the pivots give information about the eigenvalues of a symmetric matrix.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "UCc9q_cAhho",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/25.mp4",
+    "seconds": 2622
+   },
+   {
+    "n": 27,
+    "title": "Complex matrices; fast fourier transform",
+    "fullTitle": "Lecture 26: Complex matrices; fast fourier transform",
+    "overview": "The Fourier matrices have complex valued entries and many nice properties. This session covers the basics of working with complex matrices and vectors, and concludes with a description of the fast Fourier transform.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "M0Sa8fLOajA",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/26.mp4",
+    "seconds": 2867
+   },
+   {
+    "n": 28,
+    "title": "Positive definite matrices and minima",
+    "fullTitle": "Lecture 27: Positive definite matrices and minima",
+    "overview": "In calculus, the second derivative decides whether a critical point of y(x) is a minimum. For functions of multiple variables, the test is whether a matrix of second derivatives is positive definite. In this session we learn several ways of testing for positive definiteness and also how the shape of the graph of ƒ(x) = x_T_Ax is determined by the entries of A.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "vF7eyJ2g3kU",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/27.mp4",
+    "seconds": 3030
+   },
+   {
+    "n": 29,
+    "title": "Similar matrices and Jordan form",
+    "fullTitle": "Lecture 28: Similar matrices and Jordan form",
+    "overview": "After a final discussion of positive definite matrices, we learn about “similar” matrices: B = M_-1_AM for some invertible matrix M. Square matrices can be grouped by similarity, and each group has a “nicest” representative in Jordan normal form. This form tells at a glance the eigenvalues and the number of eigenvectors.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "TSdXJw83kyA",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/28.mp4",
+    "seconds": 2744
+   },
+   {
+    "n": 30,
+    "title": "Singular value decomposition",
+    "fullTitle": "Lecture 29: Singular value decomposition",
+    "overview": "The singular value decomposition of a matrix is usually referred to as the SVD. This is the final and best factorization of a matrix. The factors are orthogonal matrix, diagonal matrix, orthogonal matrix. Any matrix whatsoever has this singular value decomposition. One thing we bring together in this lecture is the very good family of matrices that we just studied: symmetric, positive, definite.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "TX_vooSnhm8",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/29.mp4",
+    "seconds": 2417
+   },
+   {
+    "n": 31,
+    "title": "Linear transformations and their matrices",
+    "fullTitle": "Lecture 30: Linear transformations and their matrices",
+    "overview": "When we multiply a matrix by an input vector we get an output vector, often in a new space. We can ask what this “linear transformation” does to all the vectors in a space. In fact, matrices were originally invented for the study of linear transformations.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "Ts3o2I8_Mxc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/30.mp4",
+    "seconds": 2958
+   },
+   {
+    "n": 32,
+    "title": "Change of basis; image compression",
+    "fullTitle": "Lecture 31: Change of basis; image compression",
+    "overview": "Video cameras record data in a poor format for broadcasting video. To transmit video efficiently, linear algebra is used to change the basis. But which basis is best for video compression is an important question that has not been fully answered!\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "0h43aV4aH7I",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/31.mp4",
+    "seconds": 3006
+   },
+   {
+    "n": 33,
+    "title": "Quiz 3 review",
+    "fullTitle": "Lecture 32: Quiz 3 review",
+    "overview": "Quiz 3 covers the understanding of matrices through their eigenvalues. Elimination is history now, because it does NOT preserve eigenvalues. Notice the special types of matrices (like positive definite) and their factorizations.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "HgC1l_6ySkc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/32.mp4",
+    "seconds": 2817
+   },
+   {
+    "n": 34,
+    "title": "Left and right inverses; pseudoinverse",
+    "fullTitle": "Lecture 33: Left and right inverses; pseudoinverse",
+    "overview": "We’d like to be able to “invert A” to solve Ax = b, but A may have only a left inverse or right inverse (or no inverse). This discussion of how and when matrices have inverses improves our understanding of the four fundamental subspaces and of many other key topics in the course.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "Go2aLo7ZOlU",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/33.mp4",
+    "seconds": 2502
+   },
+   {
+    "n": 35,
+    "title": "Final course review",
+    "fullTitle": "Lecture 34: Final course review",
+    "overview": "Review entire course.\nThese video lectures of Professor Gilbert Strang teaching 18.06 were recorded in Fall 1999 and do not correspond precisely to the current edition of the textbook. However, this book is still the best reference for more information on the topics covered in each lecture.\nStrang, Gilbert. Introduction to Linear Algebra. 5th ed. Wellesley-Cambridge Press, 2016. ISBN: 9780980232776.\nInstructor/speaker: Prof. Gilbert Strang",
+    "youtube": "RWvi4Vx4CDc",
+    "video": "https://www.archive.org/download/MIT18.06S05_MP4/34.mp4",
+    "seconds": 2592
+   }
+  ]
+ },
+ {
+  "slug": "7-012-introduction-to-biology-fall-2004",
+  "dept": "Biology",
+  "title": "Introduction to Biology",
+  "description": "The MIT Biology Department core courses, 7.012, 7.013, and 7.014, all cover the same core material, which includes the fundamental principles of biochemistry, genetics, molecular biology, and cell biology. Biological function at the molecular level is particularly emphasized and covers the structure and regulation of genes, as well as, the structure and synthesis of proteins, how these molecules are integrated into cells, and how these cells are integrated into multicellular systems and organisms. In addition, each version of the subject has its own distinctive material.\n\n7.012 focuses on the exploration of current research in cell biology, immunology, neurobiology, genomics, and molecular medicine.\n\nAcknowledgments\n---------------\n\nThe study materials, problem sets, and quiz materials used during Fall 2004 for 7.012 include contributions from past instructors, teaching assistants, and other members of the MIT Biology Department affiliated with course #7.012. Since the following works have evolved over a period of many years, no single source can be attributed.",
+  "image": "https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/0edc4641ba72c9a90e7028411a323d70_7-012f04.jpg",
+  "professors": [
+   "Dr. Claudette Gardel",
+   "Prof. Eric Lander",
+   "Prof. Robert Weinberg",
+   "Prof. Andrew Chess"
+  ],
+  "term": "Fall 2004",
+  "id": "mit-7-012",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction",
+    "fullTitle": "Lecture 1: Introduction",
+    "overview": "Topics covered: Introduction\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "_m4Gvu90Ydw",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec1-08sep2004-220k.mp4",
+    "seconds": 2177
+   },
+   {
+    "n": 2,
+    "title": "Biochemistry 1",
+    "fullTitle": "Lecture 2: Biochemistry 1",
+    "overview": "Topics covered: Biochemistry 1\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "_CovlKXmuWo",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec2-10sep2004-220k.mp4",
+    "seconds": 2881
+   },
+   {
+    "n": 3,
+    "title": "Biochemistry 2 (audio only)",
+    "fullTitle": "Lecture 3: Biochemistry 2 (audio only)",
+    "overview": "",
+    "youtube": "bbh5AQTX8r4",
+    "video": null,
+    "seconds": null
+   },
+   {
+    "n": 4,
+    "title": "Biochemistry 3",
+    "fullTitle": "Lecture 4: Biochemistry 3",
+    "overview": "Topics covered: Biochemistry 3\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "t5Y89b-3Zvc",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec4-15sep2004-220k.mp4",
+    "seconds": 3005
+   },
+   {
+    "n": 5,
+    "title": "Biochemistry 4",
+    "fullTitle": "Lecture 5: Biochemistry 4",
+    "overview": "Topics covered: Biochemistry 4\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "V3XHn35BLfo",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec5-17sep2004-220k.mp4",
+    "seconds": 3085
+   },
+   {
+    "n": 6,
+    "title": "Genetics 1",
+    "fullTitle": "Lecture 6: Genetics 1",
+    "overview": "Topics covered: Genetics 1\nInstructors: Prof. Eric Lander",
+    "youtube": "9iaoypSrIT0",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec6-20sep2004-220k.mp4",
+    "seconds": 3055
+   },
+   {
+    "n": 7,
+    "title": "Genetics 2",
+    "fullTitle": "Lecture 7: Genetics 2",
+    "overview": "Topics covered: Genetics 2\nInstructors: Prof. Eric Lander",
+    "youtube": "9WwJr2yrv2I",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec7-22sep2004-220k.mp4",
+    "seconds": 3070
+   },
+   {
+    "n": 8,
+    "title": "Genetics 3",
+    "fullTitle": "Lecture 8: Genetics 3",
+    "overview": "Topics covered: Genetics 3\nInstructors: Prof. Eric Lander",
+    "youtube": "UT6h56ii9s4",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec8-24sep2004-220k.mp4",
+    "seconds": 3063
+   },
+   {
+    "n": 9,
+    "title": "Human Genetics",
+    "fullTitle": "Lecture 9: Human Genetics",
+    "overview": "Topics covered: Human Genetics\nInstructors: Prof. Eric Lander",
+    "youtube": "PVv4ST8NZaA",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec9-27sep2004-220k.mp4",
+    "seconds": 2997
+   },
+   {
+    "n": 10,
+    "title": "Molecular Biology 1",
+    "fullTitle": "Lecture 10: Molecular Biology 1",
+    "overview": "Topics covered: Molecular Biology 1\nInstructors: Prof. Eric Lander",
+    "youtube": "odtKI7tEi5c",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec10-29sep2004-220k.mp4",
+    "seconds": 3080
+   },
+   {
+    "n": 11,
+    "title": "Molecular Biology 2",
+    "fullTitle": "Lecture 11: Molecular Biology 2",
+    "overview": "Topics covered: Molecular Biology 2\nInstructors: Prof. Eric Lander",
+    "youtube": "QOdq7d34f7U",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec11-01oct2004-220k.mp4",
+    "seconds": 2984
+   },
+   {
+    "n": 12,
+    "title": "Molecular Biology 3",
+    "fullTitle": "Lecture 12: Molecular Biology 3",
+    "overview": "Topics covered: Molecular Biology 3\nInstructors: Prof. Eric Lander",
+    "youtube": "ARjSihLe1K8",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec12-06oct2004-220k.mp4",
+    "seconds": 3085
+   },
+   {
+    "n": 13,
+    "title": "Gene Regulation",
+    "fullTitle": "Lecture 13: Gene Regulation",
+    "overview": "Topics covered: Gene Regulation\nInstructors: Prof. Eric Lander",
+    "youtube": "00LNy0Q_i6c",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec13-08oct2004-220k.mp4",
+    "seconds": 3092
+   },
+   {
+    "n": 14,
+    "title": "Protein Localization",
+    "fullTitle": "Lecture 14: Protein Localization",
+    "overview": "Topics covered: Protein Localization\nInstructors: Dr. Claudette Gardel",
+    "youtube": "blBcCjIY7Sg",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec14-13oct2004-220k.mp4",
+    "seconds": 1284
+   },
+   {
+    "n": 15,
+    "title": "Recombinant DNA 1",
+    "fullTitle": "Lecture 15: Recombinant DNA 1",
+    "overview": "Topics covered: Recombinant DNA 1\nInstructors: Prof. Eric Lander",
+    "youtube": "_TdJBLu6hPc",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec15-15oct2004-220k.mp4",
+    "seconds": 3004
+   },
+   {
+    "n": 16,
+    "title": "Recombinant DNA 2",
+    "fullTitle": "Lecture 16: Recombinant DNA 2",
+    "overview": "Topics covered: Recombinant DNA 2\nInstructors: Prof. Eric Lander",
+    "youtube": "qObvbkcU838",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec16-18oct2004-220k.mp4",
+    "seconds": 3032
+   },
+   {
+    "n": 17,
+    "title": "Recombinant DNA 3",
+    "fullTitle": "Lecture 17: Recombinant DNA 3",
+    "overview": "Topics covered: Recombinant DNA 3\nInstructors: Prof. Eric Lander",
+    "youtube": "Rqs_zVh5sr8",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec17-20oct2004-220k.mp4",
+    "seconds": 2998
+   },
+   {
+    "n": 18,
+    "title": "Recombinant DNA 4",
+    "fullTitle": "Lecture 18: Recombinant DNA 4",
+    "overview": "Topics covered: Recombinant DNA 4\nInstructors: Prof. Eric Lander",
+    "youtube": "T5d5PvPjUlU",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec18-22oct2004-220k.mp4",
+    "seconds": 3018
+   },
+   {
+    "n": 19,
+    "title": "Cell Cycle/Signaling",
+    "fullTitle": "Lecture 19: Cell Cycle/Signaling",
+    "overview": "Topics covered: Cell Cycle/Signaling\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "dENgjMVCHaA",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec19-27oct2004-220k.mp4",
+    "seconds": 2911
+   },
+   {
+    "n": 20,
+    "title": "Cancer",
+    "fullTitle": "Lecture 20: Cancer",
+    "overview": "Topics covered: Cancer\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "zrBZjcsQ_BQ",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec20-29oct2004-220k.mp4",
+    "seconds": 2952
+   },
+   {
+    "n": 21,
+    "title": "Virology/Tumor Viruses",
+    "fullTitle": "Lecture 21: Virology/Tumor Viruses",
+    "overview": "Topics covered: Virology/Tumor Viruses\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "R6AtInDjsrM",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec21-01nov2004-220k.mp4",
+    "seconds": 3015
+   },
+   {
+    "n": 22,
+    "title": "Immunology 1",
+    "fullTitle": "Lecture 22: Immunology 1",
+    "overview": "Topics covered: Immunology 1\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "xN-sQdVaDr4",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec22-03nov2004-220k.mp4",
+    "seconds": 2837
+   },
+   {
+    "n": 23,
+    "title": "Immunology 2",
+    "fullTitle": "Lecture 23: Immunology 2",
+    "overview": "Topics covered: Immunology 2\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "os0qdddXrMs",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec23-05nov2004-220k.mp4",
+    "seconds": 3010
+   },
+   {
+    "n": 24,
+    "title": "AIDS",
+    "fullTitle": "Lecture 24: AIDS",
+    "overview": "Topics covered: AIDS\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "bO0WsF4anko",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec24-08nov2004-220k.mp4",
+    "seconds": 3003
+   },
+   {
+    "n": 25,
+    "title": "Genomics",
+    "fullTitle": "Lecture 25: Genomics",
+    "overview": "Topics covered: Genomics\nInstructors: Prof. Eric Lander",
+    "youtube": "5WhcMXP5yEU",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec25-10nov2004-220k.mp4",
+    "seconds": 2953
+   },
+   {
+    "n": 26,
+    "title": "Nervous System 1",
+    "fullTitle": "Lecture 26: Nervous System 1",
+    "overview": "Topics covered: Nervous System 1\nInstructors: Prof. Eric Lander",
+    "youtube": "BAldLXDPWZM",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec26-15nov2004-220k.mp4",
+    "seconds": 2939
+   },
+   {
+    "n": 27,
+    "title": "Nervous System 2",
+    "fullTitle": "Lecture 27: Nervous System 2",
+    "overview": "Topics covered: Nervous System 2\nInstructors: Prof. Eric Lander",
+    "youtube": "rxiAQe0t-ZU",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec27-17nov2004-220k.mp4",
+    "seconds": 2947
+   },
+   {
+    "n": 28,
+    "title": "Nervous System 3",
+    "fullTitle": "Lecture 28: Nervous System 3",
+    "overview": "Topics covered: Nervous System 3\nInstructors: Dr. Andrew Chess, Guest Lecturer",
+    "youtube": "rWG1hLvoP-U",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec28-19nov2004-220k.mp4",
+    "seconds": 2551
+   },
+   {
+    "n": 29,
+    "title": "Stem Cells/Cloning 1",
+    "fullTitle": "Lecture 29: Stem Cells/Cloning 1",
+    "overview": "Topics covered: Stem Cells/Cloning 1\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "N2jFzZA1e14",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec29-22nov2004-220k.mp4",
+    "seconds": 3028
+   },
+   {
+    "n": 30,
+    "title": "Stem Cells/Cloning 2",
+    "fullTitle": "Lecture 30: Stem Cells/Cloning 2",
+    "overview": "Topics covered: Stem Cells/Cloning 2\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "pTh8f0mWu1k",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec30-24nov2004-220k.mp4",
+    "seconds": 3097
+   },
+   {
+    "n": 31,
+    "title": "Molecular Medicine 1",
+    "fullTitle": "Lecture 31: Molecular Medicine 1",
+    "overview": "Topics covered: Molecular Medicine 1\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "VTWmccDMlDw",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec31-29nov2004-220k.mp4",
+    "seconds": 3063
+   },
+   {
+    "n": 32,
+    "title": "Molecular Evolution",
+    "fullTitle": "Lecture 32: Molecular Evolution",
+    "overview": "Topics covered: Molecular Evolution\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "ztgHcRV1zI0",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec32-01dec2004-220k.mp4",
+    "seconds": 2974
+   },
+   {
+    "n": 33,
+    "title": "Molecular Medicine 2",
+    "fullTitle": "Lecture 33: Molecular Medicine 2",
+    "overview": "Topics covered: Molecular Medicine 2\nInstructors: Prof. Eric Lander",
+    "youtube": "E2sRItjdLGI",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec33-03dec2004-220k.mp4",
+    "seconds": 3009
+   },
+   {
+    "n": 34,
+    "title": "Human Polymorphisms and Cancer Classification",
+    "fullTitle": "Lecture 34: Human Polymorphisms and Cancer Classification",
+    "overview": "Topics covered: Human Polymorphisms and Cancer Classification\nInstructors: Prof. Eric Lander",
+    "youtube": "Eqom7VcaEKI",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec34-06dec2004-220k.mp4",
+    "seconds": 2873
+   },
+   {
+    "n": 35,
+    "title": "Human Polymorphisms and Cancer Classification",
+    "fullTitle": "Lecture 35: Human Polymorphisms and Cancer Classification",
+    "overview": "Topics covered: Human Polymorphisms and Cancer Classification\nInstructors: Prof. Robert A. Weinberg",
+    "youtube": "xGeBSiXoSoA",
+    "video": "https://www.archive.org/download/MIT7.012F04/ocw-7.012-lec35-08dec2004-220k.mp4",
+    "seconds": 2338
+   }
+  ]
+ },
+ {
+  "slug": "6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016",
+  "dept": "Electrical Engineering and Computer Science",
+  "title": "Introduction to Computer Science and Programming in Python",
+  "description": "_6.0001 Introduction to Computer Science and Programming in Python_ is intended for students with little or no programming experience. It aims to provide students with an understanding of the role computation can play in solving problems and to help students, regardless of their major, feel justifiably confident of their ability to write small programs that allow them to accomplish useful goals. The class uses the Python 3.5 programming language.",
+  "image": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/bb7bc760922abfcd37f5d8b9203d771f_6-0001f16.jpg",
+  "professors": [
+   "Dr. Ana Bell",
+   "Prof. Eric Grimson",
+   "Prof. John Guttag"
+  ],
+  "term": "Fall 2016",
+  "id": "mit-6-0001",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "What is Computation?",
+    "fullTitle": "Lecture 1: What is Computation?",
+    "overview": "Description: In this lecture, Dr. Bell introduces the theory of computation and explains some aspects of computational thinking. Programming languages are discussed, with an emphasis on basic Python syntax and data structures.\nInstructor: Dr. Ana Bell",
+    "youtube": "nykOeWgQcHM",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_01_300k.mp4",
+    "seconds": 2577
+   },
+   {
+    "n": 2,
+    "title": "Branching and Iteration",
+    "fullTitle": "Lecture 2: Branching and Iteration",
+    "overview": "Description: In this lecture, Dr. Bell introduces strings and indentation in Python, then discusses basic features of programmatic logic, such as branching, conditionals, iteration, and loops.\nInstructor: Dr. Ana Bell",
+    "youtube": "0jljZRnHwOI",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_02_300k.mp4",
+    "seconds": 2602
+   },
+   {
+    "n": 3,
+    "title": "String Manipulation, Guess and Check, Approximations, Bisection",
+    "fullTitle": "Lecture 3: String Manipulation, Guess and Check, Approximations, Bisection",
+    "overview": "Description: In this lecture, Dr. Bell discusses string manipulation, guess-and-check algorithms, approximate solution methods, and bisection search.\nInstructor: Dr. Ana Bell",
+    "youtube": "SE4P7IVCunE",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_03_300k.mp4",
+    "seconds": 2694
+   },
+   {
+    "n": 4,
+    "title": "Decomposition, Abstraction, and Functions",
+    "fullTitle": "Lecture 4: Decomposition, Abstraction, and Functions",
+    "overview": "Description: In this lecture, Dr. Bell discusses program structuring, functions, specifications, scoping, and the difference between the “return” and “print” keywords in Python.\nInstructor: Dr. Ana Bell",
+    "youtube": "MjbuarJ7SE0",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_04_300k.mp4",
+    "seconds": 2460
+   },
+   {
+    "n": 5,
+    "title": "Tuples, Lists, Aliasing, Mutability, and Cloning",
+    "fullTitle": "Lecture 5: Tuples, Lists, Aliasing, Mutability, and Cloning",
+    "overview": "Description: In this lecture, Dr. Bell introduces compound data types, such as lists and tuples, and explains the concepts of aliasing, mutability, and cloning.\nInstructor: Dr. Ana Bell",
+    "youtube": "RvRKT-jXvko",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_05_300k.mp4",
+    "seconds": 2479
+   },
+   {
+    "n": 6,
+    "title": "Recursion and Dictionaries",
+    "fullTitle": "Lecture 6: Recursion and Dictionaries",
+    "overview": "Description: In this lecture, Prof. Grimson introduces the concept of recursion and the Python dictionary data type.\nInstructor: Prof. Eric Grimson",
+    "youtube": "WPSeyjX1-4s",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_06_300k.mp4",
+    "seconds": 2893
+   },
+   {
+    "n": 7,
+    "title": "Testing, Debugging, Exceptions, and Assertions",
+    "fullTitle": "Lecture 7: Testing, Debugging, Exceptions, and Assertions",
+    "overview": "Description: In this lecture, Dr. Bell discusses testing, debugging, and exceptions and assertion statements in Python.\nInstructor: Dr. Ana Bell",
+    "youtube": "9H6muyZjms0",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_07_300k.mp4",
+    "seconds": 2485
+   },
+   {
+    "n": 8,
+    "title": "Object Oriented Programming",
+    "fullTitle": "Lecture 8: Object Oriented Programming",
+    "overview": "Description: In this lecture, Dr. Bell introduces Object Oriented Programming and discusses its representation in Python.\nInstructor: Dr. Ana Bell",
+    "youtube": "-DP1i2ZU9gk",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_08_300k.mp4",
+    "seconds": 2497
+   },
+   {
+    "n": 9,
+    "title": "Python Classes and Inheritance",
+    "fullTitle": "Lecture 9: Python Classes and Inheritance",
+    "overview": "Description: In this lecture, Dr. Bell continues the discussion of Object Oriented Programming in Python, with an emphasis on data control, inheritance, and subclasses.\nInstructor: Dr. Ana Bell",
+    "youtube": "FlGjISF3l78",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_09_300k.mp4",
+    "seconds": 2839
+   },
+   {
+    "n": 10,
+    "title": "Understanding Program Efficiency, Part 1",
+    "fullTitle": "Lecture 10: Understanding Program Efficiency, Part 1",
+    "overview": "Description: In this lecture, Prof. Grimson introduces algorithmic complexity, a rough measure of the efficiency of a program. He then discusses Big “Oh” notation and different complexity classes.\nInstructor: Prof. Eric Grimson",
+    "youtube": "o9nW0uBqvEo",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_10_300k.mp4",
+    "seconds": 3085
+   },
+   {
+    "n": 11,
+    "title": "Understanding Program Efficiency, Part 2",
+    "fullTitle": "Lecture 11: Understanding Program Efficiency, Part 2",
+    "overview": "Description: In this lecture, Prof. Grimson continues discussing different classes of algorithmic complexity, including logarithmic complexity, polynomial complexity, and exponential complexity.\nInstructor: Prof. Eric Grimson",
+    "youtube": "7lQXYl_L28w",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_11_300k.mp4",
+    "seconds": 2952
+   },
+   {
+    "n": 12,
+    "title": "Searching and Sorting",
+    "fullTitle": "Lecture 12: Searching and Sorting",
+    "overview": "Description: In this lecture, Prof. Grimson explains basic search and sort algorithms, including linear search, bisection search, bubble sort, selection sort, and merge sort.\nInstructor: Prof. Eric Grimson",
+    "youtube": "6LOwPhPDwVc",
+    "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_12_300k.mp4",
+    "seconds": 2903
+   }
+  ]
+ },
+ {
+  "slug": "18-650-statistics-for-applications-fall-2016",
+  "dept": "Mathematics",
+  "title": "Statistics for Applications",
+  "description": "This course offers an in-depth the theoretical foundations for statistical methods that are useful in many applications. The goal is to understand the role of mathematics in the research and development of efficient statistical methods.",
+  "image": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/de1506da626801272f3f35bb8412e638_18-650f16.jpg",
+  "professors": [
+   "Prof. Philippe Rigollet"
+  ],
+  "term": "Fall 2016",
+  "id": "mit-18-650",
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction to Statistics",
+    "fullTitle": "Lecture 1: Introduction to Statistics",
+    "overview": "*NOTE: This video was recorded in Fall 2017. The rest of the lectures were recorded in Fall 2016, but video of Lecture 1 was not available.",
+    "youtube": "VPZD_aij8H0",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec01_300k.mp4",
+    "seconds": 4671
+   },
+   {
+    "n": 2,
+    "title": "Introduction to Statistics (cont.)",
+    "fullTitle": "Lecture 2: Introduction to Statistics (cont.)",
+    "overview": "",
+    "youtube": "C_W1adH-NVE",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec02_300k.mp4",
+    "seconds": 4626
+   },
+   {
+    "n": 3,
+    "title": "Parametric Inference",
+    "fullTitle": "Lecture 3: Parametric Inference",
+    "overview": "",
+    "youtube": "TSkDZbGS94k",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec03_300k.mp4",
+    "seconds": 4955
+   },
+   {
+    "n": 4,
+    "title": "Parametric Inference (cont.) and Maximum Likelihood Estimation",
+    "fullTitle": "Lecture 4: Parametric Inference (cont.) and Maximum Likelihood Estimation",
+    "overview": "",
+    "youtube": "rLlZpnT02ZU",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec04_300k.mp4",
+    "seconds": 4673
+   },
+   {
+    "n": 5,
+    "title": "Maximum Likelihood Estimation (cont.)",
+    "fullTitle": "Lecture 5: Maximum Likelihood Estimation (cont.)",
+    "overview": "",
+    "youtube": "0Va2dOLqUfM",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec05_300k.mp4",
+    "seconds": 4591
+   },
+   {
+    "n": 6,
+    "title": "Maximum Likelihood Estimation (cont.) and the Method of Moments",
+    "fullTitle": "Lecture 6: Maximum Likelihood Estimation (cont.) and the Method of Moments",
+    "overview": "",
+    "youtube": "JTbZP0yt9qc",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec06_300k.mp4",
+    "seconds": 4746
+   },
+   {
+    "n": 7,
+    "title": "Parametric Hypothesis Testing",
+    "fullTitle": "Lecture 7: Parametric Hypothesis Testing",
+    "overview": "",
+    "youtube": "phbw9r1iUDI",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec07_300k.mp4",
+    "seconds": 4724
+   },
+   {
+    "n": 8,
+    "title": "Parametric Hypothesis Testing (cont.)",
+    "fullTitle": "Lecture 8: Parametric Hypothesis Testing (cont.)",
+    "overview": "",
+    "youtube": "4HRhg4eUiMo",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec08_300k.mp4",
+    "seconds": 4711
+   },
+   {
+    "n": 9,
+    "title": "Parametric Hypothesis Testing (cont.)",
+    "fullTitle": "Lecture 9: Parametric Hypothesis Testing (cont.)",
+    "overview": "",
+    "youtube": "QXkOaifVfW4",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec09_300k.mp4",
+    "seconds": 4872
+   },
+   {
+    "n": 10,
+    "title": "Parametric Hypothesis Testing (cont.) and Testing Goodness of Fit",
+    "fullTitle": "Lecture 11: Parametric Hypothesis Testing (cont.) and Testing Goodness of Fit",
+    "overview": "",
+    "youtube": "a66tfLdr6oY",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec11_300k.mp4",
+    "seconds": 4965
+   },
+   {
+    "n": 11,
+    "title": "Testing Goodness of Fit (cont.)",
+    "fullTitle": "Lecture 12: Testing Goodness of Fit (cont.)",
+    "overview": "",
+    "youtube": "vMaKx9fmJHE",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec12_300k.mp4",
+    "seconds": 4873
+   },
+   {
+    "n": 12,
+    "title": "Regression",
+    "fullTitle": "Lecture 13: Regression",
+    "overview": "",
+    "youtube": "yP1S37BiEsQ",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec13_300k.mp4",
+    "seconds": 4561
+   },
+   {
+    "n": 13,
+    "title": "Regression (cont.)",
+    "fullTitle": "Lecture 14: Regression (cont.)",
+    "overview": "",
+    "youtube": "JBIz7UadY5M",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec14_300k.mp4",
+    "seconds": 4436
+   },
+   {
+    "n": 14,
+    "title": "Regression (cont.)",
+    "fullTitle": "Lecture 15: Regression (cont.)",
+    "overview": "",
+    "youtube": "V4xOdtqic3o",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec15_300k.mp4",
+    "seconds": 4526
+   },
+   {
+    "n": 15,
+    "title": "Bayesian Statistics",
+    "fullTitle": "Lecture 17: Bayesian Statistics",
+    "overview": "",
+    "youtube": "bFZ-0FH5hfs",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec17_300k.mp4",
+    "seconds": 4681
+   },
+   {
+    "n": 16,
+    "title": "Bayesian Statistics (cont.)",
+    "fullTitle": "Lecture 18: Bayesian Statistics (cont.)",
+    "overview": "",
+    "youtube": "k2inA31Gups",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec18_300k.mp4",
+    "seconds": 3785
+   },
+   {
+    "n": 17,
+    "title": "Principal Component Analysis",
+    "fullTitle": "Lecture 19: Principal Component Analysis",
+    "overview": "",
+    "youtube": "WW3ZJHPwvyg",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec19_300k.mp4",
+    "seconds": 4630
+   },
+   {
+    "n": 18,
+    "title": "Principal Component Analysis (cont.)",
+    "fullTitle": "Lecture 20: Principal Component Analysis (cont.)",
+    "overview": "",
+    "youtube": "a1ZCeFpeW0o",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec20_300k.mp4",
+    "seconds": 4609
+   },
+   {
+    "n": 19,
+    "title": "Generalized Linear Models",
+    "fullTitle": "Lecture 21: Generalized Linear Models",
+    "overview": "",
+    "youtube": "X-ix97pw0xY",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec21_300k.mp4",
+    "seconds": 4514
+   },
+   {
+    "n": 20,
+    "title": "Generalized Linear Models (cont.)",
+    "fullTitle": "Lecture 22: Generalized Linear Models (cont.)",
+    "overview": "",
+    "youtube": "mc1y8m9-hOM",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec22_300k.mp4",
+    "seconds": 4639
+   },
+   {
+    "n": 21,
+    "title": "Generalized Linear Models (cont.)",
+    "fullTitle": "Lecture 23: Generalized Linear Models (cont.)",
+    "overview": "",
+    "youtube": "OYcdw5vOgIc",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec23_300k.mp4",
+    "seconds": 4700
+   },
+   {
+    "n": 22,
+    "title": "Generalized Linear Models (cont.)",
+    "fullTitle": "Lecture 24: Generalized Linear Models (cont.)",
+    "overview": "",
+    "youtube": "lWW54ts9Ubo",
+    "video": "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec24_300k.mp4",
+    "seconds": 3285
+   }
+  ]
+ }
+]

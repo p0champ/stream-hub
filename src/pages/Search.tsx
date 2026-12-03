@@ -1,0 +1,79 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Cover } from '../components/Cover'
+import { Icon } from '../components/Icon'
+import { courseHours, fmtDuration, useCatalog, ytThumb } from '../lib/catalog'
+
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+export default function Search() {
+  const cat = useCatalog()
+  const [q, setQ] = useState('')
+  const results = useMemo(() => {
+    const words = fold(q).split(/\s+/).filter(Boolean)
+    if (!cat || !words.length) return null
+    const hit = (s: string) => words.every((w) => fold(s).includes(w))
+    const courses = cat.courses.filter((c) => hit(`${c.title} ${c.professor} ${c.subject} ${c.code} ${c.description}`))
+    const lectures = cat.courses.flatMap((c) =>
+      c.lectures.filter((l) => hit(`${l.title} ${l.overview}`)).map((l) => ({ c, l })),
+    )
+    // Title matches first.
+    lectures.sort((a, b) => Number(hit(b.l.title)) - Number(hit(a.l.title)))
+    return { courses, lectures: lectures.slice(0, 60) }
+  }, [cat, q])
+
+  return (
+    <main>
+      <div className="page-head">
+        <h1>Search</h1>
+      </div>
+      <label className="search-box">
+        <Icon name="search" size={18} />
+        <input autoFocus type="search" placeholder="Courses, lectures, professors" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="search" />
+        {q && (
+          <button aria-label="Clear" onClick={() => setQ('')}>
+            <Icon name="x" size={16} />
+          </button>
+        )}
+      </label>
+      {!results && <p className="muted small" style={{ padding: '6px 20px' }}>Try “Dante”, “black holes”, “Kagan” or “game theory”.</p>}
+      {results && !results.courses.length && !results.lectures.length && <div className="empty">Nothing found for “{q}”.</div>}
+      {results && results.courses.length > 0 && (
+        <section className="section" style={{ paddingTop: 14 }}>
+          <h2 className="eyebrow" style={{ margin: '0 20px 6px' }}>Courses</h2>
+          {results.courses.map((c) => (
+            <Link key={c.id} to={`/course/${c.id}`} className="result">
+              <div className="thumb">
+                <Cover course={c} />
+              </div>
+              <div>
+                <b>{c.title}</b>
+                <span className="meta">
+                  {c.professor} · {courseHours(c)}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </section>
+      )}
+      {results && results.lectures.length > 0 && (
+        <section className="section" style={{ paddingTop: 14 }}>
+          <h2 className="eyebrow" style={{ margin: '0 20px 6px' }}>Lectures</h2>
+          {results.lectures.map(({ c, l }) => (
+            <Link key={c.id + l.n} to={`/course/${c.id}/${l.n}`} className="result">
+              <div className="thumb">
+                <Cover course={c} src={ytThumb(l.yt)} plain />
+              </div>
+              <div>
+                <b>{l.title}</b>
+                <span className="meta">
+                  {c.title} · {l.n} · {fmtDuration(l.seconds)}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </section>
+      )}
+    </main>
+  )
+}
