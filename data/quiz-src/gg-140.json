@@ -1,0 +1,786 @@
+{
+  "course": "gg-140",
+  "quizzes": [
+    {
+      "id": "q1",
+      "title": "Atmospheres, Gases and Systems Analysis",
+      "lectures": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "questions": [
+        {
+          "q": "At a given temperature, which gas molecules are most likely to escape a planet's gravity and be lost from its atmosphere?",
+          "options": [
+            "Light molecules, because they move faster and can exceed the escape velocity",
+            "Heavy molecules, because their larger momentum carries them out against the pull of gravity",
+            "Molecules with the highest density at the surface, because pressure pushes them upward",
+            "Chemically reactive molecules, because surface reactions heat them above escape velocity"
+          ],
+          "answer": 0,
+          "explain": "A planet keeps a gas only if molecular speeds stay well below the escape velocity; molecular speed depends on molecular weight, so light gases leak away most readily.",
+          "lecture": 2
+        },
+        {
+          "q": "According to the perfect gas law, P = ρRT, what happens to the density of air at fixed pressure when it is warmed?",
+          "options": [
+            "Density decreases, so the warm air is buoyant and rises",
+            "The density increases, so the warm air becomes heavier and sinks below its surroundings",
+            "The density becomes proportional to temperature, so warm air is denser and sinks",
+            "The density stays the same, because only the volume of the air responds to warming"
+          ],
+          "answer": 0,
+          "explain": "At fixed pressure, ρ = P/(RT), so a warmer parcel is less dense than its surroundings and experiences an upward buoyancy force.",
+          "lecture": 3
+        },
+        {
+          "q": "Pressure falls roughly exponentially with height, with a scale height of about 8.4 km. At a typical airliner cruising altitude of about 11 km, the pressure is roughly what fraction of the sea-level value?",
+          "options": [
+            "About one quarter",
+            "About one half",
+            "About one tenth",
+            "About one hundredth"
+          ],
+          "answer": 0,
+          "explain": "p/p₀ = e^(−11/8.4) ≈ 0.27, which is why airliner cabins must be pressurised.",
+          "lecture": 3
+        },
+        {
+          "q": "A reservoir contains 600 units of a substance, and the flux in (equal to the flux out) is 20 units per year. What is the residence time?",
+          "options": [
+            "30 years",
+            "12,000 years",
+            "0.033 years",
+            "580 years"
+          ],
+          "answer": 0,
+          "explain": "Residence time is reservoir size divided by flux: 600 / 20 = 30 years. With the same flux, a bigger reservoir gives a longer residence time.",
+          "lecture": 4
+        },
+        {
+          "q": "In the tank experiment, when is the tank in equilibrium (steady state)?",
+          "options": [
+            "When outflow equals inflow, so the water depth stops changing",
+            "When the tank is completely full and the water starts to spill over the rim",
+            "When the outflow valve is closed, so that no water leaves the tank at all",
+            "When the water depth equals the width of the tank, balancing the geometry"
+          ],
+          "answer": 0,
+          "explain": "The outflow depends on depth only; the depth adjusts until Qout = Qin, which is a steady state.",
+          "lecture": 5
+        },
+        {
+          "q": "In the tank experiment, what happens to the water depth if the inflow rate is suddenly increased?",
+          "options": [
+            "It begins to rise at once but smoothly, approaching a new steady state",
+            "It jumps instantly to the new equilibrium value as soon as the inflow changes",
+            "It stays the same until the tank overflows, and only then adjusts to the extra inflow",
+            "It falls at first, since the outflow increases by more than the inflow does"
+          ],
+          "answer": 0,
+          "explain": "Smith showed a kink in the curve but no jump: depth rises continuously until the larger outflow balances the larger inflow.",
+          "lecture": 5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Energy Balance, Pressure and Mixing",
+      "lectures": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "questions": [
+        {
+          "q": "The simple energy balance model of Earth, with solar input balanced by infrared emission and no atmosphere, gives a surface temperature colder than reality. Why?",
+          "options": [
+            "It leaves out the greenhouse effect of the atmosphere",
+            "It assumes that Earth reflects all of the sunlight that reaches it",
+            "It ignores the Stefan-Boltzmann law for the radiation the Earth emits",
+            "It assumes that the Earth does not rotate, so one side stays cold"
+          ],
+          "answer": 0,
+          "explain": "Without an atmosphere that absorbs and re-emits infrared radiation, the model's surface temperature is too low compared with observation.",
+          "lecture": 6
+        },
+        {
+          "q": "Why is nitrogen (N₂) not a greenhouse gas even though it can rotate and vibrate?",
+          "options": [
+            "It is a symmetric molecule with no dipole moment, so it absorbs and emits no infrared",
+            "It is chemically inert, so it can never take part in any exchange of energy with radiation",
+            "It is too heavy to move fast enough to emit at infrared frequencies, unlike lighter molecules",
+            "It condenses out of the air at low temperatures, so it is absent where radiation escapes"
+          ],
+          "answer": 0,
+          "explain": "A greenhouse gas must be able to absorb and emit infrared, which depends on molecular structure; symmetric N₂ has no dipole moment.",
+          "lecture": 6
+        },
+        {
+          "q": "Surface pressure is about 1013 hPa (101,300 Pa) and g = 9.81 m/s². Using hydrostatic balance, about how much mass of air lies above each square metre of the surface?",
+          "options": [
+            "About 10,000 kg",
+            "About 1,000 kg",
+            "About 100 kg",
+            "About 100,000 kg"
+          ],
+          "answer": 0,
+          "explain": "Pressure is the weight of the overlying air per area, so M/A = P/g = 101,300 / 9.81 ≈ 10,300 kg.",
+          "lecture": 7
+        },
+        {
+          "q": "A pollutant is released suddenly and spreads in a hemisphere of radius √(Kt). With a dispersion coefficient K = 100 m²/s, what is the radius after 400 seconds?",
+          "options": [
+            "200 m",
+            "40,000 m",
+            "20 m",
+            "2,000 m"
+          ],
+          "answer": 0,
+          "explain": "r = √(100 × 400) = √40,000 = 200 m.",
+          "lecture": 8
+        },
+        {
+          "q": "What is the consequence of a temperature inversion near the ground?",
+          "options": [
+            "Air near the surface is trapped in a shallow layer, so pollutants stay near the ground",
+            "Pollutants are quickly lifted to the stratosphere by the strong vertical mixing that results",
+            "The atmosphere becomes unstable and thunderstorms form, which wash the pollutants out of the air",
+            "The air near the ground warms rapidly, so it becomes buoyant and rises and disperses pollutants"
+          ],
+          "answer": 0,
+          "explain": "In an inversion the air near the ground is colder and denser than the air aloft, so there is little vertical mixing.",
+          "lecture": 9
+        },
+        {
+          "q": "Why do aircraft produce contrails?",
+          "options": [
+            "Burning fuel adds water vapour to cold air, pushing it past saturation so droplets or ice condense",
+            "The engines emit large numbers of unburned fuel particles that scatter sunlight as a white trail",
+            "Exhaust carbon dioxide freezes in the cold upper air and forms a trail of dry-ice crystals",
+            "Air flowing over the wings is cooled by friction until the water already in it condenses"
+          ],
+          "answer": 0,
+          "explain": "Hydrocarbon combustion produces water vapour; the invisible vapour exceeds saturation and condenses to visible particles.",
+          "lecture": 10
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Clouds, Circulation and Storms",
+      "lectures": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "questions": [
+        {
+          "q": "In the cloud chamber demonstration, why does a cloud form when the pressure is suddenly dropped?",
+          "options": [
+            "The air expands and cools adiabatically, lowering the saturation vapour pressure so vapour condenses",
+            "The air is compressed and heated, which raises the saturation vapour pressure and forces vapour out",
+            "Water is sprayed in from the chamber walls by the pressure change and forms droplets directly",
+            "The lower pressure makes the water boil, and the vapour produced condenses at once as droplets"
+          ],
+          "answer": 0,
+          "explain": "Expanding air does work and cools; colder air can hold less water vapour, so the excess condenses.",
+          "lecture": 11
+        },
+        {
+          "q": "Which of the two main mechanisms by which clouds produce precipitation is the more common worldwide, and the one relevant to cloud seeding?",
+          "options": [
+            "The ice phase mechanism",
+            "Collision-coalescence",
+            "Evaporation of cloud droplets",
+            "Adiabatic compression"
+          ],
+          "answer": 0,
+          "explain": "Collision-coalescence occurs mainly over tropical oceans, while the ice phase mechanism is more common and is the target of cloud seeding.",
+          "lecture": 11
+        },
+        {
+          "q": "What is geostrophic balance?",
+          "options": [
+            "A balance between the pressure gradient force and the Coriolis force, so wind blows along isobars",
+            "A balance between gravity and the vertical pressure gradient, so air does not move vertically",
+            "A balance between friction and buoyancy forces, so that wind blows from high to low pressure",
+            "A balance between heating by the sun and cooling by infrared emission, so winds stay constant"
+          ],
+          "answer": 0,
+          "explain": "Away from the surface, large-scale air does not flow from high to low pressure but along the isobars because the Coriolis force balances the pressure gradient.",
+          "lecture": 13
+        },
+        {
+          "q": "Why is the subtropical high-pressure belt also a belt of deserts?",
+          "options": [
+            "Air in the Hadley cell descends there, warming by compression and lowering relative humidity, so rain is unlikely",
+            "Air rises there and loses all its moisture as rain, leaving dry air that spreads over the deserts",
+            "The ocean is much cooler there, so little water evaporates and the air above it stays dry",
+            "Mountain ranges along the belt block moist air from reaching the interior, leaving it dry"
+          ],
+          "answer": 0,
+          "explain": "Descending air compresses adiabatically and warms, so its relative humidity decreases and it rarely produces clouds or precipitation.",
+          "lecture": 13
+        },
+        {
+          "q": "In which direction does the circulation go around a low-pressure centre (cyclone) in the Southern Hemisphere?",
+          "options": [
+            "Clockwise, opposite to the Northern Hemisphere, as the Coriolis force changes sign",
+            "Counterclockwise, as in the Northern Hemisphere, because the pressure gradient force acts the same way",
+            "It does not rotate, because the Coriolis force is too weak at southern latitudes to turn the flow",
+            "It alternates with the season, following whichever hemisphere is tilted toward the sun"
+          ],
+          "answer": 0,
+          "explain": "The Coriolis force acts to the left in the Southern Hemisphere, reversing the sense of rotation around pressure anomalies.",
+          "lecture": 14
+        },
+        {
+          "q": "Why can a hurricane not form over the equator?",
+          "options": [
+            "A hurricane needs a non-zero Coriolis force to keep rotating, and it is zero at the equator",
+            "The ocean at the equator is too cold, because upwelling keeps the surface water below the needed temperature",
+            "The trade winds are too weak there, so the storm cannot draw in enough energy to intensify",
+            "There is too little water vapour in the equatorial air to supply the latent heat the storm needs"
+          ],
+          "answer": 0,
+          "explain": "Hurricanes are cyclones in geostrophic-type balance, so they cannot form or cross the equator.",
+          "lecture": 15
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Frontal Storms, Seasons, Climate and the Ocean Floor",
+      "lectures": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "questions": [
+        {
+          "q": "How does the energy source of a mid-latitude frontal cyclone differ from that of a hurricane?",
+          "options": [
+            "It draws its energy from temperature gradients, not from latent heat released by condensation",
+            "It gains energy only from latent heat released by condensation, with no help from temperature contrasts",
+            "It gains energy from the Coriolis force, which does work on the air as it spirals inward",
+            "It gains energy from the warmth of the ocean surface directly beneath it, as a hurricane does"
+          ],
+          "answer": 0,
+          "explain": "Frontal cyclones grow from a kink in the polar front, while convective storms and hurricanes are driven by latent heat release.",
+          "lecture": 16
+        },
+        {
+          "q": "What causes the seasons on Earth?",
+          "options": [
+            "The tilt of Earth's rotation axis, which changes how much sunlight each hemisphere gets",
+            "Changes in Earth's distance from the sun over its elliptical orbit, nearest in summer",
+            "Cyclic changes in the sun's brightness, which is greater in the summer half of the year",
+            "The rotation of the Earth about its axis, which alternately exposes each hemisphere to the sun"
+          ],
+          "answer": 0,
+          "explain": "Smith stresses that seasonality is controlled by the tilt of the axis, which varies the solar insolation at each latitude.",
+          "lecture": 17
+        },
+        {
+          "q": "How does orographic precipitation arise, and why does it matter to California?",
+          "options": [
+            "Mountains force air upward, producing rain and snow that feed the rivers used for agriculture",
+            "Ocean currents carry moist air onshore, producing rain that feeds the rivers used for agriculture",
+            "Rain falls evenly across the whole state, so rivers are fed in every region in proportion to area",
+            "Frontal cyclones form over the desert and pull rain inland, feeding the rivers used for farming"
+          ],
+          "answer": 0,
+          "explain": "California is fairly dry except for the influence of mountains, whose precipitation supplies water for farms and people.",
+          "lecture": 17
+        },
+        {
+          "q": "How does the seasonal shift of the ITCZ affect tropical regions?",
+          "options": [
+            "Rain bands shift north and south with the seasons, bringing wet seasons to different latitudes",
+            "The ITCZ stays fixed at the equator all year, so tropical rainfall is the same in every season",
+            "It carries rain only to the polar regions, where the rising air cools and condenses most strongly",
+            "It removes rain from the tropics in all seasons, leaving them dry except during monsoon storms"
+          ],
+          "answer": 0,
+          "explain": "The ITCZ migrates across the equator with the seasons; animals such as wildebeest follow the rains.",
+          "lecture": 18
+        },
+        {
+          "q": "Where is new ocean crust created, according to the lecture on bathymetry?",
+          "options": [
+            "At mid-ocean ridges, where rising mantle material solidifies as it cools",
+            "At subduction zones, where sediments are scraped off and fused into new crustal rock",
+            "At seamounts only, where isolated volcanoes build up all of the new crust",
+            "On the continental shelves, where sediment piles up and hardens into new oceanic crust"
+          ],
+          "answer": 0,
+          "explain": "Mid-ocean ridges lie at plate boundaries where mantle material rises, and it is driven by mantle convection.",
+          "lecture": 19
+        },
+        {
+          "q": "What combination of properties gives seawater its greatest density, and what must hold for the ocean to be stable?",
+          "options": [
+            "Cold, salty water is densest, and density must increase with depth",
+            "Warm, fresh water is densest, and density must decrease with depth",
+            "Cold, fresh water is densest, and density must be constant",
+            "Warm, salty water is densest, and density must increase with depth"
+          ],
+          "answer": 0,
+          "explain": "Density depends on temperature and salinity, and a stable ocean has denser water below lighter water.",
+          "lecture": 20
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Ocean Currents, El Niño and Ice",
+      "lectures": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "questions": [
+        {
+          "q": "Where does Antarctic Bottom Water form?",
+          "options": [
+            "Where ice floating off Antarctica chills the ocean, so the cold dense water sinks and spreads northward",
+            "Where warm salty tropical water is cooled by evaporation, then sinks and spreads south along the bottom",
+            "Where large rivers flow into the ocean, and the freshwater plume sinks beneath the salty water",
+            "Where the wind stress is greatest, so surface water is forced downward and spreads along the sea floor"
+          ],
+          "answer": 0,
+          "explain": "The cold dense water sinks to the bottom and spreads toward the equator, a thermohaline current.",
+          "lecture": 21
+        },
+        {
+          "q": "Why is biological productivity highest in areas of equatorial and coastal upwelling?",
+          "options": [
+            "Upwelling brings nutrient-rich deep water to the sunlit surface",
+            "Upwelling warms the surface water, which speeds the growth of the plankton living there",
+            "Upwelling reduces the salinity of the surface, which lets plankton float in the light",
+            "Upwelling stops the surface currents, so plankton stay concentrated near the coast"
+          ],
+          "answer": 0,
+          "explain": "Phytoplankton need light and nutrients, and upwelling supplies the nutrients from below to the sunlit layer.",
+          "lecture": 22
+        },
+        {
+          "q": "How was El Niño originally defined?",
+          "options": [
+            "Warmer than usual water in the eastern tropical Pacific, with low biological productivity",
+            "Colder than usual water in the eastern tropical Pacific, with high biological productivity",
+            "Unusually strong easterly trade winds across the Pacific, bringing heavy rain to western coasts",
+            "Unusually high rainfall in New England during winter, linked to warm Atlantic water"
+          ],
+          "answer": 0,
+          "explain": "La Niña is the cold state; El Niño's original definition was a warm eastern Pacific and low productivity.",
+          "lecture": 23
+        },
+        {
+          "q": "Why does ice and snow play an important role in climate?",
+          "options": [
+            "A high albedo of about 0.8, so it reflects most sunlight, while ocean water absorbs over 90%",
+            "A low albedo of about 0.2, so it absorbs most sunlight, while ocean water reflects over 90%",
+            "It emits more infrared than water, so it cools the surface even when sunlight is strong",
+            "It acts as a strong greenhouse gas in solid form, trapping outgoing infrared near the poles"
+          ],
+          "answer": 0,
+          "explain": "Albedo is the fraction reflected: about 0.8 for ice and snow, under 0.1 for ocean water, and about 0.2 for typical land.",
+          "lecture": 23
+        },
+        {
+          "q": "What is an ice shelf?",
+          "options": [
+            "An ice sheet that stays continuous as it flows out to sea, so that it floats on the water",
+            "A chunk of glacier that has broken off and floats in the ocean as an iceberg",
+            "Frozen seawater that forms a layer over the polar ocean and thickens each winter",
+            "A glacier confined to a mountain valley, which feeds meltwater to rivers below"
+          ],
+          "answer": 0,
+          "explain": "Ice sheets form on land and may extend over the ocean as shelves, while icebergs break off from glaciers.",
+          "lecture": 24
+        },
+        {
+          "q": "What have recent observations shown for the Greenland ice sheet?",
+          "options": [
+            "Melt extent has grown, and satellites detect a loss in the total mass of the ice sheet",
+            "The ice sheet has grown in mass, since heavier snowfall has outweighed the increased melt",
+            "Melt has stopped in the last two decades, as the surface has cooled and refrozen",
+            "The ice sheet has stayed constant in mass, with melt balanced by snowfall at every elevation"
+          ],
+          "answer": 0,
+          "explain": "Over the past two decades surface meltwater has expanded and the overall mass has decreased.",
+          "lecture": 25
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Paleoclimate and Global Warming",
+      "lectures": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "questions": [
+        {
+          "q": "Why is precipitation at high latitudes isotopically lighter than ocean water?",
+          "options": [
+            "Light isotopes evaporate more readily, and the vapour loses its heavier molecules as rain on the way poleward",
+            "Heavy isotopes evaporate more easily, and the vapour becomes enriched in them as it travels poleward",
+            "Isotopes are separated by gravity, so the heavier ones settle out of the air before reaching the poles",
+            "Cold polar air can only carry light vapour, because heavy isotopes cannot be lifted above the freezing line"
+          ],
+          "answer": 0,
+          "explain": "Water vapour is lighter than the ocean and becomes lighter still as heavier molecules rain out, leaving a temperature signal in ice cores.",
+          "lecture": 26
+        },
+        {
+          "q": "How do variations in Earth's tilt (obliquity) and precession act on the climate over ice age cycles?",
+          "options": [
+            "They change the strength of seasonality, which is enough to push Earth into and out of ice ages",
+            "They change the total solar energy received by Earth a lot, which directly warms and cools the planet",
+            "They change the composition of the atmosphere directly, by altering how much gas the ocean absorbs",
+            "They have no role, since ice ages are caused only by changes in the sun's output over time"
+          ],
+          "answer": 0,
+          "explain": "Obliquity controls seasonality and precession changes the strength of the seasons, apparently enough to pace the ice ages.",
+          "lecture": 26
+        },
+        {
+          "q": "What evidence indicates that the rise of CO₂ in the atmosphere is due to burning fossil fuels?",
+          "options": [
+            "Our emissions are about twice the observed rise, and fossil carbon's isotopic signature appears in the air",
+            "Measured volcanic CO₂ output has doubled, matching the observed increase in the atmosphere",
+            "The oceans have released more CO₂ as they warmed, and the carbon isotopes match those of seawater",
+            "Plants have died back across the continents, and the carbon from their decay matches the extra CO₂"
+          ],
+          "answer": 0,
+          "explain": "Smith gives the budget argument and the isotopic argument as evidence that the new CO₂ comes from fossil fuels.",
+          "lecture": 27
+        },
+        {
+          "q": "How do large volcanic eruptions such as Pinatubo affect global temperature?",
+          "options": [
+            "Aerosols spread globally, raise albedo and block sunlight, causing a short-term cooling",
+            "The gases released warm the lower atmosphere permanently, since volcanic CO₂ builds up over time",
+            "They have no effect on global climate, since the ash falls out of the air within a few days",
+            "They warm the surface by releasing heat into the atmosphere, an effect that lasts for decades"
+          ],
+          "answer": 0,
+          "explain": "The eruption signatures in climate data appear as short-term decreases in temperature.",
+          "lecture": 28
+        },
+        {
+          "q": "Why does melting ice on land raise sea level while melting floating ice does not?",
+          "options": [
+            "Land ice adds new water to the ocean, while floating ice already displaces its own weight",
+            "Land ice is saltier than sea ice, so its meltwater expands the volume of the ocean more",
+            "Floating ice is denser than seawater, so it sinks as it melts and the sea level does not change",
+            "Land ice melts faster in summer, whereas floating ice melts slowly and mostly stays frozen"
+          ],
+          "answer": 0,
+          "explain": "Mountain glaciers and the Greenland and Antarctic ice sheets are supported by land, so melting adds to the ocean; ice already floating changes nothing.",
+          "lecture": 29
+        },
+        {
+          "q": "What does the comparison of black-body climate sensitivity with sensitivity from the observed record suggest?",
+          "options": [
+            "Feedbacks have amplified the climate response beyond the no-feedback value",
+            "There are no feedbacks, since the observed sensitivity matches the black-body value exactly",
+            "The Stefan-Boltzmann law is wrong, because it predicts a larger response than is observed",
+            "The climate does not respond to forcing, because the record shows no warming trend"
+          ],
+          "answer": 0,
+          "explain": "The sensitivity from Stefan-Boltzmann alone is lower than from the last century and ice age data, indicating feedbacks.",
+          "lecture": 30
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Ozone, Energy and Course Synthesis",
+      "lectures": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "questions": [
+        {
+          "q": "How do the two ozone problems differ?",
+          "options": [
+            "Ozone in smog is too high, while stratospheric ozone is sometimes too low",
+            "Both are too high, since extra ozone in either layer traps heat and damages health",
+            "Both are too low, since pollutants destroy ozone at every altitude of the atmosphere",
+            "Smog ozone is too low, while stratospheric ozone is too high and blocks too much sunlight"
+          ],
+          "answer": 0,
+          "explain": "Photochemical smog produces harmful excess ozone near the ground, while the ozone layer is thinned by chlorine chemistry.",
+          "lecture": 31
+        },
+        {
+          "q": "What is the main anthropogenic source of chlorine that destroys stratospheric ozone?",
+          "options": [
+            "Chlorofluorocarbons (CFCs)",
+            "Sea salt",
+            "Volcanic eruptions",
+            "Burning coal"
+          ],
+          "answer": 0,
+          "explain": "Chlorine atoms from CFCs destroy ozone; the 1987 Montreal Protocol banned the emissions.",
+          "lecture": 32
+        },
+        {
+          "q": "What is the advantage of run-of-the-river hydroelectric power?",
+          "options": [
+            "It uses the river's existing flow without a large dam, avoiding loss of natural rivers and ecosystems",
+            "It produces far more power than a dam, because it uses the full head of the river's flow",
+            "It stores water behind a reservoir for droughts, so output continues through dry seasons",
+            "It needs no turbines, because the river's current drives the generators directly"
+          ],
+          "answer": 0,
+          "explain": "Conventional hydroelectric dams flood valleys; run-of-the-river avoids the large reservoir.",
+          "lecture": 33
+        },
+        {
+          "q": "Why are wind turbines spaced roughly ten rotor diameters apart?",
+          "options": [
+            "Each turbine extracts energy, so winds are weaker behind it",
+            "To avoid killing birds, since the blades sweep through a wide area",
+            "To leave room for service roads and cranes between the machines",
+            "To reduce noise at nearby homes, since sound adds up with each turbine"
+          ],
+          "answer": 0,
+          "explain": "A turbine placed too close behind another would experience weaker wind.",
+          "lecture": 34
+        },
+        {
+          "q": "What is baseload electricity production?",
+          "options": [
+            "Production that is constant through time, as with nuclear, hydro and coal plants",
+            "Production only at peak demand, as with gas turbines switched on for short periods",
+            "Production from solar panels, which supply a steady load around the clock",
+            "Production that varies with the weather, as with wind farms and solar panels"
+          ],
+          "answer": 0,
+          "explain": "Baseload and peakload are needed, and certain technologies are well suited to constant production.",
+          "lecture": 34
+        },
+        {
+          "q": "Why can the ocean store heat so powerfully compared to land?",
+          "options": [
+            "It has a high specific heat, and mixing carries heat down roughly a hundred metres, versus only a shallow depth on land",
+            "It is darker than land, so it absorbs nearly all the sunlight and loses very little by evaporation",
+            "It has a lower density than land, so a given depth holds heat with less mass to warm",
+            "It does not emit infrared radiation, so heat absorbed at the surface can only leave by conduction downward"
+          ],
+          "answer": 0,
+          "explain": "Smith contrasts the 100 m mixed ocean layer with the thin layer of a continent that heats over a season.",
+          "lecture": 35
+        }
+      ]
+    }
+  ],
+  "final": {
+    "id": "final",
+    "title": "Final Exam",
+    "questions": [
+      {
+        "q": "Why do planets such as Earth retain heavier gases but lose hydrogen to space?",
+        "options": [
+          "Lighter molecules move faster and can reach escape velocity",
+          "Hydrogen is chemically reactive and bonds with surface rocks",
+          "Hydrogen is repelled by Earth's magnetic field and drifts away",
+          "Hydrogen is denser, so it settles out of the air"
+        ],
+        "answer": 0,
+        "explain": "Molecular speed depends on molecular weight.",
+        "lecture": 2
+      },
+      {
+        "q": "What does residence time equal in systems analysis?",
+        "options": [
+          "Reservoir size divided by flux",
+          "Flux divided by reservoir size",
+          "Input multiplied by output",
+          "The difference between input and output"
+        ],
+        "answer": 0,
+        "explain": "A larger reservoir with the same flux has a longer residence time.",
+        "lecture": 4
+      },
+      {
+        "q": "In the simple Earth energy balance, what is balanced?",
+        "options": [
+          "Absorbed solar radiation and emitted infrared radiation",
+          "Emitted solar radiation and absorbed infrared radiation",
+          "Latent heat and sensible heat fluxes at the surface",
+          "Evaporation and precipitation over the whole globe each year"
+        ],
+        "answer": 0,
+        "explain": "Equilibrium requires input to equal output.",
+        "lecture": 6
+      },
+      {
+        "q": "What is the hydrostatic law?",
+        "options": [
+          "Pressure is equal to the weight of fluid above per unit area",
+          "Pressure is equal to density times gas constant times temperature",
+          "Pressure is independent of depth in a fluid at rest",
+          "Pressure equals the Coriolis force per unit mass of air"
+        ],
+        "answer": 0,
+        "explain": "This gives the mass of the atmosphere P/g per area.",
+        "lecture": 7
+      },
+      {
+        "q": "Why does rising air eventually form a cloud?",
+        "options": [
+          "It cools by expansion until it reaches saturation and water condenses",
+          "It is heated by the sun until it holds more water vapour than before",
+          "It is compressed by the air above until the vapour is forced to condense",
+          "It absorbs water vapour from the ground until it is too heavy to rise"
+        ],
+        "answer": 0,
+        "explain": "Adiabatic cooling lowers the saturation vapour pressure.",
+        "lecture": 11
+      },
+      {
+        "q": "In geostrophic balance, how do winds blow relative to isobars?",
+        "options": [
+          "Along them",
+          "Straight from high to low pressure",
+          "Straight from low to high pressure",
+          "Randomly"
+        ],
+        "answer": 0,
+        "explain": "The Coriolis force balances the pressure gradient force.",
+        "lecture": 13
+      },
+      {
+        "q": "Why do hurricanes weaken over land?",
+        "options": [
+          "They draw energy from water vapour evaporated from warm ocean water",
+          "Land is colder, so the warm core of the storm is cooled and collapses",
+          "Land has less wind aloft, so the storm loses its steering flow",
+          "The Coriolis force vanishes over land, so the rotation cannot continue"
+        ],
+        "answer": 0,
+        "explain": "Hurricanes are driven by latent heat from the ocean.",
+        "lecture": 15
+      },
+      {
+        "q": "What is the main cause of the seasons?",
+        "options": [
+          "The tilt of the axis",
+          "Earth's distance from the sun",
+          "Solar activity",
+          "The Moon"
+        ],
+        "answer": 0,
+        "explain": "The tilt controls insolation.",
+        "lecture": 17
+      },
+      {
+        "q": "What determines the stability of ocean water?",
+        "options": [
+          "Density, which must increase with depth",
+          "Temperature alone, which must decrease with depth",
+          "Salinity alone, which must be highest at the surface",
+          "Depth only, which must exceed one hundred metres"
+        ],
+        "answer": 0,
+        "explain": "Density depends on temperature and salinity.",
+        "lecture": 20
+      },
+      {
+        "q": "What drives the highest biological productivity in the ocean?",
+        "options": [
+          "Upwelling of nutrient-rich deep water to the sunlit surface",
+          "Warm tropical surface water that stays near the equator all year",
+          "High salinity, which concentrates the nutrients near the surface",
+          "Ice cover, which shelters the plankton from the wind"
+        ],
+        "answer": 0,
+        "explain": "Upwelling zones are the most productive.",
+        "lecture": 22
+      },
+      {
+        "q": "What do the Pleistocene records of CO₂ and temperature show?",
+        "options": [
+          "High CO₂ in warm periods and low CO₂ in cold periods",
+          "No relationship between the two records over the glacial cycles",
+          "High CO₂ in cold periods and low CO₂ in warm periods",
+          "CO₂ peaks that always lead to cooling in the next period"
+        ],
+        "answer": 0,
+        "explain": "This supports the greenhouse effect of CO₂.",
+        "lecture": 26
+      },
+      {
+        "q": "What evidence shows that added atmospheric CO₂ is from fossil fuels?",
+        "options": [
+          "The isotopic signature of fossil carbon appears in atmospheric CO₂",
+          "Fossil fuels are the only source of atmospheric CO₂ today",
+          "Plants have stopped taking up CO₂ from the atmosphere",
+          "Ocean emissions of CO₂ have risen by the observed amount"
+        ],
+        "answer": 0,
+        "explain": "Isotopic evidence supports the budget argument.",
+        "lecture": 27
+      },
+      {
+        "q": "Which melting ice raises sea level?",
+        "options": [
+          "Ice supported by land such as ice sheets and mountain glaciers",
+          "Floating sea ice such as that covering the Arctic Ocean in winter",
+          "Floating icebergs that have calved from ice shelves",
+          "Ice shelves that are already floating beside the continent"
+        ],
+        "answer": 0,
+        "explain": "Floating ice already displaces its weight.",
+        "lecture": 29
+      },
+      {
+        "q": "What does climate sensitivity measure?",
+        "options": [
+          "The temperature rise from a doubling of CO₂, or from 1 W/m² of extra radiative forcing",
+          "The change in atmospheric CO₂ that results from a given rise in temperature",
+          "The change in albedo that results from a doubling of the ice cover over land",
+          "The time the climate takes to reach a new equilibrium after the forcing changes"
+        ],
+        "answer": 0,
+        "explain": "Different sensitivities include different feedbacks.",
+        "lecture": 30
+      },
+      {
+        "q": "Which international agreement banned emissions of the chemicals that destroy stratospheric ozone?",
+        "options": [
+          "The 1987 Montreal Protocol, which banned CFC emissions",
+          "The 1997 Kyoto Protocol, which banned CO₂ emissions worldwide",
+          "The 1970 Clean Air Act, which banned all smog-forming pollutants",
+          "The 1992 Rio Treaty, which banned all aerosol emissions"
+        ],
+        "answer": 0,
+        "explain": "CFCs supply the chlorine that destroys ozone; after the Montreal Protocol their emissions are now nearly zero.",
+        "lecture": 32
+      }
+    ]
+  }
+}

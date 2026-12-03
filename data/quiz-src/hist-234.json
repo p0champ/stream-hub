@@ -1,0 +1,617 @@
+{
+  "course": "hist-234",
+  "quizzes": [
+    {
+      "id": "q1",
+      "title": "Humoralism and the Bubonic Plague",
+      "lectures": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "questions": [
+        {
+          "q": "What is the central thesis Snowden sets out to test in the course?",
+          "options": [
+            "Epidemics have shaped history as much as wars, revolutions and economic crises, and are too important to leave to doctors",
+            "Epidemics are mainly biological events, so their history is best told by medical scientists and epidemiologists alone",
+            "Epidemics have mattered historically only in the poorest and most isolated societies, where medicine was weakest",
+            "Epidemics changed medicine and public health but left religion, the arts and politics largely untouched"
+          ],
+          "answer": 0,
+          "explain": "Lecture 1 argues that infectious diseases have had an impact equal to revolutions, wars and economic crises, including effects on religion, the arts, colonial expansion and medicine.",
+          "lecture": 1
+        },
+        {
+          "q": "In On the Sacred Disease, what does the Hippocratic author say about epilepsy?",
+          "options": [
+            "It has a natural cause like other diseases; people call it divine out of ignorance and wonder",
+            "It is a divine affliction sent by Apollo, and is best treated by prayer, sacrifice and temple sleep",
+            "It is a contagious illness caused by tiny organisms that enter the body through the breath and skin",
+            "It is caused by an excess of black bile in the brain, which can only be removed by surgery"
+          ],
+          "answer": 0,
+          "explain": "Lecture 2 contrasts Homeric disease sent by Apollo's arrows with Hippocratic naturalism: epilepsy is no more sacred than other diseases but has a natural cause.",
+          "lecture": 2
+        },
+        {
+          "q": "In humoral medicine, what is disease?",
+          "options": [
+            "A holistic imbalance (dyscrasia) of the humors, not a set of discrete, named diseases",
+            "An invasion of the body by a specific agent that reproduces itself and spreads to others",
+            "A localized lesion in a particular solid organ or tissue, which can be found by dissection",
+            "A punishment inflicted by the gods, relieved only by ritual purification and sacrifice"
+          ],
+          "answer": 0,
+          "explain": "Lecture 2 explains that health is eucrasia, a balance of humors, and disease is dyscrasia, an excess or deficiency of one humor; there were no discrete diseases like typhoid or cancer.",
+          "lecture": 2
+        },
+        {
+          "q": "According to the lecture on plague, how was bubonic plague transmitted to human beings?",
+          "options": [
+            "The bacterium Yersinia pestis was carried by fleas and rodents, especially rats",
+            "A virus passed directly from person to person through airborne droplets in crowded towns",
+            "Contaminated drinking water spread the bacterium among the poor in crowded city districts",
+            "Mosquitoes carried a parasite from swamps to settled populations along the Mediterranean coast"
+          ],
+          "answer": 0,
+          "explain": "Lecture 3 describes four protagonists: the bacterium Yersinia pestis, two vectors (fleas and rodents) and humans, a relationship unraveled by Yersin and Simond in 1894-1898.",
+          "lecture": 3
+        },
+        {
+          "q": "What accusation lay behind the massacre of Jews at Strasbourg in the fourteenth century?",
+          "options": [
+            "That they were plotting to destroy Christian Europe by poisoning its wells",
+            "That they had refused to obey the city's quarantine regulations and hidden the sick",
+            "That they had profited by selling false plague remedies to desperate Christian families",
+            "That they had carried the disease in from the Mediterranean ports on their trading ships"
+          ],
+          "answer": 0,
+          "explain": "Lecture 4 cites Strasbourg as an example of scapegoating: rumor held that Jews were poisoning wells as vengeance, and crowds burned thousands of them.",
+          "lecture": 4
+        },
+        {
+          "q": "What message did the danse macabre, such as the mural at St. Mary's Church in Lübeck, convey?",
+          "options": [
+            "Death summons everyone, from pope to peasant, so rank offers no protection",
+            "Only the sinful were taken by plague, while the truly pious were spared by divine favor",
+            "Death could be postponed by those who obeyed the plague regulations and fled in time",
+            "Earthly achievements are rewarded by a place in the afterlife, in proportion to rank"
+          ],
+          "answer": 0,
+          "explain": "Lecture 5 describes separate panels showing pope, emperor, canon, nobleman, priest, artisan and peasant being called by Death: the whole of society falls victim in time of plague.",
+          "lecture": 5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Smallpox, Paris Medicine and Cholera",
+      "lectures": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "questions": [
+        {
+          "q": "Why did it matter that the smallpox virus (Variola) has no animal reservoir?",
+          "options": [
+            "Because it is restricted to humans, it was a good candidate for eventual eradication",
+            "Because it could survive only in rats, so that rodent control would end it everywhere",
+            "Because it spread only through contaminated water, so that sanitation could prevent it",
+            "Because humans could never acquire immunity to it after recovery, so vaccines were useless"
+          ],
+          "answer": 0,
+          "explain": "Lecture 6 notes that smallpox is restricted entirely to human beings, which later made it a good candidate for eradication.",
+          "lecture": 6
+        },
+        {
+          "q": "Why were the native populations of the New World so devastated by smallpox?",
+          "options": [
+            "They had no acquired immunities, so Europeans triggered 'virgin soil epidemics'",
+            "They were genetically unable to survive any infection brought by Europeans or Africans",
+            "They lived in dense cities with open sewers, where the disease spread through the water",
+            "They refused inoculation as a matter of religious belief, preferring healers and rituals"
+          ],
+          "answer": 0,
+          "explain": "Lecture 7 describes virgin soil epidemics, as on Hispaniola, where peoples with no prior exposure suffered catastrophic mortality, which in turn paved the way for importing African slaves.",
+          "lecture": 7
+        },
+        {
+          "q": "Which two observations led to the folk practice of inoculation against smallpox?",
+          "options": [
+            "The disease was clearly contagious, and survivors never caught it a second time",
+            "The disease struck only children, and cattle workers were always spared by it",
+            "The disease was seasonal, and the cold weather of winter always brought an end to it",
+            "The disease was hereditary, and scarring was taken as a sign of immunity in families"
+          ],
+          "answer": 0,
+          "explain": "Lecture 7 says inoculation grew from the observations that smallpox was contagious and that those who had recovered, easily recognized by their scars, never had it again.",
+          "lecture": 7
+        },
+        {
+          "q": "What was a defining innovation of the Paris School of medicine, summed up as 'peu lire et beaucoup voir'?",
+          "options": [
+            "Observing patients in hospital wards and correlating symptoms with lesions found at autopsy",
+            "Treating disease by restoring the balance of the four humors through bleeding and purging",
+            "Testing medicines in the laboratory on cultured microbes grown from the patients' blood",
+            "Interpreting the ancient texts of Hippocrates and Galen more rigorously than earlier scholars"
+          ],
+          "answer": 0,
+          "explain": "Lecture 8 describes hospital medicine: observation on specialized wards linked with post-mortem pathology, leading to localism and solidism and breaking with library medicine.",
+          "lecture": 8
+        },
+        {
+          "q": "What did Snowden discover about the cholera epidemic in Italy in 1911?",
+          "options": [
+            "It was a real epidemic that the Italian authorities concealed, though the histories said none occurred after the 1890s",
+            "It was only a minor outbreak that foreign newspapers exaggerated, to damage Italian tourism and trade at the time",
+            "It was successfully prevented thanks to Leonard Rogers's new treatment, as the standard histories of cholera report",
+            "It was confined to Sicily and never reached Naples, where the harbor authorities stopped every infected ship"
+          ],
+          "answer": 0,
+          "explain": "Lecture 9 describes a burial bulge in 1911 and records of deaths at the Cotugno Hospital, evidence of an epidemic concealed by Italian (and with U.S. collusion) authorities.",
+          "lecture": 9
+        },
+        {
+          "q": "How did the medical profession at the time mostly respond to John Snow's evidence on the Broad Street pump?",
+          "options": [
+            "It was by and large unconvinced, and the debate over whether cholera was contagious went on",
+            "It accepted his conclusion at once and abandoned miasma theory in favor of contagion",
+            "It confirmed his findings by isolating the cholera bacterium within a few weeks of the outbreak",
+            "It ignored the outbreak because cholera was thought to be a disease of the rich and idle"
+          ],
+          "answer": 0,
+          "explain": "Lecture 10 stresses that, despite the famous evidence, Snow failed to convince the profession, which was still debating whether cholera was contagious.",
+          "lecture": 10
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Sanitation, Germ Theory and Tropical Medicine",
+      "lectures": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "questions": [
+        {
+          "q": "What was a major limitation of Edwin Chadwick's sanitary movement, according to Snowden?",
+          "options": [
+            "Its narrow focus on cleansing the environment ignored social and economic determinants such as wages and housing",
+            "It rejected all public intervention and left sanitation to private landlords and water companies, relying on the market alone",
+            "It relied on quarantine and military cordons around the poor districts rather than on sewers and clean water",
+            "It claimed that infectious diseases were caused by microbes, which no one could demonstrate at the time"
+          ],
+          "answer": 0,
+          "explain": "Lecture 11 says Chadwick used public policy to cleanse the environment but ignored causes like low wages, factories, diet and overcrowded housing: progress, but at a cost.",
+          "lecture": 11
+        },
+        {
+          "q": "What irony did Snowden note about Haussmann's rebuilding of Paris and cholera?",
+          "options": [
+            "Cholera did not return to the city center, but it did return in the suburbs in 1892",
+            "Cholera disappeared completely from France after the rebuilding, and never returned in any form",
+            "Cholera spread more widely in the rebuilt city center than it had in the old one",
+            "The rebuilding made the city healthier but also made revolution easier for the poor"
+          ],
+          "answer": 0,
+          "explain": "Lecture 11: Paris after Haussmann was much healthier, yet part of the problem was exported to the suburbs, which experienced the return of cholera in 1892.",
+          "lecture": 11
+        },
+        {
+          "q": "Why did syphilis not provoke the generalized terror that plague or cholera did?",
+          "options": [
+            "Its link to sex meant people knew how to avoid it, and it was not terrifyingly swift",
+            "It killed so few people that societies hardly noticed it, and no one tried to control it",
+            "It struck only the poor, so elites felt unthreatened and left it to charities",
+            "It was recognized from the start as caused by a microbe, so a cure was readily available"
+          ],
+          "answer": 0,
+          "explain": "Lecture 12 explains that syphilis strained society but not along class fissures, was not terrifyingly swift, and its obvious association with sex meant the means of avoidance were clear.",
+          "lecture": 12
+        },
+        {
+          "q": "How did Max von Pettenkofer's groundwater theory explain cholera?",
+          "options": [
+            "The vibrio mattered, but disease depended on soil and groundwater conditions, so low districts were vulnerable and hills protected",
+            "The vibrio alone caused the disease, passing directly from one person to another wherever they lived, regardless of soil",
+            "Cholera was caused by the moral failings of the poor, whose vice and drunkenness weakened their bodies, and not by any physical agent",
+            "The disease was a form of poisoning of wells by hostile minorities, as many urban crowds believed"
+          ],
+          "answer": 0,
+          "explain": "Lecture 13 says Pettenkofer incorporated the Vibrio into a localist theory in which local conditions decided where cholera struck, such as the ravaged Lower City of Naples versus the Upper City.",
+          "lecture": 13
+        },
+        {
+          "q": "What was Louis Pasteur's decisive contribution to the germ theory of disease?",
+          "options": [
+            "He showed in specific cases that particular microbes cause particular diseases, and gave a method for more discovery",
+            "He was the first person ever to propose that diseases could be contagious, which earlier doctors had denied",
+            "He proved that cholera was spread by contaminated water, using the data from the Broad Street pump in London",
+            "He discovered the bacterium that causes tuberculosis, and so founded the science of bacteriology in Germany"
+          ],
+          "answer": 0,
+          "explain": "Lecture 14 notes that Pasteur did not invent contagion (Fracastoro and others preceded him) but linked a germ with a specific disease and gave a methodology; the tuberculosis bacterium was Koch's discovery.",
+          "lecture": 14
+        },
+        {
+          "q": "How did Snowden describe tropical medicine as a discipline?",
+          "options": [
+            "As a socially constructed field that served colonial expansion and neglected the social causes of native disease",
+            "As a neutral technical science, unaffected by politics or ideology, and devoted purely to discovery",
+            "As a branch of humoral medicine revived to treat Europeans in hot and unhealthy climates",
+            "As a movement for improving the health and living conditions of colonized peoples, led by local doctors"
+          ],
+          "answer": 0,
+          "explain": "Lecture 15 ties tropical medicine's heyday (1890s to the First World War) to colonialism: it helped colonial powers but gave little attention to poverty, work and nutrition among native populations.",
+          "lecture": 15
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Malaria, Tuberculosis and Influenza",
+      "lectures": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "questions": [
+        {
+          "q": "How did Grassi demonstrate that human malaria is transmitted by mosquitoes?",
+          "options": [
+            "He protected selected people from insect bites in summer while neighbors in identical conditions fell ill",
+            "He grew the parasite in culture and showed that it killed laboratory animals injected with it, as Koch had done with anthrax",
+            "He showed that draining swamps stopped the smell of bad air, which therefore caused the fevers",
+            "He infected volunteers by having them breathe swamp air collected in sealed jars at night"
+          ],
+          "answer": 0,
+          "explain": "Lecture 16 describes his experiment in which one variable, exposure to anopheline mosquito bites, was changed while all other conditions stayed the same.",
+          "lecture": 16
+        },
+        {
+          "q": "Why can Plasmodium vivax malaria relapse months or years after apparent recovery?",
+          "options": [
+            "Some parasites stay in the liver, out of reach of the immune system, and later re-emerge in the blood",
+            "The patient is bitten again by the same infected mosquito, which keeps returning to its host to feed",
+            "Acquired immunity wears off completely, making the patient more susceptible the second time round",
+            "The parasite lies dormant in the lungs until cold weather returns and weakens the patient's defences"
+          ],
+          "answer": 0,
+          "explain": "Lecture 16 explains that in vivax infection not all parasites leave the liver, so they can later cause relapse.",
+          "lecture": 16
+        },
+        {
+          "q": "What did the Italian malaria eradication campaign show about how success was achieved?",
+          "options": [
+            "It combined several strategies: land drainage, quinine distribution and mosquito education",
+            "It depended on a single measure, a vaccine given to the whole rural population in one year",
+            "It relied entirely on quarantine of infected patients in hospitals until they were all cured",
+            "It succeeded by moving people away from malarial rural areas into new towns on the coast"
+          ],
+          "answer": 0,
+          "explain": "Lecture 17 lists drainage and reclamation, pumping stations, quinine distribution, education and literacy; the overview stresses the diversity of strategies behind the success.",
+          "lecture": 17
+        },
+        {
+          "q": "Why did tuberculosis thrive in nineteenth-century industrial cities?",
+          "options": [
+            "Airborne spread was easy in crowded tenements and sweatshops, where people lived and worked together",
+            "Workers caught it from fleas on the rats that infested the tenements, as with plague and typhus",
+            "Factory smoke produced the bacterium that causes the disease, which then settled in workers' lungs",
+            "City water supplies were contaminated by sewage, which carried the bacterium to the poor districts"
+          ],
+          "answer": 0,
+          "explain": "Lecture 18 explains that the disease spreads mainly by airborne droplets and thrived in conditions such as New York tenements and garment sweatshops, shown in Jacob Riis's photographs.",
+          "lecture": 18
+        },
+        {
+          "q": "What was the sanatorium, as developed by Trudeau at Saranac Lake?",
+          "options": [
+            "A place of rest and rules for patients, which also protected public health by isolation",
+            "A hospital for surgery on the lungs, where patients were never kept apart from healthy visitors",
+            "A laboratory for developing vaccines against tuberculosis, run by Trudeau and his assistants",
+            "A boarding school for the children of the poor, who were taught trades in the open air"
+          ],
+          "answer": 0,
+          "explain": "Lecture 19 describes Saranac Lake's regimented regime and segregation, and says the sanatorium should be seen as an instrument of public health based on isolating the contagious.",
+          "lecture": 19
+        },
+        {
+          "q": "What was demographically unusual about the 1918 Spanish influenza?",
+          "options": [
+            "It killed many adults in their prime, whereas influenza normally kills mostly the very young and old",
+            "It killed only the elderly, who had no immunity because they had never met the virus before",
+            "It struck only the rich, because they traveled more and so were exposed to foreign soldiers",
+            "It was spread by rats and fleas, and so followed the same routes as medieval plague, killing the poor"
+          ],
+          "answer": 0,
+          "explain": "Lecture 20 shows the mortality curve with an extra peak in the middle for the Spanish Lady, compared with the normal U-shaped curve.",
+          "lecture": 20
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Ethics, AIDS, Polio and New Epidemics",
+      "lectures": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "questions": [
+        {
+          "q": "What was the purpose of the Tuskegee Syphilis Study?",
+          "options": [
+            "To observe the natural history of untreated syphilis in African-American men, with no benefit to them",
+            "To test a new arsenic cure for syphilis on volunteers drawn from poor rural families in Alabama, and report",
+            "To compare the effects of mercury and penicillin on patients in different stages of syphilis",
+            "To trace the sexual contacts of syphilis patients in Macon County and treat them early on"
+          ],
+          "answer": 0,
+          "explain": "Lecture 21 says Tagliaferro Clark wanted a companion to the Scandinavian study of untreated syphilis, using poor, deceived men from Macon County.",
+          "lecture": 21
+        },
+        {
+          "q": "Why did the Tuskegee study violate the principle that an experiment must be well designed?",
+          "options": [
+            "It began with some treatment and moved subjects between control and test groups, so their suffering had no scientific value",
+            "It used far too many subjects to be managed, so the records were incomplete and the results could not be compared",
+            "It was published too soon, before results were available, and so misled other researchers about the safety of the treatment",
+            "It tested only women, whose results could not be compared with those from the general population"
+          ],
+          "answer": 0,
+          "explain": "Lecture 21 explains that giving an initial dose of therapy and shuffling controls into the test group ruined the premise of observing untreated syphilis.",
+          "lecture": 21
+        },
+        {
+          "q": "Why does Snowden call the distinction between prevention and treatment in AIDS a false dichotomy?",
+          "options": [
+            "Treatment also prevents: antiretrovirals lower viral load and block mother-to-child spread",
+            "Prevention programs have been shown to cure patients, while treatment never reduces infection",
+            "Treatment is too expensive to count as a public health measure, so only prevention is practical",
+            "Prevention works only in wealthy countries, where people can afford condoms and clean needles"
+          ],
+          "answer": 0,
+          "explain": "Lecture 22 argues that treatment is a valid and essential preventive strategy: it reduces viral load and vertical transmission and decreases the number of orphans.",
+          "lecture": 22
+        },
+        {
+          "q": "What lesson does the guest lecturer draw from the early American response to AIDS?",
+          "options": [
+            "Containing epidemics needs evidence-based, practical measures, not responses bent by politics and religion",
+            "Epidemics are best controlled by waiting until the science is fully understood, and then acting once",
+            "Needle exchange programs and blood-bank regulation have no effect on the spread of infection",
+            "Public health authorities should avoid involving the affected communities in their planning"
+          ],
+          "answer": 0,
+          "explain": "Lecture 23 describes needle exchange blocked by the religious right, and politicized blood banking, and concludes that medicine and education must be evidence-based and practical.",
+          "lecture": 23
+        },
+        {
+          "q": "Why was modern poliomyelitis described as 'a social disease in reverse'?",
+          "options": [
+            "Its epidemics seemed to strike the clean, wealthy and suburban rather than the poor",
+            "It struck only the poor and the dirty, as cholera and typhus had done in earlier centuries",
+            "It affected only the elderly in rich countries, whose lives had been made safer by medicine",
+            "It was confined to the tropics, where poor sanitation exposed whole populations to the virus"
+          ],
+          "answer": 0,
+          "explain": "Lecture 24 explains that polio seemed to cause epidemics among the clean and wealthy, though it also imposed an unnoticed toll in the resource-poor tropical world.",
+          "lecture": 24
+        },
+        {
+          "q": "What was notable about the world's response to SARS in 2002-2003?",
+          "options": [
+            "Scientists collaborated across borders with unprecedented speed, yet the field measures were traditional: isolation and quarantine",
+            "China promptly reported the outbreak to the World Health Organization, and new vaccines ended it within a few weeks",
+            "The disease was ignored by governments and scientists because it mainly affected the poor in the tropics",
+            "Drugs and vaccines were quickly produced and equitably distributed to all affected countries within a year"
+          ],
+          "answer": 0,
+          "explain": "Lecture 25 describes a twofold response: rapid, unprecedented international scientific mobilization despite China's concealment, but familiar measures such as airport screening and isolation wards.",
+          "lecture": 25
+        }
+      ]
+    }
+  ],
+  "final": {
+    "id": "final",
+    "title": "Final Exam",
+    "questions": [
+      {
+        "q": "What weakness of Galenic medicine earned it the name 'library medicine'?",
+        "options": [
+          "It was a closed, deductive system where the authority of the ancients replaced observation",
+          "It rejected the idea that bodies have any natural order, treating each patient as unique",
+          "It was based on laboratory experiments with microbes, which only a few scholars could repeat",
+          "It attributed disease to divine anger, so that its only remedies were prayer and sacrifice"
+        ],
+        "answer": 0,
+        "explain": "Lecture 2 notes that Galenism became bound to the authority of the ancients, with empiricism fading and medical education built on studying the classics.",
+        "lecture": 2
+      },
+      {
+        "q": "How did bubonic plague typically reach and spread through Western Europe?",
+        "options": [
+          "It arrived in port cities and then spread inland along roads and rivers",
+          "It entered through mountain passes in the Alps and then spread through the air to the coast",
+          "It began in inland farming villages and then spread outward to the ports and cities",
+          "It was carried only by pilgrims traveling to shrines, and so spread along pilgrim routes alone"
+        ],
+        "answer": 0,
+        "explain": "Lecture 3 stresses that ports were crucial: plague almost invariably arrived in port cities and then followed roads and rivers inland.",
+        "lecture": 3
+      },
+      {
+        "q": "What were the plague regulations of the Italian city-states notable for?",
+        "options": [
+          "They were the first full-scale public health program: quarantine, burial rules and confinement of the sick",
+          "They were the first use of vaccination against an epidemic disease, ordered by city magistrates",
+          "They relied on prayer and processions rather than coercion, leaving the sick free to move around",
+          "They abolished humoral medicine in favor of germ theory, ordering doctors to study microbes"
+        ],
+        "answer": 0,
+        "explain": "Lecture 4 describes military quarantines, compulsory burial and imprisonment of the infected as the first public health program, later imitated across Europe.",
+        "lecture": 4
+      },
+      {
+        "q": "In a vanitas painting, what do the skull, hourglass and extinguished candle signify?",
+        "options": [
+          "The transience of life and the futility of worldly achievement in the face of death",
+          "The triumph of medical science over plague, as shown by the doctors who survived",
+          "The protective power of magical numbers and charms against the dangers of sudden death",
+          "The punishment of sinners by plague, in proportion to the wealth they had accumulated"
+        ],
+        "answer": 0,
+        "explain": "Lecture 5 explains vanitas, drawing on Ecclesiastes: in an age of sudden mass death, human achievement was impermanent and one should prepare for eternal life.",
+        "lecture": 5
+      },
+      {
+        "q": "What was the basis of Edward Jenner's vaccination?",
+        "options": [
+          "Cowpox, a mild illness in humans, provides robust cross-immunity to Variola major",
+          "Inoculating with live smallpox taken from a patient with a severe case of the disease",
+          "Bleeding and purging patients before the rash appeared, to restore the balance of humors",
+          "Isolating patients in sanatoria until they recovered, with fresh air and a regular diet"
+        ],
+        "answer": 0,
+        "explain": "Lecture 7 says cowpox can be transmitted to humans, causing a mild illness while giving crossover immunity to Variola major.",
+        "lecture": 7
+      },
+      {
+        "q": "Why did the Paris School decline in importance by mid-century?",
+        "options": [
+          "Its statistics showed standard treatments of doubtful efficacy, bringing therapeutic pessimism, as medicine moved to German labs",
+          "Its hospitals were closed after the Revolution and its teachers were dispersed across the provinces by the new government",
+          "It returned to the authority of Galen, which its leaders had earlier rejected on principle, and so lost its distinctiveness",
+          "It was banned by Napoleon III, who feared the political views of its students and professors in the capital"
+        ],
+        "answer": 0,
+        "explain": "Lecture 8 explains that knowledge advanced but therapeutics did not, and scientific medicine then shifted to the university and laboratory in Germany.",
+        "lecture": 8
+      },
+      {
+        "q": "Why did people often suspect that cholera might be poisoning?",
+        "options": [
+          "Its symptoms resembled those of poisons such as strychnine",
+          "It struck only people who ate in particular restaurants and inns in the port districts",
+          "It was first noticed among foreign merchants, who were blamed for importing poison",
+          "It first appeared among the officers of the army, who were thought to have been targeted"
+        ],
+        "answer": 0,
+        "explain": "Lecture 10 says cholera's agonizing symptoms resembled poisoning, so people suspected a crime rather than a natural event.",
+        "lecture": 10
+      },
+      {
+        "q": "What reasoning led Chadwick to link urban filth to political order?",
+        "options": [
+          "Disease would destabilize the state and demoralize the population, so cleansing towns would help contain the 'dangerous classes'",
+          "Filth was the one cause of disease, and the poor were therefore to blame for it, and should pay for its removal",
+          "Cleaning cities would raise wages and improve housing, which would in turn reduce disease among workers",
+          "Diseases were caused by microbes in sewage, which sanitation could kill by flushing them from towns"
+        ],
+        "answer": 0,
+        "explain": "Lecture 11 says infectious disease was seen as destabilizing for the state, undermining education and moral influence, and the sanitary movement arose after cholera amid fear of the dangerous classes.",
+        "lecture": 11
+      },
+      {
+        "q": "What practical difference did it make whether a disease was classed as contagious?",
+        "options": [
+          "It set public health strategy: contagionists favored quarantine, anticontagionists environmental measures",
+          "It decided whether a vaccine could be developed, since only contagious diseases could be prevented",
+          "It determined whether doctors were paid by the state or by the families of their patients",
+          "It decided which diseases affected the rich rather than the poor, since the poor were not thought to catch them"
+        ],
+        "answer": 0,
+        "explain": "Lecture 13 says the contagion question set strategy, with quarantine as the great contagionist measure and sanitation as the anticontagionist one, which also saved lives.",
+        "lecture": 13
+      },
+      {
+        "q": "What was the significance of Robert Koch's 1882 paper?",
+        "options": [
+          "He isolated the bacterium of tuberculosis, the century's great killer, unraveling its etiology",
+          "He first showed that rabies is caused by a virus, by filtering infected brain tissue through porcelain",
+          "He proved the mosquito theory of malaria by infecting volunteers in the Roman Campagna",
+          "He demonstrated the groundwater theory of cholera by measuring wells in Bavarian towns"
+        ],
+        "answer": 0,
+        "explain": "Lecture 14 describes Koch's 1882 isolation of the tuberculosis bacterium as one of the most dramatic moments in the history of medicine.",
+        "lecture": 14
+      },
+      {
+        "q": "Why has developing a malaria vaccine proved so complicated?",
+        "options": [
+          "The plasmodium has a very complex life cycle, and immunity fades after leaving malarial areas",
+          "Malaria is caused by a virus that mutates every year, as influenza does, outpacing vaccines",
+          "Malaria is transmitted only by contaminated water, so no vaccine could reach the parasite in time",
+          "People who recover from malaria never become immune, so a vaccine has nothing to build on"
+        ],
+        "answer": 0,
+        "explain": "Lecture 17 notes that no vaccine had been developed against a pathogen with so complex a life cycle, and that acquired immunity fades within a couple of years away from malaria.",
+        "lecture": 17
+      },
+      {
+        "q": "What was the downside of making tuberculosis a notifiable disease?",
+        "options": [
+          "It increased fear of the disease, as people dreaded being reported and losing jobs or marriage prospects",
+          "It stopped doctors from treating the disease, since they were forbidden to see notified patients at all",
+          "It encouraged patients to leave sanatoria, since notification ended their obligation to stay",
+          "It led to the false belief that tuberculosis was hereditary, since families were listed together"
+        ],
+        "answer": 0,
+        "explain": "Lecture 19 says reporting was positive for statistics but had an undertow: people feared losing their jobs and being shunned.",
+        "lecture": 19
+      },
+      {
+        "q": "How does influenza differ epidemiologically from diseases like malaria and tuberculosis?",
+        "options": [
+          "It spreads quickly, with a short incubation, and is little affected by poverty, sanitation or diet",
+          "It is transmitted only by animals and never between humans, which is why it comes in waves",
+          "It is endemic and never causes epidemics, unlike malaria and tuberculosis, which spread in waves",
+          "It is spread mainly by contaminated water, like cholera, and so follows poverty and sanitation"
+        ],
+        "answer": 0,
+        "explain": "Lecture 20 notes rapid communicability, a 24-72 hour incubation and short duration, and that influenza is at the far end of the spectrum from social diseases.",
+        "lecture": 20
+      },
+      {
+        "q": "Why did AIDS in southern Africa contribute to a rise in tuberculosis?",
+        "options": [
+          "Tuberculosis is the classic opportunistic infection complicating HIV/AIDS",
+          "Tuberculosis is caused by the AIDS virus, which attacks the lungs directly",
+          "Antiretroviral drugs make patients more susceptible to tuberculosis by weakening their lungs",
+          "AIDS patients are isolated in crowded sanatoria, where they catch tuberculosis from others"
+        ],
+        "answer": 0,
+        "explain": "Lecture 22 says AIDS prepares the way for the re-emergence of TB, the classic opportunistic infection, rising at about six percent a year in southern Africa.",
+        "lecture": 22
+      },
+      {
+        "q": "Why did leaders in northern Nigeria distrust the polio eradication campaign?",
+        "options": [
+          "Rich nations used the injected Salk vaccine themselves yet pressed the oral one on Nigerians, and polio seemed minor beside malaria, TB and HIV",
+          "The vaccine was sold at high prices to the poor, who were forced to pay for each dose, while richer Nigerians were vaccinated free",
+          "The campaign banned all traditional medicine and replaced healers with foreign doctors, which angered the northern emirs",
+          "Nigerian doctors had proved that vaccination was ineffective and caused harm in children, and published their findings"
+        ],
+        "answer": 0,
+        "explain": "Lecture 24 describes the Emir of Kano's suspicion: the double standard in vaccines and the puzzle of why polio was prioritized over greater killers.",
+        "lecture": 24
+      }
+    ]
+  }
+}

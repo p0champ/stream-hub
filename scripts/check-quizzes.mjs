@@ -89,9 +89,21 @@ for (const f of files) {
   }
   // Publish with options shuffled.
   const rand = rng(id)
+  // Typographer's quotes and apostrophes for display.
+  const smart = (t) =>
+    String(t)
+      .replace(/(^|[\s(\[—–-])"/g, '$1\u201c')
+      .replace(/"/g, '\u201d')
+      .replace(/(^|[\s(\[—–-])'/g, '$1\u2018')
+      .replace(/'/g, '\u2019')
   const shuffle = (qq) => {
-    const order = [0, 1, 2, 3].sort(() => rand() - 0.5)
-    return { ...qq, options: order.map((i) => qq.options[i]), answer: order.indexOf(qq.answer) }
+    // Fisher–Yates: every order equally likely (sorting with a random comparator is not).
+    const order = [0, 1, 2, 3]
+    for (let k = 3; k > 0; k--) {
+      const j = Math.floor(rand() * (k + 1))
+      ;[order[k], order[j]] = [order[j], order[k]]
+    }
+    return { ...qq, q: smart(qq.q), explain: smart(qq.explain), options: order.map((i) => smart(qq.options[i])), answer: order.indexOf(qq.answer) }
   }
   const pub = {
     quizzes: data.quizzes.map((q) => ({ id: q.id, title: q.title, lectures: q.lectures, questions: q.questions.map(shuffle) })),

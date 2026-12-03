@@ -1,0 +1,695 @@
+{
+  "course": "rlst-145",
+  "quizzes": [
+    {
+      "id": "q1",
+      "title": "The Bible in Its Ancient Near Eastern Setting",
+      "lectures": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "questions": [
+        {
+          "q": "How does Hayes characterise biblical narratives about figures such as the patriarchs?",
+          "options": [
+            "As psychologically realistic stories, with behaviour scandalous as well as loyal",
+            "As pious parables about saints, whose spotless lives are offered as models to imitate",
+            "As theological treatises disguised as stories, with each figure standing for a doctrine",
+            "As simple tales for children, each ending with a clear moral lesson about obedience"
+          ],
+          "answer": 0,
+          "explain": "Hayes insists the Bible is not hagiography; its characters are human, and can be violent or rebellious as well as faithful.",
+          "lecture": 1
+        },
+        {
+          "q": "According to Kaufmann's description of pagan religion, why were the gods limited in power and wisdom?",
+          "options": [
+            "They were subject to a primordial, metadivine realm that they did not control",
+            "They had been created by human beings, who gave them only as much power as they needed",
+            "They were always at war with a single evil god who held a part of the world",
+            "They lived apart from the world and never intervened, leaving humans to themselves"
+          ],
+          "answer": 0,
+          "explain": "In the polytheistic worldview the gods are bound by a realm beyond them, so no god has a sovereign, absolute will.",
+          "lecture": 2
+        },
+        {
+          "q": "Kaufmann argues that Israelite festivals were 'historicized'. What does that mean?",
+          "options": [
+            "Their rationale became remembering events in the people's life, not a god's myths",
+            "They were celebrated on dates fixed by the historical calendar of Egypt",
+            "They were limited to a historical elite, who alone knew their meaning",
+            "They were recorded in written histories only, and no longer observed in worship"
+          ],
+          "answer": 0,
+          "explain": "Without mythology, Israel replaced mythological rationales for the cult with historical ones, as with Passover.",
+          "lecture": 2
+        },
+        {
+          "q": "What implication does being created 'in the image of God' have in Genesis, according to Hayes?",
+          "options": [
+            "Human life is sacred, the basis for the ban on murder in Genesis 9:6",
+            "Humans are semi-divine beings, who share in the nature of the gods",
+            "Humans must worship God in one particular way, which the image requires",
+            "Humans are the slaves of the gods, as in Mesopotamian myth, made to serve them"
+          ],
+          "answer": 0,
+          "explain": "Unlike Mesopotamian humans made as menial slaves, humans in Genesis bear God's image, so shedding human blood forfeits the murderer's life.",
+          "lecture": 3
+        },
+        {
+          "q": "What does Nahum Sarna's observation about the repeated word 'brother' in the Cain and Abel story suggest?",
+          "options": [
+            "All homicide is in fact fratricide, so humans are each other's keepers",
+            "Cain was jealous of his brother's closeness to God, and the word stresses that rivalry",
+            "The story comes from a different source than Genesis 1, as the repeated word shows",
+            "Only the murder of a relative is punishable, so the word marks the limit of the law"
+          ],
+          "answer": 0,
+          "explain": "Cain's 'Am I my brother's keeper?' is ironically right; the story implies a universal moral law binding all humans.",
+          "lecture": 4
+        },
+        {
+          "q": "What do the doublets and contradictions in the flood story of Genesis 6-9 suggest?",
+          "options": [
+            "The story was composed from several sources, so the Pentateuch is not by Moses alone",
+            "The flood was a purely poetic image, never meant to be taken as a story of events",
+            "The flood story was copied word for word from the Epic of Gilgamesh, with some changes",
+            "The editor wanted to make the story harder to read, so that only priests could follow it"
+          ],
+          "answer": 0,
+          "explain": "Repetitions and conflicting details, along with anachronisms, point to a complex composition and challenge the traditional view of Mosaic authorship.",
+          "lecture": 4
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Source Criticism, the Patriarchs and the Exodus",
+      "lectures": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "questions": [
+        {
+          "q": "What did Jean Astruc notice that led to the identification of the J and E sources?",
+          "options": [
+            "Some passages use the name Yahweh for God, while others use the name Elohim",
+            "Some passages are written in poetry and others in prose, which hinted at two authors",
+            "Some passages mention Moses and others do not, which hinted at two traditions",
+            "Some passages come from northern Israel and others from Judah, as their place names show"
+          ],
+          "answer": 0,
+          "explain": "Astruc's observation about the divine names was the beginning of source analysis, though he still thought Moses compiled the sources.",
+          "lecture": 5
+        },
+        {
+          "q": "What does Hayes say about the biases in Wellhausen's work?",
+          "options": [
+            "Nineteenth-century German assumptions of Christian superiority and distaste for ritual",
+            "He favoured the Priestly source above all others, and dated it earliest",
+            "He believed in the Mosaic authorship of the Torah, and defended it against critics",
+            "He rejected the idea of sources altogether, preferring to read the text as one work"
+          ],
+          "answer": 0,
+          "explain": "Wellhausen's dating of the sources and his evolutionary account of Israel's religion show these prejudices, though much scholarship still builds on source criticism.",
+          "lecture": 5
+        },
+        {
+          "q": "Why do sceptics such as Thompson and Van Seters think Ancient Near Eastern parallels do not show the patriarchal stories are early?",
+          "options": [
+            "Many customs lasted into the first millennium, so they could come from either period",
+            "The parallels have all been proved to be modern forgeries, so they cannot be used",
+            "The parallels come from a different region, so they cannot bear on Israel's past",
+            "The customs paralleled are unique to the second millennium, so they date the stories there"
+          ],
+          "answer": 0,
+          "explain": "Because the customs persisted, parallels do not date the stories, and the sceptics prefer a first-millennium composition.",
+          "lecture": 6
+        },
+        {
+          "q": "Why is the number of 430 years for the stay in Egypt considered suspect?",
+          "options": [
+            "The Bible itself gives four generations, and 430 and 480 look like ideal numbers",
+            "Egyptian records report a stay of exactly 100 years, which fixes the true figure",
+            "It is too short for the growth of the population that the text describes",
+            "It appears in the Priestly source only, so it is a late addition by one writer"
+          ],
+          "answer": 0,
+          "explain": "Exodus 6 counts only four generations from Levi to Moses, and 480 years before Solomon's Temple is a multiple of 12, a favourite biblical number.",
+          "lecture": 7
+        },
+        {
+          "q": "What does Hayes say about the worship of the patriarchs in the P and E sources?",
+          "options": [
+            "They worshipped God as El, and God revealed himself as Yahweh only at the Exodus",
+            "They worshipped Yahweh from the beginning, and the name was always known to them",
+            "They worshipped Baal, and Yahweh replaced him only after the settlement in Canaan",
+            "They did not worship any god, and the sources invented their religion later"
+          ],
+          "answer": 0,
+          "explain": "The patriarchs and matriarchs are not strict Yahwists; P and E preserve the insight that the name Yahweh was revealed later.",
+          "lecture": 7
+        },
+        {
+          "q": "According to Levenson, what does the use of the suzerainty treaty as a model for the Sinai covenant express?",
+          "options": [
+            "Israel's obligations rest on the history of Yahweh's acts for her, and the generations form one body",
+            "God is a distant emperor with no interest in Israel's daily life or her conduct",
+            "The covenant was imposed by Egypt on its vassals, and Israel then took it over",
+            "Israel has no obligations under the covenant, since it is a one-sided gift from God"
+          ],
+          "answer": 0,
+          "explain": "The historical prologue of a suzerainty treaty grounds the stipulations in what the suzerain has done and bridges the gap between generations.",
+          "lecture": 8
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Priestly Cult, Biblical Law and Deuteronomy",
+      "lectures": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "questions": [
+        {
+          "q": "What does the absence of a statue of the deity in the Israelite sanctuary show?",
+          "options": [
+            "A strong aniconic tendency, though God's presence was thought to fill the tabernacle",
+            "That God was thought to be absent from the sanctuary, which was only a meeting hall",
+            "That the sanctuary was not used for worship, but for storing the law and the treasury",
+            "That the priests did not believe in God, and kept the cult only as a custom"
+          ],
+          "answer": 0,
+          "explain": "Unlike most ancient sanctuaries, it contained no image, but God's presence was in a cloud that filled it.",
+          "lecture": 9
+        },
+        {
+          "q": "How does moral impurity differ from ritual impurity in the Priestly view?",
+          "options": [
+            "It is not contagious and cannot be removed by ritual washing",
+            "It is contagious and is removed by ritual washing, like ritual impurity",
+            "It is incurred only by touching a corpse, and lasts for seven days",
+            "It arises only for priests, who are bound by stricter rules of purity"
+          ],
+          "answer": 0,
+          "explain": "Touching a murderer does not transmit impurity, and ritual ablutions do not cleanse it; punishment, atonement or avoidance of the sin does.",
+          "lecture": 9
+        },
+        {
+          "q": "Why does Hayes prefer to call the Ancient Near Eastern texts like the Code of Hammurabi 'legal collections' rather than codes?",
+          "options": [
+            "They are not systematic or exhaustive and probably were not used by courts",
+            "They were written only by priests, so they were not in any real sense laws",
+            "They are too short to be called a code, running to a few dozen items",
+            "They have no punishments, and only state what is permitted and forbidden"
+          ],
+          "answer": 0,
+          "explain": "Codes would be systematic and exhaustive; these collections were part of a learned scribal tradition and are full of gaps.",
+          "lecture": 10
+        },
+        {
+          "q": "What does Greenberg argue the biblical practice of never imposing the death penalty for property offences shows?",
+          "options": [
+            "Human life is paramount, unlike codes in which life is cheap and property valued",
+            "The Bible had no concept of private property, so it could not be protected by death",
+            "Capital punishment was unknown in ancient Israel, and no crime carried it",
+            "Judges in Israel were lenient to the rich, and rarely punished property crimes"
+          ],
+          "answer": 0,
+          "explain": "Hammurabi's Code and the Middle Assyrian Laws impose death for theft, while the Bible reserves it for homicide and some religious and sexual offences.",
+          "lecture": 10
+        },
+        {
+          "q": "What was a major effect of the centralisation of the cult in Deuteronomy?",
+          "options": [
+            "Sacrifice only at Jerusalem made countryside slaughter profane and moved toward monotheism",
+            "All sacrifice was abolished, and prayer and teaching took the place of the old offerings",
+            "Local altars multiplied in the countryside, as pilgrims no longer had to travel to Jerusalem",
+            "The king became the high priest, and took charge of the temple and its revenues"
+          ],
+          "answer": 0,
+          "explain": "One god worshipped at one sanctuary removed the sacral element from local slaughter and strengthened monotheism.",
+          "lecture": 11
+        },
+        {
+          "q": "What do scholars conclude about the conquest account in Joshua 2-12?",
+          "options": [
+            "It is an ideological construction; Israel's formation was more complicated",
+            "It is an accurate eyewitness record of Joshua's conquest, written soon after",
+            "It was written by Moses before his death, as a plan for the conquest",
+            "It is confirmed in every detail by archaeology, which found the cities destroyed"
+          ],
+          "answer": 0,
+          "explain": "Archaeology and the book of Judges present a more complicated picture; scholars propose models such as immigration to explain Israel's emergence.",
+          "lecture": 12
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Judges, Kings and Early Prophecy",
+      "lectures": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "questions": [
+        {
+          "q": "How does the preface to the book of Judges differ from the impression given by the book of Joshua?",
+          "options": [
+            "It lists the many areas that Joshua failed to take from the Canaanites",
+            "It says that the Israelites took all of Canaan, and settled every part of it",
+            "It states that Moses himself led the conquest from beginning to end",
+            "It records Joshua's death only, and says nothing about the land that was taken"
+          ],
+          "answer": 0,
+          "explain": "Judges 1 takes stock of what remained untaken, unlike the impression of complete conquest in the first part of Joshua.",
+          "lecture": 13
+        },
+        {
+          "q": "Why was the Jewish hope for a messiah, in Hayes's account, 'political and national'?",
+          "options": [
+            "It involved restoring the nation in its land under a king from David's house",
+            "It concerned only life after death, and the reward of the righteous in heaven",
+            "It was the hope that Israel would be forgotten, and God would start again",
+            "It meant the end of all kings, and rule by God alone through the priests"
+          ],
+          "answer": 0,
+          "explain": "The messiah derived from God's covenant with David and the expectation of a Davidic king.",
+          "lecture": 13
+        },
+        {
+          "q": "How does Israelite kingship differ from kingship in Egypt?",
+          "options": [
+            "The king was not divine or semi-divine, and had no regular role in the cult",
+            "The king was the high priest, and so led the nation's worship each year",
+            "The king was a god, but only after death, when he joined his ancestors",
+            "The king had no power at all, and was only a judge in time of war"
+          ],
+          "answer": 0,
+          "explain": "Though royal ideology borrowed from Canaan, the portrayal of David and Solomon as fully human is perhaps a critique of divine kingship.",
+          "lecture": 14
+        },
+        {
+          "q": "How does Levenson explain the coexistence of the Sinai and Zion traditions?",
+          "options": [
+            "Not early against late or north against south; both coexisted in tension",
+            "Sinai was northern and Zion southern, and each kingdom kept its own tradition alive",
+            "Zion was a later replacement of Sinai, which the temple priests wrote over",
+            "They were never in tension, since both describe the same covenant in the same terms"
+          ],
+          "answer": 0,
+          "explain": "Both traditions appear in early and late, northern and southern texts, and Zion later took on aspects of Sinai.",
+          "lecture": 14
+        },
+        {
+          "q": "How does Hayes characterise the Hebrew prophet?",
+          "options": [
+            "Not mainly a fortune-teller, but one speaking to a present situation to bring people back to the covenant",
+            "A predictor of events in the far future, whose words were kept until they came true in later ages",
+            "An official of the cult, who served in the temple and spoke on behalf of the priests and the king",
+            "A foreign diviner, whom Israel's kings hired to learn the will of the gods in times of danger"
+          ],
+          "answer": 0,
+          "explain": "Predictions concerned the immediate future as a response to present wrongs, and the aim was repentance.",
+          "lecture": 15
+        },
+        {
+          "q": "How does the prophetic interpretation of 722 and 586 differ from the Deuteronomistic one?",
+          "options": [
+            "The prophets stress injustice and morality, while the Deuteronomist singles out idolatry",
+            "The prophets blame foreign gods, while the Deuteronomist blames the injustice done to the poor",
+            "The Deuteronomist blames social injustice only, while the prophets blame idolatry",
+            "The prophets deny that the catastrophes were punishment, while the Deuteronomist affirms it"
+          ],
+          "answer": 0,
+          "explain": "The prophets denounce everyday immorality, whereas the Deuteronomist sees idolatry as historically decisive.",
+          "lecture": 16
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Prophets of Crisis and Exile, and Wisdom",
+      "lectures": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "questions": [
+        {
+          "q": "What does Hosea's marriage to Gomer symbolise?",
+          "options": [
+            "God's own marriage to a faithless wife, Israel",
+            "The unity of north and south under one king, after their long division",
+            "The Davidic covenant, in which God took a house for his people",
+            "A foreign alliance of Israel with Assyria, which the prophet condemned"
+          ],
+          "answer": 0,
+          "explain": "Hosea is commanded to marry a promiscuous woman as a symbol of Israel's infidelity, and their children's names express God's anger.",
+          "lecture": 17
+        },
+        {
+          "q": "In the prophetic literature such as Isaiah, what is Israel's election understood to be?",
+          "options": [
+            "A mission to be God's instrument, so all nations may know Yahweh, a light to the nations",
+            "A privilege without obligations, which God would never take back",
+            "A reward for the patriarchs' merit, which passed to their descendants",
+            "A call to conquer the nations and set up God's rule over them"
+          ],
+          "answer": 0,
+          "explain": "Unlike the simple notion of favour, the prophets see Israel chosen to bring all humankind to know Yahweh.",
+          "lecture": 17
+        },
+        {
+          "q": "How is the prophet Micah described in contrast to Isaiah?",
+          "options": [
+            "A rural prophet who spoke for poor farmers, not a city-bred man",
+            "A priest from Jerusalem, who spoke from within the temple establishment",
+            "A northern prophet of the Assyrian crisis, who warned the kings of Israel",
+            "A court prophet of the king, who advised him on matters of state"
+          ],
+          "answer": 0,
+          "explain": "Micah came from Moreshet, southwest of Jerusalem, and attacked the doctrine of the inviolability of Zion.",
+          "lecture": 18
+        },
+        {
+          "q": "What principle of the Torah does Ezekiel reject?",
+          "options": [
+            "Collective, intergenerational punishment, replaced by individual responsibility",
+            "That God is one, which Ezekiel replaces with a council of heavenly beings who share rule",
+            "That the temple is holy, which Ezekiel says is false after the temple's destruction",
+            "That idolatry is punishable, which Ezekiel leaves to God alone to judge in his own time"
+          ],
+          "answer": 0,
+          "explain": "Ezekiel contradicts the idea that God punishes children for the sins of their fathers, a Torah principle.",
+          "lecture": 19
+        },
+        {
+          "q": "What does the Hebrew word hokhmah, 'wisdom', literally mean?",
+          "options": [
+            "Skill, probably the skill of living well",
+            "Knowledge of the law, learned by study of the Torah",
+            "Fear of God, which the Proverbs call the beginning of all learning",
+            "Prophecy, the gift of hearing and speaking the word of God"
+          ],
+          "answer": 0,
+          "explain": "Wisdom literature teaches the skill of living properly, and clan wisdom is common to many cultures.",
+          "lecture": 20
+        },
+        {
+          "q": "What is the challenge the Book of Job poses to the conventional piety of Proverbs?",
+          "options": [
+            "Suffering is not always punishment for wickedness, and not always explicable",
+            "Wisdom is useless, since no one can understand how God governs the world or the moral order",
+            "The wicked never prosper, though the righteous often suffer for a time before they are saved",
+            "God is not the creator, and the world was made by lesser powers that he does not rule"
+          ],
+          "answer": 0,
+          "explain": "Job subverts the idea of divine retributive justice, demanding a trial to argue his case against God.",
+          "lecture": 20
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Writings, Restoration and Apocalyptic",
+      "lectures": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "questions": [
+        {
+          "q": "What attitude toward death and life does Ecclesiastes recommend?",
+          "options": [
+            "Accept death and enjoy the ordinary pleasures and labours of one's short time",
+            "Strive for immortality, through a name that is remembered long after one's own death",
+            "Withdraw from life, and give up its pleasures and its labours as empty",
+            "Trust that the wicked will be punished after death, and the righteous rewarded"
+          ],
+          "answer": 0,
+          "explain": "It is precisely death that makes life precious, so taking pleasure in ordinary activities becomes meaningful.",
+          "lecture": 21
+        },
+        {
+          "q": "What are the Psalms between 120 and 134, titled 'A Song of Ascents', thought to be?",
+          "options": [
+            "Songs sung by pilgrims on their way up to Jerusalem",
+            "Psalms of lament, sung by the individual in time of trouble or illness",
+            "Psalms of divine kingship, sung at the festival that crowned Yahweh",
+            "Wisdom psalms, which teach the way of the righteous and the wicked"
+          ],
+          "answer": 0,
+          "explain": "From any direction one goes up to Jerusalem, so these were probably pilgrimage songs.",
+          "lecture": 21
+        },
+        {
+          "q": "How does Ezra interpret Israel's history in his prayer?",
+          "options": [
+            "God was right, the Israelites were wicked, and the lesson is not to intermarry",
+            "God was unjust to Israel, and had punished her more than she deserved",
+            "The exile was a mistake, which God put right by sending the Persians",
+            "The Persians were at fault, and God would punish them for the exile"
+          ],
+          "answer": 0,
+          "explain": "Ezra justifies God and blames the people, drawing the lesson of avoiding foreign marriages.",
+          "lecture": 22
+        },
+        {
+          "q": "How does the book of Ruth contrast with the views of Ezra and Nehemiah?",
+          "options": [
+            "A foreign woman joins Israel and is David's great-grandmother, against the ban on foreign marriages",
+            "It requires Ruth to leave Israel, since a foreign woman cannot belong to the people",
+            "It supports the dissolution of foreign marriages, as Ezra and Nehemiah demanded",
+            "It is about a Persian queen who saves her people from a plot at court"
+          ],
+          "answer": 0,
+          "explain": "Ruth expresses a view of gentiles entirely opposed to that of Ezra and Nehemiah.",
+          "lecture": 23
+        },
+        {
+          "q": "Which feature is typical of apocalyptic literature such as Daniel 7-12?",
+          "options": [
+            "God intervenes dramatically to destroy the wicked and save the righteous, with images of cosmic battle",
+            "Human initiative alone defeats the enemy, with no help from God or his angels in the struggle",
+            "A prophecy about the immediate present only, with no reference to the end of time or to a judgment",
+            "Law codes for the temple, which set out the duties of the priests and the rules for sacrifice"
+          ],
+          "answer": 0,
+          "explain": "Written in a time of persecution in the second century BCE, Daniel has eschatology of divine intervention.",
+          "lecture": 23
+        },
+        {
+          "q": "Why is Jonah angry in the book of Jonah?",
+          "options": [
+            "The Ninevites repent and God spares them, which seems to put mercy above justice",
+            "God sends him to Tarshish, where he has no wish to go, and he is angry at the order",
+            "The Ninevites ignore his warning, and he is angry that his words have no effect",
+            "God destroys Nineveh, and Jonah is angry that so many people were killed in the city"
+          ],
+          "answer": 0,
+          "explain": "Jonah protests that God always forgives and the wicked are never held to account; the book expresses God's compassion for all creation.",
+          "lecture": 24
+        }
+      ]
+    }
+  ],
+  "final": {
+    "id": "final",
+    "title": "Final Exam",
+    "questions": [
+      {
+        "q": "Which of these is a misconception about the Bible that Hayes dispels?",
+        "options": [
+          "That its stories are pious tales about saintly persons",
+          "That it is a collection of books by many contributors, each with a distinct view",
+          "That it is literarily sophisticated, and uses irony, wordplay and repetition",
+          "That it was composed over many centuries, and revised by later editors"
+        ],
+        "answer": 0,
+        "explain": "The narratives are about realistic and sometimes scandalous human beings.",
+        "lecture": 1
+      },
+      {
+        "q": "What distinguishes the biblical conception of God from the polytheistic view, according to Kaufmann?",
+        "options": [
+          "One sovereign God whose will is not subject to a metadivine realm",
+          "A supreme god among many others, who rules a council of lesser gods",
+          "A God who is only a force of nature, such as the storm or the sun",
+          "A god with a mythology and a family, like the gods of Canaan"
+        ],
+        "answer": 0,
+        "explain": "In polytheism the gods are bound by a primordial realm; in the Bible God's will is supreme.",
+        "lecture": 2
+      },
+      {
+        "q": "How does the creation of humans in Genesis differ from that in Mesopotamian myth?",
+        "options": [
+          "Humans bear God's image and are not created as the gods' slaves",
+          "Humans are made from the blood of a slain god, as in the Babylonian account",
+          "Humans are made to do the work of the gods, who rest while they labour",
+          "Humans are made after a cosmic battle, from the body of a defeated god"
+        ],
+        "answer": 0,
+        "explain": "Humans in Genesis are valued, and human life is sacred.",
+        "lecture": 3
+      },
+      {
+        "q": "Why do the contradictions and doublets in the flood story matter for the study of the Pentateuch?",
+        "options": [
+          "They suggest several sources were combined, which challenges Mosaic authorship",
+          "They prove that Moses wrote the story twice, once for each audience",
+          "They show that the story is historical, as it was told by two witnesses",
+          "They show that it was copied from Egypt, with local changes added"
+        ],
+        "answer": 0,
+        "explain": "Hayes uses them to introduce the historical-critical approach.",
+        "lecture": 4
+      },
+      {
+        "q": "What difference in the use of divine names led to the J and E sources?",
+        "options": [
+          "Yahweh versus Elohim",
+          "El versus Baal, the names of the Canaanite gods",
+          "Adonai versus Yah, two forms of the one name",
+          "Lord versus King, two titles of the one God"
+        ],
+        "answer": 0,
+        "explain": "Astruc noticed these names used in different passages.",
+        "lecture": 5
+      },
+      {
+        "q": "What is the Exodus paradigm, according to Hayes, in relation to Sinai?",
+        "options": [
+          "Redemption has a purpose, made clear at Sinai, where Israel becomes God's covenant people",
+          "The Exodus is the climax of the story, and Sinai is only an afterword",
+          "Sinai comes before the Exodus, which then fulfils the covenant made there",
+          "The Exodus is a myth with no connection to Sinai or to the covenant, and was added later"
+        ],
+        "answer": 0,
+        "explain": "The road from Egypt leads on to Sinai.",
+        "lecture": 8
+      },
+      {
+        "q": "What are the two steps required to restore something that has become impure to holiness in the Priestly system?",
+        "options": [
+          "Purification, then sanctification",
+          "Sacrifice, then confession of sin",
+          "Washing, then burning of the offering",
+          "Prayer, then fasting for seven days"
+        ],
+        "answer": 0,
+        "explain": "Something must be purified of ritual impurity and then rededicated to God.",
+        "lecture": 9
+      },
+      {
+        "q": "What is distinctive about Israelite law compared with the Ancient Near Eastern collections, according to Greenberg?",
+        "options": [
+          "Life is valued over property, with no death penalty for property offences",
+          "Punishments vary by social status, with lighter penalties for the wealthy",
+          "Law is purely secular, with no connection to the worship of God",
+          "It is concerned only with ritual, and has no laws about crime"
+        ],
+        "answer": 0,
+        "explain": "Hammurabi and Assyrian laws impose death for property offences.",
+        "lecture": 10
+      },
+      {
+        "q": "What is one major theme of Deuteronomy?",
+        "options": [
+          "Centralisation of worship at a single sanctuary",
+          "Rule by judges, who judge the nation in time of crisis",
+          "Priestly purity, with detailed rules for the handling of holy things",
+          "Prophetic visions, which tell of the end of the age"
+        ],
+        "answer": 0,
+        "explain": "Sacrifice only in Jerusalem was a key reform.",
+        "lecture": 11
+      },
+      {
+        "q": "Which two views of covenant theology and royal theology are in tension in Kings?",
+        "options": [
+          "The conditional Mosaic covenant of Sinai and the unconditional Davidic covenant",
+          "A northern covenant and a southern covenant, each with its own sanctuary",
+          "The covenant of Noah and the covenant of Abraham, which differ on circumcision",
+          "The covenant of Moses and the covenant of Aaron, which differ on the priesthood"
+        ],
+        "answer": 0,
+        "explain": "The tension is between Sinai and Zion.",
+        "lecture": 14
+      },
+      {
+        "q": "How do the prophets differ from the Deuteronomist on why Israel fell?",
+        "options": [
+          "Prophets stress moral failings such as injustice; the Deuteronomist stresses idolatry",
+          "The prophets blame the kings only, while the Deuteronomist blames the whole people",
+          "The Deuteronomist blames injustice, while the prophets blame foreign worship",
+          "They do not differ, as both blame the kings and the priests alike for the fall"
+        ],
+        "answer": 0,
+        "explain": "Amos and others focus on morality.",
+        "lecture": 16
+      },
+      {
+        "q": "What was the new idea in Ezekiel about punishment?",
+        "options": [
+          "Individual responsibility, not collective punishment",
+          "Punishment by exile only, which replaces the death penalty",
+          "No punishment at all, since God forgives every sin at once",
+          "Punishment of the king alone, who answers for the whole nation"
+        ],
+        "answer": 0,
+        "explain": "He rejects punishing children for the sins of their fathers.",
+        "lecture": 19
+      },
+      {
+        "q": "What is the Book of Job's challenge to the Deuteronomistic view of divine justice?",
+        "options": [
+          "The righteous can suffer without having sinned",
+          "The wicked always suffer, and the righteous always prosper in the end",
+          "God punishes only nations, and never judges the individual",
+          "Suffering is a sign of wisdom, which God gives to those he loves"
+        ],
+        "answer": 0,
+        "explain": "Job subverts retributive justice.",
+        "lecture": 20
+      },
+      {
+        "q": "How does Esther differ from Daniel in its approach to defeating Israel's enemies?",
+        "options": [
+          "Esther relies on human initiative, while Daniel relies on divine intervention",
+          "Both rely on miracles, which free the people from their enemies",
+          "Esther relies on angels sent from heaven, while Daniel relies on his own wits",
+          "Daniel relies on human initiative, while Esther relies on divine intervention"
+        ],
+        "answer": 0,
+        "explain": "Esther is a counterpoint to apocalyptic literature.",
+        "lecture": 24
+      },
+      {
+        "q": "What does Hayes say is the Bible's aim regarding the problem of evil and suffering?",
+        "options": [
+          "To keep the relationship with God alive through every shock, not to solve theodicy",
+          "To prove that God is just, by showing that the wicked always suffer in the end",
+          "To deny that evil exists, by showing that all things come from God for good",
+          "To prove that suffering is a punishment, so that every victim has sinned"
+        ],
+        "answer": 0,
+        "explain": "This concluding remark sums up the course.",
+        "lecture": 24
+      }
+    ]
+  }
+}
