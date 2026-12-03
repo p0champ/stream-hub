@@ -8,7 +8,9 @@
 // of the claims checked are wrong, if too few could be checked, or if anything errors.
 // It also checks the other way: titles TMDB puts on a service that aren't in its catalog at all really are missing.
 // With --keep-previous (the nightly workflow), a realm whose catalog looks wrong (3 or more wrong titles, or more
-// than 1 in 10, or real titles missing) gets its previous catalog back; the other realms keep tonight's.
+// than 1 in 10, or real titles missing) gets its previous catalog back; the other realms keep tonight's. Other
+// failures (the app itself at fault, too little checkable, a title or two changing since the read) still fail the
+// run but keep tonight's catalogs: they were read in full, and yesterday's would only be older.
 //
 // Usage: node --experimental-strip-types scripts/audit-accuracy.mjs [--keep-previous] [hall ...]
 import { execFileSync } from 'node:child_process';

@@ -62,3 +62,19 @@ test('a failed read is tried again by itself, and the screens are told', async (
   assert.equal(a.services.netflix?.link, 'https://www.netflix.com/title/70131314');
   assert.deepEqual((await discover({ type: 'movie', providers: [8, 9] })).items.map((t) => t.id), [TITLE]);
 });
+
+test('a download that stalls halfway gives up instead of waiting forever', async () => {
+  const { getJson } = await import('../src/lib/jw.ts');
+  const saved = globalThis.fetch;
+  // Headers arrive, then the body never finishes.
+  globalThis.fetch = async (_url, init) =>
+    new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"syncedAt":')); init?.signal?.addEventListener('abort', () => c.error(new Error('aborted'))); } }), { status: 200 });
+  try {
+    const p = getJson('/jw/DE-netflix.json', 30_000);
+    await flush();
+    mock.timers.tick(30_001);
+    assert.equal(await p, null);
+  } finally {
+    globalThis.fetch = saved;
+  }
+});

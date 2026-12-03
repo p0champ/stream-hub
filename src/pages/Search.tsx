@@ -13,8 +13,8 @@ interface Result {
   mine: Service[];
   others: Provider[];
   rentable: boolean;
-  /** One of your realms couldn't be checked just now (so "not in your realms" may be untrue). */
-  unchecked: boolean;
+  /** Your realms that couldn't be checked just now (so "not in your realms" may be untrue there). */
+  unchecked: Service[];
 }
 
 async function searchEverywhere(query: string, mine: Settings['services']): Promise<Result[]> {
@@ -28,7 +28,7 @@ async function searchEverywhere(query: string, mine: Settings['services']): Prom
         mine: a ? myServicesFor(a, mine) : [],
         others: a ? otherStreaming(a, mine) : [],
         rentable: !!a && a.rentOrBuy.length > 0,
-        unchecked: !a || a.unchecked.some((s) => mine.includes(s)),
+        unchecked: SERVICES.filter((s) => mine.includes(s.id) && (!a || a.unchecked.includes(s.id))),
       };
     }),
   );
@@ -116,7 +116,7 @@ export function Search() {
             <p className="muted">
               {data && data.length === 0
                 ? `Nothing found for “${query}”.`
-                : data?.some((r) => r.unchecked)
+                : data?.some((r) => r.unchecked.length)
                   ? 'Couldn’t check all your realms just now. Try again in a minute.'
                   : `None of the matches are streaming in your realms in ${countryName(settings.region)} right now.`}
             </p>
@@ -129,8 +129,8 @@ export function Search() {
                   <li key={`${r.title.type}:${r.title.id}`}>
                     <PosterCard t={r.title} />
                     <span className="elsewhere-note">
-                      {r.unchecked
-                        ? 'Couldn’t check your realms just now'
+                      {r.unchecked.length
+                        ? `Couldn’t check ${r.unchecked.map((s) => s.name).join(' or ')} just now`
                         : r.others.length
                         ? `On ${r.others.slice(0, 2).map((p) => p.name).join(', ')}`
                         : r.rentable

@@ -2,7 +2,7 @@ import { currentRealms, settingsStore } from './store';
 import { loadCatalog, loadVerified, type Catalog, type CatalogService } from './catalog';
 import { SERVICES, serviceById, serviceCountry, serviceForProvider, type Service, type ServiceId } from './services';
 import { decide, isActive, isChecked, KNOWN_WRONG, listingKey, type Verdict, type Verified, type Why } from './verify';
-import { inRealm, isFresh, loadRealm, realmLink, sameTitle, type NewsMeta, type RealmCatalog } from './jw';
+import { getJson, inRealm, isFresh, loadRealm, realmLink, sameTitle, type NewsMeta, type RealmCatalog } from './jw';
 
 /** The country the second check (nightly walk, live check, known-wrong listings) covers. */
 export const CHECKED_COUNTRY = 'DE';
@@ -400,9 +400,7 @@ async function liveCheck(type: MediaType, id: number): Promise<LiveServices | nu
   const known = knownLive(key);
   if (known) return known;
   try {
-    const r = await fetch(`/api/verify?type=${type}&id=${id}`, { signal: AbortSignal.timeout(5000) });
-    if (!r.ok) return null;
-    const services = ((await r.json()) as { services?: LiveServices }).services;
+    const services = (await getJson<{ services?: LiveServices }>(`/api/verify?type=${type}&id=${id}`, 5000))?.services;
     if (!services) return null;
     rememberLive(key, services);
     return services;
@@ -665,8 +663,7 @@ export async function exactLinks(type: MediaType, id: number, title?: string, or
       (originalTitle && originalTitle !== title ? `&original=${encodeURIComponent(originalTitle)}` : '') +
       (abroad.length ? `&where=${abroad.join(',')}` : '') +
       `&home=${homeCountry()}`;
-    const r = await fetch(`/api/links?type=${type}&id=${id}${q}`, { signal: AbortSignal.timeout(5000) });
-    return r.ok ? ((await r.json()) as TitleLinks) : {};
+    return (await getJson<TitleLinks>(`/api/links?type=${type}&id=${id}${q}`, 5000)) ?? {};
   } catch {
     return {};
   }

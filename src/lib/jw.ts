@@ -73,14 +73,35 @@ const RECHECK_MS = 20 * 60_000;
 /** After a failure, how long before trying again. */
 const RETRY_MS = 30_000;
 
-/** A fetch that gives up after `ms` (without AbortSignal.timeout, which older TVs and phones lack). */
-async function fetchWithin(url: string, ms: number, init: RequestInit = {}): Promise<Response> {
+/**
+ * Runs a request, reading included, and gives up after `ms`: a download that stalls halfway fails instead of
+ * waiting forever. (Without AbortSignal.timeout, which older TVs and phones lack.)
+ */
+export async function within<T>(ms: number, job: (signal: AbortSignal | undefined) => Promise<T>): Promise<T> {
   const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = setTimeout(() => ctrl?.abort(), ms);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      ctrl?.abort();
+      reject(new Error('timed out'));
+    }, ms);
+  });
   try {
-    return await fetch(url, { ...init, signal: ctrl?.signal });
+    return await Promise.race([job(ctrl?.signal), late]);
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** JSON from a URL within `ms`, or null if it isn't there, isn't JSON or takes longer. */
+export async function getJson<T>(url: string, ms: number, init: RequestInit = {}): Promise<T | null> {
+  try {
+    return await within(ms, async (signal) => {
+      const r = await fetch(url, { ...init, signal });
+      return r.ok ? ((await r.json()) as T) : null;
+    });
+  } catch {
+    return null;
   }
 }
 
@@ -106,10 +127,9 @@ let seenRead: number | undefined;
 function loadIndex(): Promise<RealmIndex | null> {
   if (!index || Date.now() - index.at > RECHECK_MS) {
     const at = Date.now();
-    const p = fetchWithin('/jw/index.json', 20_000, { cache: 'no-cache' })
-      .then((r) => (r.ok ? (r.json() as Promise<RealmIndex>) : null))
-      .then((ix) => (ix && typeof ix.files === 'object' ? ix : null))
-      .catch(() => null);
+    const p = getJson<RealmIndex>('/jw/index.json', 20_000, { cache: 'no-cache' }).then((ix) =>
+      ix && typeof ix.files === 'object' ? ix : null,
+    );
     p.then((ix) => {
       if (!ix) return;
       if (seenRead !== undefined && ix.syncedAt !== seenRead) setTimeout(changed); // after the realms have re-read
@@ -147,20 +167,14 @@ if (typeof document !== 'undefined') {
   setInterval(() => document.visibilityState !== 'hidden' && look(), 10 * 60_000);
 }
 
-async function getJson<T>(url: string, timeoutMs: number): Promise<T | null> {
-  try {
-    const r = await fetchWithin(url, timeoutMs);
-    return r.ok ? ((await r.json()) as T) : null;
-  } catch {
-    return null;
-  }
-}
-
 const valid = (c: RealmCatalog | null, country: string, service: ServiceId): c is RealmCatalog =>
   !!c && c.country === country && c.service === service && typeof c.titles === 'object' && isFresh(c);
 
-/** A realm's catalog as last loaded, and which read of the index it was checked against. */
-const loaded = new Map<string, { index: Promise<RealmIndex | null>; p: Promise<RealmCatalog | null> }>();
+/** A realm's catalog as last loaded (once the read has finished), and which read of the index it was checked against. */
+const loaded = new Map<string, { index: Promise<RealmIndex | null>; p: Promise<RealmCatalog | null>; done?: { c: RealmCatalog | null } }>();
+/** Catalogs read live (not from a nightly file), and when: read live again after 6 hours. */
+const readLive = new WeakMap<RealmCatalog, number>();
+const LIVE_REREAD_MS = 6 * 3600_000;
 /** Failed reads in a row, per realm. */
 const failures = new Map<string, number>();
 
@@ -172,10 +186,13 @@ async function readRealm(country: string, service: ServiceId, before: RealmCatal
     const c = await getJson<RealmCatalog>(`/jw/${pair}.json?v=${entry.syncedAt}`, 30_000);
     if (valid(c, country, service)) return c;
   }
-  if (before && isFresh(before)) return before;
-  // No recent file: read the catalog live (the site caches it for 12 hours).
+  const liveAt = before ? readLive.get(before) : undefined;
+  if (before && isFresh(before) && (liveAt === undefined || Date.now() - liveAt < LIVE_REREAD_MS)) return before;
+  // No recent file: read the catalog live (the site caches it for 6 hours).
   const live = await getJson<RealmCatalog>(`/api/realm?country=${country}&service=${service}`, 65_000);
-  return valid(live, country, service) ? live : null;
+  if (!valid(live, country, service)) return before && isFresh(before) ? before : null;
+  readLive.set(live, Date.now());
+  return live;
 }
 
 /**
@@ -188,11 +205,13 @@ export function loadRealm(country: string, service: ServiceId): Promise<RealmCat
   const ix = loadIndex();
   const e = loaded.get(pair);
   if (e && e.index === ix) return e.p;
-  // A catalog already loaded is kept if the index still has the same read of it (no download).
-  const p = (async () => readRealm(country, service, e ? await e.p : null))();
-  const next = { index: ix, p };
+  // A catalog already loaded is kept if the index still has the same read of it (no download). A read still
+  // running isn't waited for.
+  const p = readRealm(country, service, e?.done?.c ?? null);
+  const next: { index: Promise<RealmIndex | null>; p: Promise<RealmCatalog | null>; done?: { c: RealmCatalog | null } } = { index: ix, p };
   loaded.set(pair, next);
   p.then((c) => {
+    next.done = { c };
     // A realm that couldn't be read before and now can: the screens showing "couldn't check" update.
     if (c && current.has(pair) && !current.get(pair)) setTimeout(changed);
     current.set(pair, c);
