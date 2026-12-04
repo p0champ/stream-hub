@@ -33,6 +33,12 @@ by title (more than 2% wrong fails). A realm whose new catalog looks wrong keeps
 old code (19 titles outside their catalogs for Bastian). Screens update by themselves when the catalogs change or a
 leaving date passes, so the TV can stay on. Tests: `tests/catalog-only.test.mjs`, `tests/jw*.test.mjs`.
 
+JustWatch answers GitHub's servers with "too many requests" when read fast (4 Dec 2026: after the first three realms,
+and then nothing for 15+ minutes). The nightly read and the live checks keep about two requests a second (`Pace` in
+`api/realm.ts`), wait and slow down after a refusal, and if JustWatch still won't answer, read the realm through the
+site (`/api/realm`) and check titles through `/api/links`. A realm that can't be read either way keeps its previous
+catalog. Test: `tests/realm-pace.test.mjs`.
+
 ## Row arrows and See all (30 Nov 2026)
 
 A row raised itself while the mouse was over its posters, and its invisible padding covered its own arrows and See
