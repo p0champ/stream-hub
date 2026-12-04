@@ -55,7 +55,7 @@ test('a walk refused for too many requests waits, slows down and still reads the
 
 test('the nightly pace keeps a steady gap from the first request', async () => {
   const jw = fakeJustWatch(() => false);
-  await withFetch(jw.fetch, () => walk('DE', 'netflix', { deadline: Date.now() + 20_000, pace: new Pace(120), parallel: 2 }));
+  await withFetch(jw.fetch, () => walk('DE', 'netflix', { deadline: Date.now() + 20_000, pace: new Pace({ base: 120 }), parallel: 2 }));
   const gaps = jw.seen.slice(1).map((t, i) => t - jw.seen[i]);
   assert.ok(gaps.every((g) => g >= 100), `${gaps}`);
 });
@@ -73,4 +73,51 @@ test('a realm can be read through the site, and only a whole answer for that rea
   assert.deepEqual(await viaSite('DK', 'viaplay', async () => json({ error: 'Not offered there' }, 404)), { offered: false });
   await assert.rejects(viaSite('DK', 'viaplay', async () => json({ error: 'JustWatch: HTTP 429' }, 502), 1), /HTTP 429/);
   await assert.rejects(viaSite('DK', 'viaplay', async () => json({ ...file, country: 'SE' }), 1), /couldn't read it/);
+});
+
+test('refusals of requests sent together count once: one wait, not a growing one each', async () => {
+  const pace = new Pace({ firstWait: 200 });
+  const sent = await Promise.all(Array.from({ length: 6 }, () => pace.turn(Date.now() + 1000)));
+  for (const at of sent) pace.refused(at, null);
+  assert.equal(pace.gap, 500, 'the gap doubled once, not six times');
+  const t0 = Date.now();
+  await pace.turn(Date.now() + 10_000);
+  const waited = Date.now() - t0;
+  assert.ok(waited >= 180 && waited < 400, `one back-off of 200 ms (${waited})`);
+});
+
+test('a turn past the deadline throws without holding up the others', async () => {
+  const pace = new Pace({ firstWait: 60_000 });
+  pace.refused(await pace.turn(Date.now() + 1000), null);
+  await assert.rejects(pace.turn(Date.now() + 1000), /out of time/);
+  await assert.rejects(pace.turn(Date.now() + 1000), /out of time/);
+});
+
+test('the site’s live read gets past a brief limit within its 50 seconds', async () => {
+  const { GET } = await import('../api/realm.ts');
+  // A catalog in several slices, read six at a time; requests 10 to 15 are refused, five rounds in a row.
+  let n = 0;
+  const fetch = async (_u, init) => {
+    const me = ++n;
+    await new Promise((r) => setTimeout(r, 20));
+    if (me >= 10 && me <= 15) return json({}, 429);
+    const { query, variables: v } = JSON.parse(init.body);
+    if (query.includes('packages(country')) return json({ data: { packages: [{ packageId: 8, shortName: 'nfx' }] } });
+    const total = v.t[0] === 'MOVIE' ? (v.max - v.min + 1) * 15 : 0;
+    if (query.includes('totalCount')) return json({ data: { popularTitles: { totalCount: total } } });
+    const start = Number(v.after ?? 0);
+    const end = Math.min(total, start + 100);
+    const edges = [];
+    for (let i = start; i < end; i++) {
+      const id = v.min * 1000 + i;
+      edges.push({ node: { objectType: 'MOVIE', content: { title: 'x', originalReleaseYear: 2000, posterUrl: null, externalIds: { tmdbId: String(id) }, scoring: null, genres: [] }, offers: [{ monetizationType: 'FLATRATE', standardWebURL: `https://www.netflix.com/title/${70000000 + id}`, dateCreated: null, availableToTime: null }] } });
+    }
+    return json({ data: { popularTitles: { pageInfo: { hasNextPage: end < total, endCursor: String(end) }, edges } } });
+  };
+  const started = Date.now();
+  const r = await withFetch(fetch, () => GET(new Request('https://site/api/realm?country=DE&service=netflix')));
+  const body = await r.json();
+  assert.equal(r.status, 200, body.error);
+  assert.equal(body.count, 149 * 15);
+  assert.ok(Date.now() - started < 45_000);
 });

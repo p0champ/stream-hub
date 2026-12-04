@@ -153,7 +153,14 @@ const Q = `query($q: String!, $types: [ObjectType!], $country: Country!) {
       offers(country: $country, platform: WEB) { monetizationType package { packageId } standardWebURL } } } } }`;
 
 /** Shared by every check, at the nightly read's pace (JustWatch stops answering GitHub's servers when asked faster). */
-const pace = new Pace(500);
+const pace = new Pace({ base: 500 });
+/** Checks through the site are slower: each one makes the site ask JustWatch a few times. */
+const sitePace = new Pace({ base: 1500 });
+/** The checks stop asking JustWatch from here after 15 minutes and stop altogether after 20, so the night's
+ * catalogs are always saved within the job's time (whatever wasn't checked counts as not checked). */
+const STARTED = Date.now();
+const DIRECT_UNTIL = STARTED + 15 * 60_000;
+const STOP_AT = STARTED + 20 * 60_000;
 
 /**
  * JustWatch's live answer for one title, asked directly: true (on the service), false (not), null (not found by
@@ -161,13 +168,13 @@ const pace = new Pace(500);
  */
 export async function liveDirect({ country, svc, key, names }) {
   const [type, id] = key.split(':');
-  const deadline = Date.now() + 5 * 60_000;
+  const deadline = Math.min(Date.now() + 2 * 60_000, DIRECT_UNTIL);
   for (const name of names.filter(Boolean)) {
     let answered = false;
     let refused = 0;
     for (let failed = 0; failed < 4 && refused < 10 && !answered; ) {
       try {
-        await pace.turn(deadline);
+        const sentAt = await pace.turn(deadline);
         const r = await fetch('https://apis.justwatch.com/graphql', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -176,7 +183,7 @@ export async function liveDirect({ country, svc, key, names }) {
         });
         if (r.status === 429) {
           const after = Number(r.headers.get('retry-after'));
-          pace.refused(after > 0 ? after * 1000 : null);
+          pace.refused(sentAt, after > 0 ? after * 1000 : null);
           refused++;
           continue;
         }
@@ -202,7 +209,8 @@ export async function liveDirect({ country, svc, key, names }) {
 
 /**
  * The same answer asked through the site, for when JustWatch doesn't answer this machine (in Dec 2026 it stopped
- * answering GitHub's servers): /api/links with home= lists the services streaming the title there right now.
+ * answering GitHub's servers): /api/links with home= lists the services streaming the title there right now. It
+ * doesn't say whether the offer opens the exact title, so it decides only what's shown, never what's missing.
  */
 export async function liveViaSite({ country, svc, key, names }) {
   const [type, id] = key.split(':');
@@ -211,11 +219,16 @@ export async function liveViaSite({ country, svc, key, names }) {
   if (original && original !== title) q.set('original', original);
   for (let i = 0; i < 3; i++) {
     try {
+      await sitePace.turn(STOP_AT);
+      // A fresh answer, not the copy the site keeps at its edge.
+      q.set('fresh', String(Date.now()));
       const r = await fetch(`${SITE}/api/links?${q}`, { signal: AbortSignal.timeout(30000) });
       const j = await r.json();
       if (Array.isArray(j.streaming)) return j.streaming.some((p) => PACKAGES[svc].includes(p));
       if (r.ok) return null; // answered, but the title wasn't found by name
-    } catch {}
+    } catch (e) {
+      if (/out of time/.test(e.message)) return null;
+    }
     await sleep(2000 * (i + 1));
   }
   return null;
@@ -224,9 +237,14 @@ export async function liveViaSite({ country, svc, key, names }) {
 /** Checks JustWatch didn't answer here in a row; after a few, the rest are asked through the site. */
 let unanswered = 0;
 
-/** JustWatch's live answer for one title: true (on the service), false (not), or null (title not found by name). */
-export async function liveOn(claim) {
-  if (unanswered < 5) {
+/**
+ * JustWatch's live answer for one title: true (on the service), false (not), or null (not found by name, or not
+ * checked in time). With `strict`, only JustWatch's own answer counts (it alone says whether the offer opens the
+ * exact title), for deciding that a title left out is really there.
+ */
+export async function liveOn(claim, { strict = false } = {}) {
+  if (Date.now() > STOP_AT) return null;
+  if (unanswered < 5 && Date.now() < DIRECT_UNTIL) {
     const answer = await liveDirect(claim);
     if (answer !== undefined) {
       unanswered = 0;
@@ -234,7 +252,7 @@ export async function liveOn(claim) {
     }
     if (++unanswered === 5) console.log("JustWatch isn't answering here; the rest are checked through the site.");
   }
-  return liveViaSite(claim);
+  return strict ? null : liveViaSite(claim);
 }
 
 async function pool(items, n, job) {
@@ -322,7 +340,7 @@ async function main() {
     const checked = answers.filter((a) => a !== null).length;
     const wrong = toCheck.filter((_, i) => answers[i] === false);
     const leftOut = pick(r.leftOut, 15);
-    const leftAnswers = await pool(leftOut, 6, liveOn);
+    const leftAnswers = await pool(leftOut, 6, (c) => liveOn(c, { strict: true }));
     const missing = leftOut.filter((_, i) => leftAnswers[i] === true);
 
     console.log(`${hall} (${r.region}; ${r.mine.join(', ')}): ${unique.size} claims, ${outside.length} not in their realm's catalog; ${toCheck.length} checked live, ${checked} found by name, ${wrong.length} wrong; ${missing.length} of ${leftOut.length} titles left out are really there`);

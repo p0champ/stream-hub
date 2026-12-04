@@ -19,7 +19,7 @@ concurrency: sync-catalog
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,17 +29,20 @@ jobs:
       # Every realm's whole current catalog (no key needed). A realm whose walk fails keeps its previous catalog;
       # the run is marked failed at the end, after everything else is saved.
       - name: Read every realm's current catalog
+        timeout-minutes: 30
         id: realms
         continue-on-error: true
         run: node --experimental-strip-types scripts/sync-justwatch.mjs
       # Would the app show anything that isn't there? The app's own code, run for each Hall on the catalogs just
       # read, and its claims checked live with JustWatch. A realm whose new catalog looks wrong keeps its previous one.
       - name: Check what the app would show, title by title
+        timeout-minutes: 25
         id: audit
         continue-on-error: true
         run: node --experimental-strip-types scripts/audit-accuracy.mjs --keep-previous
       # The second source, where it is set up (it can only take titles away). Never holds back the catalogs.
       - name: Pull changes and check the full catalogs
+        timeout-minutes: 10
         id: second
         continue-on-error: true
         run: node scripts/sync-catalog.mjs
@@ -60,9 +63,9 @@ jobs:
       - name: Check the rules the app uses to decide what's on each service
         run: npm run test:verify
       - name: Report what went wrong
-        if: steps.realms.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.second.outcome == 'failure'
+        if: steps.realms.outcome != 'success' || steps.audit.outcome != 'success' || steps.second.outcome != 'success'
         run: |
-          [ "${{ steps.realms.outcome }}" = failure ] && echo "::error::At least one realm's catalog couldn't be read; it keeps the previous one."
-          [ "${{ steps.audit.outcome }}" = failure ] && echo "::error::The check of what the app would show failed (see that step)."
-          [ "${{ steps.second.outcome }}" = failure ] && echo "::error::The second source's sync failed."
+          [ "${{ steps.realms.outcome }}" != success ] && echo "::error::At least one realm's catalog couldn't be read; it keeps the previous one."
+          [ "${{ steps.audit.outcome }}" != success ] && echo "::error::The check of what the app would show failed (see that step)."
+          [ "${{ steps.second.outcome }}" != success ] && echo "::error::The second source's sync failed."
           exit 1

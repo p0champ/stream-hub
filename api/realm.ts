@@ -161,27 +161,48 @@ type PageData = { popularTitles: { pageInfo: { hasNextPage: boolean; endCursor: 
  * and the gap widens, narrowing again as answers come back.
  */
 export class Pace {
+  /** The steady gap between requests (ms). */
   readonly base: number;
+  /** The first wait after a refusal; each refusal in a row doubles it, up to `maxWait`. */
+  readonly firstWait: number;
+  readonly maxWait: number;
+  /** The gap right after a refusal, doubling with each one in a row up to `maxGap`, and halving after 20 answers. */
+  readonly minGap: number;
+  readonly maxGap: number;
   gap: number;
   private next = 0;
   private ok = 0;
   private refusedInRow = 0;
-  constructor(base = 0) {
+  /** When the current back-off began: refusals of requests sent before it are the same refusal, not another. */
+  private pausedAt = -Infinity;
+  constructor({ base = 0, firstWait = 5000, maxWait = 120_000, minGap = 500, maxGap = 8000 } = {}) {
     this.base = base;
+    this.firstWait = firstWait;
+    this.maxWait = maxWait;
+    this.minGap = Math.max(minGap, base);
+    this.maxGap = Math.max(maxGap, this.minGap);
     this.gap = base;
   }
-  async turn(deadline: number) {
-    const at = Math.max(Date.now(), this.next);
-    this.next = at + this.gap;
-    if (at > deadline) throw new Error('out of time (JustWatch is limiting requests)');
-    if (at > Date.now()) await sleep(at - Date.now());
+  /** Waits for this request's turn; returns when it was sent. Throws, booking nothing, if the turn is past the deadline. */
+  async turn(deadline: number): Promise<number> {
+    for (;;) {
+      const at = Math.max(Date.now(), this.next);
+      if (at > deadline) throw new Error('out of time (JustWatch is limiting requests)');
+      this.next = at + this.gap;
+      const booked = Date.now();
+      if (at > booked) await sleep(at - booked);
+      // A back-off that began while this one waited moves it behind the back-off.
+      if (this.pausedAt <= booked) return Date.now();
+    }
   }
-  refused(retryAfterMs: number | null) {
-    this.refusedInRow++;
-    this.gap = Math.min(8000, Math.max(500, this.base, this.gap * 2));
+  refused(sentAt: number, retryAfterMs: number | null) {
     this.ok = 0;
-    const wait = retryAfterMs ?? Math.min(120_000, 10_000 * 2 ** (this.refusedInRow - 1));
-    this.next = Math.max(this.next, Date.now() + Math.min(120_000, wait));
+    if (sentAt <= this.pausedAt) return;
+    this.refusedInRow++;
+    this.gap = Math.min(this.maxGap, Math.max(this.minGap, this.gap * 2));
+    const wait = retryAfterMs ?? this.firstWait * 2 ** (this.refusedInRow - 1);
+    this.pausedAt = Date.now();
+    this.next = Math.max(this.next, this.pausedAt + Math.min(this.maxWait, wait));
   }
   answered() {
     this.refusedInRow = 0;
@@ -195,11 +216,23 @@ export class Pace {
 export async function walk(country: string, service: ServiceId, opts: { deadline?: number; parallel?: number; pace?: Pace } = {}): Promise<Walk> {
   const deadline = opts.deadline ?? Infinity;
   const pace = opts.pace ?? new Pace();
+  // Once one request gives up, the walk has failed: the others stop rather than keep asking.
+  let stop: Error | null = null;
   async function post<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+    try {
+      return await ask<T>(query, variables);
+    } catch (e) {
+      stop ??= e as Error;
+      throw e;
+    }
+  }
+  async function ask<T>(query: string, variables: Record<string, unknown>): Promise<T> {
     let last = '';
-    // Failures end the walk after 6 tries; refusals for too many requests after 20 in a row, or once time runs out.
+    // Failures end the walk after 6 tries; refusals for too many requests after 20, or once time runs out.
     for (let failed = 0, refused = 0; failed < 6 && refused < 20; ) {
-      await pace.turn(deadline);
+      if (stop) throw stop;
+      const sentAt = await pace.turn(deadline);
+      if (stop) throw stop;
       try {
         const r = await fetch(GRAPHQL, {
           method: 'POST',
@@ -209,7 +242,7 @@ export async function walk(country: string, service: ServiceId, opts: { deadline
         });
         if (r.status === 429) {
           const after = Number(r.headers.get('retry-after'));
-          pace.refused(Number.isFinite(after) && after > 0 ? after * 1000 : null);
+          pace.refused(sentAt, Number.isFinite(after) && after > 0 ? after * 1000 : null);
           last = 'HTTP 429 (too many requests)';
           refused++;
           continue;
@@ -355,7 +388,9 @@ export async function GET(request: Request): Promise<Response> {
   const service = url.searchParams.get('service') ?? '';
   if (!/^[A-Z]{2}$/.test(country) || !(service in PACKAGES)) return json(400, { error: 'Bad country or service' }, 'no-store');
   try {
-    const r = await walk(country, service as ServiceId, { deadline: Date.now() + 50_000, parallel: 6 });
+    // The app is waiting: after a refusal, short waits and a short gap, so a brief limit still ends in time.
+    const pace = new Pace({ firstWait: 1000, maxWait: 4000, minGap: 150, maxGap: 600 });
+    const r = await walk(country, service as ServiceId, { deadline: Date.now() + 50_000, parallel: 6, pace });
     if (!r.offered) return json(404, { error: 'Not offered there' }, 'public, s-maxage=3600');
     const problem = judgeWalk(r);
     // Failures are kept for a minute at the edge, so a JustWatch outage doesn't start a new walk on every request.

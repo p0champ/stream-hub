@@ -53,7 +53,7 @@ async function pairs() {
 
 /** How long one realm's walk from here may take: the biggest takes about a minute at the nightly pace. */
 const DIRECT_MS = 4 * 60_000;
-/** The whole read stops starting new realms after this, so the checks after it still run (the job has 60 minutes). */
+/** The whole read stops starting new realms after this, so the checks after it still run (the step has 30 minutes). */
 const BUDGET_MS = 25 * 60_000;
 
 /** One realm read through the site (the same walk, run there): the realm's file, or { offered: false }. */
@@ -64,7 +64,7 @@ export async function viaSite(country, service, fetcher = fetch, tries = 3) {
       // A fresh read, not the copy the site keeps at its edge for the app.
       const r = await fetcher(`${SITE}/api/realm?country=${country}&service=${service}&fresh=${Date.now()}`, { signal: AbortSignal.timeout(90_000) });
       const body = await r.json().catch(() => ({}));
-      if (r.status === 404) return { offered: false };
+      if (r.status === 404 && body.error === 'Not offered there') return { offered: false };
       if (r.ok && body.country === country && body.service === service && body.titles && typeof body.count === 'number') return { offered: true, file: body };
       last = body.error ?? `HTTP ${r.status}`;
     } catch (e) {
@@ -95,9 +95,9 @@ async function main() {
   };
   const stopAt = Date.now() + BUDGET_MS;
   // About two requests a second: JustWatch stops answering GitHub's servers when read faster for long.
-  const pace = new Pace(500);
+  const pace = new Pace({ base: 500 });
   const problems = [];
-  // From here first; once that fails, through the site first (JustWatch not answering here tends to last).
+  // From here first; once JustWatch refuses this machine, through the site first.
   let hereFirst = true;
   for (const pair of wanted) {
     const [country, service] = pair.split('-');
@@ -122,7 +122,8 @@ async function main() {
         else made = realmFile(country, service, r, Math.round(Date.now() / 1000));
       } catch (e) {
         why.push(`from here: ${e.message}`);
-        hereFirst = false;
+        // Refused for asking too much tends to last; anything else is tried from here again next realm.
+        if (/429|limiting requests/.test(e.message)) hereFirst = false;
       }
     };
     const site = async () => {
