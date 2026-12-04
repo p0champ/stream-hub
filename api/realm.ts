@@ -154,13 +154,52 @@ interface JwNode {
 
 type PageData = { popularTitles: { pageInfo: { hasNextPage: boolean; endCursor: string }; edges: { node: JwNode }[] } };
 
+/**
+ * Spaces requests out. JustWatch refuses busy shared servers with "too many requests" (in Dec 2026 GitHub's, after a
+ * few seconds of reading, and at times the site's), and keeps refusing while they keep asking. So the nightly read
+ * keeps a steady gap between requests (`base`); after a refusal every request waits, longer after each one in a row,
+ * and the gap widens, narrowing again as answers come back.
+ */
+export class Pace {
+  readonly base: number;
+  gap: number;
+  private next = 0;
+  private ok = 0;
+  private refusedInRow = 0;
+  constructor(base = 0) {
+    this.base = base;
+    this.gap = base;
+  }
+  async turn(deadline: number) {
+    const at = Math.max(Date.now(), this.next);
+    this.next = at + this.gap;
+    if (at > deadline) throw new Error('out of time (JustWatch is limiting requests)');
+    if (at > Date.now()) await sleep(at - Date.now());
+  }
+  refused(retryAfterMs: number | null) {
+    this.refusedInRow++;
+    this.gap = Math.min(8000, Math.max(500, this.base, this.gap * 2));
+    this.ok = 0;
+    const wait = retryAfterMs ?? Math.min(120_000, 10_000 * 2 ** (this.refusedInRow - 1));
+    this.next = Math.max(this.next, Date.now() + Math.min(120_000, wait));
+  }
+  answered() {
+    this.refusedInRow = 0;
+    if (this.gap <= this.base || ++this.ok < 20) return;
+    this.gap = Math.max(this.base, this.gap / 2);
+    this.ok = 0;
+  }
+}
+
 /** Walks a service's whole current catalog in one country. Throws if JustWatch can't be read (or time runs out). */
-export async function walk(country: string, service: ServiceId, opts: { deadline?: number; parallel?: number } = {}): Promise<Walk> {
+export async function walk(country: string, service: ServiceId, opts: { deadline?: number; parallel?: number; pace?: Pace } = {}): Promise<Walk> {
   const deadline = opts.deadline ?? Infinity;
+  const pace = opts.pace ?? new Pace();
   async function post<T>(query: string, variables: Record<string, unknown>): Promise<T> {
     let last = '';
-    for (let i = 0; i < 6; i++) {
-      if (Date.now() > deadline) throw new Error('out of time');
+    // Failures end the walk after 6 tries; refusals for too many requests after 20 in a row, or once time runs out.
+    for (let failed = 0, refused = 0; failed < 6 && refused < 20; ) {
+      await pace.turn(deadline);
       try {
         const r = await fetch(GRAPHQL, {
           method: 'POST',
@@ -168,15 +207,27 @@ export async function walk(country: string, service: ServiceId, opts: { deadline
           body: JSON.stringify({ query, variables }),
           signal: AbortSignal.timeout(Math.max(1000, Math.min(30000, deadline - Date.now()))),
         });
+        if (r.status === 429) {
+          const after = Number(r.headers.get('retry-after'));
+          pace.refused(Number.isFinite(after) && after > 0 ? after * 1000 : null);
+          last = 'HTTP 429 (too many requests)';
+          refused++;
+          continue;
+        }
         if (r.ok) {
           const j = (await r.json()) as { data?: T; errors?: unknown };
-          if (!j.errors && j.data) return j.data;
+          if (!j.errors && j.data) {
+            pace.answered();
+            return j.data;
+          }
           last = JSON.stringify(j.errors).slice(0, 300);
         } else last = `HTTP ${r.status}`;
       } catch (e) {
         last = (e as Error).message;
+        if (Date.now() > deadline) break;
       }
-      await sleep(1500 * (i + 1));
+      failed++;
+      await sleep(1500 * failed);
     }
     throw new Error(`JustWatch: ${last}`);
   }

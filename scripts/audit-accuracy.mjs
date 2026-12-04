@@ -16,7 +16,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PACKAGES, exactLink } from '../api/realm.ts';
+import { PACKAGES, Pace, exactLink } from '../api/realm.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SITE = 'https://yggdrasil-gray.vercel.app';
@@ -152,33 +152,89 @@ const Q = `query($q: String!, $types: [ObjectType!], $country: Country!) {
     edges { node { objectType content(country: $country, language: "en") { externalIds { tmdbId } }
       offers(country: $country, platform: WEB) { monetizationType package { packageId } standardWebURL } } } } }`;
 
-/** JustWatch's live answer for one title: true (on the service), false (not), or null (title not found by name). */
-export async function liveOn({ country, svc, key, names }) {
+/** Shared by every check, at the nightly read's pace (JustWatch stops answering GitHub's servers when asked faster). */
+const pace = new Pace(500);
+
+/**
+ * JustWatch's live answer for one title, asked directly: true (on the service), false (not), null (not found by
+ * name), or undefined (JustWatch didn't answer).
+ */
+export async function liveDirect({ country, svc, key, names }) {
   const [type, id] = key.split(':');
+  const deadline = Date.now() + 5 * 60_000;
   for (const name of names.filter(Boolean)) {
     let answered = false;
-    for (let i = 0; i < 4 && !answered; i++) {
+    let refused = 0;
+    for (let failed = 0; failed < 4 && refused < 10 && !answered; ) {
       try {
+        await pace.turn(deadline);
         const r = await fetch('https://apis.justwatch.com/graphql', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ query: Q, variables: { q: name, types: [type === 'movie' ? 'MOVIE' : 'SHOW'], country } }),
           signal: AbortSignal.timeout(20000),
         });
+        if (r.status === 429) {
+          const after = Number(r.headers.get('retry-after'));
+          pace.refused(after > 0 ? after * 1000 : null);
+          refused++;
+          continue;
+        }
         const j = await r.json();
         if (j.errors || !j.data) throw new Error('errors');
+        pace.answered();
         answered = true;
         const node = (j.data.popularTitles?.edges ?? []).map((e) => e.node).find((n) => n.content?.externalIds?.tmdbId === id);
         if (node)
           return node.offers.some(
             (o) => PACKAGES[svc].includes(o.package?.packageId) && ['FLATRATE', 'ADS', 'FREE'].includes(o.monetizationType) && exactLink(svc, o.standardWebURL ?? ''),
           );
-      } catch {
-        await sleep(1000 * (i + 1));
+      } catch (e) {
+        if (/out of time/.test(e.message)) return undefined;
+        failed++;
+        await sleep(1000 * failed);
       }
     }
+    if (!answered) return undefined;
   }
   return null;
+}
+
+/**
+ * The same answer asked through the site, for when JustWatch doesn't answer this machine (in Dec 2026 it stopped
+ * answering GitHub's servers): /api/links with home= lists the services streaming the title there right now.
+ */
+export async function liveViaSite({ country, svc, key, names }) {
+  const [type, id] = key.split(':');
+  const [title, original] = names;
+  const q = new URLSearchParams({ type, id, title: title ?? '', home: country });
+  if (original && original !== title) q.set('original', original);
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(`${SITE}/api/links?${q}`, { signal: AbortSignal.timeout(30000) });
+      const j = await r.json();
+      if (Array.isArray(j.streaming)) return j.streaming.some((p) => PACKAGES[svc].includes(p));
+      if (r.ok) return null; // answered, but the title wasn't found by name
+    } catch {}
+    await sleep(2000 * (i + 1));
+  }
+  return null;
+}
+
+/** Checks JustWatch didn't answer here in a row; after a few, the rest are asked through the site. */
+let unanswered = 0;
+
+/** JustWatch's live answer for one title: true (on the service), false (not), or null (title not found by name). */
+export async function liveOn(claim) {
+  if (unanswered < 5) {
+    const answer = await liveDirect(claim);
+    if (answer !== undefined) {
+      unanswered = 0;
+      return answer;
+    }
+    if (++unanswered === 5) console.log("JustWatch isn't answering here; the rest are checked through the site.");
+  }
+  return liveViaSite(claim);
 }
 
 async function pool(items, n, job) {
