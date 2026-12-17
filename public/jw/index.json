@@ -1,8 +1,8 @@
 {
- "syncedAt": 1797461361,
+ "syncedAt": 1797502382,
  "files": {
   "BR-appletv": {
-   "syncedAt": 1797460894,
+   "syncedAt": 1797502166,
    "count": 347
   },
   "BR-disney": {
@@ -10,64 +10,64 @@
    "count": 2988
   },
   "BR-hbomax": {
-   "syncedAt": 1797460900,
-   "count": 3138
+   "syncedAt": 1797502203,
+   "count": 3139
   },
   "BR-netflix": {
-   "syncedAt": 1796343660,
-   "count": 8215
+   "syncedAt": 1797502210,
+   "count": 8300
   },
   "BR-prime": {
-   "syncedAt": 1796343666,
-   "count": 5671
+   "syncedAt": 1797502217,
+   "count": 5720
   },
   "DE-appletv": {
-   "syncedAt": 1796343667,
-   "count": 350
+   "syncedAt": 1797502218,
+   "count": 351
   },
   "DE-disney": {
    "syncedAt": 1796343672,
    "count": 3656
   },
   "DE-hbomax": {
-   "syncedAt": 1796343674,
-   "count": 1412
+   "syncedAt": 1797502259,
+   "count": 1422
   },
   "DE-netflix": {
-   "syncedAt": 1796343680,
-   "count": 8635
+   "syncedAt": 1797502267,
+   "count": 8696
   },
   "DE-prime": {
-   "syncedAt": 1796343687,
-   "count": 9412
+   "syncedAt": 1797502275,
+   "count": 9438
   },
   "DK-appletv": {
    "syncedAt": 1796343689,
    "count": 331
   },
   "DK-disney": {
-   "syncedAt": 1796343693,
-   "count": 2659
+   "syncedAt": 1797502324,
+   "count": 2667
   },
   "DK-hbomax": {
-   "syncedAt": 1796343695,
-   "count": 1703
+   "syncedAt": 1797502326,
+   "count": 1697
   },
   "DK-netflix": {
-   "syncedAt": 1796343701,
-   "count": 7204
+   "syncedAt": 1797502333,
+   "count": 7283
   },
   "DK-prime": {
    "syncedAt": 1796343706,
    "count": 4662
   },
   "DK-viaplay": {
-   "syncedAt": 1796343709,
-   "count": 1487
+   "syncedAt": 1797502380,
+   "count": 1524
   },
   "FR-canal": {
-   "syncedAt": 1796343710,
-   "count": 984
+   "syncedAt": 1797502382,
+   "count": 989
   }
  }
 }
